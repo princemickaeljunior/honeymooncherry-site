@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Site réservé aux adultes : signalé comme tel aux moteurs et aux filtres parentaux -->
+<meta name="rating" content="adult">
+<meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+<title>HoneymoonCherry</title>
+<script>try{document.documentElement.setAttribute('data-theme', '');}catch(e){}</script>
+
+<!-- Polices hébergées sur notre serveur (plus de Google Fonts : aucune IP envoyée à Google) -->
+<link rel="stylesheet" href="fonts.css">
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-storage-compat.js"></script>
+
+<link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+
+<!-- ================= GATE ================= -->
+<div id="gate" style="display:none;">
+  <div class="gate-card">
+    <div class="logo">honeymooncherry</div>
+    <select class="lang-select" id="gate-lang-select" style="margin:10px auto 0;display:block;"></select>
+    <p class="sub mono" id="t-gate-sub">Accès privé</p>
+    <input id="gate-pass" type="password" placeholder="Code d'accès">
+    <p class="member-note" id="t-gate-pass-reminder" data-i18n="gatePassReminder">Conserve ce code dans un endroit sûr de ton téléphone pour le retrouver.</p>
+    <button class="btn btn-primary" id="gate-submit"><span id="t-gate-enter">Entrer</span></button>
+    <div class="gate-err" id="gate-err"></div>
+    <button class="gate-switch" id="show-vitrine"><span id="t-vitrine-link">← Retour</span></button>
+  </div>
+</div>
+
+<!-- ================= CREATOR GATE ================= -->
+<div id="creator-gate" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;">
+  <div class="gate-card" id="creator-login-view">
+    <select class="lang-select" id="creator-lang-select" style="margin:0 auto 18px;display:block;"></select>
+    <div class="logo">honeymooncherry</div>
+    <p class="sub mono" id="t-creator-gate-sub">Accès créatrice</p>
+    <input id="creator-email" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:8px;">
+    <input id="creator-pass" type="password" placeholder="Mot de passe" autocomplete="current-password">
+    <button class="btn btn-primary" id="creator-submit"><span id="t-creator-enter">Entrer</span></button>
+    <button type="button" class="member-forgot-link" id="creator-forgot-link" style="margin-top:6px;"><span id="t-creator-forgot">Mot de passe oublié ?</span></button>
+    <div class="gate-err" id="creator-err"></div>
+    <button class="gate-switch" id="show-creator-signup"><span id="t-creator-signup-link">Pas encore de compte ? Créer mon compte créatrice</span></button>
+    <button class="gate-switch" id="show-agency-gate"><span id="t-back-agency">← Retour</span></button>
+    <div class="security-reminder-note">
+      <b id="t-security-title" data-i18n="securityTitle">Un mot sur la sécurité</b><br><span id="t-security-body" data-i18n="securityBody">Ne partage jamais ton mot de passe, même avec l'équipe HoneymoonCherry — on ne te le demandera jamais. Sur un appareil partagé, pense à te déconnecter en partant. Merci de nous aider à protéger ton compte et tes données personnelles. — L'équipe HoneymoonCherry</span>
+    </div>
+  </div>
+  <div class="gate-card" id="creator-signup-view" style="display:none;">
+    <select class="lang-select" id="creator-su-lang-select" style="margin:0 auto 18px;display:block;"></select>
+    <div class="logo">honeymooncherry</div>
+    <p class="sub mono" id="t-creator-signup-sub">Créer mon compte créatrice</p>
+    <p class="member-note" style="margin:-4px 0 10px;" id="t-creator-signup-note">Crée ton compte toi-même. Ton profil sera activé par l'équipe HoneymoonCherry une fois ta candidature validée.</p>
+    <input id="creator-su-email" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:8px;">
+    <input id="creator-su-pass" type="password" placeholder="Mot de passe" autocomplete="new-password" style="margin-bottom:8px;">
+    <input id="creator-su-pass2" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password">
+    <p class="member-note" id="t-creator-pass-reminder" data-i18n="creatorPassReminder">Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.</p>
+    <button class="btn btn-primary" id="creator-su-submit"><span id="t-creator-su-submit">Créer mon compte</span></button>
+    <div class="gate-err" id="creator-su-err"></div>
+    <button class="gate-switch" id="show-creator-login"><span id="t-creator-login-link">← Retour à la connexion</span></button>
+  </div>
+</div>
+
+<!-- ================= ADMIN GATE (edit lock) ================= -->
+<div id="admin-gate">
+  <div class="gate-card">
+    <div class="logo">honeymooncherry</div>
+    <p class="sub mono" id="t-admin-sub">Accès administrateur</p>
+    <input id="admin-email" type="email" placeholder="Email">
+    <input id="admin-pass" type="password" placeholder="Mot de passe">
+    <button class="btn btn-primary" id="admin-submit"><span id="t-admin-enter">Déverrouiller</span></button>
+    <div class="gate-err" id="admin-err"></div>
+    <button type="button" class="member-forgot-link" id="admin-forgot-link" style="margin-top:6px;"><span id="t-admin-forgot">Mot de passe oublié ?</span></button>
+    <button class="btn btn-ghost btn-sm" id="admin-cancel" style="margin-top:10px;"><span id="t-admin-cancel">Annuler</span></button>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app-shell" style="display:none;">
+  <div class="topbar">
+    <div class="logo">honeymooncherry</div>
+    <div class="right">
+      <div class="lang-group">
+        <select class="lang-select" id="app-lang-select"></select>
+      </div>
+      <button class="edit-toggle" id="edit-toggle" style="max-width:140px;display:none;"><span id="t-edit-toggle">HM_Catalogue</span></button>
+      <button class="creator-logout" id="agency-logout"><span id="t-agency-logout">Se déconnecter</span></button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow" id="t-hero-eyebrow">Catalogue</div>
+      <h1 id="t-hero-title">créatrice, un contrat, une exigence : le sérieux.</h1>
+      <p id="t-hero-body">Le catalogue HoneymoonCherry compte actuellement une créatrice sous contrat exclusif, choisie pour son sérieux et sa motivation. D'autres créatrices rejoindront le catalogue au fil du temps, toujours avec les mêmes exigences claires dès le départ.</p>
+      <div class="agency-trust-row">
+        <span class="agency-trust-chip">✒️ <span id="t-agency-trust-contract">Contrat signé pour chaque créatrice</span></span>
+        <span class="agency-trust-chip">🔞 <span id="t-agency-trust-verified">Profils vérifiés 18+</span></span>
+        <span class="agency-trust-chip"><b id="agency-trust-count">–</b> <span id="t-agency-trust-count-label">créatrices sous contrat</span></span>
+      </div>
+    </div>
+
+    <div class="roster-head">
+      <h2 id="t-catalogue-title">Le Catalogue</h2>
+      <div class="count mono" id="roster-count">0 / 1</div>
+    </div>
+
+    <button class="pill-link" id="reports-panel-btn" style="display:none;margin-bottom:16px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span id="t-reports-panel-btn">Signalements</span> <span id="reports-panel-count" class="mono" style="margin-left:4px;"></span></button>
+    <button class="pill-link" id="applications-panel-btn" style="display:none;margin-bottom:16px;margin-left:8px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/><line x1="8" y1="20" x2="12" y2="20"/></svg><span id="t-applications-panel-btn">Candidatures</span> <span id="applications-panel-count" class="mono" style="margin-left:4px;"></span></button>
+    <button class="pill-link" id="deletions-panel-btn" style="display:none;margin-bottom:16px;margin-left:8px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg><span id="t-deletions-panel-btn">Suppressions</span> <span id="deletions-panel-count" class="mono" style="margin-left:4px;"></span></button>
+
+    <div class="creator-carousel-section">
+      <div class="creator-carousel-header">
+        <h2 class="creator-carousel-title" data-i18n="ourCreatorsTitle">Nos créatrices</h2>
+        <div class="creator-carousel-nav">
+          <button type="button" class="carousel-arrow" data-group="roster-carousel" data-dir="-1">‹</button>
+          <button type="button" class="carousel-arrow" data-group="roster-carousel" data-dir="1">›</button>
+        </div>
+      </div>
+      <div class="creator-carousel-row agency-roster-row" id="roster-grid-row1"></div>
+    </div>
+
+    <div class="contact">
+      <h2 class="display" id="t-contact-title">Intéressé par une collaboration ?</h2>
+      <p id="t-contact-body">Contactez l'équipe HoneymoonCherry pour discuter d'un partenariat, obtenir plus d'informations sur une créatrice ou organiser une présentation.</p>
+      <button class="btn btn-primary" id="contact-btn"><span id="t-contact-btn">Contacter HoneymoonCherry</span></button>
+      <div class="addr" id="contact-addr"></div>
+    </div>
+
+    <div class="vitrine-legal-row" style="display:flex;justify-content:center;align-items:center;gap:5px;margin-top:16px;flex-wrap:wrap;row-gap:4px;">
+      <button type="button" class="vitrine-legal-link" id="alegal-2257" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnav2257">Mention 2257</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="alegal-cgu" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnavCgu">CGU</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="alegal-privacy" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnavPrivacy">Confidentialité</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="alegal-pricing" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkPricing">Prix et remboursements</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="alegal-removal" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalDocTitleRemoval">Complaints &amp; Content Removal</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="alegal-imprint" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkImprint">Mentions légales</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="creatorTerms" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkCreatorTerms">CGU créatrices</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="cookies" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkCookies">Cookies</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="howItWorks" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkHowItWorks">Comment ça marche</span>
+      </button>
+    </div>
+
+    <div class="foot">
+      <span id="t-foot-tag">HoneymoonCherry — Confidentiel</span>
+      <span id="foot-year" style="cursor:pointer;"></span>
+    </div>
+  </main>
+</div>
+
+<!-- ================= MY PROFILE (creator, read-only) ================= -->
+<div id="my-profile-shell" style="display:none;">
+  <div class="topbar">
+    <div class="logo">honeymooncherry</div>
+    <div class="right">
+      <div class="lang-group">
+        <select class="lang-select" id="my-lang-select"></select>
+      </div>
+      <button class="creator-logout" id="creator-logout"><span id="t-creator-logout">Se déconnecter</span></button>
+    </div>
+  </div>
+  <main>
+    <div class="my-profile-wrap" id="my-profile-body"></div>
+  </main>
+</div>
+
+<!-- ================= MEMBER SHELL (espace membre : page dédiée, plus une fenêtre par-dessus la vitrine) =================
+     Volontairement AUCUN logo/topbar ici (demande explicite) : le membre doit avoir l'impression
+     de ne jamais avoir quitté sa propre page. Se déconnecter et choisir la langue se trouvent
+     directement sous sa photo (voir renderMemberHome). L'id "member-modal-body" est conservé tel
+     quel pour que toutes les fonctions de rendu existantes (renderMemberHome, renderMemberProfileTab,
+     etc.) continuent de fonctionner sans modification. -->
+<div id="member-shell" style="display:none;">
+  <main>
+    <div class="member-shell-wrap" id="member-modal-body"></div>
+  </main>
+</div>
+
+<!-- ================= EDIT MODAL (profile info) ================= -->
+<div class="modal-backdrop" id="edit-backdrop"></div>
+<div class="modal-box" id="edit-modal">
+  <button type="button" id="edit-modal-close" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:inherit;">&times;</button>
+  <h3 id="t-modal-title">Modifier le profil</h3>
+  <div id="edit-body"></div>
+</div>
+
+<!-- ================= GALLERY MODAL (view + manage) ================= -->
+<div class="modal-backdrop" id="gallery-backdrop"></div>
+<div class="modal-box gallery-modal" id="gallery-modal">
+  <h3 id="t-gallery-title">Galerie</h3>
+  <div id="gallery-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="gallery-close" style="flex:1;"><span id="t-gallery-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= MEMBERS VIEWER (creator side: bios/photos shared by members) ================= -->
+<div class="modal-backdrop" id="members-viewer-backdrop"></div>
+<div class="modal-box" id="members-viewer-modal">
+  <h3 id="members-viewer-title"></h3>
+  <div id="members-viewer-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="members-viewer-close" style="flex:1;"><span id="t-members-viewer-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= SALES PANEL (admin: pending orders across all creators) ================= -->
+<div class="modal-backdrop" id="sales-backdrop"></div>
+<div class="modal-box" id="sales-modal">
+  <h3 id="t-sales-title">Ventes en attente</h3>
+  <div id="sales-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="sales-close" style="flex:1;"><span id="t-sales-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= CONTRACTS PANEL (admin: signed contracts across all creators) ================= -->
+<div class="modal-backdrop" id="contracts-backdrop"></div>
+<div class="modal-box" id="contracts-modal">
+  <h3 id="t-contracts-title">Contrats signés</h3>
+  <div id="contracts-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="contracts-close" style="flex:1;"><span id="t-contracts-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= REPORTS PANEL (admin: content reports) ================= -->
+<div class="modal-backdrop" id="reports-backdrop"></div>
+<div class="modal-box" id="reports-modal">
+  <h3 id="t-reports-title">Signalements</h3>
+  <div id="reports-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="reports-close" style="flex:1;"><span id="t-reports-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= MODEL APPLICATIONS PANEL (admin: candidatures modèle) ================= -->
+<div class="modal-backdrop" id="applications-backdrop"></div>
+<div class="modal-box" id="applications-modal">
+  <h3 id="t-applications-title">Candidatures</h3>
+  <div id="applications-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="applications-close" style="flex:1;"><span id="t-applications-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= DELETION REQUESTS PANEL (admin: demandes de suppression de compte créatrice) ================= -->
+<div class="modal-backdrop" id="deletions-backdrop"></div>
+<div class="modal-box" id="deletions-modal">
+  <h3 id="t-deletions-title">Suppressions</h3>
+  <div id="deletions-body"></div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="deletions-close" style="flex:1;"><span id="t-deletions-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= INVOICE (printable) ================= -->
+<div class="modal-backdrop" id="invoice-backdrop"></div>
+<div class="modal-box" id="invoice-modal">
+  <div id="invoice-body"></div>
+  <div class="modal-actions no-print">
+    <button class="btn btn-ghost btn-sm" id="invoice-close" style="flex:1;" data-i18n="galleryClose">Fermer</button>
+    <button class="btn btn-primary btn-sm" id="invoice-print" style="flex:1;" data-i18n="invoicePrint">Imprimer / Enregistrer PDF</button>
+  </div>
+</div>
+
+<!-- ================= CONTRACT SIGNATURE MODAL ================= -->
+<div class="modal-backdrop" id="sign-backdrop"></div>
+<div class="modal-box" id="sign-modal">
+  <div id="sign-body"></div>
+</div>
+
+<!-- ================= PAID CONTENT MODAL (creator: add paid photo/video) ================= -->
+<div class="modal-backdrop" id="paid-backdrop"></div>
+<div class="modal-box" id="paid-modal">
+  <h3 id="t-paid-modal-title">Ajouter un contenu payant</h3>
+  <div id="paid-body"></div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lightbox-backdrop">
+  <button id="lightbox-close">✕</button>
+  <div id="lightbox-content"></div>
+</div>
+
+<!-- ================= STORY VIEWER (Cherry Teasers — round bubble reels) ================= -->
+<div id="story-viewer-backdrop" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(6,3,5,.95);align-items:center;justify-content:center;padding:18px;">
+  <button id="story-viewer-close" style="position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;z-index:2;">✕</button>
+  <div style="max-width:360px;width:100%;">
+    <div id="story-viewer-progress" style="display:flex;gap:4px;margin-bottom:10px;"></div>
+    <div style="position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;">
+      <video id="story-viewer-video" playsinline autoplay style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+      <div id="story-viewer-caption" style="position:absolute;left:14px;right:14px;bottom:14px;color:#fff;font-size:13px;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.6);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= AGE GATE (18+, avant l'entrée sur le site vitrine) ================= -->
+<div id="age-gate" style="display:none;position:fixed;inset:0;z-index:98;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:24px;">
+  <div style="max-width:380px;width:100%;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;">
+    <select class="lang-select" id="age-gate-lang-select" style="margin:0 auto 18px;display:block;"></select>
+    <h2 class="display" style="font-size:20px;margin-bottom:12px;" id="t-age-gate-title">Vérification d'âge</h2>
+    <p style="color:var(--text-muted);font-size:13px;line-height:1.7;margin-bottom:22px;" id="t-age-gate-body">Ce site présente du contenu réservé aux personnes majeures (18 ans et plus). Confirmez votre âge pour continuer.</p>
+    <button class="btn btn-primary" id="age-yes-btn" style="margin-bottom:10px;"><span id="t-age-yes">Oui, j'ai 18 ans ou plus</span></button>
+    <button class="btn btn-ghost" id="age-no-btn"><span id="t-age-no">Non, j'ai moins de 18 ans</span></button>
+  </div>
+</div>
+
+<!-- ================= AGE BLOCKED (accès refusé) ================= -->
+<div id="age-blocked" style="display:none;position:fixed;inset:0;z-index:99;background:var(--bg);align-items:center;justify-content:center;padding:24px;">
+  <div style="max-width:380px;width:100%;text-align:center;">
+    <h2 class="display" style="font-size:20px;margin-bottom:12px;" id="t-age-blocked-title">Accès refusé</h2>
+    <p style="color:var(--text-muted);font-size:13px;line-height:1.7;margin-bottom:22px;" id="t-age-blocked-body">L'accès à ce site est réservé aux personnes majeures (18 ans et plus).</p>
+    <button class="btn btn-ghost" id="age-leave-btn"><span id="t-age-leave">Quitter</span></button>
+  </div>
+</div>
+
+<!-- ================= VITRINE (public showcase, no gate) ================= -->
+<div id="vitrine-shell" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="logo">honeymooncherry</div>
+    </div>
+    <div class="right">
+      <button type="button" class="topbar-member-badge" id="topbar-member-badge" style="display:none;"></button>
+      <button type="button" class="topbar-msg-btn" id="topbar-msg-btn" style="display:none;" aria-label="Messages">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span class="topbar-msg-badge" id="topbar-msg-badge" style="display:none;"></span>
+      </button>
+      <button class="burger-btn" id="burger-menu-btn" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="vitrine-lang-row">
+    <div class="lang-group">
+      <select class="lang-select" id="vitrine-lang-select"></select>
+    </div>
+    <button class="edit-toggle" id="vitrine-back-btn" style="display:none;"><span id="t-vitrine-back">← Retour</span></button>
+  </div>
+  <main>
+    <div class="hero">
+      <div class="eyebrow" id="t-vitrine-eyebrow">Site vitrine</div>
+      <h1 id="t-vitrine-title">Découvre notre créatrice</h1>
+      <p id="t-vitrine-body">Un aperçu public de la créatrice HoneymoonCherry. Aime, laisse un commentaire, et découvre son univers.</p>
+      <div class="vitrine-hero-actions">
+        <button type="button" class="vitrine-hero-cta" id="vitrine-hero-cta"><span id="t-vitrine-cta">Rejoindre</span></button>
+        <span class="vitrine-hero-trust"><span id="t-vitrine-trust-prefix">✦</span>&nbsp;<b id="vitrine-hero-stat-count">–</b>&nbsp;<span id="t-vitrine-trust-suffix">créatrice active</span></span>
+      </div>
+    </div>
+    <div class="teaser-strip-section" id="vitrine-teaser-section" style="display:none;">
+      <div class="creator-carousel-header">
+        <h2 class="creator-carousel-title"><span style="color:var(--rose);">Cherry</span> Teasers</h2>
+        <button type="button" class="teaser-strip-seeall" onclick="location.href='cherry-teasers.html'" data-i18n="teaserSeeAll">See all ›</button>
+      </div>
+      <div class="teaser-strip-row" id="vitrine-teaser-row"></div>
+    </div>
+    <div class="creator-carousel-section">
+      <div class="creator-carousel-header">
+        <h2 class="creator-carousel-title" data-i18n="ourCreatorsTitle">Notre créatrice</h2>
+        <div class="creator-carousel-nav">
+          <button type="button" class="carousel-arrow" data-group="vitrine-carousel" data-dir="-1">‹</button>
+          <button type="button" class="carousel-arrow" data-group="vitrine-carousel" data-dir="1">›</button>
+        </div>
+      </div>
+      <div class="creator-carousel-row agency-roster-row" id="vitrine-grid-row1"></div>
+    </div>
+    <div class="universe-section-title" id="vitrine-universe-title">
+      <span class="universe-section-eyebrow" data-i18n="universeEyebrow">Universe</span>
+      <span class="universe-section-sub" data-i18n="universeSub">Two worlds, one HoneymoonCherry experience</span>
+    </div>
+    <div class="universe-row" id="vitrine-universe-row">
+      <button type="button" class="universe-card" id="universe-creator-btn">
+        <span class="universe-card-icon">🛍️</span>
+        <span class="universe-card-text">
+          <span class="universe-card-title" id="t-universe-creator-title">Creator Universe</span>
+          <span class="universe-card-desc" id="t-universe-creator-desc">Shopping assistant — curated shops for creators</span>
+        </span>
+      </button>
+      <button type="button" class="universe-card universe-card-guest" id="universe-guest-btn">
+        <span class="universe-card-icon">🍯</span>
+        <span class="universe-card-text">
+          <span class="universe-card-title" id="t-universe-guest-title">Guest Universe</span>
+          <span class="universe-card-desc" id="t-universe-guest-desc">Not just a site. An experience to discover.</span>
+        </span>
+      </button>
+    </div>
+    <div class="vitrine-legal-row" style="display:flex;justify-content:center;align-items:center;gap:5px;margin-top:16px;flex-wrap:wrap;row-gap:4px;">
+      <button type="button" class="vitrine-legal-link" id="vlegal-2257" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnav2257">Mention 2257</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="vlegal-cgu" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnavCgu">CGU</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="vlegal-privacy" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="bnavPrivacy">Confidentialité</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="vlegal-pricing" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkPricing">Prix et remboursements</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="vlegal-removal" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalDocTitleRemoval">Complaints &amp; Content Removal</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link" id="vlegal-imprint" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkImprint">Mentions légales</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="creatorTerms" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkCreatorTerms">CGU créatrices</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="cookies" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkCookies">Cookies</span>
+      </button>
+      <span style="color:var(--text-muted);font-size:12px;">·</span>
+      <button type="button" class="vitrine-legal-link hm-legal-extra" data-legal-doc="howItWorks" style="background:none;border:none;color:var(--text-muted);font-size:12px;padding:4px 2px;flex-shrink:0;">
+        <span data-i18n="legalLinkHowItWorks">Comment ça marche</span>
+      </button>
+    </div>
+    <div class="foot" style="font-size:6.5px;opacity:.6;margin-top:24px;">
+      <span>
+        <span id="t-vitrine-foot-tag">HoneymoonCherry</span>
+        <button class="legal-link-btn" id="private-access-link" style="display:none;opacity:.7;text-decoration:none;font-family:inherit;padding:0 2px;font-size:6.5px;">©</button>
+        <span id="vitrine-foot-year"></span>
+      </span>
+    </div>
+  </main>
+</div>
+
+<!-- ================= BARRE DE NAVIGATION DU BAS (façon app mobile, icônes SVG) ================= -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none;">
+  <button type="button" class="bottom-nav-item" id="bnav-2257">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M8.5 12.5l2.3 2.3L15.7 9.6"/></svg>
+    <span data-i18n="bnav2257">Mention 2257</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="bnav-cgu">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5h7.5L19 7v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"/><path d="M14.5 2.5V7H19"/><path d="M9 12.5h6M9 16h6M9 9h3"/></svg>
+    <span data-i18n="bnavCgu">CGU</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="bnav-privacy">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3.2v6c0 5.3-3.2 8.9-7.5 10.3-4.3-1.4-7.5-5-7.5-10.3v-6z"/><path d="M9 12l2.1 2.1L15.5 9.5"/></svg>
+    <span data-i18n="bnavPrivacy">Confidentialité</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="bnav-pricing">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12.9 12.4 20.9a1.5 1.5 0 0 1-2.1 0L3.5 14.1a1.5 1.5 0 0 1-.44-1.06V5.5A1.5 1.5 0 0 1 4.5 4h7.54c.4 0 .78.16 1.06.44l6.8 6.8a1.5 1.5 0 0 1 0 2.12z"/><circle cx="8" cy="9" r="1.6"/></svg>
+    <span data-i18n="bnavPricing">Prix</span>
+  </button>
+</nav>
+
+<!-- ================= BURGER MENU ================= -->
+<div class="modal-backdrop" id="burger-backdrop"></div>
+<div class="burger-panel" id="burger-panel">
+  <button class="burger-close-btn" id="burger-close-btn">✕</button>
+  <div class="burger-panel-clock" id="burger-panel-clock"></div>
+  <div class="burger-panel-head">
+    <div class="burger-panel-logo">honeymooncherry</div>
+    <div class="burger-panel-tagline" data-i18n="burgerTagline">Univers exclusif de créatrices</div>
+  </div>
+  <nav class="burger-nav">
+    <button class="burger-nav-item burger-nav-primary" id="burger-become-member"><span class="burger-nav-icon">✦</span><span data-i18n="burgerBecomeMember">Devenir membre</span></button>
+    <button class="burger-nav-item" id="burger-home"><span class="burger-nav-icon">⌂</span><span data-i18n="burgerHome">Accueil</span></button>
+    <button class="burger-nav-item" id="burger-universe"><span class="burger-nav-icon">✷</span><span data-i18n="burgerUniverse">Universe</span></button>
+    <button class="burger-nav-item" id="burger-apply-model"><span class="burger-nav-icon">◆</span><span data-i18n="burgerApplyModel">Postuler pour être modèle</span></button>
+    <div class="burger-nav-section-label" data-i18n="burgerSectionInfo">Informations</div>
+    <button class="burger-nav-item" id="burger-faq"><span class="burger-nav-icon">?</span><span data-i18n="burgerFaq">FAQ</span></button>
+    <button class="burger-nav-item" id="burger-rules"><span class="burger-nav-icon">§</span><span data-i18n="burgerRules">Règles du site</span></button>
+    <button class="burger-nav-item" id="burger-report-item"><span data-i18n="reportLinkLabel">🚩 Signaler un contenu</span></button>
+    <div class="burger-nav-section-label" data-i18n="burgerSectionAccount">Compte</div>
+    <!-- Accès agences retiré du site public : page à part /agence.html (comptes admin / agence) -->
+    <button class="burger-nav-item" id="burger-agency-login" style="display:none;"><span class="burger-nav-icon">🏢</span><span data-i18n="burgerAgencyLogin">Accès privé agences</span></button>
+    <button class="burger-nav-item" id="burger-logout-item"><span class="burger-nav-icon">↩</span><span data-i18n="burgerLogout">Déconnexion</span></button>
+    <button class="burger-nav-item" id="burger-creator-login"><span class="burger-nav-icon">🔑</span><span data-i18n="burgerCreatorLogin">Connexion espace créatrice</span></button>
+  </nav>
+</div>
+
+<!-- ================= FAQ MODAL ================= -->
+<div class="modal-backdrop" id="faq-backdrop"></div>
+<div class="modal-box" id="faq-modal">
+  <button type="button" class="modal-back-btn" id="faq-back-btn">← <span data-i18n="backToMenu">Retour au menu</span></button>
+  <h3 id="t-faq-title">FAQ</h3>
+  <div id="faq-body" style="max-height:55vh;overflow-y:auto;padding-right:4px;"></div>
+  <div class="modal-actions">
+    <button class="btn btn-primary btn-sm" id="faq-close" style="flex:1;"><span id="t-faq-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= COMING SOON MODAL (devenir membre / postuler modèle) ================= -->
+<div class="modal-backdrop" id="soon-backdrop"></div>
+<div class="modal-box" id="soon-modal">
+  <h3 id="soon-title"></h3>
+  <p id="soon-body" style="color:var(--text-muted);font-size:13px;line-height:1.6;"></p>
+  <div class="modal-actions">
+    <button class="btn btn-primary btn-sm" id="soon-close" style="flex:1;"><span id="t-soon-close">Fermer</span></button>
+  </div>
+</div>
+
+
+
+<!-- ================= CHAT EN DIRECT (membre ↔ créatrice) ================= -->
+<div class="modal-backdrop" id="chat-backdrop"></div>
+<div class="modal-box chat-modal-box fullpage-modal" id="chat-modal">
+  <div class="chat-header">
+    <button type="button" class="chat-back-btn" id="chat-back-btn">←</button>
+    <div class="chat-header-avatar" id="chat-header-avatar">🙂</div>
+    <div style="flex:1;min-width:0;">
+      <div class="chat-header-name" id="chat-header-name"></div>
+      <div class="chat-header-status" id="chat-header-status"></div>
+    </div>
+    <button type="button" class="chat-cart-help-btn" id="chat-cart-help-btn" style="display:none;"></button>
+    <button type="button" class="chat-cart-btn" id="chat-cart-btn" style="display:none;"></button>
+  </div>
+  <div class="chat-cart-help-panel" id="chat-cart-help-panel" style="display:none;"></div>
+  <div class="chat-quick-actions-row">
+    <button type="button" class="chat-mod-btn" id="chat-mod-btn"></button>
+    <button type="button" class="chat-mod-btn" id="chat-occasion-btn" style="display:none;"></button>
+    <button type="button" class="chat-mod-btn" id="chat-subpack-btn" style="display:none;"></button>
+  </div>
+  <div class="chat-mod-panel" id="chat-mod-panel"></div>
+  <div class="chat-mod-panel" id="chat-occasion-panel"></div>
+  <div class="chat-tabs-row">
+    <button type="button" class="chat-tab-btn active" data-tab="libre"><span id="t-chat-tab-libre">Discussion libre</span></button>
+    <button type="button" class="chat-tab-btn" data-tab="commandes"><span id="t-chat-tab-orders">Commandes</span> <span class="chat-tab-badge" id="chat-tab-orders-badge" style="display:none;"></span></button>
+    <button type="button" class="chat-tab-btn" data-tab="abonnement"><span id="t-chat-tab-abonnement">Abonnement</span> <span class="chat-tab-badge" id="chat-tab-abonnement-badge" style="display:none;"></span></button>
+  </div>
+  <div class="chat-body-wrap">
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-reaction-rail" id="chat-reaction-rail"></div>
+    <div class="chat-float-layer" id="chat-float-layer"></div>
+  </div>
+  <div class="chat-topics-row" id="chat-topics-row"></div>
+  <div class="chat-input-row">
+    <button type="button" class="chat-emoji-btn" id="chat-emoji-btn">😏</button>
+    <textarea id="chat-input" rows="1" maxlength="1000"></textarea>
+    <button type="button" class="chat-send-btn" id="chat-send-btn">➤</button>
+  </div>
+  <div class="chat-emoji-picker" id="chat-emoji-picker" style="display:none;"></div>
+</div>
+
+<!-- ================= COMMANDE PERSONNALISÉE (membre → créatrice, depuis le chat) ================= -->
+<div class="modal-backdrop" id="custom-order-backdrop"></div>
+<div class="modal-box" id="custom-order-modal">
+  <div id="custom-order-body"></div>
+</div>
+
+<!-- ================= LIVRAISON (créatrice répond à une commande personnalisée) ================= -->
+<div class="modal-backdrop" id="order-delivery-backdrop"></div>
+<div class="modal-box" id="order-delivery-modal">
+  <div id="order-delivery-body"></div>
+</div>
+
+<!-- ================= APPLY MODEL MODAL (candidature créatrice, ouverte à tous) ================= -->
+<div class="modal-backdrop" id="apply-backdrop"></div>
+<div class="modal-box" id="apply-modal">
+  <button type="button" class="modal-back-btn" id="apply-back-btn">← <span data-i18n="backToMenu">Retour au menu</span></button>
+  <div id="apply-modal-body"></div>
+</div>
+
+<!-- ================= REPORT CONTENT MODAL ================= -->
+<div class="modal-backdrop" id="report-backdrop"></div>
+<div class="modal-box" id="report-modal">
+  <button type="button" class="modal-back-btn" id="report-back-btn">← <span data-i18n="backToMenu">Retour au menu</span></button>
+  <div id="report-modal-body"></div>
+</div>
+
+<!-- ================= MEDIA COMMENTS MODAL (commentaires par photo/vidéo) ================= -->
+<div class="modal-backdrop" id="media-comments-backdrop"></div>
+<div class="modal-box" id="media-comments-modal">
+  <h3 data-i18n="mediaCommentsTitle">Commentaires</h3>
+  <p class="comment-rules" data-i18n="commentRules">Espace de commentaires bienveillant : pas d'injures, pas de grossièretés.</p>
+  <div class="comment-list" id="media-comments-list"></div>
+  <div class="comment-form">
+    <input type="text" id="media-comments-name" class="comment-name-input" maxlength="30" data-i18n-ph="commentNamePh" placeholder="Ton prénom ou pseudo">
+    <textarea id="media-comments-input" data-i18n-ph="commentPlaceholder" placeholder="Écris un commentaire respectueux..."></textarea>
+    <button class="btn btn-primary btn-sm" id="media-comments-submit" data-i18n="commentSubmit">Publier</button>
+  </div>
+  <div class="modal-actions">
+    <button class="btn btn-ghost btn-sm" id="media-comments-close" style="flex:1;" data-i18n="galleryClose">Fermer</button>
+  </div>
+</div>
+
+<!-- ================= LEGAL DOCUMENT MODAL ================= -->
+<div class="modal-backdrop" id="legal-backdrop"></div>
+<div class="modal-box" id="legal-modal">
+  <button type="button" class="modal-back-btn" id="legal-back-btn">← <span data-i18n="backToMenu">Retour au menu</span></button>
+  <h3 id="legal-modal-title"></h3>
+  <div id="legal-modal-body" style="max-height:55vh;overflow-y:auto;font-size:12.5px;line-height:1.7;color:var(--text-muted);white-space:pre-line;padding-right:4px;"></div>
+  <div class="modal-actions">
+    <button class="btn btn-primary btn-sm" id="legal-modal-close" style="flex:1;"><span id="t-legal-modal-close">Fermer</span></button>
+  </div>
+</div>
+
+<!-- ================= UNIVERS CRÉATRICE : SHOPPING ASSISTANT (chatbot, thème gold + cacao) ================= -->
+<div class="modal-backdrop" id="shopbot-backdrop"></div>
+<div class="modal-box fullpage-modal member-space-modal" id="shopbot-modal">
+  <div class="fullpage-header">
+    <button type="button" class="fullpage-back-btn" id="shopbot-close">←</button>
+    <div class="fullpage-header-title" id="t-shopbot-close-label">Shopping Assistant</div>
+  </div>
+  <div class="fullpage-body" id="shopbot-page-body"></div>
+</div>
+<div class="modal-backdrop" id="guestuniverse-backdrop"></div>
+<div class="modal-box fullpage-modal member-space-modal" id="guestuniverse-modal">
+  <div class="fullpage-header">
+    <button type="button" class="fullpage-back-btn" id="guestuniverse-close">←</button>
+    <div class="fullpage-header-title" id="t-guestuniverse-close-label">Guest Universe</div>
+  </div>
+  <div class="fullpage-body" id="guestuniverse-page-body"></div>
+</div>
+
+<!-- ================= VITRINE ROOM (profile detail: bio + gallery + likes + comments) ================= -->
+<div class="modal-backdrop" id="vitrine-backdrop"></div>
+<div class="modal-box vitrine-modal fullpage-modal member-space-modal" id="vitrine-room">
+  <div class="fullpage-header">
+    <button type="button" class="fullpage-back-btn" id="vitrine-room-close">←</button>
+    <div class="fullpage-header-title" id="t-vitrine-room-close-label">Profil</div>
+  </div>
+  <div class="fullpage-body" id="vitrine-room-body"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="chatguard.v1.js" defer></script>
+<script src="reportchat.v1.js" defer></script>
+<script src="cherryteam.v1.js" defer></script>
+<script src="welcomebot.v1.js" defer></script>
+<script src="gamesimg.v3.js" defer></script>
+<script src="dicescene.v1.js" defer></script>
+<script src="games.v6.js" defer></script>
+<script src="cherrylive.v1.js" defer></script>
+<script src="live.v24.js" defer></script>
+<script src="privateshow.v12.js" defer></script>
+<script src="legal.v5.js?v=311026f" defer></script>
+<script src="tickets.v4.js" defer></script>
+<script src="amicable.v1.js" defer></script>
+<script src="legalbot.v1.js" defer></script>
+<script src="director.v5.js?v=011126a" defer></script>
+<script src="tiphistory.v2.js" defer></script>
+<script src="app.v89.js?v=031126e" defer></script>
+<!-- Conformité (consentements, cookies, CGU créatrices, registre RGPD, anti-robots, limites, filigrane, journal de connexion) -->
+<script src="conformite.v1.js?v=031126a" defer></script>
+<!-- Liens protégés : contenus payants, contrats, signalements, commandes perso (stockage privé + liens temporaires) -->
+<script src="liens-proteges.v1.js?v=2" defer></script>
+<!-- Vérification manuelle de l’identité des créatrices (FR / EN) -->
+<script src="kyc.v1.js?v=5" defer></script>
+<script src="verif-age.v1.js?v=4" defer></script>
+<script src="guestgames.v3.js" defer></script>
+<!-- Doit rester APRÈS app.js : ce module réutilise l'app Firebase déjà
+     initialisée par app.js (voir totp.js pour le détail). -->
+<script type="module" src="totp.js?v=1"></script>
+</body>
+</html>

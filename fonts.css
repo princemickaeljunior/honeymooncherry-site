@@ -1,0 +1,31 @@
+/* Polices hébergées sur le serveur HoneymoonCherry (remplace Google Fonts).
+   Aucune adresse IP de visiteur n'est envoyée à Google.
+   Mêmes noms de familles qu'avant : "Fraunces", "Inter", "JetBrains Mono". */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./fraunces-latin-opsz-normal.woff2) format('woff2-variations'), url(./fraunces-latin-opsz-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./fraunces-latin-opsz-italic.woff2) format('woff2-variations'), url(./fraunces-latin-opsz-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./inter-latin-wght-normal.woff2) format('woff2-variations'), url(./inter-latin-wght-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(./jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations'), url(./jetbrains-mono-latin-wght-normal.woff2) format('woff2');
+}

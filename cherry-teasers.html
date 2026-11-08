@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cherry Teasers — HoneymoonCherry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+  <style>
+    :root{--bg:#110b0e;--panel:#1b1216;--wine:#4b1327;--cherry:#c73762;--pink:#ff6f9e;--gold:#e7bf77;--text:#fff8f2;--muted:#bfaeb5;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -20%,#4a172c 0,#190e14 34%,var(--bg) 75%);color:var(--text);font-family:Inter,sans-serif;min-height:100vh}
+    button{font:inherit}.topbar{height:64px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(17,11,14,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+    .back{border:0;background:transparent;color:var(--text);font-size:24px;cursor:pointer}.brand{font:700 20px Fraunces,serif;letter-spacing:-.3px}.brand span{color:var(--pink)}.live-pill{font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--cherry);border-radius:99px;padding:7px 10px}
+    .intro{max-width:510px;margin:auto;padding:26px 18px 18px}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.intro h1{font:700 34px/1.05 Fraunces,serif;margin:8px 0}.intro p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+    .feed{max-width:510px;margin:auto;padding:0 12px 36px;display:grid;gap:18px}
+    .card-wrap{display:flex;flex-direction:column;gap:8px}
+    .story-row{display:flex;align-items:center;gap:7px;padding:0 2px;min-height:0}
+    .card{position:relative;min-height:590px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(155deg,#6f1f40,#26121d 58%,#130b10);box-shadow:0 24px 70px rgba(0,0,0,.34)}
+    .media,.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 42%,rgba(7,3,5,.88) 100%)}
+    .media-empty{display:grid;place-items:center;height:100%;color:rgba(255,255,255,.2);font:700 82px Fraunces,serif}.sound{position:absolute;top:16px;right:16px;z-index:2;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.38);color:white;border-radius:50%;width:38px;height:38px;cursor:pointer}
+    .info{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}.creator{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);background:#351421}.avatar-fallback{display:grid;place-items:center;font:700 18px Fraunces,serif}.name{font:700 20px Fraunces,serif}.online{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#d9ffea;margin-top:3px}.dot{width:7px;height:7px;border-radius:50%;background:#34db83;box-shadow:0 0 9px #34db83}.bio{margin:0 0 15px;color:#eee0e6;font-size:12px;line-height:1.5}.actions{display:flex;gap:9px}.profile,.like{border:0;border-radius:13px;height:44px;font-weight:700;cursor:pointer}.profile{flex:1;background:linear-gradient(135deg,var(--cherry),var(--pink));color:#fff;box-shadow:0 8px 25px rgba(199,55,98,.3)}.like{width:48px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.15)}.like.active{color:#ff7aa5;background:rgba(255,80,135,.18)}
+    .empty{border:1px dashed rgba(255,255,255,.2);border-radius:22px;text-align:center;padding:48px 25px;color:var(--muted)}.empty b{display:block;color:var(--text);font:600 22px Fraunces,serif;margin-bottom:8px}
+    .caption{margin:0 0 8px;color:#ffe4ee;font-size:12.5px;font-style:italic;line-height:1.6;white-space:pre-wrap}
+    .story-bubble{position:relative;flex:0 0 42px;z-index:2;width:42px;height:42px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--cherry),var(--gold));cursor:pointer;overflow:hidden}
+    .story-bubble img,.story-bubble video,.story-bubble-fallback{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#351421}
+    .story-bubble-fallback{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+    #story-viewer{position:fixed;inset:0;z-index:998;background:rgba(6,3,5,.96);display:none;align-items:center;justify-content:center;padding:20px}
+    #story-viewer.open{display:flex}
+    #story-viewer .frame{max-width:360px;width:100%}
+    #story-viewer .progress{display:flex;gap:4px;margin-bottom:10px}
+    #story-viewer .progress span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
+    #story-viewer .progress span.done{background:var(--pink)}
+    #story-viewer .box{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16}
+    #story-viewer video{width:100%;height:100%;object-fit:cover;display:block}
+    #story-viewer .cap{position:absolute;left:14px;right:14px;bottom:14px;color:#fff;font-size:13px;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+    /* Le bouton fermer est ancré à l'écran entier (fixed), pas au cadre de la
+       story : avec un cadre proche de 100% de hauteur sur mobile, le placer
+       juste au-dessus du cadre le faisait sortir de l'écran et devenir
+       inaccessible — c'était le bug du "pas de croix pour revenir". */
+    #story-viewer .close{position:fixed;top:16px;right:16px;z-index:1000;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font-size:16px;cursor:pointer}
+    @media(min-width:760px){.feed{max-width:960px;grid-template-columns:repeat(2,1fr)}.intro{max-width:960px}.card{min-height:610px}}
+    /* ---- Vérification d'âge (18+) : cette page est destinée à être partagée
+       à l'extérieur du site (bio Instagram/TikTok des créatrices), donc un
+       visiteur peut atterrir ici directement sans jamais passer par la porte
+       d'âge de index.html. Même clé sessionStorage (hm_age_ok) que le site
+       principal : si l'un des deux a déjà été confirmé dans cet onglet,
+       l'autre ne redemande pas. ---- */
+    #age-gate{position:fixed;inset:0;z-index:999;background:rgba(8,4,6,.92);display:flex;align-items:center;justify-content:center;padding:24px;}
+    #age-gate .box{max-width:360px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 24px;}
+    #age-gate h2{font:700 20px Fraunces,serif;margin:0 0 12px;}
+    #age-gate p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 22px;}
+    #age-gate .row{display:flex;gap:10px;}
+    #age-gate button{flex:1;border:0;border-radius:13px;height:46px;font-weight:700;cursor:pointer;}
+    #age-yes{background:linear-gradient(135deg,var(--cherry),var(--pink));color:#fff;}
+    #age-no{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15);}
+    body.age-pending .feed,body.age-pending .intro{display:none;}
+  </style>
+</head>
+<body class="age-pending">
+  <div id="age-gate">
+    <div class="box">
+      <h2>Age verification</h2>
+      <p>This site features content restricted to adults (18 and over). Confirm your age to continue.</p>
+      <div class="row">
+        <button id="age-no" type="button">No, leave</button>
+        <button id="age-yes" type="button">I'm 18 or older</button>
+      </div>
+    </div>
+  </div>
+  <header class="topbar">
+    <button class="back" onclick="history.length>1?history.back():location.href='index.html'" aria-label="Back">‹</button>
+    <div class="brand">honeymoon<span>cherry</span></div>
+    <div class="live-pill">TEASERS</div>
+  </header>
+  <section class="intro">
+    <div class="eyebrow">Cherry room</div>
+    <h1>Discover their world</h1>
+    <p>Free teasers posted directly by the creators. Tap "View profile" to check out their full HoneymoonCherry page.</p>
+  </section>
+  <main class="feed" id="teaser-feed"></main>
+
+  <div id="story-viewer">
+    <button class="close" id="story-viewer-close" aria-label="Close">✕</button>
+    <div class="frame">
+      <div class="progress" id="story-viewer-progress"></div>
+      <div class="box">
+        <video id="story-viewer-video" playsinline autoplay muted></video>
+        <div class="cap" id="story-viewer-caption"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const noBtn = document.getElementById('age-no');
+      const yesBtn = document.getElementById('age-yes');
+      const gate = document.getElementById('age-gate');
+      if(sessionStorage.getItem('hm_age_ok') === '1'){
+        gate.style.display = 'none';
+        document.body.classList.remove('age-pending');
+      }
+      yesBtn.onclick = () => {
+        sessionStorage.setItem('hm_age_ok', '1');
+        gate.style.display = 'none';
+        document.body.classList.remove('age-pending');
+      };
+      noBtn.onclick = () => { window.location.href = 'about:blank'; };
+    })();
+
+    /*
+      Source des données : Firestore, collection "profiles", en lisant les documents
+      où teaserVisible === true (activé depuis l'onglet "Cherry Teaser" du dashboard
+      créatrice). C'est la même collection/les mêmes champs (name, photo, publicIntro,
+      teaserUrl, teaserType, teaserVisible, bio.status) que le reste du site (app.v60.js) —
+      aucune duplication de données, cette page lit directement le profil réel.
+      Une lecture publique (visiteur externe, jamais connecté) nécessite une session
+      Firebase active : on se connecte donc en anonyme avant d'interroger Firestore
+      (mêmes règles de sécurité que le reste du site).
+    */
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjeKf3_JL4FxxZQq_d6gdXdmc2Z5RxbaY",
+      authDomain: "honeymoonproject2026.firebaseapp.com",
+      projectId: "honeymoonproject2026",
+      storageBucket: "honeymoonproject2026.firebasestorage.app",
+      messagingSenderId: "529825855432",
+      appId: "1:529825855432:web:20f97cb88e0ce2d35cf2fd"
+    };
+    const STORAGE_KEY='honeymoonCherryTeaserCreators';
+    const demo=[
+      {id:'demo-1',stageName:'Kayla',bio:'Dance, energy and surprises. Step into my world.',caption:'',avatarUrl:'',teaserUrl:'',teaserType:'video',online:true,teaserVisible:true,stories:[]},
+      {id:'demo-2',stageName:'Amara',bio:'Welcome to my page — check out my new teaser.',caption:'',avatarUrl:'',teaserUrl:'',teaserType:'video',online:false,teaserVisible:true,stories:[]}
+    ];
+    function stored(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return[]}}
+    function save(list){localStorage.setItem(STORAGE_KEY,JSON.stringify(list))}
+    window.HoneymoonTeasers={
+      publish(profile){const list=stored();const i=list.findIndex(x=>x.id===profile.id);i<0?list.push(profile):list.splice(i,1,{...list[i],...profile});save(list);render(list)},
+      remove(id){save(stored().filter(x=>x.id!==id));render(stored())}
+    };
+    function esc(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+    function media(c){
+      if(!c.teaserUrl)return `<div class="media"><div class="media-empty">${esc((c.stageName||'?')[0])}</div></div>`;
+      return c.teaserType==='image'?`<div class="media"><img src="${esc(c.teaserUrl)}" alt="Teaser by ${esc(c.stageName)}"></div>`:`<div class="media"><video src="${esc(c.teaserUrl)}" playsinline loop muted autoplay preload="metadata"></video></div><button class="sound" aria-label="Turn on sound">♪</button>`;
+    }
+    const MAX_STORY_BUBBLES = 6;
+    function storyRow(c){
+      const stories = Array.isArray(c.stories) ? c.stories : [];
+      if(!stories.length) return '';
+      // Chaque bulle montre un aperçu de SA propre story (le reel), pas
+      // l'avatar de la créatrice — sinon toutes les bulles sont identiques.
+      const bubbles = stories.slice(0, MAX_STORY_BUBBLES).map((s, i) =>
+        `<div class="story-bubble" data-story-owner="${esc(c.id)}" data-story-index="${i}">${s && s.url ? `<video src="${esc(s.url)}" muted playsinline preload="metadata"></video>` : `<div class="story-bubble-fallback">${esc((c.stageName||'?')[0])}</div>`}</div>`
+      ).join('');
+      return `<div class="story-row">${bubbles}</div>`;
+    }
+    function render(source){
+      const feed=document.getElementById('teaser-feed');const creators=(source||[]).filter(c=>c.teaserVisible!==false);
+      lastRenderedCreators = creators;
+      if(!creators.length){feed.innerHTML='<div class="empty"><b>No teasers yet</b>Teasers turned on from the creator dashboard will show up here.</div>';return}
+      feed.innerHTML=creators.map(c=>`<div class="card-wrap">${storyRow(c)}<article class="card" data-id="${esc(c.id)}">${media(c)}<div class="info"><div class="creator">${c.avatarUrl?`<img class="avatar" src="${esc(c.avatarUrl)}" alt="">`:`<div class="avatar avatar-fallback">${esc((c.stageName||'?')[0])}</div>`}<div><div class="name">${esc(c.stageName||'Creator')}</div>${c.online?'<div class="online"><span class="dot"></span> Online</div>':''}</div></div>${c.caption?`<p class="caption">${esc(c.caption)}</p>`:''}<p class="bio">${esc(c.bio||'Discover my HoneymoonCherry world.')}</p><div class="actions"><button class="profile" data-profile="${esc(c.id)}">View profile</button><button class="like" aria-label="Like">♡</button></div></div></article></div>`).join('');
+      feed.querySelectorAll('video').forEach(v=>{const ob=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.55});ob.observe(v)});
+    }
+    document.addEventListener('click',e=>{
+      const storyBub=e.target.closest('[data-story-owner]');if(storyBub){e.stopPropagation();openStoryViewer(storyBub.dataset.storyOwner, parseInt(storyBub.dataset.storyIndex,10)||0);return;}
+      const profile=e.target.closest('[data-profile]');if(profile)location.href=`index.html#vitrine/${encodeURIComponent(profile.dataset.profile)}`;
+      const like=e.target.closest('.like');if(like){like.classList.toggle('active');like.textContent=like.classList.contains('active')?'♥':'♡'}
+      const sound=e.target.closest('.sound');if(sound){const v=sound.closest('.card').querySelector('video');v.muted=!v.muted;sound.textContent=v.muted?'♪':'♫'}
+    });
+    // ---- Visionneuse de stories (bulle ronde) ----
+    let lastRenderedCreators = [];
+    let storyQueue = [];
+    let storyIndex = 0;
+    function openStoryViewer(ownerId, startIndex){
+      const owner = lastRenderedCreators.find(c => c.id === ownerId);
+      const stories = owner && Array.isArray(owner.stories) ? owner.stories : [];
+      if(!stories.length) return;
+      storyQueue = stories;
+      storyIndex = 0;
+      document.getElementById('story-viewer').classList.add('open');
+      renderStoryProgress();
+      const start = (typeof startIndex === 'number' && startIndex >= 0 && startIndex < stories.length) ? startIndex : 0;
+      playStoryAt(start);
+    }
+    function renderStoryProgress(){
+      document.getElementById('story-viewer-progress').innerHTML = storyQueue.map((s,i)=>`<span class="${i<=storyIndex?'done':''}"></span>`).join('');
+    }
+    function playStoryAt(i){
+      const s = storyQueue[i];
+      if(!s){ closeStoryViewer(); return; }
+      storyIndex = i;
+      const v = document.getElementById('story-viewer-video');
+      v.src = s.url || '';
+      v.play().catch(()=>{});
+      document.getElementById('story-viewer-caption').textContent = s.caption || '';
+      renderStoryProgress();
+    }
+    function closeStoryViewer(){
+      const v = document.getElementById('story-viewer-video');
+      v.pause(); v.src='';
+      document.getElementById('story-viewer').classList.remove('open');
+    }
+    document.getElementById('story-viewer-close').onclick = closeStoryViewer;
+    document.getElementById('story-viewer').addEventListener('click', e => { if(e.target.id==='story-viewer') closeStoryViewer(); });
+    document.getElementById('story-viewer-video').onended = () => {
+      if(storyIndex+1 < storyQueue.length) playStoryAt(storyIndex+1); else closeStoryViewer();
+    };
+    function mapProfile(id, data){
+      return {
+        id: id,
+        stageName: data.name || '',
+        bio: data.publicIntro || '',
+        caption: data.teaserCaption || '',
+        avatarUrl: data.photo || '',
+        teaserUrl: data.teaserUrl || '',
+        teaserType: data.teaserType || 'video',
+        online: !!(data.bio && data.bio.status === 'online'),
+        teaserVisible: data.teaserVisible !== false,
+        stories: Array.isArray(data.stories) ? data.stories : []
+      };
+    }
+    async function loadFromFirestore(){
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      if(!auth.currentUser){ try{ await auth.signInAnonymously(); }catch(e){} }
+      const snap = await db.collection('profiles').where('teaserVisible', '==', true).get();
+      const list = [];
+      snap.forEach(doc => {
+        const p = mapProfile(doc.id, doc.data() || {});
+        if(p.teaserUrl) list.push(p); // un teaser activé sans fichier n'a rien à montrer
+      });
+      return list;
+    }
+    // Priorité : Firestore (données réelles) > window.HC_TEASER_CREATORS (hook manuel) > localStorage demo.
+    loadFromFirestore().then(list => {
+      if(list.length){ render(list); return; }
+      const fallback = Array.isArray(window.HC_TEASER_CREATORS)&&window.HC_TEASER_CREATORS.length?window.HC_TEASER_CREATORS:stored();
+      render(fallback.length?fallback:[]);
+    }).catch(err => {
+      console.error('Cherry Teasers — lecture Firestore impossible', err);
+      const fallback = Array.isArray(window.HC_TEASER_CREATORS)&&window.HC_TEASER_CREATORS.length?window.HC_TEASER_CREATORS:stored();
+      render(fallback.length?fallback:[]);
+    });
+  </script>
+</body>
+</html>

@@ -16,7 +16,15 @@
   const KEY = 'hm_age_verified_at';          // date de la vérification (session uniquement)
   const ACT = 'hm_age_last_activity';        // dernière activité
   const IDLE_MS = 60 * 60 * 1000;            // 1 heure sans activité → nouvelle vérification
-  const GOCAM_READY = false;                 // passera à true quand Go.cam sera branché
+  // Go.cam (08/11/2026) : identifiants dans index.html / agence.html (window.HM_GOCAM).
+  // Tant que TON_ID / TA_CLE ne sont pas remplacés, le bouton reste « bientôt disponible ».
+  function gocamCfg(){
+    const c = window.HM_GOCAM || {};
+    const id = String(c.id || '').trim(), key = String(c.key || '').trim();
+    if(!id || !key || id === 'TON_ID' || key === 'TA_CLE') return null;
+    return { id, key };
+  }
+  const gocamReady = () => !!gocamCfg();
   const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
 
   // Zones jamais floutées (admin, agence, créatrice dans son espace, vérification créatrice)
@@ -76,7 +84,7 @@
 
   /* ---------- bandeau + fenêtre d'explication ---------- */
   function barText(){
-    return GOCAM_READY
+    return gocamReady()
       ? `🔞 <span>${T('Contenus floutés, réservés aux adultes.', 'Blurred content, adults only.')} <b>${T('Vérifier mon âge', 'Verify my age')}</b></span>`
       : `🔞 <span>${T('Contenus floutés, réservés aux adultes.', 'Blurred content, adults only.')} <b>${T('Vérification de l’âge bientôt disponible', 'Age verification coming soon')}</b></span>`;
   }
@@ -130,7 +138,7 @@
     m.innerHTML = `<div class="box">
       <h3>🔞 ${T('Contenu réservé aux adultes', 'Adults-only content')}</h3>
       <p>${T('Conformément à la loi française, les photos et vidéos restent floutées tant que ton âge n’a pas été vérifié. La vérification est anonyme : le site reçoit seulement la réponse « majeur », jamais ton identité.', 'Under French law, photos and videos stay blurred until your age has been verified. The check is anonymous: the site only receives the answer “adult”, never your identity.')}</p>
-      ${GOCAM_READY
+      ${gocamReady()
         ? `<button type="button" class="gold" data-act="verify">${T('Vérifier mon âge', 'Verify my age')}</button>`
         : `<button type="button" class="gold" disabled>${T('Vérification bientôt disponible', 'Verification coming soon')}</button>`}
       <button type="button" class="ghost" data-act="close">${T('Fermer', 'Close')}</button>
@@ -182,6 +190,58 @@
     const now = Date.now();
     if(now - lastWrite > 30000){ lastWrite = now; ss(false, ACT, String(now)); }
   }, { passive: true, capture: true }));
+
+  /* ---------- Go.cam (mode Hosted contrôlé) ---------- */
+  let gocamLoading = null, gocamWired = false;
+  function loadGoCam(){
+    if(window.AvsGoCamHosted) return Promise.resolve();
+    if(gocamLoading) return gocamLoading;
+    const c = gocamCfg();
+    if(!c) return Promise.reject(new Error('gocam-not-configured'));
+    gocamLoading = new Promise((ok, ko) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://go.cam/static/js/app/avsHosted.js?p=' + encodeURIComponent(c.id)
+        + '&key=' + encodeURIComponent(c.key) + '&language=' + T('fr', 'en');
+      sc.async = true;
+      sc.onload = () => { let n = 0; const w = setInterval(() => {
+        if(window.AvsGoCamHosted){ clearInterval(w); ok(); }
+        else if(++n > 50){ clearInterval(w); gocamLoading = null; ko(new Error('gocam-missing')); }
+      }, 100); };
+      sc.onerror = () => { gocamLoading = null; sc.remove(); ko(new Error('gocam-load')); };
+      document.head.appendChild(sc);
+    });
+    return gocamLoading;
+  }
+  function gocamFail(){
+    // Échec ou refus : tout reste flouté, on l'explique simplement
+    document.getElementById('hm-age-modal')?.remove();
+    const m = document.createElement('div');
+    m.id = 'hm-age-modal';
+    m.innerHTML = `<div class="box">
+      <h3>🔞 ${T('Vérification non terminée', 'Verification not completed')}</h3>
+      <p>${T('Ton âge n’a pas pu être vérifié. Les photos et vidéos restent floutées. Tu peux réessayer quand tu veux.', 'Your age could not be verified. Photos and videos stay blurred. You can try again anytime.')}</p>
+      <button type="button" class="gold" data-act="retry">${T('Réessayer', 'Try again')}</button>
+      <button type="button" class="ghost" data-act="close">${T('Fermer', 'Close')}</button>
+    </div>`;
+    document.body.appendChild(m);
+    m.onclick = (e) => { if(e.target === m) m.remove(); };
+    m.querySelector('[data-act=close]').onclick = () => m.remove();
+    m.querySelector('[data-act=retry]').onclick = () => { m.remove(); window.hmStartGoCam(); };
+  }
+  window.hmStartGoCam = function(){
+    if(!gocamReady()) return;
+    loadGoCam().then(() => {
+      const G = window.AvsGoCamHosted;
+      if(!gocamWired && G.event && typeof G.event.on === 'function'){
+        gocamWired = true;
+        G.event.on('success', () => { window.hmAgeVerified(); });
+        G.event.on('error', () => { apply(); gocamFail(); });
+      }
+      // La vérification vaut pour la visite (règle du site), même si Go.cam garde son propre cookie
+      if(typeof G.showOverlay === 'function') G.showOverlay();
+      else if(typeof G.start === 'function') G.start();
+    }).catch(() => { apply(); gocamFail(); });
+  };
 
   // Appelé par Go.cam quand la réponse est « majeur »
   window.hmAgeVerified = function(){

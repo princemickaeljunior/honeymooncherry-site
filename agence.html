@@ -678,7 +678,9 @@
 <script src="liens-proteges.v1.js?v=2" defer></script>
 <!-- Vérification manuelle de l’identité des créatrices (FR / EN) -->
 <script src="kyc.v1.js?v=5" defer></script>
-<script src="verif-age.v1.js?v=4" defer></script>
+<!-- Go.cam (vérification d'âge) : remplace TON_ID et TA_CLE par les valeurs de la page Go.cam (clé de production). Même chose dans index.html ET agence.html. -->
+<script>window.HM_GOCAM = { id: 'TON_ID', key: 'TA_CLE' };</script>
+<script src="verif-age.v1.js?v=5" defer></script>
 <script src="guestgames.v3.js" defer></script>
 <!-- Doit rester APRÈS app.js : ce module réutilise l'app Firebase déjà
      initialisée par app.js (voir totp.js pour le détail). -->

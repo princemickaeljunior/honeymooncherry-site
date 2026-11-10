@@ -18986,8 +18986,44 @@ async function submitComment(profileId, creatorName){
   function closeMenus(){ if(openPill){ openPill.classList.remove('open'); openPill = null; } }
   document.addEventListener('click', (e) => { if(openPill && !openPill.contains(e.target)) closeMenus(); }, true);
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenus(); });
+  // Espace membre et espace créatrice : 2 boutons bien séparés « Français » | « English » (11/11/2026)
+  const SEG_IDS = ['my-lang-select', 'member-lang-select'];
+  function enhanceSeg(sel){
+    sel.dataset.hmPill = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'hm-lang hm-lang-seg-wrap';
+    if(sel.parentNode && sel.parentNode.classList && sel.parentNode.classList.contains('lang-group')) sel.parentNode.classList.add('hm-lang-host');
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add('hm-lang-native');
+    sel.tabIndex = -1;
+    const seg = document.createElement('div');
+    seg.className = 'hm-lang-seg';
+    seg.setAttribute('role', 'group');
+    wrap.appendChild(seg);
+    const build = () => {
+      const v = sel.value;
+      const opts = Array.from(sel.options).filter(o => o.value === 'fr' || o.value === 'en');
+      const order = ['fr', 'en'];
+      opts.sort((a, b) => order.indexOf(a.value) - order.indexOf(b.value));
+      const html = opts.map(o => `<button type="button" class="hm-lang-seg-btn${o.value === v ? ' on' : ''}" data-v="${o.value}" aria-pressed="${o.value === v}"><span class="hm-seg-long">${LANG_NAMES[o.value]}</span><span class="hm-seg-short">${o.value.toUpperCase()}</span></button>`).join('');
+      if(seg.innerHTML !== html){
+        seg.innerHTML = html;
+        seg.querySelectorAll('.hm-lang-seg-btn').forEach(b => b.onclick = (e) => {
+          e.stopPropagation();
+          if(sel.value !== b.dataset.v){ sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+          build();
+        });
+      }
+      seg.dataset.v = v;
+    };
+    sel.addEventListener('change', build);
+    wrap._hmBuild = build;
+    build();
+  }
   function enhanceSelect(sel){
     if(!sel || sel.dataset.hmPill || !sel.options || !sel.options.length) return;
+    if(SEG_IDS.includes(sel.id)) return enhanceSeg(sel);
     sel.dataset.hmPill = '1';
     const wrap = document.createElement('div');
     wrap.className = 'hm-lang';
@@ -19037,7 +19073,7 @@ async function submitComment(profileId, creatorName){
     document.querySelectorAll('select.lang-select').forEach(enhanceSelect);
     // La langue peut changer ailleurs (autre liste, chargement) : on remet les pastilles à jour
     document.querySelectorAll('.hm-lang').forEach(w => {
-      const sel = w.querySelector('select'); const pill = w.querySelector('.hm-lang-pill');
+      const sel = w.querySelector('select'); const pill = w.querySelector('.hm-lang-pill') || w.querySelector('.hm-lang-seg');
       if(sel && pill && pill.dataset.v !== sel.value && w._hmBuild) w._hmBuild();
     });
   }
@@ -19480,127 +19516,151 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 })();
 
 /* =====================================================================
-   ESPACE CRÉATRICE — MENU BURGER (11/11/2026)
-   La partie du haut (photo, boutons, stats, niveaux, règle nudité) n'est
-   PAS touchée. Seules les cartes du menu (Mes contenus, Ma communauté…)
-   sont rangées dans un menu qui s'ouvre d'un bouton :
+   MENU BURGER — ESPACE CRÉATRICE ET ESPACE MEMBRE (11/11/2026)
+   La partie du haut de chaque espace n'est PAS touchée. Seules les cartes
+   du menu sont rangées dans un menu qui s'ouvre depuis le haut de l'écran :
    - mêmes boutons, mêmes catégories, même ordre, mêmes pastilles rouges
      (les vrais boutons sont déplacés dans le menu, leurs actions sont intactes) ;
-   - choisir une rubrique ouvre sa page et referme le menu ;
-   - le bouton « Menu » reste accessible en haut de l'écran pendant la lecture.
+   - choisir une rubrique ouvre sa page et referme le menu.
+   Créatrice : bouton « Menu » dans la barre du haut.
+   Membre    : bouton « Menu » fixé en haut à droite (son espace n'a pas de barre).
    ===================================================================== */
-(function hmCreatorMenu(){
+(function hmSpaceMenus(){
   const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
   const BURGER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+  const badgeSel = '.creator-msg-badge, .member-tab-badge';
 
-  function ensureDrawer(){
-    let d = document.getElementById('hm-cmenu');
-    if(d) return d;
-    const bd = document.createElement('div');
-    bd.id = 'hm-cmenu-backdrop';
-    d = document.createElement('aside');
-    d.id = 'hm-cmenu';
-    d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<div class="hm-cmenu-head"><div class="hm-cmenu-title"></div><div class="hm-cmenu-sub"></div></div><div class="hm-cmenu-list"></div>';
-    document.body.appendChild(bd);
-    document.body.appendChild(d);
-    bd.addEventListener('click', closeMenu);
-    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenu(); });
-    // Choisir une rubrique : l'action d'origine s'exécute, puis le menu se ferme
-    d.addEventListener('click', (e) => {
-      const btn = e.target.closest && e.target.closest('.my-tab-btn');
+  function makeMenu(cfg){
+    // cfg: { id, shellId, bodyId, tabsSel, btnSel, contentSel, hintSel, placeButton(btn) }
+    let drawer = null, backdrop = null;
+    function ensureDrawer(){
+      if(drawer) return drawer;
+      backdrop = document.createElement('div');
+      backdrop.className = 'hm-smenu-backdrop';
+      drawer = document.createElement('aside');
+      drawer.className = 'hm-smenu';
+      drawer.id = cfg.id;
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.innerHTML = '<div class="hm-smenu-head"><div class="hm-smenu-title"></div><div class="hm-smenu-sub"></div></div><div class="hm-smenu-list"></div>';
+      document.body.appendChild(backdrop);
+      document.body.appendChild(drawer);
+      backdrop.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if(e.key === 'Escape') close(); });
+      drawer.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest(cfg.btnSel);
+        if(!b) return;
+        setTimeout(() => { close(); update(); goToContent(); }, 0);
+      });
+      return drawer;
+    }
+    function open(){
+      const d = ensureDrawer();
+      d.querySelector('.hm-smenu-title').textContent = FR() ? 'Mon espace' : 'My space';
+      d.querySelector('.hm-smenu-sub').textContent = FR() ? 'Choisis une rubrique' : 'Choose a section';
+      backdrop.classList.add('open');
+      d.classList.add('open');
+      d.setAttribute('aria-hidden', 'false');
+      const act = d.querySelector(cfg.btnSel + '.active');
+      if(act) act.scrollIntoView({ block: 'nearest' });
+    }
+    function close(){
+      if(!drawer || !drawer.classList.contains('open')) return;
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      backdrop.classList.remove('open');
+    }
+    function labelOf(btn){
+      const c = btn.cloneNode(true);
+      c.querySelectorAll('.my-tab-icon, .hm-tab-ico, ' + badgeSel).forEach(x => x.remove());
+      return c.textContent.replace(/\s+/g, ' ').trim();
+    }
+    function update(){
+      const btn = document.getElementById(cfg.id + '-open');
       if(!btn) return;
-      setTimeout(() => { closeMenu(); updateBar(); goToContent(); }, 0);
-    });
-    return d;
+      const act = drawer && drawer.querySelector(cfg.btnSel + '.active');
+      const lbl = act ? labelOf(act) : '';
+      const cur = btn.querySelector('.hm-smenu-cur');
+      if(cur && cur.textContent !== lbl) cur.textContent = lbl;
+      btn.classList.toggle('has-cur', !!lbl);
+      const hasNew = !!(drawer && [...drawer.querySelectorAll(badgeSel)].some(b => b.style.display !== 'none' && (b.textContent || '').trim()));
+      btn.classList.toggle('has-new', hasNew);
+    }
+    function goToContent(){
+      const el = document.querySelector(cfg.contentSel);
+      if(!el || el.offsetParent === null) return;
+      const topbar = cfg.topOffset ? cfg.topOffset() : 0;
+      const y = el.getBoundingClientRect().top + window.scrollY - topbar - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+    function enhance(){
+      try{
+        const shell = document.getElementById(cfg.shellId);
+        const body = document.getElementById(cfg.bodyId);
+        const visible = shell && shell.style.display !== 'none';
+        // Bouton « Menu »
+        let btn = document.getElementById(cfg.id + '-open');
+        if(!btn && shell){
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = cfg.id + '-open';
+          btn.className = 'hm-smenu-btn';
+          btn.setAttribute('aria-haspopup', 'true');
+          btn.innerHTML = `<span class="hm-smenu-ico">${BURGER}</span><span class="hm-smenu-word">Menu</span><span class="hm-smenu-cur"></span>`;
+          btn.onclick = open;
+          cfg.placeButton(btn, shell);
+        }
+        if(btn) btn.style.display = visible ? '' : 'none';
+        if(!visible){ close(); return; }
+        if(!body) return;
+        const tabs = body.querySelector(cfg.tabsSel);
+        if(!tabs) return; // déjà rangé dans le menu
+        const row = tabs.closest('.tabs-slide-row') || tabs.parentElement;
+        row.classList.add('hm-smenu-moved');
+        const list = ensureDrawer().querySelector('.hm-smenu-list');
+        list.innerHTML = '';
+        list.appendChild(tabs);
+        if(cfg.hintSel){
+          const hint = body.querySelector(cfg.hintSel);
+          if(hint){ hint.classList.add('hm-smenu-hint'); hint.onclick = open; }
+        }
+        update();
+      }catch(e){ console.error('space menu error', e); }
+    }
+    return { enhance, update, close };
   }
-  function openMenu(){
-    const d = ensureDrawer();
-    d.querySelector('.hm-cmenu-title').textContent = FR() ? 'Mon espace' : 'My space';
-    const name = (document.querySelector('#my-profile-body h1') || {}).textContent || '';
-    d.querySelector('.hm-cmenu-sub').textContent = FR() ? 'Choisis une rubrique' : 'Choose a section';
-    document.getElementById('hm-cmenu-backdrop').classList.add('open');
-    d.classList.add('open');
-    d.setAttribute('aria-hidden', 'false');
-    const act = d.querySelector('.my-tab-btn.active');
-    if(act) act.scrollIntoView({ block: 'nearest' });
-  }
-  function closeMenu(){
-    const d = document.getElementById('hm-cmenu');
-    if(!d || !d.classList.contains('open')) return;
-    d.classList.remove('open');
-    d.setAttribute('aria-hidden', 'true');
-    const bd = document.getElementById('hm-cmenu-backdrop');
-    if(bd) bd.classList.remove('open');
-  }
-  function labelOf(btn){
-    if(!btn) return '';
-    const c = btn.cloneNode(true);
-    c.querySelectorAll('.my-tab-icon, .creator-msg-badge').forEach(x => x.remove());
-    return c.textContent.replace(/\s+/g, ' ').trim();
-  }
-  function updateBar(){
-    const bar = document.getElementById('hm-cmenu-open');
-    if(!bar) return;
-    const d = document.getElementById('hm-cmenu');
-    const act = d && d.querySelector('.my-tab-btn.active');
-    const lbl = act ? labelOf(act) : (FR() ? 'Choisir une rubrique' : 'Choose a section');
-    const cur = bar.querySelector('.hm-cmenu-cur');
-    if(cur && cur.textContent !== lbl) cur.textContent = lbl;
-    const word = bar.querySelector('.hm-cmenu-word');
-    if(word) word.textContent = 'Menu';
-    // Pastille rouge sur le bouton si une rubrique a du nouveau
-    const hasNew = !!(d && [...d.querySelectorAll('.creator-msg-badge')].some(b => b.style.display !== 'none' && (b.textContent || '').trim()));
-    bar.classList.toggle('has-new', hasNew);
-  }
-  function goToContent(){
-    const wrap = document.querySelector('#my-profile-body .hm-cmenu-bar');
-    if(!wrap) return;
-    const topbar = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 64;
-    const y = wrap.getBoundingClientRect().top + window.scrollY - topbar - 8;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-  }
-  function enhance(){
-    try{
-      const body = document.getElementById('my-profile-body');
-      if(!body) return;
-      const tabs = body.querySelector('.my-tabs.hm-cat-wrap');
-      if(!tabs) return; // déjà rangé dans le menu (ou page sans menu)
-      const row = tabs.closest('.tabs-slide-row') || tabs.parentElement;
-      // Bouton « Menu » à la place des cartes
-      let barWrap = body.querySelector('.hm-cmenu-bar');
-      if(!barWrap){
-        barWrap = document.createElement('div');
-        barWrap.className = 'hm-cmenu-bar';
-        barWrap.innerHTML = `<button type="button" id="hm-cmenu-open" aria-haspopup="true"><span class="hm-cmenu-ico">${BURGER}</span><span class="hm-cmenu-word">Menu</span><span class="hm-cmenu-sep"></span><span class="hm-cmenu-cur"></span><span class="hm-cmenu-chev" aria-hidden="true"></span></button>`;
-        row.insertAdjacentElement('beforebegin', barWrap);
-        barWrap.querySelector('button').onclick = openMenu;
-      }
-      row.classList.add('hm-cmenu-moved');
-      // Les vrais boutons vont dans le menu (leurs actions restent les mêmes)
-      const list = ensureDrawer().querySelector('.hm-cmenu-list');
-      list.innerHTML = '';
-      list.appendChild(tabs);
-      // Message d'accueil : il renvoie au Menu (et l'ouvre au toucher)
-      const empty = body.querySelector('#my-tab-panel-empty .banner-active-card');
-      if(empty){ empty.classList.add('hm-cmenu-hint'); empty.onclick = openMenu; }
-      updateBar();
-    }catch(e){ console.error('creator menu error', e); }
-  }
+
+  const topbarH = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 64;
+
+  // Espace créatrice : bouton dans la barre du haut, à gauche du logo
+  const creator = makeMenu({
+    id: 'hm-cmenu', shellId: 'my-profile-shell', bodyId: 'my-profile-body',
+    tabsSel: '.my-tabs.hm-cat-wrap', btnSel: '.my-tab-btn',
+    contentSel: '#my-profile-body .my-tab-panel.active',
+    hintSel: '#my-tab-panel-empty .banner-active-card',
+    topOffset: topbarH,
+    placeButton: (btn, shell) => {
+      const bar = shell.querySelector('.topbar');
+      if(bar){ bar.classList.add('hm-has-smenu'); bar.insertBefore(btn, bar.firstChild); }
+      else shell.insertBefore(btn, shell.firstChild);
+    }
+  });
+  // Espace membre : bouton fixé en haut à droite
+  const member = makeMenu({
+    id: 'hm-mmenu', shellId: 'member-shell', bodyId: 'member-modal-body',
+    tabsSel: '.member-tabs.hm-cat-wrap', btnSel: '.member-tab',
+    contentSel: '#member-tab-body',
+    topOffset: () => 70,
+    placeButton: (btn, shell) => { btn.classList.add('hm-smenu-float'); shell.insertBefore(btn, shell.firstChild); }
+  });
+
   try{
     HM_I18N_OVERRIDE.fr = HM_I18N_OVERRIDE.fr || {}; HM_I18N_OVERRIDE.en = HM_I18N_OVERRIDE.en || {};
     HM_I18N_OVERRIDE.fr.myTabsChooseHint = 'Ouvre le Menu pour choisir une rubrique.';
     HM_I18N_OVERRIDE.en.myTabsChooseHint = 'Open the Menu to choose a section.';
   }catch(e){}
-  // À chaque affichage de l'espace créatrice (ouverture, changement de langue…)
   try{
     const orig = renderMyProfile;
-    renderMyProfile = function(){ const r = orig.apply(this, arguments); enhance(); return r; };
+    renderMyProfile = function(){ const r = orig.apply(this, arguments); creator.enhance(); return r; };
   }catch(e){}
-  setInterval(() => {
-    enhance(); updateBar();
-    // Menu ouvert mais espace créatrice fermé : on range
-    const shell = document.getElementById('my-profile-shell');
-    if(shell && shell.style.display === 'none') closeMenu();
-  }, 500);
+  setInterval(() => { creator.enhance(); creator.update(); member.enhance(); member.update(); }, 400);
 })();

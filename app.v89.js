@@ -1618,7 +1618,7 @@ function ensureLangLoaded(lang){
   if(LOADED_EXTRA_LANGS[lang] || I18N[lang]) return Promise.resolve();
   return new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = 'i18n-' + lang + '.js';
+    script.src = 'i18n-' + lang + '.js?v=101126a'; // version : force le nouveau fichier après une mise à jour
     script.onload = () => { LOADED_EXTRA_LANGS[lang] = true; resolve(); };
     script.onerror = () => { console.error('language file failed to load:', lang); resolve(); };
     document.head.appendChild(script);
@@ -5105,6 +5105,15 @@ const COACH_SYNONYM_BANK = {
 function coachVaryText(text){
   if(!text) return text;
   let out = text;
+  // Français : ouvertures/fins en français, pas de synonymes anglais (10/11/2026)
+  if(typeof LANG !== 'undefined' && LANG === 'fr'){
+    const OP = ['', '', '', 'Honnêtement, ', 'Alors, ', 'Bonne question : ', 'En vrai, ', 'Pour faire simple : '];
+    const CL = ['', '', '', '', ' 💛', ' 😊', ' 🙂', ' ✨', ' J’espère que ça t’aide !', ' Ça te parle ?'];
+    const o = OP[Math.floor(Math.random() * OP.length)], c = CL[Math.floor(Math.random() * CL.length)];
+    if(o) out = o + out.charAt(0).toLowerCase() + out.slice(1);
+    if(c) out = out + c;
+    return out;
+  }
   Object.keys(COACH_SYNONYM_BANK).forEach(key => {
     if(Math.random() < 0.4 && out.toLowerCase().includes(key)){
       const options = COACH_SYNONYM_BANK[key];
@@ -5439,7 +5448,7 @@ function renderCoachSilenceStep(stepNum, state){
   const now = new Date();
   if(stepNum === 1){
     body.innerHTML = `<div class="coach-bubble-row"><div class="coach-mini-avatar">🍯</div><div class="coach-bubble-text chat-bot show" id="coach-silence-intro"></div></div>`;
-    setTimeout(() => typeWriterText(document.getElementById('coach-silence-intro'), "Let's figure out what's really going on — a couple of quick questions first.", now), coachRestMs(250));
+    setTimeout(() => typeWriterText(document.getElementById('coach-silence-intro'), tr('On va voir ce qui se passe vraiment : d’abord deux ou trois petites questions.', "Let's figure out what's really going on — a couple of quick questions first."), now), coachRestMs(250));
   }
   const wrapId = `coach-silence-step-${stepNum}`;
   body.insertAdjacentHTML('beforeend', `
@@ -5481,7 +5490,7 @@ function coachShowSilenceDiagnosis(answers){
   body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   setTimeout(() => {
     typeWriterText(document.getElementById(bubbleId), varied, now);
-    coachState.log.push({ theme: coachState.theme, q: "She hasn't replied yet", a: rawAnswer, ts: Date.now() });
+    coachState.log.push({ theme: coachState.theme, q: tr('Elle n’a pas encore répondu', "She hasn't replied yet"), a: rawAnswer, ts: Date.now() });
     const chips = [
       { label: COACH_NODES.fu_silence.q, to: 'fu_silence' },
       { label: COACH_NODES.fu_message.q, to: 'fu_message' },
@@ -19151,7 +19160,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 
 /* =====================================================================
    ESPACE MEMBRE (10/11/2026) — navigation calme et nette
-   1. Nom du membre connecté juste sous le logo (barre du haut).
+   1. Vignette « Bienvenue … sur HoneymoonCherry » sous la barre du haut.
    2. Cartes du menu : le cadre s'allume en doré ~1 s au toucher / clic,
       et la page descend en douceur jusqu'au contenu ouvert.
    3. Onglets My info / My photos / Password : plus de saut de page.
@@ -19161,26 +19170,44 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 (function hmMemberCalm(){
   const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
 
-  /* ---------- 1. Nom du membre sous le logo ---------- */
+  /* ---------- 1. Vignette de bienvenue sous la barre du haut, au centre ----------
+     Visiteur : « Bienvenue visiteur sur HoneymoonCherry ».
+     Membre   : « Bienvenue <pseudo> sur HoneymoonCherry » (touche = son espace).
+     Le badge d'origine reste dans le code (caché) : il sert de source au nom. */
+  const ICON_U = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+  const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  let lastPill = '';
   function placeMemberName(){
     try{
-      const bar = document.querySelector('#vitrine-shell .topbar');
+      const shell = document.getElementById('vitrine-shell');
+      const bar = shell && shell.querySelector('.topbar');
       const badge = document.getElementById('topbar-member-badge');
       if(!bar || !badge) return;
-      const left = bar.querySelector('.topbar-left'), right = bar.querySelector('.right');
-      if(!left || !right) return;
-      const isMember = typeof badge.onclick === 'function' && badge.style.display !== 'none';
-      let moved = false;
-      if(isMember && badge.parentElement !== left){
-        left.appendChild(badge); moved = true;
-      }else if(!isMember && badge.parentElement === left){
-        right.insertBefore(badge, right.firstChild); moved = true;
+      // Le badge reste à sa place d'origine (à droite), caché par le style
+      const right = bar.querySelector('.right');
+      if(right && badge.parentElement !== right) right.insertBefore(badge, right.firstChild);
+      bar.classList.remove('hm-has-member');
+      const pillTok = document.getElementById('topbar-token-pill');
+      if(right && pillTok && pillTok.parentElement !== right) right.insertBefore(pillTok, right.firstChild);
+      // Vignette
+      let pill = document.getElementById('hm-welcome-pill');
+      if(!pill){
+        pill = document.createElement('div');
+        pill.id = 'hm-welcome-pill';
+        const row = shell.querySelector('.vitrine-lang-row');
+        if(row) row.insertAdjacentElement('beforebegin', pill); else bar.insertAdjacentElement('afterend', pill);
       }
-      // La pastille tokens reste toujours à droite
-      const pill = document.getElementById('topbar-token-pill');
-      if(pill && pill.parentElement !== right) right.insertBefore(pill, right.firstChild);
-      if(bar.classList.contains('hm-has-member') !== isMember){ bar.classList.toggle('hm-has-member', isMember); moved = true; }
-      if(moved && typeof updateTopbarHeight === 'function') setTimeout(updateTopbarHeight, 50);
+      const isMember = typeof badge.onclick === 'function';
+      const name = isMember ? (badge.textContent || '').trim() : '';
+      const html = isMember
+        ? `<button type="button" class="hm-welcome-inner is-member"><span class="hm-welcome-ico">${ICON_U}</span><span>${FR() ? 'Bienvenue' : 'Welcome'} <b>${esc(name)}</b> ${FR() ? 'sur' : 'to'} HoneymoonCherry</span><span class="hm-welcome-chev" aria-hidden="true"></span></button>`
+        : `<div class="hm-welcome-inner"><span class="hm-welcome-ico">${ICON_U}</span><span>${FR() ? 'Bienvenue <b>visiteur</b> sur HoneymoonCherry' : 'Welcome, <b>visitor</b>, to HoneymoonCherry'}</span></div>`;
+      if(html !== lastPill){
+        pill.innerHTML = html;
+        lastPill = html;
+        const btn = pill.querySelector('.is-member');
+        if(btn) btn.onclick = () => { try{ badge.onclick(); }catch(e){ if(typeof openMemberModal === 'function') openMemberModal(); } };
+      }
     }catch(e){}
   }
   setInterval(placeMemberName, 700);
@@ -19283,4 +19310,154 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   }
   document.addEventListener('change', (e) => { if(e.target && e.target.id === 'member-pf-hide-tip-amount') tipState(); });
   setInterval(tipState, 700);
+})();
+
+/* =====================================================================
+   LANGUE (10/11/2026) — l'espace membre et l'espace créatrice chargent
+   bien le français avant d'afficher la page, sans faire sauter la page.
+   (Avant : la langue passait en « fr » sans charger i18n-fr.js → tout
+   restait en anglais, ailleurs aussi, ex. la connexion créatrice.)
+   ===================================================================== */
+(function hmLangFix(){
+  async function keepPlace(fn){
+    const y = window.scrollY;
+    await fn();
+    const back = () => { try{ window.scrollTo(0, y); }catch(e){} };
+    back(); requestAnimationFrame(back); setTimeout(back, 120);
+  }
+  setMemberLang = async function(lang, user){
+    await ensureLangLoaded(lang);
+    LANG = lang;
+    try{ localStorage.setItem('hm_lang', lang); }catch(e){}
+    syncLangSelects(lang);
+    applyStaticText();
+    try{ document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(k) el.textContent = t(k); }); }catch(e){}
+    const activeBtn = document.querySelector('.member-tab.active');
+    const activeTab = activeBtn ? activeBtn.id.replace('member-tab-', '') : 'profile';
+    const body = document.getElementById('member-modal-body');
+    await keepPlace(async () => {
+      if(body){ body.dataset.memberHomeBuilt = ''; body.style.minHeight = body.offsetHeight + 'px'; }
+      await loadMemberHome(user, activeTab);
+      const tb = document.getElementById('member-tab-body');
+      if(tb) tb.classList.remove('tab-fade-in'); // pas d'animation au changement de langue
+    });
+    setTimeout(() => { if(body) body.style.minHeight = ''; }, 1500);
+  };
+  setMyProfileLang = async function(lang){
+    await ensureLangLoaded(lang);
+    LANG = lang;
+    try{ localStorage.setItem('hm_lang', lang); }catch(e){}
+    syncLangSelects(lang);
+    applyStaticText();
+    try{ document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(k) el.textContent = t(k); }); }catch(e){}
+    const slot = sessionStorage.getItem('hm_creator_slot');
+    if(slot) await keepPlace(async () => { await renderMyProfile(slot); });
+  };
+  // Filet de sécurité : si la langue choisie n'est pas encore chargée, on la charge
+  // puis on remet tous les textes fixes dans la bonne langue.
+  let busy = false;
+  setInterval(() => {
+    try{
+      if(busy || typeof LANG === 'undefined' || LANG === 'en' || I18N[LANG]) return;
+      busy = true;
+      ensureLangLoaded(LANG).then(() => {
+        busy = false;
+        try{
+          applyStaticText();
+          document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(k) el.textContent = t(k); });
+        }catch(e){}
+      });
+    }catch(e){ busy = false; }
+  }, 1500);
+})();
+
+/* =====================================================================
+   COACH + PROFIL SÉDUCTEUR (10/11/2026)
+   1. Nouveaux sujets du Coach : le live, le rôle de la créatrice, les règles
+      du live et du show privé, captures interdites, signalement, confidentialité.
+   2. Tout le contenu du Coach et du Profil séducteur passe en français quand
+      la langue est FR (textes dans i18n-fr.js → window.HM_FR_CONTENT),
+      et revient en anglais sinon. Les réponses déjà enregistrées ne changent pas
+      (seuls les textes affichés changent, jamais les scores).
+   ===================================================================== */
+(function hmCoachContent(){
+  try{
+    Object.assign(COACH_NODES, {
+      live_1: { q: "What happens during a creator's live?", a: "She streams live from her own space and chats in real time with everyone watching. She talks, dances, reacts to your messages and thanks supporters for their tips — it's the closest way to share a moment with her." },
+      live_2: { q: "What's free in a live, and what costs tokens?", a: "Watching the live and chatting are free. Tokens are used for tips, items from her Tip Menu and private shows. Everything she shows stays within the site's content rules (see Legal framework)." },
+      live_3: { q: "How do tips and tokens work during a live?", a: "Tokens are bought in packs and used right from the live: send a tip to show appreciation, pick something from her Tip Menu, or request a private show. Your balance is shown next to your name at the top of the site." },
+      live_4: { q: "What rules must I respect during a live?", a: "Stay respectful: no insults, no pressure, no harassment. Never ask for her contact details, a meeting or a payment outside the site, and never ask for anything illegal or against the site's rules. She and the team can mute you, remove you from the live or suspend your account." },
+      live_5: { q: "Can I record or screenshot a live?", a: "No. Recording, filming or capturing a live — or sharing it anywhere — is prohibited by law and leads to account closure. What happens in a live stays in the live." },
+      live_6: { q: "How do I report a problem during a live?", a: "Use the Report button on the live or in the menu. The team reviews every report, and anything serious — especially anything involving a minor — is handled as a priority." },
+      live_7: { q: "Who can see my messages during a live?", a: "Live chat messages are visible to the creator and the other members watching, under your username only — never your email or payment details. For something personal, use the private chat or a private show." },
+      abt_7: { q: "What is the creator's role during her live?", a: "She's the host: she sets the mood, chooses what she shows within the site's rules, chats with members and thanks her supporters. She sets her own limits and can say no to any request — that's always to be respected." },
+      abt_8: { q: "Why might she decline a request during a live?", a: "Because it goes beyond her limits, the site's rules or the law — or simply because it doesn't fit the moment. A no isn't personal; insisting is against the rules and can get you removed from the live." },
+      ps_6: { q: "What rules apply during a private show?", a: "Exactly the same rules as the rest of the site — \"private\" doesn't mean \"no rules\". Respect her limits, no pressure, nothing prohibited. She can refuse a request or end the show if someone insists." },
+      ps_7: { q: "Can I exchange contact details or meet her after a private show?", a: "No — no exchange of contact details, no meetings and no payment outside the site. It protects both of you, and breaking this rule leads to account suspension." },
+      ps_8: { q: "Can I turn on my camera during a private show?", a: "Only if you want to — it's always your choice, and the creator never records it. If you turn it on, the same rules apply to you: nothing illegal, and no one else in the frame." }
+    });
+    const add = (cat, ids) => { if(COACH_STARTERS[cat]) ids.forEach(id => { if(!COACH_STARTERS[cat].includes(id)) COACH_STARTERS[cat].push(id); }); };
+    add('platform', ['live_1','live_2','live_3','live_4','live_5','live_6','live_7']);
+    add('about', ['abt_7','abt_8']);
+    add('privateshow', ['ps_6','ps_7','ps_8']);
+  }catch(e){ console.error('coach new topics error', e); }
+
+  /* ---------- Contenu FR / EN ---------- */
+  let EN = null, applied = '';
+  function snapshotEN(){
+    if(EN) return;
+    EN = {
+      nodes: Object.fromEntries(Object.entries(COACH_NODES).map(([k, v]) => [k, { q: v.q, a: v.a }])),
+      cats: BOT_CONFIG.creator.categories.map(c => c.title),
+      flirt: Object.fromEntries(Object.entries(FLIRT_STATUSES).map(([k, v]) => [k, { title: v.title, desc: v.desc, cats: v.categories.map(c => c.title) }])),
+      steps: COACH_SILENCE_STEPS.map(s => ({ q: s.q, options: s.options.slice() })),
+      desire: Object.fromEntries(Object.entries(DESIRE_QUESTION_BANK).map(([k, qs]) => [k, qs.map(q => ({ q: q.q, labels: q.choices.map(c => c.label) }))]))
+    };
+  }
+  function applyContent(src){
+    // src = { nodes, cats, flirt, steps, desire } (même forme que EN)
+    Object.entries(src.nodes || {}).forEach(([k, v]) => { if(COACH_NODES[k]){ if(v.q) COACH_NODES[k].q = v.q; if(v.a) COACH_NODES[k].a = v.a; } });
+    (src.cats || []).forEach((tt, i) => { if(BOT_CONFIG.creator.categories[i] && tt) BOT_CONFIG.creator.categories[i].title = tt; });
+    Object.entries(src.flirt || {}).forEach(([k, v]) => {
+      const f = FLIRT_STATUSES[k]; if(!f) return;
+      if(v.title) f.title = v.title; if(v.desc) f.desc = v.desc;
+      (v.cats || []).forEach((tt, i) => { if(f.categories[i] && tt) f.categories[i].title = tt; });
+    });
+    (src.steps || []).forEach((st, i) => { const s = COACH_SILENCE_STEPS[i]; if(!s) return; if(st.q) s.q = st.q; if(st.options && st.options.length === s.options.length) s.options = st.options.slice(); });
+    Object.entries(src.desire || {}).forEach(([k, qs]) => {
+      const bank = DESIRE_QUESTION_BANK[k]; if(!bank) return;
+      qs.forEach((q, i) => {
+        const b = bank[i]; if(!b) return;
+        if(q.q) b.q = q.q;
+        (q.labels || []).forEach((l, j) => { if(b.choices[j] && l) b.choices[j].label = l; });
+      });
+    });
+  }
+  function hmApplyContentLang(){
+    try{
+      snapshotEN();
+      const FRC = window.HM_FR_CONTENT;
+      const want = (typeof LANG !== 'undefined' && LANG === 'fr' && FRC) ? 'fr' : 'en';
+      if(want === applied) return;
+      applyContent(EN);
+      if(want === 'fr'){
+        applyContent(FRC);
+        // Diagnostic « pas de réponse » : les réponses en français ont leurs propres textes
+        Object.assign(COACH_SILENCE_DURATION_TXT, FRC.silenceDuration || {});
+        Object.assign(COACH_SILENCE_NORMAL_TXT, FRC.silenceNormal || {});
+        Object.assign(COACH_SILENCE_FIRST_TXT, FRC.silenceFirst || {});
+      }
+      applied = want;
+    }catch(e){ console.error('content language error', e); }
+  }
+  window.hmApplyContentLang = hmApplyContentLang;
+  setInterval(hmApplyContentLang, 400);
+  // Changement de langue de l'espace membre : le contenu suit avant l'affichage
+  const prevSetMemberLang = setMemberLang;
+  setMemberLang = async function(lang, user){
+    await ensureLangLoaded(lang);
+    LANG = lang;
+    hmApplyContentLang();
+    return prevSetMemberLang(lang, user);
+  };
 })();

@@ -19461,3 +19461,20 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     return prevSetMemberLang(lang, user);
   };
 })();
+
+/* =====================================================================
+   ACCUEIL (10/11/2026) — les 2 cartes « Univers » suivent la langue
+   ===================================================================== */
+(function hmUniverseCardsLang(){
+  function run(){
+    try{
+      const set = (id, txt) => { const el = document.getElementById(id); if(el && el.textContent !== txt) el.textContent = txt; };
+      set('t-universe-creator-title', tr('Univers créatrice', 'Creator Universe'));
+      set('t-universe-creator-desc', tr('Assistant shopping : des boutiques sélectionnées pour les créatrices', 'Shopping assistant — curated shops for creators'));
+      set('t-universe-guest-title', t('universeGuestTitle'));
+      set('t-universe-guest-desc', t('universeGuestDesc'));
+    }catch(e){}
+  }
+  setInterval(run, 500);
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

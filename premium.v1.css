@@ -151,7 +151,7 @@ html:not([data-theme="light"]) #app-shell{
 .carousel-arrow{width:36px !important;height:36px !important;}
 .fullpage-back-btn, .chat-back-btn{width:40px !important;height:40px !important;}
 .carousel-arrow:hover, .fullpage-back-btn:hover, .chat-back-btn:hover, .hm-sa button:hover, .chat-scroll-arrow:hover, .hm-frame-arrow:hover, .hm-doc-back:hover{
-  background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;transform:translateY(-1px);
+  background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;
 }
 .carousel-arrow:active, .fullpage-back-btn:active, .chat-back-btn:active, .hm-sa button:active, .chat-scroll-arrow:active, .hm-doc-back:active{transform:scale(.94) !important;background:var(--hm-glass-hover) !important;color:var(--text) !important;}
 .carousel-arrow:disabled{opacity:.3 !important;}
@@ -167,7 +167,7 @@ html:not([data-theme="light"]) #app-shell{
 #hm-scroll-nav button:hover{background:rgba(255,255,255,.08) !important;color:var(--text) !important;}
 
 /* ---------- 5. Bouton de langue premium ---------- */
-select.lang-select.hm-lang-native{position:absolute !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden;clip:rect(0 0 0 0);}
+select.lang-select.hm-lang-native{position:absolute !important;left:0 !important;top:0 !important;margin:0 !important;min-width:0 !important;max-width:1px !important;padding:0 !important;border:0 !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden;clip:rect(0 0 0 0);}
 .hm-lang{position:relative;display:inline-flex;vertical-align:middle;}
 .hm-lang.hm-lang-center{display:flex;justify-content:center;}
 .hm-lang-pill{
@@ -270,7 +270,7 @@ html:not([data-theme="light"]) #vitrine-shell{
   background-attachment:fixed;
 }
 html:not([data-theme="light"]) #vitrine-shell .topbar{
-  background:rgba(24,20,27,.72) !important;
+  background:rgba(24,20,27,.96) !important;
   -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
   border-bottom:1px solid rgba(255,255,255,.07) !important;
 }
@@ -429,3 +429,37 @@ img[src*="logo-honeymooncherry"]{
 @media (max-width:360px){
   #vitrine-shell .topbar .logo img{height:50px !important;}
 }
+
+/* =====================================================================
+   AUDIT (10/11/2026) — pages stables, défilement net
+   ===================================================================== */
+
+/* ---------- 16. Mobile : la page ne glisse plus sur le côté ---------- */
+@media (max-width:860px){
+  html, body{overflow-x:clip;}
+}
+
+/* ---------- 17. Mobile : le fond de l'accueil ne bouge plus ----------
+   Le dégradé est posé sur un calque fixe de la hauteur de l'écran (barre
+   d'adresse comprise) : il ne se redessine plus quand elle apparaît/disparaît. */
+@media (max-width:860px){
+  html:not([data-theme="light"]) #vitrine-shell{background:#17131a !important;background-attachment:scroll !important;}
+  html:not([data-theme="light"]) #vitrine-shell::before{
+    content:'';position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+      radial-gradient(760px 640px at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+      radial-gradient(900px 760px at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+      radial-gradient(700px 600px at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+      linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
+  }
+}
+
+/* ---------- 18. Le défilement s'arrête net en bas des pages ----------
+   Menu, fiche créatrice, pages du menu : la page d'accueil derrière ne bouge plus. */
+.burger-panel, .modal-box, .fullpage-body, #faq-body{overscroll-behavior:contain;}
+
+/* ---------- 19. Moins de calculs en fond (plus fluide) ---------- */
+.topbar .logo, .burger-panel-logo{animation:none !important;}
+.modal-backdrop:not(.open){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+.modal-box:not(.open), .modal-box:not(.open) *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}

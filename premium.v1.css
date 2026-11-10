@@ -1,0 +1,256 @@
+/* =====================================================================
+   HONEYMOONCHERRY — premium.v1.css  (partie 3, 10/11/2026)
+   Look plus professionnel et premium, en gardant l'identité du site
+   (noir, or, rose, mêmes polices, même logo).
+   Chargé APRÈS styles.css. Pour revenir à l'ancien look : retirer la ligne
+   <link rel="stylesheet" href="premium.v1.css…"> dans index.html / agence.html.
+   ===================================================================== */
+
+/* ---------- 1. Couleurs : noir profond et chaud, or champagne ---------- */
+:root{
+  --bg:#0e0b0f;
+  --bg-elev:#161218;
+  --bg-elev-2:#201a22;
+  --border:#33292f;
+  --text:#f7f1ea;
+  --text-muted:#b9ada5;
+  --honey:#d2b072;
+  --honey-deep:#a9874e;
+  --rose:#e2627e;
+  --wine:#6d1f3a;
+  --hm-glass:rgba(24,19,26,.58);
+  --hm-glass-hover:rgba(48,39,52,.82);
+  --hm-glass-border:rgba(255,255,255,.13);
+  --hm-glass-border-hover:rgba(255,255,255,.26);
+  --hm-shadow:0 8px 26px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.07);
+}
+html[data-theme="light"]{
+  --hm-glass:rgba(255,250,242,.7);
+  --hm-glass-hover:rgba(255,250,242,.92);
+  --hm-glass-border:rgba(60,36,20,.16);
+  --hm-glass-border-hover:rgba(60,36,20,.3);
+  --hm-shadow:0 8px 22px rgba(60,36,20,.14), inset 0 1px 0 rgba(255,255,255,.6);
+}
+body{text-rendering:optimizeLegibility;}
+
+/* Ambiance de la vitrine : mêmes teintes, plus subtiles et plus « cinéma » */
+html:not([data-theme="light"]) #vitrine-shell{
+  background:
+    radial-gradient(760px 460px at 8% -10%, color-mix(in srgb, var(--honey) 13%, transparent), transparent 66%),
+    radial-gradient(700px 600px at 108% 18%, color-mix(in srgb, var(--rose) 16%, transparent), transparent 64%),
+    radial-gradient(820px 680px at 115% 70%, color-mix(in srgb, var(--wine) 30%, transparent), transparent 68%),
+    var(--bg);
+}
+html:not([data-theme="light"]) #app-shell{
+  background:
+    radial-gradient(760px 460px at 8% -10%, color-mix(in srgb, var(--honey) 11%, transparent), transparent 66%),
+    radial-gradient(620px 520px at 108% 18%, color-mix(in srgb, var(--wine) 26%, transparent), transparent 68%),
+    var(--bg);
+}
+
+/* ---------- 2. Hero de l'accueil, façon Apple ---------- */
+#vitrine-shell .hero, #app-shell .hero{padding:clamp(56px, 9vw, 120px) 0 clamp(18px, 3vw, 36px);}
+#vitrine-shell .hero .eyebrow, #app-shell .hero .eyebrow{
+  font-family:'Inter',sans-serif !important;font-size:12px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--honey);margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+}
+#vitrine-shell .hero .eyebrow::before{
+  content:'';width:28px;height:1px;flex:0 0 auto;
+  background:linear-gradient(90deg, transparent, var(--honey));
+}
+#vitrine-shell .hero h1, #app-shell .hero h1{
+  font-family:'Fraunces',serif;font-weight:600;
+  font-size:clamp(36px, 6.6vw, 76px);line-height:1.04;letter-spacing:-.028em;
+  max-width:900px;color:var(--text);
+  text-wrap:balance;
+}
+#vitrine-shell .hero h1 em, #app-shell .hero h1 em{
+  font-style:italic;font-weight:500;letter-spacing:-.02em;
+  background:linear-gradient(100deg,
+    var(--honey-deep) 0%, var(--honey) 18%, #fbecd2 34%,
+    color-mix(in srgb, var(--rose) 85%, #fff) 52%,
+    #fbecd2 70%, var(--honey) 84%, var(--honey-deep) 100%);
+  background-size:320% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hmHeroFlow 11s ease-in-out infinite alternate;
+}
+@keyframes hmHeroFlow{
+  0%{background-position:100% center;}
+  100%{background-position:0% center;}
+}
+#vitrine-shell .hero p, #app-shell .hero p{
+  font-size:clamp(15.5px, 1.5vw, 19px);line-height:1.6;max-width:600px;
+  color:var(--text-muted);margin-top:20px;font-weight:400;letter-spacing:-.005em;
+}
+.vitrine-hero-actions{gap:16px !important;margin-top:32px !important;}
+.vitrine-hero-cta{
+  font-family:'Inter',sans-serif !important;font-weight:600 !important;font-size:15px !important;letter-spacing:.005em !important;
+  background:linear-gradient(180deg, #e7c98f 0%, var(--honey) 45%, var(--honey-deep) 100%) !important;
+  color:#1b1207 !important;border:none !important;border-radius:999px !important;
+  padding:15px 32px !important;
+  box-shadow:0 10px 30px -10px color-mix(in srgb, var(--honey) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  transition:transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+.vitrine-hero-cta:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 14px 34px -10px color-mix(in srgb, var(--honey) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.5) !important;}
+.vitrine-hero-cta:active{transform:scale(.97) !important;}
+.vitrine-hero-trust{
+  font-family:'Inter',sans-serif !important;font-size:13px !important;letter-spacing:0 !important;font-weight:500;
+  color:var(--text-muted) !important;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--hm-glass-border);
+  background:var(--hm-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.vitrine-hero-trust b{color:var(--honey) !important;font-weight:700;}
+@media (prefers-reduced-motion: reduce){
+  #vitrine-shell .hero h1 em, #app-shell .hero h1 em{animation:none;}
+}
+/* Apparition douce du hero */
+#vitrine-shell .hero > *{animation:hmRise .8s cubic-bezier(.2,.7,.2,1) both;}
+#vitrine-shell .hero > *:nth-child(2){animation-delay:.06s;}
+#vitrine-shell .hero > *:nth-child(3){animation-delay:.12s;}
+#vitrine-shell .hero > *:nth-child(4){animation-delay:.18s;}
+@keyframes hmRise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* Titres de sections : plus éditoriaux */
+.creator-carousel-title{letter-spacing:-.015em;}
+
+/* ---------- 3. Boutons modernes ---------- */
+.btn{
+  font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.005em;
+  transition:transform .16s ease, filter .18s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease !important;
+}
+.btn:focus-visible, .burger-nav-item:focus-visible, .hm-lang-pill:focus-visible{outline:2px solid color-mix(in srgb, var(--honey) 70%, transparent);outline-offset:2px;}
+.btn:active{transform:scale(.97);}
+.btn-primary{
+  background:linear-gradient(180deg, #e7c98f 0%, var(--honey) 45%, var(--honey-deep) 100%) !important;color:#1b1207 !important;
+  box-shadow:0 8px 22px -10px color-mix(in srgb, var(--honey) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-primary:hover{filter:brightness(1.05);}
+.btn-primary:disabled{filter:grayscale(.35) brightness(.85);}
+.btn-ghost{
+  background:var(--hm-glass) !important;color:var(--text) !important;border:1px solid var(--hm-glass-border) !important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;}
+.creator-logout, .edit-toggle{
+  font-family:'Inter',sans-serif !important;font-size:12px !important;font-weight:600;letter-spacing:.01em !important;text-transform:none !important;
+  background:var(--hm-glass) !important;border:1px solid var(--hm-glass-border) !important;color:var(--text) !important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .2s ease, border-color .2s ease;
+}
+.creator-logout:hover, .edit-toggle:hover{background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;}
+
+/* ---------- 4. Toutes les flèches : rondes, verre dépoli, fines flèches ---------- */
+.carousel-arrow, .fullpage-back-btn, .chat-back-btn, .hm-sa button, .chat-scroll-arrow, .hm-frame-arrow, .hm-doc-back{
+  border-radius:50% !important;
+  background:var(--hm-glass) !important;color:var(--text) !important;
+  border:1px solid var(--hm-glass-border) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:var(--hm-shadow) !important;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 !important;line-height:0 !important;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease, opacity .2s ease !important;
+}
+.carousel-arrow{width:36px !important;height:36px !important;}
+.fullpage-back-btn, .chat-back-btn{width:40px !important;height:40px !important;}
+.carousel-arrow:hover, .fullpage-back-btn:hover, .chat-back-btn:hover, .hm-sa button:hover, .chat-scroll-arrow:hover, .hm-frame-arrow:hover, .hm-doc-back:hover{
+  background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;transform:translateY(-1px);
+}
+.carousel-arrow:active, .fullpage-back-btn:active, .chat-back-btn:active, .hm-sa button:active, .chat-scroll-arrow:active, .hm-doc-back:active{transform:scale(.94) !important;background:var(--hm-glass-hover) !important;color:var(--text) !important;}
+.carousel-arrow:disabled{opacity:.3 !important;}
+.carousel-arrow svg, .fullpage-back-btn svg, .chat-back-btn svg{width:17px;height:17px;display:block;pointer-events:none;}
+/* Capsule de défilement de la page profil : même style (place et comportement inchangés) */
+#hm-scroll-nav{
+  background:var(--hm-glass) !important;border:1px solid var(--hm-glass-border) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4) !important;backdrop-filter:blur(16px) saturate(1.4) !important;
+  box-shadow:var(--hm-shadow) !important;
+}
+#hm-scroll-nav:hover{border-color:var(--hm-glass-border-hover) !important;box-shadow:var(--hm-shadow) !important;background:var(--hm-glass-hover) !important;}
+#hm-scroll-nav button{color:var(--text) !important;}
+#hm-scroll-nav button:hover{background:rgba(255,255,255,.08) !important;color:var(--text) !important;}
+
+/* ---------- 5. Bouton de langue premium ---------- */
+select.lang-select.hm-lang-native{position:absolute !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important;overflow:hidden;clip:rect(0 0 0 0);}
+.hm-lang{position:relative;display:inline-flex;vertical-align:middle;}
+.hm-lang.hm-lang-center{display:flex;justify-content:center;}
+.hm-lang-pill{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border-radius:999px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--text);
+  background:var(--hm-glass);border:1px solid var(--hm-glass-border);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:var(--hm-shadow);transition:background .18s ease, border-color .18s ease;
+}
+.hm-lang-pill:hover, .hm-lang.open .hm-lang-pill{background:var(--hm-glass-hover);border-color:var(--hm-glass-border-hover);}
+.hm-lang-pill svg{display:block;flex:0 0 auto;}
+.hm-lang-pill .hm-lang-globe{color:var(--honey);}
+.hm-lang-pill .hm-lang-chev{opacity:.7;transition:transform .2s ease;}
+.hm-lang.open .hm-lang-chev{transform:rotate(180deg);}
+.hm-lang-menu{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:170px;z-index:10200;
+  padding:6px;border-radius:16px;display:none;
+  background:color-mix(in srgb, var(--bg-elev) 88%, transparent);border:1px solid var(--hm-glass-border);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+.hm-lang.hm-lang-center .hm-lang-menu{left:50%;right:auto;transform:translateX(-50%);}
+.hm-lang.hm-lang-left .hm-lang-menu{left:0;right:auto;}
+.hm-lang.open .hm-lang-menu{display:block;animation:hmMenuIn .16s ease-out both;}
+@keyframes hmMenuIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+.hm-lang.hm-lang-center.open .hm-lang-menu{animation:none;}
+.hm-lang-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:10px 12px;border:none;border-radius:10px;background:none;cursor:pointer;text-align:left;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--text);
+}
+.hm-lang-opt:hover{background:rgba(255,255,255,.06);}
+.hm-lang-opt .hm-lang-code{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--text-muted);margin-left:auto;}
+.hm-lang-opt .hm-lang-check{width:16px;color:var(--honey);visibility:hidden;}
+.hm-lang-opt.on .hm-lang-check{visibility:visible;}
+.hm-lang-opt.on{font-weight:600;}
+
+/* ---------- 6. Menu (burger) plus sophistiqué ---------- */
+.burger-panel{
+  background:color-mix(in srgb, var(--bg-elev) 94%, transparent) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);
+  padding:22px 18px 28px !important;
+}
+#burger-backdrop.open{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(6,4,7,.55);}
+.burger-close-btn{
+  position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50% !important;margin:0 !important;
+  display:flex;align-items:center;justify-content:center;padding:0;font-size:0 !important;color:var(--text) !important;
+  background:var(--hm-glass) !important;border:1px solid var(--hm-glass-border) !important;
+  transition:background .18s ease, border-color .18s ease;
+}
+.burger-close-btn:hover{background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;}
+.burger-panel-clock{font-family:'Inter',sans-serif !important;font-size:11.5px !important;font-weight:500;letter-spacing:.02em !important;opacity:.75;margin:4px 0 14px !important;}
+.burger-panel-head{margin:6px 0 22px !important;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.burger-panel-logo img{display:block;height:46px;width:auto;}
+.burger-panel-tagline{font-family:'Inter',sans-serif !important;font-size:11px !important;font-weight:500;letter-spacing:.14em !important;margin-top:8px !important;}
+.burger-nav{gap:2px !important;}
+.burger-nav-item{
+  position:relative;border:none !important;border-bottom:none !important;border-radius:12px !important;
+  padding:12px 14px !important;min-height:46px;font-size:14.5px !important;font-weight:500 !important;color:var(--text);
+  gap:14px !important;transition:background .18s ease, color .18s ease;
+}
+.burger-nav-item::before{
+  content:'';position:absolute;left:0;top:50%;width:3px;height:0;border-radius:3px;background:var(--honey);
+  transform:translateY(-50%);transition:height .2s ease;
+}
+.burger-nav-item:hover, .burger-nav-item:active{background:rgba(255,255,255,.05) !important;color:var(--text) !important;}
+.burger-nav-item:hover::before{height:20px;}
+.burger-nav-item .burger-nav-icon{width:20px !important;display:inline-flex;align-items:center;justify-content:center;opacity:1 !important;color:var(--honey);}
+.burger-nav-item .burger-nav-icon svg{display:block;}
+.burger-nav-primary{
+  background:linear-gradient(180deg, #e7c98f 0%, var(--honey) 45%, var(--honey-deep) 100%) !important;
+  color:#1b1207 !important;border:none !important;font-weight:600 !important;justify-content:center;margin:0 0 14px !important;
+  box-shadow:0 10px 26px -12px color-mix(in srgb, var(--honey) 75%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.burger-nav-primary:hover{filter:brightness(1.05);background:linear-gradient(180deg, #e7c98f 0%, var(--honey) 45%, var(--honey-deep) 100%) !important;color:#1b1207 !important;}
+.burger-nav-primary::before{display:none;}
+.burger-nav-primary .burger-nav-icon{color:#1b1207 !important;}
+.burger-nav-section-label{
+  font-family:'Inter',sans-serif !important;font-size:10.5px !important;font-weight:600;letter-spacing:.16em !important;
+  color:var(--text-muted);opacity:.8;padding:20px 14px 8px !important;
+}
+@media (min-width: 900px){
+  .burger-panel{width:300px !important;max-width:300px !important;}
+}
+/* La pastille de langue ne doit pas être coupée par son ancien cadre */
+.lang-group.hm-lang-host{overflow:visible !important;border:none !important;border-radius:0 !important;}

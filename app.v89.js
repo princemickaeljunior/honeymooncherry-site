@@ -19478,3 +19478,129 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   setInterval(run, 500);
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* =====================================================================
+   ESPACE CRÉATRICE — MENU BURGER (11/11/2026)
+   La partie du haut (photo, boutons, stats, niveaux, règle nudité) n'est
+   PAS touchée. Seules les cartes du menu (Mes contenus, Ma communauté…)
+   sont rangées dans un menu qui s'ouvre d'un bouton :
+   - mêmes boutons, mêmes catégories, même ordre, mêmes pastilles rouges
+     (les vrais boutons sont déplacés dans le menu, leurs actions sont intactes) ;
+   - choisir une rubrique ouvre sa page et referme le menu ;
+   - le bouton « Menu » reste accessible en haut de l'écran pendant la lecture.
+   ===================================================================== */
+(function hmCreatorMenu(){
+  const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
+  const BURGER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+
+  function ensureDrawer(){
+    let d = document.getElementById('hm-cmenu');
+    if(d) return d;
+    const bd = document.createElement('div');
+    bd.id = 'hm-cmenu-backdrop';
+    d = document.createElement('aside');
+    d.id = 'hm-cmenu';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<div class="hm-cmenu-head"><div class="hm-cmenu-title"></div><div class="hm-cmenu-sub"></div></div><div class="hm-cmenu-list"></div>';
+    document.body.appendChild(bd);
+    document.body.appendChild(d);
+    bd.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenu(); });
+    // Choisir une rubrique : l'action d'origine s'exécute, puis le menu se ferme
+    d.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('.my-tab-btn');
+      if(!btn) return;
+      setTimeout(() => { closeMenu(); updateBar(); goToContent(); }, 0);
+    });
+    return d;
+  }
+  function openMenu(){
+    const d = ensureDrawer();
+    d.querySelector('.hm-cmenu-title').textContent = FR() ? 'Mon espace' : 'My space';
+    const name = (document.querySelector('#my-profile-body h1') || {}).textContent || '';
+    d.querySelector('.hm-cmenu-sub').textContent = FR() ? 'Choisis une rubrique' : 'Choose a section';
+    document.getElementById('hm-cmenu-backdrop').classList.add('open');
+    d.classList.add('open');
+    d.setAttribute('aria-hidden', 'false');
+    const act = d.querySelector('.my-tab-btn.active');
+    if(act) act.scrollIntoView({ block: 'nearest' });
+  }
+  function closeMenu(){
+    const d = document.getElementById('hm-cmenu');
+    if(!d || !d.classList.contains('open')) return;
+    d.classList.remove('open');
+    d.setAttribute('aria-hidden', 'true');
+    const bd = document.getElementById('hm-cmenu-backdrop');
+    if(bd) bd.classList.remove('open');
+  }
+  function labelOf(btn){
+    if(!btn) return '';
+    const c = btn.cloneNode(true);
+    c.querySelectorAll('.my-tab-icon, .creator-msg-badge').forEach(x => x.remove());
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function updateBar(){
+    const bar = document.getElementById('hm-cmenu-open');
+    if(!bar) return;
+    const d = document.getElementById('hm-cmenu');
+    const act = d && d.querySelector('.my-tab-btn.active');
+    const lbl = act ? labelOf(act) : (FR() ? 'Choisir une rubrique' : 'Choose a section');
+    const cur = bar.querySelector('.hm-cmenu-cur');
+    if(cur && cur.textContent !== lbl) cur.textContent = lbl;
+    const word = bar.querySelector('.hm-cmenu-word');
+    if(word) word.textContent = 'Menu';
+    // Pastille rouge sur le bouton si une rubrique a du nouveau
+    const hasNew = !!(d && [...d.querySelectorAll('.creator-msg-badge')].some(b => b.style.display !== 'none' && (b.textContent || '').trim()));
+    bar.classList.toggle('has-new', hasNew);
+  }
+  function goToContent(){
+    const wrap = document.querySelector('#my-profile-body .hm-cmenu-bar');
+    if(!wrap) return;
+    const topbar = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 64;
+    const y = wrap.getBoundingClientRect().top + window.scrollY - topbar - 8;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function enhance(){
+    try{
+      const body = document.getElementById('my-profile-body');
+      if(!body) return;
+      const tabs = body.querySelector('.my-tabs.hm-cat-wrap');
+      if(!tabs) return; // déjà rangé dans le menu (ou page sans menu)
+      const row = tabs.closest('.tabs-slide-row') || tabs.parentElement;
+      // Bouton « Menu » à la place des cartes
+      let barWrap = body.querySelector('.hm-cmenu-bar');
+      if(!barWrap){
+        barWrap = document.createElement('div');
+        barWrap.className = 'hm-cmenu-bar';
+        barWrap.innerHTML = `<button type="button" id="hm-cmenu-open" aria-haspopup="true"><span class="hm-cmenu-ico">${BURGER}</span><span class="hm-cmenu-word">Menu</span><span class="hm-cmenu-sep"></span><span class="hm-cmenu-cur"></span><span class="hm-cmenu-chev" aria-hidden="true"></span></button>`;
+        row.insertAdjacentElement('beforebegin', barWrap);
+        barWrap.querySelector('button').onclick = openMenu;
+      }
+      row.classList.add('hm-cmenu-moved');
+      // Les vrais boutons vont dans le menu (leurs actions restent les mêmes)
+      const list = ensureDrawer().querySelector('.hm-cmenu-list');
+      list.innerHTML = '';
+      list.appendChild(tabs);
+      // Message d'accueil : il renvoie au Menu (et l'ouvre au toucher)
+      const empty = body.querySelector('#my-tab-panel-empty .banner-active-card');
+      if(empty){ empty.classList.add('hm-cmenu-hint'); empty.onclick = openMenu; }
+      updateBar();
+    }catch(e){ console.error('creator menu error', e); }
+  }
+  try{
+    HM_I18N_OVERRIDE.fr = HM_I18N_OVERRIDE.fr || {}; HM_I18N_OVERRIDE.en = HM_I18N_OVERRIDE.en || {};
+    HM_I18N_OVERRIDE.fr.myTabsChooseHint = 'Ouvre le Menu pour choisir une rubrique.';
+    HM_I18N_OVERRIDE.en.myTabsChooseHint = 'Open the Menu to choose a section.';
+  }catch(e){}
+  // À chaque affichage de l'espace créatrice (ouverture, changement de langue…)
+  try{
+    const orig = renderMyProfile;
+    renderMyProfile = function(){ const r = orig.apply(this, arguments); enhance(); return r; };
+  }catch(e){}
+  setInterval(() => {
+    enhance(); updateBar();
+    // Menu ouvert mais espace créatrice fermé : on range
+    const shell = document.getElementById('my-profile-shell');
+    if(shell && shell.style.display === 'none') closeMenu();
+  }, 500);
+})();

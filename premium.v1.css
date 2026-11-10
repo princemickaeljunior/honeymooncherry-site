@@ -254,3 +254,78 @@ select.lang-select.hm-lang-native{position:absolute !important;width:1px !import
 }
 /* La pastille de langue ne doit pas être coupée par son ancien cadre */
 .lang-group.hm-lang-host{overflow:visible !important;border:none !important;border-radius:0 !important;}
+
+/* =====================================================================
+   ÉTAPE 1 (10/11/2026) — finitions
+   ===================================================================== */
+
+/* ---------- 7. Fond de la page d'accueil : noir plus clair, crémeux, dégradé violet ---------- */
+html:not([data-theme="light"]) #vitrine-shell{
+  background:
+    radial-gradient(900px 520px at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+    radial-gradient(760px 640px at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+    radial-gradient(900px 760px at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+    radial-gradient(700px 600px at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+    linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
+  background-attachment:fixed;
+}
+html:not([data-theme="light"]) #vitrine-shell .topbar{
+  background:rgba(24,20,27,.72) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.07) !important;
+}
+
+/* ---------- 8. Burger et badge « Visiteur » : pastilles verre, façon Apple ---------- */
+.burger-btn, .topbar-msg-btn{
+  width:42px !important;height:42px !important;border-radius:50% !important;
+  background:var(--hm-glass) !important;border:1px solid var(--hm-glass-border) !important;color:var(--text) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:var(--hm-shadow);cursor:pointer;
+  transition:background .18s ease, border-color .18s ease, transform .16s ease;
+}
+.topbar-msg-btn{color:var(--honey) !important;}
+.burger-btn svg{width:20px;height:20px;}
+.burger-btn:hover, .topbar-msg-btn:hover{background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;}
+.burger-btn:active, .topbar-msg-btn:active{transform:scale(.94);}
+#vitrine-shell #topbar-member-badge, .topbar-member-badge{
+  height:42px;padding:0 16px 0 13px !important;border-radius:999px !important;max-width:180px;
+  background:var(--hm-glass) !important;border:1px solid var(--hm-glass-border) !important;color:var(--text) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:var(--hm-shadow);
+  font-family:'Inter',sans-serif !important;font-size:13.5px !important;font-weight:600 !important;letter-spacing:0 !important;
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  transition:background .18s ease, border-color .18s ease, transform .16s ease;
+}
+#vitrine-shell #topbar-member-badge svg, .topbar-member-badge svg{color:var(--honey);width:16px;height:16px;flex:0 0 auto;margin:0 !important;}
+#vitrine-shell #topbar-member-badge:hover, .topbar-member-badge:hover{background:var(--hm-glass-hover) !important;border-color:var(--hm-glass-border-hover) !important;}
+#vitrine-shell #topbar-member-badge:active, .topbar-member-badge:active{transform:scale(.97);}
+#vitrine-shell .topbar .right{gap:10px !important;}
+@media (max-width:480px){
+  .burger-btn, .topbar-msg-btn{width:38px !important;height:38px !important;}
+  #vitrine-shell #topbar-member-badge, .topbar-member-badge{height:38px;padding:0 12px 0 10px !important;max-width:110px;font-size:12px !important;}
+  #vitrine-shell .topbar .right{gap:7px !important;}
+}
+
+/* ---------- 9. « Enter » et « Watch the live » : plus de halo violet dessous ---------- */
+.vitrine-enter-btn, .room-watch-live-btn{
+  background:linear-gradient(180deg, #e7c98f 0%, var(--honey) 45%, var(--honey-deep) 100%) !important;
+  color:#1b1207 !important;border:none !important;
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.4) !important;
+}
+.vitrine-enter-btn:hover, .room-watch-live-btn:hover{filter:brightness(1.05);box-shadow:0 8px 20px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.45) !important;}
+.vitrine-enter-btn::after{background:linear-gradient(115deg, transparent, rgba(255,255,255,.28), transparent) !important;}
+
+/* ---------- 10. Sélection des icônes et onglets : même surbrillance que le menu ---------- */
+.bottom-nav-item, .room-tab-btn, .my-tab-btn, .member-tab, .member-subtab, .chat-tab-btn, .icon-btn, .member-bio-icon-btn{
+  position:relative;transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+@media (hover:hover){
+  .bottom-nav-item:not(.active):hover, .room-tab-btn:not(.active):hover, .my-tab-btn:not(.active):hover,
+  .member-tab:not(.active):hover, .member-subtab:not(.active):hover, .chat-tab-btn:not(.active):hover,
+  .icon-btn:hover, .member-bio-icon-btn:hover{
+    background:rgba(255,255,255,.07) !important;color:var(--text) !important;
+    border-color:color-mix(in srgb, var(--honey) 55%, transparent) !important;
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--honey) 14%, transparent) !important;
+  }
+}
+.bottom-nav-item.active{background:rgba(255,255,255,.07) !important;color:var(--honey) !important;box-shadow:inset 0 -2px 0 var(--honey);}

@@ -1086,3 +1086,1090 @@
  "bnavPricing": "Tarifs"
 };
 })();
+
+/* Contenu en français du Coach HoneymoonCherry et du Profil séducteur (10/11/2026).
+   Utilisé par app.v89.js (hmApplyContentLang) quand la langue est FR. */
+window.HM_FR_CONTENT = {
+ "nodes": {
+  "plat_1": {
+   "q": "Comment débloquer le contenu payant d’une créatrice ?",
+   "a": "Ouvre son Tip Menu et choisis ce que tu veux (photo, vidéo ou audio), puis confirme le prix. Une fois débloqué, le contenu reste dans ta Collection : tu peux le revoir quand tu veux."
+  },
+  "plat_2": {
+   "q": "Discuter avec une créatrice, c’est gratuit ?",
+   "a": "Oui, les messages sont gratuits. Tu paies seulement le contenu que tu choisis de débloquer, via le Tip Menu ou une demande perso. Dire bonjour ne coûte rien."
+  },
+  "plat_3": {
+   "q": "Quelle différence entre le Tip Menu et une demande perso ?",
+   "a": "Le Tip Menu, ce sont des contenus déjà prêts, avec un prix fixé par elle. Une demande perso, c’est quelque chose que tu lui demandes de créer rien que pour toi : elle fixe le prix à la livraison."
+  },
+  "plat_4": {
+   "q": "Je peux revoir ce que j’ai déjà acheté ?",
+   "a": "Oui : tout ce que tu as débloqué est rangé dans ta Collection. Tu ne perds jamais l’accès à un contenu déjà payé."
+  },
+  "plat_5": {
+   "q": "Comment savoir si le profil d’une créatrice est authentique ?",
+   "a": "Chaque profil HoneymoonCherry est vérifié par l’équipe avant d’être publié : tu échanges toujours avec une vraie créatrice, dont l’identité a été contrôlée."
+  },
+  "plat_6": {
+   "q": "Je peux suivre plusieurs créatrices ?",
+   "a": "Bien sûr : ajoute autant de créatrices que tu veux à tes Favoris et passe d’une conversation à l’autre quand tu veux."
+  },
+  "plat_7": {
+   "q": "Comment marche l’abonnement à une créatrice ?",
+   "a": "Abonne-toi depuis son profil pour avoir ses prix abonnés. Ensuite, elle peut t’envoyer des packs tout prêts (photos, vidéos ou audio) directement dans ton chat, déjà au prix abonné."
+  },
+  "bud_1": {
+   "q": "Combien prévoir comme budget ici ?",
+   "a": "Il n’y a pas de règle : commence avec ce qui te met à l’aise, débloque un ou deux contenus, puis ajuste selon les créatrices et les contenus que tu préfères."
+  },
+  "bud_2": {
+   "q": "Comment savoir si une offre vaut son prix ?",
+   "a": "Regarde ce qui est vraiment inclus (durée, format, description) plutôt que le chiffre seul. Une offre claire et détaillée est souvent un bon signe de qualité."
+  },
+  "bud_3": {
+   "q": "Je peux négocier un prix avec une créatrice ?",
+   "a": "Les prix du Tip Menu sont fixés par la créatrice. Pour une demande perso, tu décris ce que tu veux et elle te propose un prix avant que tu t’engages."
+  },
+  "bud_4": {
+   "q": "C’est quoi, un bon tip ?",
+   "a": "Le montant qui te semble juste : un tip est simplement une façon de montrer ton appréciation en plus de ce que tu as débloqué. Il n’y a pas de minimum obligatoire."
+  },
+  "bud_5": {
+   "q": "Il y a des avantages pour les membres fidèles ?",
+   "a": "Les créatrices récompensent souvent leurs soutiens fidèles : réponses prioritaires, petits bonus de temps en temps… Rester un membre régulier et respectueux finit par payer."
+  },
+  "bud_6": {
+   "q": "Mes informations de paiement sont-elles en sécurité ?",
+   "a": "Oui : les achats sont traités de façon sécurisée et tes informations de paiement ne sont jamais transmises aux créatrices. Elles voient seulement qu’un achat a eu lieu."
+  },
+  "bud_7": {
+   "q": "Comment envoyer un tip à une créatrice ?",
+   "a": "Ouvre ton chat avec elle et touche l’icône cadeau pour envoyer un tip, de 1 € à 100 €. Plus le tip est grand, plus sa réaction est chaleureuse : d’un cœur pour un petit tip jusqu’au feu d’artifice pour le plus haut niveau."
+  },
+  "eng_1": {
+   "q": "Quel premier message envoyer à une créatrice ?",
+   "a": "Évite les compliments passe-partout : réagis à quelque chose de précis dans sa bio ou son dernier post. Précis et sincère, ça marche toujours mieux que la flatterie."
+  },
+  "eng_2": {
+   "q": "Comment sortir du lot parmi tous ses messages ?",
+   "a": "Une vraie question sur quelque chose qu’elle a publié te place tout de suite dans une autre catégorie que les messages banals qu’elle reçoit en permanence."
+  },
+  "eng_3": {
+   "q": "Je peux être joueur ou un peu dragueur dans le chat ?",
+   "a": "Léger et joueur, c’est en général bienvenu. Souviens-toi juste que ça fait partie de l’expérience qu’elle propose : respecte ses limites et son rythme."
+  },
+  "eng_4": {
+   "q": "À quelle fréquence écrire à une créatrice ?",
+   "a": "Il n’y a pas de rythme fixe : un message qui a quelque chose de vrai à dire passe mieux qu’un message envoyé juste pour se montrer présent."
+  },
+  "eng_5": {
+   "q": "Qu’est-ce qui fait qu’une créatrice répond plus vite ?",
+   "a": "Des messages clairs, sympas et faciles à répondre, et le fait d’être un membre qui s’intéresse vraiment à ses contenus, ça aide à avoir des réponses plus rapides."
+  },
+  "eng_6": {
+   "q": "Comment construire une bonne relation dans la durée ?",
+   "a": "La régularité et le respect font beaucoup : montre un vrai intérêt pour ses contenus, envoie un tip quand tu peux, et elle se souviendra de toi comme d’un vrai soutien."
+  },
+  "abt_1": {
+   "q": "Pourquoi les créatrices ne sont-elles pas toujours dispo pour discuter ?",
+   "a": "La plupart gèrent beaucoup de conversations en plus de la création de leurs contenus. Respecte son temps, comme tu le ferais avec quelqu’un qui gère sa propre activité."
+  },
+  "abt_2": {
+   "q": "Pourquoi les prix varient d’une créatrice à l’autre ?",
+   "a": "Chaque créatrice fixe ses propres prix selon ses contenus, la demande et son expérience. Il n’y a pas de tarif unique sur le site."
+  },
+  "abt_3": {
+   "q": "Les créatrices lisent-elles tous leurs messages ?",
+   "a": "La plupart essaient, mais avec le volume, la réponse peut prendre du temps. Un message clair et facile à répondre se remarque et se lit plus vite."
+  },
+  "abt_4": {
+   "q": "C’est normal qu’elle discute avec beaucoup de membres ?",
+   "a": "Oui, c’est simplement le fonctionnement du site pour elle, comme une activité. Ce qui compte, c’est la façon dont elle traite votre conversation à vous."
+  },
+  "abt_5": {
+   "q": "Comment une créatrice choisit-elle ses contenus ?",
+   "a": "Beaucoup s’inspirent de ce que leurs membres demandent et apprécient : tes retours et tes demandes l’aident vraiment à choisir ce qu’elle crée."
+  },
+  "abt_6": {
+   "q": "Pourquoi une demande perso met parfois du temps à arriver ?",
+   "a": "Un contenu perso demande du vrai travail : tourner, monter, livrer. Un petit délai est normal, surtout pour une demande détaillée ou très personnalisée."
+  },
+  "ps_1": {
+   "q": "C’est quoi, un show privé ?",
+   "a": "Une session vidéo en direct, en tête-à-tête avec la créatrice, rien que pour toi. Tu la demandes depuis son live, avec un prix à la minute et une durée qu’elle fixe elle-même."
+  },
+  "ps_2": {
+   "q": "Comment en demander un ?",
+   "a": "Pendant son live, touche le bouton Privé. Si elle n’a pas encore réglé de prix et de durée, l’option n’est pas disponible. Sinon, ta demande part tout de suite et le bouton affiche « Demande envoyée » le temps qu’elle décide."
+  },
+  "ps_3": {
+   "q": "Comment marche la facturation ?",
+   "a": "Les tokens sont débités minute par minute sur la durée qu’elle a fixée, pas tout d’un coup. Si ton solde est épuisé avant la fin, le show s’arrête simplement là : tu ne paies jamais une minute que tu n’as pas eue."
+  },
+  "ps_4": {
+   "q": "Que se passe-t-il si elle refuse ?",
+   "a": "Tu reçois un avis de refus et aucun token n’est dépensé : un refus ne te coûte rien, et tu peux refaire une demande plus tard."
+  },
+  "ps_5": {
+   "q": "Que se passe-t-il à la fin du show ?",
+   "a": "Il se termine automatiquement quand le temps est écoulé, quand ton solde est épuisé ou si elle l’arrête plus tôt. Ensuite, on te propose de noter le show. Un chat privé reste disponible à côté de la vidéo pendant tout le show."
+  },
+  "fu_silence": {
+   "q": "Je devrais arrêter d’écrire et attendre ?",
+   "a": "Si tu l’as relancée raisonnablement et que tu n’as encore rien reçu, prendre un peu de recul n’est pas une erreur : la réponse arrive souvent une fois qu’elle a rattrapé ses messages."
+  },
+  "fu_message": {
+   "q": "Quoi envoyer après quelques jours de silence ?",
+   "a": "Quelque chose de court et sans pression : un petit mot léger marche mieux que demander pourquoi elle ne répond plus. Ça lui donne une façon simple de revenir dans la conversation."
+  },
+  "fu_patience": {
+   "q": "Combien de patience, c’est raisonnable ?",
+   "a": "Assez pour laisser passer un délai de réponse normal sans t’inquiéter : un jour ou deux de silence de la part d’une créatrice occupée ne veut presque jamais rien dire."
+  },
+  "comm_1": {
+   "q": "Comment parler de quelque chose qui me dérange sans se disputer ?",
+   "a": "Commence par ce que tu ressens plutôt que par ce qu’elle a mal fait : « Je me suis senti blessé quand… » ouvre la discussion, alors que « Tu fais toujours… » met sur la défensive."
+  },
+  "comm_2": {
+   "q": "Elle se ferme quand on essaie de parler des problèmes, je fais quoi ?",
+   "a": "Laisse-lui le temps de digérer avant de pousser pour une vraie discussion : certaines personnes ont besoin d’un peu de temps avant de pouvoir parler calmement."
+  },
+  "comm_3": {
+   "q": "On doit se raconter notre journée à quel point ?",
+   "a": "Il n’y a pas de dose idéale : ce qui compte, c’est que vous vous sentiez écoutés tous les deux quand vous partagez, pas la quantité de détails."
+  },
+  "comm_4": {
+   "q": "On a toujours la même dispute qui revient",
+   "a": "Une dispute qui revient cache souvent un besoin pas satisfait, pas le sujet du moment. Essaie de dire ce dont tu as vraiment besoin au lieu de refaire le même combat."
+  },
+  "comm_5": {
+   "q": "Comment parler d’une insécurité que j’ai dans le couple ?",
+   "a": "Choisis un moment calme, pas en pleine dispute, et présente-le comme ton ressenti plutôt que comme un reproche : elle aura beaucoup plus de chances de vraiment t’entendre."
+  },
+  "comm_6": {
+   "q": "C’est normal d’être aussi souvent en désaccord ?",
+   "a": "Oui : le désaccord n’est pas le problème. C’est la façon dont vous le gérez ensemble qui renforce ou use la relation."
+  },
+  "spark_1": {
+   "q": "Comment garder du piquant après un moment ensemble ?",
+   "a": "Les petites nouveautés comptent plus que les grands gestes : une activité nouvelle à deux, un plan improvisé, ou simplement être vraiment présent, ça casse la routine."
+  },
+  "spark_2": {
+   "q": "J’ai l’impression que le flirt a disparu entre nous",
+   "a": "Le flirt s’éteint souvent parce qu’on arrête de le faire exprès. Un message taquin ou un vrai compliment dans la journée le ramène plus vite qu’on ne le croit."
+  },
+  "spark_3": {
+   "q": "Comment organiser un rendez-vous qui ne soit pas répétitif ?",
+   "a": "Essaie quelque chose qu’aucun de vous n’a jamais fait : une activité nouvelle crée des souvenirs communs, ce que le resto-ciné habituel fait rarement."
+  },
+  "spark_4": {
+   "q": "Je dois encore faire des efforts sur mon apparence pour elle ?",
+   "a": "Oui, comme tu aimerais qu’elle en fasse pour toi : de petits efforts réguliers comptent plus qu’un gros effort de temps en temps."
+  },
+  "spark_5": {
+   "q": "Comment rester proches quand la vie est chargée ?",
+   "a": "Protège les petits moments du quotidien : une vraie discussion autour d’un café, un message qui ne parle pas d’organisation. Être occupés ne veut pas dire être éloignés."
+  },
+  "spark_6": {
+   "q": "C’est normal de se sentir parfois comme des colocataires ?",
+   "a": "Ça arrive dans la plupart des couples qui durent, pendant les périodes chargées. Le remarquer, c’est déjà le premier pas pour raviver la flamme."
+  },
+  "sig_1": {
+   "q": "Comment savoir si elle est vraiment intéressée ?",
+   "a": "Regarde ce qu’elle fait sans qu’on le lui demande : répondre avec un vrai intérêt, se souvenir des détails, prendre l’initiative parfois. La régularité spontanée, c’est le vrai signe."
+  },
+  "sig_2": {
+   "q": "Elle est sympa avec tout le monde, c’est sincère avec moi ?",
+   "a": "La gentillesse générale ne dit pas grand-chose. Ce qui compte, c’est si elle se comporte différemment avec toi en tête-à-tête, pas comment elle est en groupe."
+  },
+  "sig_3": {
+   "q": "Elle met du temps à répondre, ça veut dire qu’elle n’est pas intéressée ?",
+   "a": "Des réponses lentes veulent souvent dire qu’elle est occupée, pas qu’elle s’en fiche. Regarde plutôt la qualité de ce qu’elle dit quand elle répond."
+  },
+  "sig_4": {
+   "q": "Elle se souvient de ce que je lui dis ?",
+   "a": "Si elle reparle de quelque chose que tu as mentionné sans que tu le lui rappelles, c’est un vrai signe qu’elle fait attention à toi."
+  },
+  "sig_5": {
+   "q": "Elle me donne des petits surnoms, ça veut dire quelque chose ?",
+   "a": "C’est un joli signe, mais regarde-le avec les autres signaux (mémoire, initiative, régularité) avant d’en tirer trop de conclusions."
+  },
+  "sig_6": {
+   "q": "Comment lui demander clairement si elle est intéressée ?",
+   "a": "Reste léger et sans pression : lui demander ce qu’elle aime dans vos échanges marche mieux que d’exiger qu’elle définisse les choses d’un coup."
+  },
+  "attr_1": {
+   "q": "Comment me démarquer de tous ceux qui lui écrivent ?",
+   "a": "Une vraie question sur quelque chose qu’elle a dit ou fait te met tout de suite dans une autre catégorie que les compliments banals."
+  },
+  "attr_2": {
+   "q": "Jouer les inaccessibles, ça marche vraiment ?",
+   "a": "Un peu d’imprévu peut être sain, mais les jeux où on l’ignore passent pour de l’immaturité. La vraie attirance vient du fait d’avoir ta propre vie et ta propre énergie."
+  },
+  "attr_3": {
+   "q": "L’humour, c’est important ?",
+   "a": "Très : une blague sincère et légère bat presque toujours une phrase toute faite. Si elle est joueuse, elle veut quelqu’un qui suit son énergie."
+  },
+  "attr_4": {
+   "q": "Je dois complimenter son physique ou autre chose ?",
+   "a": "Les compliments sur le physique se fondent dans tout ce qu’elle entend déjà. Remarquer son humour ou un détail précis montre que tu fais vraiment attention."
+  },
+  "attr_5": {
+   "q": "La confiance en soi, c’est si important que ça ?",
+   "a": "Oui, mais ça veut dire être détendu et ne pas chercher sans cesse son approbation, pas parler fort. Une énergie calme et sereine attire avec le temps."
+  },
+  "attr_6": {
+   "q": "Comment créer un peu de tension ou d’intérêt ?",
+   "a": "Un soupçon de mystère marche mieux que tout raconter d’un coup : laisse-lui des choses à te demander."
+  },
+  "date_1": {
+   "q": "Où l’emmener pour un premier rendez-vous ?",
+   "a": "Quelque part où vous pouvez vraiment parler : un bar bondé ou un endroit bruyant rend la connexion plus difficile qu’un café tranquille, une balade ou un dîner simple."
+  },
+  "date_2": {
+   "q": "Comment éviter les blancs gênants ?",
+   "a": "Quelques silences sont tout à fait normaux et pas mauvais signe. Garde une ou deux questions ouvertes sous le coude, mais ne force pas à parler sans arrêt."
+  },
+  "date_3": {
+   "q": "Je planifie tout le rendez-vous ou je reste spontané ?",
+   "a": "Prévois un plan souple pour ne pas improviser dans la panique, mais reste flexible : les meilleurs rendez-vous changent souvent de direction tout seuls une fois la discussion lancée."
+  },
+  "date_4": {
+   "q": "Comment savoir si le rendez-vous se passe bien ?",
+   "a": "Regarde si elle se penche vers toi, te pose des questions en retour et perd la notion du temps : ça compte bien plus que n’importe quelle phrase."
+  },
+  "date_5": {
+   "q": "Qui paie au premier rendez-vous ?",
+   "a": "Il n’y a pas de règle universelle : proposer est toujours bien vu, et sa réaction te dit en général ce qui la met à l’aise."
+  },
+  "date_6": {
+   "q": "Je propose vite un deuxième rendez-vous ou j’attends ?",
+   "a": "Si ça s’est bien passé, aucune raison d’attendre : un message le jour même ou le lendemain pour dire que tu as passé un bon moment marche mieux que jouer les détachés."
+  },
+  "conf_1": {
+   "q": "Comment arrêter de trop réfléchir à chaque message ?",
+   "a": "Donne-toi une règle : tu l’écris, tu le relis une fois, tu l’envoies. Trop réfléchir améliore rarement un message, ça le retarde juste."
+  },
+  "conf_2": {
+   "q": "J’ai l’impression de ne pas être assez intéressant",
+   "a": "Être intéressant n’est pas un trait figé : c’est montrer une vraie curiosité et de l’énergie sur le moment, ce que tout le monde peut faire, peu importe à quoi ressemble sa vie sur le papier."
+  },
+  "conf_3": {
+   "q": "Comment dépasser la peur du rejet ?",
+   "a": "Vois-le comme une information, pas un échec : un « non » veut juste dire que ce n’était pas la bonne personne, pas un jugement sur toi."
+  },
+  "conf_4": {
+   "q": "Comment prendre confiance avant un rendez-vous ?",
+   "a": "Prépare-toi un peu : sache où vous allez, aie deux ou trois sujets en tête. Le trac viendra de l’excitation, pas du manque de préparation."
+  },
+  "conf_5": {
+   "q": "Je me compare beaucoup aux autres hommes",
+   "a": "Se comparer reflète rarement la réalité : tu vois le meilleur de la vie des autres, pas l’ensemble. Ce n’est pas une bonne mesure de ta propre valeur."
+  },
+  "conf_6": {
+   "q": "Comment ne plus paraître trop collant ou trop pressé ?",
+   "a": "Garde une vie bien remplie et intéressante. L’enthousiasme sincère attire, mais faire de quelqu’un ta seule source de validation, ça se ressent comme une pression."
+  },
+  "mv_1": {
+   "q": "Combien de temps attendre avant de refaire des rencontres ?",
+   "a": "Il n’y a pas de durée universelle : le vrai repère, c’est de savoir si tu cherches une vraie connexion ou juste à te changer les idées."
+  },
+  "mv_2": {
+   "q": "Je compare sans arrêt les nouvelles personnes à mon ex",
+   "a": "C’est très normal au début : remarque juste quand ça arrive pour te rattraper. Une nouvelle personne mérite d’être vue pour ce qu’elle est."
+  },
+  "mv_3": {
+   "q": "Comment arrêter de regarder ses réseaux sociaux ?",
+   "a": "La masquer ou ne plus la suivre un temps, ce n’est pas mesquin, c’est pratique : ça enlève la tentation pendant que tu guéris vraiment."
+  },
+  "mv_4": {
+   "q": "C’est normal d’avoir encore des sentiments des mois après ?",
+   "a": "Oui, chacun a son rythme. Ce qui compte, c’est que ces sentiments diminuent avec le temps, pas qu’ils aient complètement disparu."
+  },
+  "mv_5": {
+   "q": "Comment savoir si je suis prêt à refaire des rencontres ?",
+   "a": "Tu es en général prêt quand tu peux penser à ton ex sans que ça gâche ta journée, pas quand les sentiments ont totalement disparu."
+  },
+  "mv_6": {
+   "q": "Je dois rester ami avec mon ex ?",
+   "a": "Seulement si tu peux vraiment le faire sans espérer plus. Sinon, ça retarde souvent le moment de tourner la page, pour l’un comme pour l’autre."
+  },
+  "live_1": {
+   "q": "Que se passe-t-il pendant le live d’une créatrice ?",
+   "a": "Elle diffuse en direct depuis chez elle et discute en temps réel avec tous ceux qui regardent. Elle parle, danse, réagit à tes messages et remercie ceux qui la soutiennent avec des tips : c’est la façon la plus proche de partager un moment avec elle."
+  },
+  "live_2": {
+   "q": "Qu’est-ce qui est gratuit dans un live, et qu’est-ce qui coûte des tokens ?",
+   "a": "Regarder le live et discuter, c’est gratuit. Les tokens servent aux tips, aux éléments de son Tip Menu et aux shows privés. Tout ce qu’elle montre reste dans les règles de contenu du site (voir Cadre légal)."
+  },
+  "live_3": {
+   "q": "Comment marchent les tips et les tokens pendant un live ?",
+   "a": "Les tokens s’achètent en packs et s’utilisent directement depuis le live : envoyer un tip pour montrer ton appréciation, choisir quelque chose dans son Tip Menu, ou demander un show privé. Ton solde s’affiche en haut du site."
+  },
+  "live_4": {
+   "q": "Quelles règles respecter pendant un live ?",
+   "a": "Reste respectueux : pas d’insultes, pas de pression, pas de harcèlement. Ne demande jamais ses coordonnées, un rendez-vous ou un paiement en dehors du site, ni rien d’illégal ou contraire aux règles du site. Elle et l’équipe peuvent te rendre muet, te retirer du live ou suspendre ton compte."
+  },
+  "live_5": {
+   "q": "Je peux enregistrer ou faire une capture d’un live ?",
+   "a": "Non. Enregistrer, filmer ou capturer un live, ou le partager où que ce soit, est interdit par la loi et entraîne la fermeture du compte. Ce qui se passe dans un live reste dans le live."
+  },
+  "live_6": {
+   "q": "Comment signaler un problème pendant un live ?",
+   "a": "Utilise le bouton Signaler sur le live ou dans le menu. L’équipe examine chaque signalement, et tout ce qui est grave (surtout ce qui concerne un mineur) est traité en priorité."
+  },
+  "live_7": {
+   "q": "Qui peut voir mes messages pendant un live ?",
+   "a": "Les messages du chat du live sont visibles par la créatrice et les autres membres qui regardent, sous ton pseudo uniquement : jamais ton e-mail ni tes infos de paiement. Pour quelque chose de personnel, passe par le chat privé ou un show privé."
+  },
+  "abt_7": {
+   "q": "Quel est le rôle de la créatrice pendant son live ?",
+   "a": "C’est elle l’hôtesse : elle crée l’ambiance, choisit ce qu’elle montre dans le respect des règles du site, discute avec les membres et remercie ceux qui la soutiennent. Elle fixe ses propres limites et peut refuser n’importe quelle demande : ça se respecte toujours."
+  },
+  "abt_8": {
+   "q": "Pourquoi peut-elle refuser une demande pendant un live ?",
+   "a": "Parce que ça dépasse ses limites, les règles du site ou la loi, ou simplement parce que ça ne colle pas au moment. Un non n’est pas personnel ; insister est contraire aux règles et peut te faire retirer du live."
+  },
+  "ps_6": {
+   "q": "Quelles règles s’appliquent pendant un show privé ?",
+   "a": "Exactement les mêmes que sur le reste du site : « privé » ne veut pas dire « sans règles ». Respecte ses limites, pas de pression, rien d’interdit. Elle peut refuser une demande ou arrêter le show si quelqu’un insiste."
+  },
+  "ps_7": {
+   "q": "Je peux échanger mes coordonnées ou la rencontrer après un show privé ?",
+   "a": "Non : pas d’échange de coordonnées, pas de rencontre et pas de paiement en dehors du site. C’est pour vous protéger tous les deux, et ne pas respecter cette règle entraîne la suspension du compte."
+  },
+  "ps_8": {
+   "q": "Je peux allumer ma caméra pendant un show privé ?",
+   "a": "Seulement si tu le veux : c’est toujours ton choix, et la créatrice ne l’enregistre jamais. Si tu l’allumes, les mêmes règles s’appliquent à toi : rien d’illégal, et personne d’autre dans le champ."
+  }
+ },
+ "cats": [
+  "Comment marche HoneymoonCherry",
+  "Budget, tips et offres",
+  "Discuter avec les créatrices",
+  "Comprendre les créatrices",
+  "Shows privés",
+  "Elle n’a pas encore répondu"
+ ],
+ "flirt": {
+  "couple": {
+   "title": "Je suis en couple",
+   "desc": "Communication, garder la flamme, rester proches",
+   "cats": [
+    "Mieux communiquer",
+    "Garder la flamme"
+   ]
+  },
+  "looking": {
+   "title": "Je suis célibataire et je cherche",
+   "desc": "Attirance, premiers rendez-vous, savoir si elle est intéressée",
+   "cats": [
+    "Est-ce que je lui plais ?",
+    "Créer de l’attirance",
+    "Premier rendez-vous"
+   ]
+  },
+  "advice": {
+   "title": "Je suis célibataire et j’ai besoin de conseils",
+   "desc": "Confiance en soi, tourner la page, conseils de rencontre",
+   "cats": [
+    "Prendre confiance",
+    "Après une rupture"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "q": "Depuis combien de temps n’a-t-elle pas répondu ?",
+   "options": [
+    "1 jour",
+    "3 jours",
+    "1 semaine",
+    "+2 semaines"
+   ]
+  },
+  {
+   "q": "Qu’est-ce que tu attends ?",
+   "options": [
+    "Un message",
+    "Une demande perso"
+   ]
+  },
+  {
+   "q": "Elle te répond vite d’habitude ?",
+   "options": [
+    "Oui",
+    "Non",
+    "Je ne sais pas"
+   ]
+  }
+ ],
+ "desire": {
+  "flirt": [
+   {
+    "q": "😘 Ton style de flirt, c’est plutôt :",
+    "labels": [
+     "👀 Un regard joueur et taquin",
+     "💬 Des messages drôles et charmeurs",
+     "😏 Lent et mystérieux",
+     "🔥 Audacieux et direct"
+    ]
+   },
+   {
+    "q": "💋 Le premier message de flirt que tu enverrais :",
+    "labels": [
+     "😉 Un compliment coquin",
+     "❓ Une question joueuse",
+     "📸 Un selfie fun",
+     "🎯 Quelque chose d’osé, droit au but"
+    ]
+   },
+   {
+    "q": "🌶️ Ton échange de flirt idéal :",
+    "labels": [
+     "😂 Plein de blagues et de taquineries",
+     "🔥 Chargé de tension",
+     "🎭 Plein de sous-entendus",
+     "🍯 Doux et tendre"
+    ]
+   },
+   {
+    "q": "😏 Quand quelqu’un te drague en retour, tu :",
+    "labels": [
+     "🚀 Fonces tout de suite",
+     "😌 Restes cool et laisses monter",
+     "😅 Deviens timide mais tu adores",
+     "🔁 Suis exactement son énergie"
+    ]
+   },
+   {
+    "q": "💌 Ta façon préférée de flirter à distance :",
+    "labels": [
+     "📱 Des messages taquins toute la journée",
+     "🎙️ Des vocaux au ton joueur",
+     "📸 Des photos charmeuses",
+     "🎥 Des appels vidéo les yeux dans les yeux"
+    ]
+   },
+   {
+    "q": "🎯 Ce qui rend le flirt excitant pour toi :",
+    "labels": [
+     "🎲 L’imprévu",
+     "🔥 La tension qui monte",
+     "😂 Le fun et les rires",
+     "👀 Les regards"
+    ]
+   },
+   {
+    "q": "🌙 Les messages de flirt tard le soir, toi :",
+    "labels": [
+     "🔥 Toujours partant",
+     "😏 Ça dépend de l’humeur",
+     "💤 Rarement, tu préfères la journée",
+     "🎭 Tu adores leur côté mystérieux"
+    ]
+   }
+  ],
+  "playful": [
+   {
+    "q": "🎈 Ton côté joueur ressort surtout quand :",
+    "labels": [
+     "😄 Tu taquines quelqu’un qui te plaît",
+     "🎮 Vous jouez ensemble",
+     "😂 Vous avez vos blagues à vous",
+     "🤪 Tu fais le fou en public"
+    ]
+   },
+   {
+    "q": "🙃 Ta façon joueuse de montrer que quelqu’un te plaît :",
+    "labels": [
+     "😝 Le taquiner gentiment",
+     "🎁 Lui faire une surprise fun",
+     "💌 Lui envoyer des mèmes drôles",
+     "🤭 Des petits surnoms"
+    ]
+   },
+   {
+    "q": "🎭 Pendant une discussion, tu adores :",
+    "labels": [
+     "😏 Taquiner et plaisanter",
+     "🎲 Rester imprévisible",
+     "😂 Le faire rire aux éclats",
+     "💬 Parler de tout et de rien"
+    ]
+   },
+   {
+    "q": "🐾 Ton énergie joueuse est plutôt :",
+    "labels": [
+     "⚡ Intense et spontanée",
+     "😌 Calme mais espiègle",
+     "🎨 Créative et loufoque",
+     "🎯 Vive et pleine d’esprit"
+    ]
+   },
+   {
+    "q": "🎉 Une idée de rendez-vous fun pour toi :",
+    "labels": [
+     "🎳 Un truc compétitif et marrant",
+     "🎮 Une soirée jeux",
+     "🎡 Un parc d’attractions",
+     "🎲 Un défi ou un gage rigolo"
+    ]
+   },
+   {
+    "q": "😜 Quand tu es à l’aise avec quelqu’un, tu :",
+    "labels": [
+     "🤪 Fais le clown",
+     "😏 Le taquines sans arrêt",
+     "🎭 Fais des imitations et des blagues",
+     "🫶 Montres ton côté tendre et joueur"
+    ]
+   },
+   {
+    "q": "🦋 Être joueur dans un couple, c’est :",
+    "labels": [
+     "😂 Ne jamais tout prendre trop au sérieux",
+     "🎈 Garder la flamme avec du fun",
+     "🎲 Se surprendre souvent",
+     "💞 Rire ensemble tous les jours"
+    ]
+   }
+  ],
+  "talkative": [
+   {
+    "q": "🗨️ Dans une conversation, tu es plutôt :",
+    "labels": [
+     "🎤 Celui qui mène la discussion",
+     "😄 Bavard, plein d’histoires",
+     "🔁 Dans l’échange, chacun son tour",
+     "👂 Plutôt à l’écoute"
+    ]
+   },
+   {
+    "q": "📞 Au téléphone, tu as tendance à :",
+    "labels": [
+     "🗣️ Parler sans arrêt de tout",
+     "😂 Combler les silences avec des blagues",
+     "💬 Garder une conversation fluide et tranquille",
+     "🤫 Laisser l’autre mener"
+    ]
+   },
+   {
+    "q": "💬 Côté messages, tu es :",
+    "labels": [
+     "⚡ Réponses rapides, longs messages",
+     "🎙️ Plutôt vocaux",
+     "😄 Messages courts mais fréquents",
+     "🐢 Réponses lentes mais réfléchies"
+    ]
+   },
+   {
+    "q": "🎉 En soirée, tu es celui qui :",
+    "labels": [
+     "🎤 Fait vivre la conversation",
+     "😂 Raconte toutes les histoires",
+     "🙋 Lance blagues et commentaires",
+     "👀 Préfère écouter en petit groupe"
+    ]
+   },
+   {
+    "q": "🌍 Ton sujet de conversation idéal :",
+    "labels": [
+     "🎢 N’importe lequel, tu peux parler de tout",
+     "😂 Des histoires drôles et des aventures",
+     "💭 Des sujets profonds qui ont du sens",
+     "🎯 Ce que l’autre a envie d’aborder"
+    ]
+   },
+   {
+    "q": "📱 Un échange de messages typique avec toi :",
+    "labels": [
+     "💬 Des paragraphes et plein de détails",
+     "🎭 Des taquineries qui fusent",
+     "📸 Mélangé avec photos et vocaux",
+     "✅ Court et droit au but"
+    ]
+   },
+   {
+    "q": "🔊 Les gens te décriraient comme :",
+    "labels": [
+     "🗣️ Bavard et expressif",
+     "😄 Agréable à écouter pendant des heures",
+     "💬 Facile à aborder",
+     "🤐 Plus réservé, discret"
+    ]
+   }
+  ],
+  "humor": [
+   {
+    "q": "😂 Ton sens de l’humour est plutôt :",
+    "labels": [
+     "🎭 Sarcastique et vif",
+     "🤪 Loufoque et décalé",
+     "😏 Pince-sans-rire",
+     "📖 Histoires et anecdotes"
+    ]
+   },
+   {
+    "q": "🃏 Ce qui te fait le plus rire :",
+    "labels": [
+     "😂 Les jeux de mots malins",
+     "🤡 Les blagues absurdes et exagérées",
+     "😏 Le sarcasme et les taquineries",
+     "📹 Les vidéos et mèmes drôles"
+    ]
+   },
+   {
+    "q": "🎤 Dans un groupe, tu es celui qui :",
+    "labels": [
+     "😂 Fait rire tout le monde",
+     "🎭 Sort les meilleures répliques",
+     "🤣 Rit le plus fort aux blagues des autres",
+     "😌 Profite de l’humour en silence"
+    ]
+   },
+   {
+    "q": "💬 Ton style d’humour par message :",
+    "labels": [
+     "😂 Mèmes et GIF sans arrêt",
+     "🎭 Répliques du tac au tac",
+     "🤪 Vocaux loufoques",
+     "😏 Petites phrases sarcastiques"
+    ]
+   },
+   {
+    "q": "🏆 Pour toi, la blague parfaite est :",
+    "labels": [
+     "⚡ Rapide et inattendue",
+     "🎭 Fine et à plusieurs niveaux",
+     "🤪 Absurde et ridicule",
+     "😏 Subtile et pince-sans-rire"
+    ]
+   },
+   {
+    "q": "😄 Dans un couple, l’humour devrait être :",
+    "labels": [
+     "💞 Quotidien, des blagues non-stop",
+     "🎯 Là pour détendre l’atmosphère",
+     "🎭 Fait de blagues à vous",
+     "😏 Quelques taquineries de temps en temps"
+    ]
+   },
+   {
+    "q": "🎬 Ta façon préférée de faire rire quelqu’un :",
+    "labels": [
+     "🎭 Une imitation drôle",
+     "😂 Une blague bien placée",
+     "📸 Une photo ou un mème ridicule",
+     "🤭 Le taquiner gentiment"
+    ]
+   }
+  ],
+  "seduction": [
+   {
+    "q": "🎯 Ton style de séduction est plutôt :",
+    "labels": [
+     "🔥 Audacieux et direct",
+     "🕯️ Subtil et mystérieux",
+     "😏 Joueur et taquin",
+     "🧠 Lent, par la conversation"
+    ]
+   },
+   {
+    "q": "✨ Ce qui te rend irrésistible, selon toi :",
+    "labels": [
+     "👀 Ton regard",
+     "😏 Ta confiance",
+     "💬 Tes mots",
+     "🎭 Ton mystère"
+    ]
+   },
+   {
+    "q": "🌹 Un premier geste de séduction pour toi :",
+    "labels": [
+     "😘 Un compliment audacieux",
+     "👁️ Soutenir le regard un peu trop longtemps",
+     "🎁 Une surprise attentionnée",
+     "🔥 Une invitation osée"
+    ]
+   },
+   {
+    "q": "💃 Tu séduis le mieux quand tu es :",
+    "labels": [
+     "😌 Complètement détendu et toi-même",
+     "🔥 Pleinement dans l’instant",
+     "🎭 Un peu mystérieux",
+     "😂 En train de faire rire"
+    ]
+   },
+   {
+    "q": "🕯️ Ton ambiance de séduction idéale :",
+    "labels": [
+     "🍷 Bougies et musique douce",
+     "🌃 Un rooftop la nuit",
+     "🛁 Quelque chose de cosy et intime",
+     "🎶 Là où l’énergie est bonne"
+    ]
+   },
+   {
+    "q": "😏 Quand tu veux attirer l’attention de quelqu’un, tu :",
+    "labels": [
+     "👗 T’habilles pour impressionner",
+     "💬 Dis quelque chose d’inattendu",
+     "👀 Laisses parler ton langage corporel",
+     "🎯 Vas droit au but"
+    ]
+   },
+   {
+    "q": "🔑 Pour toi, la vraie séduction, c’est surtout :",
+    "labels": [
+     "🧠 La confiance",
+     "🎭 Le mystère",
+     "💬 La connexion",
+     "🔥 L’alchimie"
+    ]
+   }
+  ],
+  "travel": [
+   {
+    "q": "✈️ Ton escapade idéale :",
+    "labels": [
+     "🏖️ Toujours partant pour un vol de dernière minute",
+     "🗺️ Le genre à tout planifier à l’avance",
+     "🏔️ Un endroit isolé et plein d’aventure",
+     "🏙️ Un week-end en ville, plein de culture"
+    ]
+   },
+   {
+    "q": "🎒 En voyage, tu es celui qui :",
+    "labels": [
+     "📸 Immortalise chaque moment",
+     "🧭 Montre le chemin",
+     "😌 Se laisse porter",
+     "📋 Gère l’organisation"
+    ]
+   },
+   {
+    "q": "🌍 L’ambiance de ta destination de rêve :",
+    "labels": [
+     "🏝️ Plage et détente",
+     "🏔️ Montagne et aventure",
+     "🏛️ Histoire et culture",
+     "🎉 Vie nocturne et énergie"
+    ]
+   },
+   {
+    "q": "🎫 Ta façon de réserver :",
+    "labels": [
+     "📅 Tout prévu des mois à l’avance",
+     "🎲 Spontané, je réserve et je pars",
+     "🤝 Un peu des deux",
+     "🧳 Le moins cher possible"
+    ]
+   },
+   {
+    "q": "🚗 Ta façon préférée de voyager :",
+    "labels": [
+     "✈️ Prendre l’avion vers un endroit nouveau",
+     "🚗 Un road trip sans destination fixe",
+     "🚆 Prendre son temps en train",
+     "🚶 Sac à dos"
+    ]
+   },
+   {
+    "q": "🏨 En vacances, ton logement idéal :",
+    "labels": [
+     "🏨 Un hôtel de luxe",
+     "🏡 Un Airbnb cosy",
+     "⛺ Le camping à la belle étoile",
+     "🏝️ Un club tout compris"
+    ]
+   },
+   {
+    "q": "🧭 Voyager, pour toi, c’est avant tout :",
+    "labels": [
+     "🌅 De nouvelles expériences",
+     "😌 Se détendre",
+     "💑 Du temps de qualité à deux",
+     "📸 Des souvenirs à garder"
+    ]
+   }
+  ],
+  "music": [
+   {
+    "q": "🎤 Sous la douche, tu chantes plutôt :",
+    "labels": [
+     "🎶 Un tube pop entraînant",
+     "🎷 Un classique R&B sensuel",
+     "🎸 Un hymne rock",
+     "🎧 Ce qui cartonne en ce moment"
+    ]
+   },
+   {
+    "q": "🕺 En soirée, tu es plutôt :",
+    "labels": [
+     "💃 Le premier sur la piste",
+     "🍹 Au bar, à regarder la foule",
+     "🎧 Celui qui choisit la playlist",
+     "😄 En train de discuter dans un coin"
+    ]
+   },
+   {
+    "q": "🎼 Ton style de musique pour un rendez-vous :",
+    "labels": [
+     "🎷 Jazz et lounge",
+     "🎸 Acoustique et tranquille",
+     "🔥 Rythmes latinos et dansants",
+     "🎹 Ballades romantiques"
+    ]
+   },
+   {
+    "q": "🎧 La musique, pour toi, c’est :",
+    "labels": [
+     "💃 Quelque chose sur quoi danser",
+     "😢 Quelque chose qui fait vibrer",
+     "🎉 La bande-son des bons moments",
+     "🧘 Une façon de se détendre"
+    ]
+   },
+   {
+    "q": "🎙️ Ton classique au karaoké :",
+    "labels": [
+     "🎤 Une grande ballade",
+     "😂 Une chanson drôle et décalée",
+     "🔥 Quelque chose de sensuel et lent",
+     "🎸 Un grand classique rock"
+    ]
+   },
+   {
+    "q": "🚗 Ta playlist de road trip :",
+    "labels": [
+     "🎶 Des tubes à chanter non-stop",
+     "🎧 Un mix choisi et tranquille",
+     "🔥 De l’énergie du début à la fin",
+     "📻 Ce qui passe à la radio"
+    ]
+   },
+   {
+    "q": "💃 Musique et romance, ça va avec :",
+    "labels": [
+     "🕯️ Un slow à la maison",
+     "🎉 Danser toute la nuit dehors",
+     "🎸 Un concert à deux",
+     "🎧 Partager les écouteurs"
+    ]
+   }
+  ],
+  "restaurants": [
+   {
+    "q": "🍽️ En rendez-vous, tu préfères commander :",
+    "labels": [
+     "🍝 Quelque chose à partager",
+     "🥩 Ton propre plat",
+     "🍷 Juste des verres et des tapas",
+     "🍰 Direct le dessert"
+    ]
+   },
+   {
+    "q": "🍴 Ton style à table :",
+    "labels": [
+     "🍽️ Tu goûtes toujours dans l’assiette de l’autre",
+     "🙋 Tu demandes toujours avant de goûter",
+     "🍕 Tu adores tout partager",
+     "🍽️ Tu restes sur ton assiette"
+    ]
+   },
+   {
+    "q": "🌶️ Ta cuisine idéale pour un rendez-vous :",
+    "labels": [
+     "🍣 Sushis et gastronomie",
+     "🌶️ Des saveurs épicées et intenses",
+     "🍝 Un italien classique",
+     "🍔 Quelque chose de simple et fun"
+    ]
+   },
+   {
+    "q": "🕯️ Le cadre de ton restaurant de rêve :",
+    "labels": [
+     "🌃 Un rooftop avec vue",
+     "🕯️ Cosy et intime",
+     "🎶 Animé, avec de la musique",
+     "🌊 Une table au bord de la plage"
+    ]
+   },
+   {
+    "q": "🍷 Pour choisir le vin ou les boissons, tu :",
+    "labels": [
+     "🍷 Commandes toujours pour vous deux",
+     "🙋 Laisses l’autre choisir",
+     "🤝 Choisis à deux",
+     "🍹 Prends ce qui a l’air fun"
+    ]
+   },
+   {
+    "q": "🍽️ Ton choix de resto pour un premier rendez-vous :",
+    "labels": [
+     "🍝 Un petit italien cosy",
+     "🍣 Quelque chose d’un peu chic",
+     "🍔 Simple et décontracté",
+     "🌮 Un endroit fun et original"
+    ]
+   },
+   {
+    "q": "🎂 Pour l’addition, tu es plutôt :",
+    "labels": [
+     "💳 Content d’inviter",
+     "🤝 Toujours moitié-moitié",
+     "😊 Le premier qui propose",
+     "🔄 Chacun son tour"
+    ]
+   }
+  ],
+  "movies": [
+   {
+    "q": "🎬 Soirée film, tu choisirais :",
+    "labels": [
+     "👻 Un film d’horreur, bonne excuse pour se blottir",
+     "💕 Une comédie romantique",
+     "🎭 Un drame prenant",
+     "💥 Un film d’action"
+    ]
+   },
+   {
+    "q": "🍿 Pendant le film, tu es :",
+    "labels": [
+     "🎥 À 100 % concentré sur l’écran",
+     "😍 Plus concentré sur l’autre que sur le film",
+     "💬 À commenter tout le long",
+     "😴 Parfois en train de t’endormir"
+    ]
+   },
+   {
+    "q": "🌟 Ton genre de film préféré :",
+    "labels": [
+     "💘 Romance",
+     "😂 Comédie",
+     "🔍 Thriller / mystère",
+     "🚀 Science-fiction"
+    ]
+   },
+   {
+    "q": "🍫 Ton grignotage de soirée film :",
+    "labels": [
+     "🍿 Du pop-corn, évidemment",
+     "🍫 Chocolat et bonbons",
+     "🍕 Quelque chose de salé",
+     "🍷 Vin et fromage"
+    ]
+   },
+   {
+    "q": "📽️ Ton rendez-vous ciné idéal :",
+    "labels": [
+     "🎦 Une sortie au cinéma, à l’ancienne",
+     "🛋️ Une soirée cosy sur le canapé",
+     "✨ Un ciné en plein air",
+     "🎉 Un week-end marathon de films"
+    ]
+   },
+   {
+    "q": "😢 Quand un film te touche :",
+    "labels": [
+     "😭 Tu pleures, sans honte",
+     "😐 Tu retiens tout",
+     "🤗 Tu as besoin d’un câlin juste après",
+     "😂 Tu fais une blague pour détendre"
+    ]
+   },
+   {
+    "q": "🎞️ Revoir ton film préféré à deux, c’est :",
+    "labels": [
+     "💑 Un moment de complicité",
+     "😌 Du réconfort et de la nostalgie",
+     "🎉 Toujours fun, peu importe le nombre de fois",
+     "😴 L’occasion de se détendre"
+    ]
+   }
+  ],
+  "food": [
+   {
+    "q": "🍕 Ton plat réconfort préféré :",
+    "labels": [
+     "🍕 La pizza, toujours",
+     "🍫 Quelque chose de sucré",
+     "🍜 Des nouilles bien chaudes",
+     "🥘 Un bon plat fait maison"
+    ]
+   },
+   {
+    "q": "🍭 Ton niveau de gourmandise :",
+    "labels": [
+     "🍰 Un dessert à partager",
+     "🍫 Fan de chocolat",
+     "🍓 Léger et fruité",
+     "🚫 Pas vraiment gourmand"
+    ]
+   },
+   {
+    "q": "🌶️ Ton geste pour faire craquer l’autre :",
+    "labels": [
+     "🍴 Lui donner une bouchée avec ta fourchette",
+     "🍽️ Le laisser choisir le plat",
+     "👩‍🍳 Lui cuisiner quelque chose",
+     "🎁 Lui faire la surprise de son plat préféré"
+    ]
+   },
+   {
+    "q": "🍳 En cuisine à deux, tu es :",
+    "labels": [
+     "👩‍🍳 Celui qui prend les commandes",
+     "🥄 Content de juste donner un coup de main",
+     "🍷 Là pour le vin et l’ambiance",
+     "🔥 Celui qui improvise"
+    ]
+   },
+   {
+    "q": "🌍 Côté cuisine, tu adores découvrir :",
+    "labels": [
+     "🍣 Des cuisines nouvelles et exotiques",
+     "🍝 Les grands classiques bien faits",
+     "🌮 La street food",
+     "🥗 Des saveurs saines et fraîches"
+    ]
+   },
+   {
+    "q": "🍷 Un dîner romantique a besoin de :",
+    "labels": [
+     "🕯️ Bougies",
+     "🍷 Un bon vin",
+     "🎶 Une musique douce",
+     "🍽️ De la bonne cuisine, c’est tout"
+    ]
+   },
+   {
+    "q": "🍯 Ton idée de rendez-vous gourmand :",
+    "labels": [
+     "🍫 Une dégustation de desserts",
+     "🍷 Une soirée vin et fromage",
+     "🌮 Une tournée de street food",
+     "👩‍🍳 Un cours de cuisine à deux"
+    ]
+   }
+  ]
+ },
+ "silenceDuration": {
+  "1 jour": "Une seule journée, il n’y a pas de quoi s’inquiéter : les créatrices gèrent beaucoup de messages et de demandes chaque jour.",
+  "3 jours": "Quelques jours, ça peut arriver dans les périodes chargées : ça ne veut pas forcément dire qu’il y a un souci avec ton message ou ta demande.",
+  "1 semaine": "Une semaine entière, ça mérite une petite relance polie : un message court et sympa pour prendre des nouvelles, c’est tout à fait normal et apprécié.",
+  "+2 semaines": "Après deux semaines, c’est normal d’envoyer une relance claire, et de contacter le support HoneymoonCherry s’il s’agit d’une demande payée qui n’a pas été livrée."
+ },
+ "silenceNormal": {
+  "Un message": "Pour un simple message, la réponse dépend surtout du nombre de conversations qu’elle gère ce jour-là.",
+  "Une demande perso": "Un contenu perso demande du vrai travail (tourner, monter, vérifier) : une demande prend donc naturellement plus de temps qu’une réponse dans le chat."
+ },
+ "silenceFirst": {
+  "Oui": "Comme elle te répond vite d’habitude, ce retard vient sûrement d’un moment plus chargé que d’ordinaire pour elle.",
+  "Non": "Si ses réponses sont souvent plus lentes avec toi, ce n’est pas nouveau : c’est juste son rythme habituel.",
+  "Je ne sais pas": "Si tu ne connais pas encore son rythme, laisse passer un peu plus de temps avant de tirer des conclusions."
+ }
+};

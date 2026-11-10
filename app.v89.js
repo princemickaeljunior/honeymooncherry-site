@@ -18706,3 +18706,242 @@ async function submitComment(profileId, creatorName){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* ===== PARTIE 2 (10/11/2026, demande explicite) — ORDINATEUR uniquement (860 px et plus) =====
+   1) « FAQ », « Règles du site » (et toutes les pages légales) et « Signaler un contenu »
+      passent en PLEINE PAGE : barre fixe en haut (flèche retour + titre), texte dans une
+      colonne centrée, défilement normal de la page (plus de petit cadre ni de carte centrée).
+   2) Mise en forme : vrais titres, vraies listes et paragraphes aérés pour les pages légales
+      (les MOTS ne changent pas), FAQ en cartes qui s'ouvrent d'un clic.
+   3) Flèches de défilement style Apple / Microsoft : un seul jeu, en verre dépoli, au bord droit.
+   Sur mobile : rien ne change. */
+(function hmFullpageDocs(){
+  const IDS = ['faq-modal', 'legal-modal', 'report-modal'];
+  const SIDE = 'max(96px, calc(50vw - 380px))'; // en vw : la barre du haut couvre toute la largeur
+  if(!document.getElementById('hm-fullpage-docs-style')){
+    const st = document.createElement('style');
+    st.id = 'hm-fullpage-docs-style';
+    st.textContent = `
+      .hm-doc-head{display:none;}
+      @media (min-width: 860px){
+        html body #faq-modal, html body #legal-modal, html body #report-modal,
+        html body #faq-modal.open, html body #legal-modal.open, html body #report-modal.open{
+          top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;
+          transform:none !important;width:100% !important;height:100% !important;max-height:100% !important;
+          border:none !important;border-radius:0 !important;box-shadow:none !important;
+          display:block !important;overflow-y:auto !important;overflow-x:hidden !important;
+          padding:0 ${SIDE} 72px !important;box-sizing:border-box !important;
+        }
+        html body #faq-modal > .modal-back-btn, html body #legal-modal > .modal-back-btn, html body #report-modal > .modal-back-btn{display:none !important;}
+        .hm-doc-head{
+          display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:7;
+          margin:0 calc(-1 * ${SIDE}) 34px;padding:14px ${SIDE};
+          background:color-mix(in srgb, var(--bg-elev) 86%, transparent);
+          -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+          border-bottom:1px solid var(--border);
+        }
+        .hm-doc-back{
+          width:38px;height:38px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+          background:var(--bg-elev-2);border:1px solid var(--border);color:var(--honey);
+          display:flex;align-items:center;justify-content:center;padding:0;transition:border-color .18s ease, transform .18s ease;
+        }
+        .hm-doc-back:hover{border-color:var(--honey);transform:translateX(-1px);}
+        .hm-doc-title{flex:1;min-width:0;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .hm-doc-sub{font-size:12px;color:var(--text-muted);font-weight:500;}
+        html body #faq-modal h3, html body #legal-modal h3, html body #report-modal h3{font-size:32px !important;line-height:1.2;margin-bottom:26px !important;}
+        /* Plus de petit cadre : le texte défile avec la page */
+        html body #faq-modal .hm-frame-wrap, html body #legal-modal .hm-frame-wrap{display:block !important;}
+        html body #faq-modal .hm-frame-arrows, html body #legal-modal .hm-frame-arrows, html body #report-modal > .hm-sa{display:none !important;}
+        html body #faq-modal.open #faq-body, html body #legal-modal.open #legal-modal-body,
+        html body #faq-body, html body #legal-modal-body{
+          max-height:none !important;overflow:visible !important;border:none !important;
+          background:none !important;padding:0 !important;border-radius:0 !important;
+        }
+        html body #faq-modal.open > .hm-frame-wrap, html body #legal-modal.open > .hm-frame-wrap{display:block !important;}
+        html body #faq-modal .modal-actions, html body #legal-modal .modal-actions{max-width:320px;margin:36px auto 0;position:static !important;}
+        html body #legal-framework-btn{max-width:420px;display:block;margin:28px auto 0 !important;}
+        /* Pages légales structurées */
+        #legal-modal-body.hm-doc-rich{white-space:normal !important;font-size:15px !important;line-height:1.8 !important;color:color-mix(in srgb, var(--text) 82%, transparent) !important;}
+        .hm-doc-rich .hm-doc-version{display:inline-block;font-size:11.5px;letter-spacing:.04em;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:4px 12px;margin:0 0 22px;}
+        .hm-doc-rich h4{font-family:'Fraunces',serif;font-weight:600;font-size:20px;line-height:1.3;color:var(--honey);margin:34px 0 12px;letter-spacing:-.005em;}
+        .hm-doc-rich h4:first-of-type{margin-top:6px;}
+        .hm-doc-rich p{margin:0 0 12px;}
+        .hm-doc-rich ol, .hm-doc-rich ul{margin:0 0 16px;padding-left:24px;}
+        .hm-doc-rich li{margin:0 0 9px;padding-left:4px;}
+        .hm-doc-rich ol li::marker{color:var(--honey);font-weight:700;}
+        .hm-doc-rich ul li::marker{color:var(--honey);}
+        /* FAQ en cartes qui s'ouvrent */
+        html body #faq-modal .faq-item{margin-bottom:12px;padding:0 !important;cursor:pointer;border-radius:14px;}
+        html body #faq-modal .faq-question{display:flex;align-items:center;gap:12px;font-size:15px !important;padding:18px 20px;margin:0;color:var(--text);}
+        html body #faq-modal .faq-question::after{content:'';margin-left:auto;width:9px;height:9px;flex:0 0 auto;border-right:2px solid var(--honey);border-bottom:2px solid var(--honey);transform:rotate(45deg);transition:transform .2s ease;}
+        html body #faq-modal .faq-item.open .faq-question::after{transform:rotate(-135deg);}
+        html body #faq-modal .faq-item.open{border-color:color-mix(in srgb, var(--honey) 55%, var(--border));}
+        html body #faq-modal .faq-answer{display:none;font-size:14.5px;line-height:1.75;padding:0 20px 18px;}
+        html body #faq-modal .faq-item.open .faq-answer{display:block;}
+        /* Signaler : formulaire aéré */
+        html body #report-modal label{margin-top:20px;}
+        html body #report-modal .modal-actions{max-width:420px;margin:32px auto 0;}
+      }
+      /* Flèches de défilement de ces 3 pages — style Apple / Microsoft (verre dépoli, fines flèches) */
+      .hm-doc-arrows{display:none;}
+      @media (min-width: 860px){
+        .hm-doc-arrows{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:8;flex-direction:column;gap:10px;}
+        .hm-doc-arrows.on{display:flex;}
+        .hm-doc-arrows button{
+          width:42px;height:42px;border-radius:50%;padding:0;cursor:pointer;
+          background:rgba(28,22,32,.52);color:#f5ede0;border:1px solid rgba(255,255,255,.14);
+          -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+          box-shadow:0 6px 22px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.08);
+          display:flex;align-items:center;justify-content:center;
+          transition:transform .18s ease, background .18s ease, opacity .25s ease, border-color .18s ease;
+        }
+        .hm-doc-arrows button:hover{background:rgba(52,42,58,.8);border-color:rgba(255,255,255,.28);transform:translateY(-1px);}
+        .hm-doc-arrows button:active{transform:scale(.95);}
+        .hm-doc-arrows button.dim{opacity:.3;pointer-events:none;}
+      }
+    `;
+    document.head.appendChild(st);
+  }
+  const CHEV_UP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
+  const CHEV_DOWN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  // Flèches propres à ces 3 pages (la capsule dorée du site reste réservée à la page profil)
+  function ensureArrows(modal){
+    let box = modal.querySelector(':scope > .hm-doc-arrows');
+    if(box) return box;
+    box = document.createElement('div');
+    box.className = 'hm-doc-arrows';
+    box.innerHTML = `<button type="button" aria-label="Haut / Up">${CHEV_UP}</button><button type="button" aria-label="Bas / Down">${CHEV_DOWN}</button>`;
+    modal.appendChild(box);
+    const [up, down] = box.querySelectorAll('button');
+    const step = (dir) => modal.scrollBy({ top: dir * Math.round(modal.clientHeight * 0.75), behavior: 'smooth' });
+    up.onclick = () => step(-1);
+    down.onclick = () => step(1);
+    modal.addEventListener('scroll', () => updateArrows(modal), { passive: true });
+    return box;
+  }
+  function updateArrows(modal){
+    if(!modal) return;
+    const box = ensureArrows(modal);
+    const max = modal.scrollHeight - modal.clientHeight;
+    const on = modal.classList.contains('open') && max > 60;
+    box.classList.toggle('on', on);
+    if(!on) return;
+    const [up, down] = box.querySelectorAll('button');
+    up.classList.toggle('dim', modal.scrollTop <= 20);
+    down.classList.toggle('dim', modal.scrollTop >= max - 20);
+  }
+
+  // Barre du haut (flèche retour + titre) pour chaque page
+  function ensureHead(modal){
+    let head = modal.querySelector(':scope > .hm-doc-head');
+    if(head) return head;
+    head = document.createElement('div');
+    head.className = 'hm-doc-head';
+    head.innerHTML = `<button type="button" class="hm-doc-back" aria-label="Retour">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button><div class="hm-doc-title"></div>`;
+    modal.insertBefore(head, modal.firstChild);
+    head.querySelector('.hm-doc-back').onclick = () => {
+      const back = modal.querySelector(':scope > .modal-back-btn');
+      // Ouvert depuis le menu → retour au menu ; sinon → on ferme simplement la page
+      if(back && back.style.display !== 'none'){ back.click(); return; }
+      const close = { 'faq-modal': 'faq-close', 'legal-modal': 'legal-modal-close' }[modal.id];
+      if(close){ document.getElementById(close).click(); return; }
+      if(modal.id === 'report-modal' && typeof closeReportModal === 'function'){ closeReportModal(); return; }
+      modal.classList.remove('open');
+      const bd = document.getElementById(modal.id.replace('-modal', '-backdrop'));
+      if(bd) bd.classList.remove('open');
+    };
+    return head;
+  }
+  function syncHead(modal){
+    const head = ensureHead(modal);
+    const h3 = modal.querySelector('h3');
+    head.querySelector('.hm-doc-title').textContent = h3 ? (h3.textContent || '').trim() : '';
+    modal.scrollTop = 0;
+    updateArrows(modal);
+    setTimeout(() => updateArrows(modal), 400);
+  }
+
+  // Pages légales : titres, listes et paragraphes (le texte lui-même ne change pas)
+  const escH = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function structureLegal(text, versionLine){
+    const blocks = String(text || '').replace(/\r/g, '').split(/\n\s*\n/);
+    let html = versionLine ? `<div class="hm-doc-version">${escH(versionLine)}</div>` : '';
+    const isNum = (l) => /^\s*\d+[\.\)]\s+/.test(l);
+    const isBul = (l) => /^\s*[•\-–—*✓]\s+/.test(l);
+    const looksHeading = (l) => { const s = l.trim(); return s.length > 0 && s.length <= 70 && !/[.;,]$/.test(s) && !isNum(s) && !isBul(s); };
+    blocks.forEach(b => {
+      const lines = b.split('\n').map(l => l.trimEnd()).filter(l => l.trim());
+      if(!lines.length) return;
+      let i = 0;
+      if(lines.length > 1 && looksHeading(lines[0])){ html += `<h4>${escH(lines[0].trim())}</h4>`; i = 1; }
+      else if(lines.length === 1 && looksHeading(lines[0]) && lines[0].trim().length <= 50 && !/:$/.test(lines[0].trim())){ html += `<h4>${escH(lines[0].trim())}</h4>`; return; }
+      let list = null;
+      const closeList = () => { if(list){ html += `</${list}>`; list = null; } };
+      for(; i < lines.length; i++){
+        const l = lines[i];
+        if(isNum(l)){ if(list !== 'ol'){ closeList(); html += '<ol>'; list = 'ol'; } html += `<li>${escH(l.replace(/^\s*\d+[\.\)]\s+/, ''))}</li>`; }
+        else if(isBul(l)){ if(list !== 'ul'){ closeList(); html += '<ul>'; list = 'ul'; } html += `<li>${escH(l.replace(/^\s*[•\-–—*✓]\s+/, ''))}</li>`; }
+        else { closeList(); html += `<p>${escH(l.trim())}</p>`; }
+      }
+      closeList();
+    });
+    return html;
+  }
+  try{
+    if(typeof openLegalDoc === 'function'){
+      const hmOrigOpenLegalDoc = openLegalDoc;
+      openLegalDoc = function(docKey, fromBurger){
+        hmOrigOpenLegalDoc(docKey, fromBurger);
+        try{
+          const body = document.getElementById('legal-modal-body');
+          const docs = LEGAL_DOCS[LANG] || LEGAL_DOCS.en;
+          const text = docs[docKey] || (LEGAL_DOCS.en && LEGAL_DOCS.en[docKey]) || '';
+          const ver = (typeof hmLegalVersionLine === 'function') ? hmLegalVersionLine(docKey) : '';
+          if(body && text){
+            body.innerHTML = structureLegal(text, ver);
+            body.classList.add('hm-doc-rich');
+          }
+        }catch(e){ console.error('legal structure error', e); }
+        const m = document.getElementById('legal-modal');
+        if(m) syncHead(m);
+      };
+      // Les liens déjà branchés appellent la nouvelle version
+      document.querySelectorAll('.legal-link-btn[data-doc]').forEach(btn => { btn.onclick = () => openLegalDoc(btn.dataset.doc, false); });
+    }
+  }catch(e){ console.error('legal wrap error', e); }
+
+  // FAQ : un clic ouvre / ferme la réponse (ordinateur)
+  const faqBody = document.getElementById('faq-body');
+  if(faqBody && !faqBody.dataset.hmAcc){
+    faqBody.dataset.hmAcc = '1';
+    faqBody.addEventListener('click', (e) => {
+      const item = e.target.closest && e.target.closest('.faq-item');
+      if(item) item.classList.toggle('open');
+    });
+  }
+
+  // À chaque ouverture : barre du haut à jour, page remise en haut
+  IDS.forEach(id => {
+    const m = document.getElementById(id);
+    if(!m || !window.MutationObserver) return;
+    ensureHead(m);
+    let wasOpen = m.classList.contains('open');
+    new MutationObserver(() => {
+      const now = m.classList.contains('open');
+      if(now && !wasOpen) setTimeout(() => syncHead(m), 0);
+      wasOpen = now;
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    // Le contenu du signalement est reconstruit à chaque ouverture : on suit aussi ses changements
+    if(id === 'report-modal'){
+      new MutationObserver(() => { if(m.classList.contains('open')) syncHead(m); }).observe(document.getElementById('report-modal-body') || m, { childList: true });
+    }
+  });
+
+  // Taille de la fenêtre ou réponse de FAQ ouverte : on remet les flèches à jour
+  window.addEventListener('resize', () => IDS.forEach(id => updateArrows(document.getElementById(id))));
+  document.addEventListener('click', (e) => {
+    if(e.target.closest && e.target.closest('#faq-body')) setTimeout(() => updateArrows(document.getElementById('faq-modal')), 50);
+  });
+})();

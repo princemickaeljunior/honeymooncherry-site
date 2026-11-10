@@ -617,23 +617,38 @@ img[src*="logo-honeymooncherry"]{
    ESPACE MEMBRE (10/11/2026)
    ===================================================================== */
 
-/* ---------- 24. Nom du membre juste sous le logo (ordi et mobile) ----------
-   Le badge est déplacé sous le logo par app.v89.js (classe hm-has-member). */
-#vitrine-shell .topbar.hm-has-member .topbar-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;overflow:visible;}
-#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge{
-  height:auto !important;padding:0 2px !important;margin:0 !important;border:none !important;background:none !important;box-shadow:none !important;
-  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-  font-size:12.5px !important;font-weight:600 !important;color:var(--honey) !important;letter-spacing:.01em !important;
-  max-width:min(220px, 46vw);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;gap:5px;line-height:1.2;
+/* ---------- 24. Vignette de bienvenue sous la barre du haut, au centre ----------
+   Le badge « Visiteur / pseudo » de la barre du haut est remplacé par cette vignette. */
+#vitrine-shell .topbar #topbar-member-badge{display:none !important;}
+#hm-welcome-pill{display:flex;justify-content:center;padding:16px 16px 0;}
+#hm-welcome-pill .hm-welcome-inner{
+  display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:40px;padding:6px 16px 6px 6px;border-radius:999px;
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;letter-spacing:.005em;color:var(--text);
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  border:1px solid color-mix(in srgb, var(--honey) 38%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 10px 28px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  animation:hmWelcomeIn .5s ease both;
 }
-#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge svg{width:13px !important;height:13px !important;}
-#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge:hover{background:none !important;filter:brightness(1.15);}
-#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge:active{background:none !important;}
-#vitrine-shell .topbar.hm-has-member .logo img{height:60px !important;}
+#hm-welcome-pill .hm-welcome-inner > span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#hm-welcome-pill b{font-weight:600;color:var(--honey);}
+#hm-welcome-pill .hm-welcome-ico{
+  flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:#1b1207;background:linear-gradient(180deg, #e7c98f, var(--honey) 55%, var(--honey-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+#hm-welcome-pill button.hm-welcome-inner{cursor:pointer;transition:background-color .18s ease, border-color .18s ease;}
+@media (hover:hover){ #hm-welcome-pill button.hm-welcome-inner:hover{background:rgba(255,255,255,.09);border-color:color-mix(in srgb, var(--honey) 60%, transparent);} }
+#hm-welcome-pill button.hm-welcome-inner:active{background:rgba(255,255,255,.1);filter:none;}
+#hm-welcome-pill .hm-welcome-chev{flex:0 0 auto;width:7px;height:7px;margin-left:2px;border-right:1.6px solid var(--text-muted);border-top:1.6px solid var(--text-muted);transform:rotate(45deg);}
+@keyframes hmWelcomeIn{from{opacity:0;}to{opacity:1;}}
 @media (max-width:600px){
-  #vitrine-shell .topbar.hm-has-member .logo img{height:46px !important;}
-  #vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge{font-size:11.5px !important;}
+  #hm-welcome-pill{padding:12px 12px 0;}
+  #hm-welcome-pill .hm-welcome-inner{font-size:12.5px;gap:8px;padding:5px 14px 5px 5px;min-height:36px;}
+  #hm-welcome-pill .hm-welcome-ico{flex-basis:26px;width:26px;height:26px;}
 }
+/* La langue reste à droite, juste en dessous */
+#vitrine-shell .vitrine-lang-row{margin-top:10px !important;}
 
 /* ---------- 25. Fond de l'espace membre : comme l'accueil ---------- */
 html:not([data-theme="light"]) #member-shell{

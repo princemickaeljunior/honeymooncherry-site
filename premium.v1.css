@@ -329,3 +329,54 @@ html:not([data-theme="light"]) #vitrine-shell .topbar{
   }
 }
 .bottom-nav-item.active{background:rgba(255,255,255,.07) !important;color:var(--honey) !important;box-shadow:inset 0 -2px 0 var(--honey);}
+
+/* =====================================================================
+   ÉTAPE 1 bis (10/11/2026)
+   ===================================================================== */
+
+/* ---------- 11. Ordinateur : même fond d'accueil que sur mobile ----------
+   Sur mobile, les halos (en px) couvrent tout l'écran. Sur ordinateur on garde
+   les mêmes proportions, mais calculées sur la taille de l'écran (vw / vh). */
+@media (min-width: 861px){
+  html:not([data-theme="light"]) #vitrine-shell{
+    background:
+      radial-gradient(231vw 62vh at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+      radial-gradient(195vw 76vh at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+      radial-gradient(231vw 90vh at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+      radial-gradient(180vw 71vh at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+      linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
+    background-attachment:fixed;
+  }
+}
+
+/* ---------- 12. Fiche créatrice : boutons stables, toucher simple ----------
+   Rien ne bouge quand on appuie : pas de rétrécissement, pas de saut,
+   pas de contour qui apparaît. Seule la couleur change légèrement. */
+#vitrine-room button, #vitrine-room .btn, #vitrine-room .my-tab-btn{
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;
+}
+#vitrine-room .btn, #vitrine-room .my-tab-btn, #vitrine-room .level-arrow, #vitrine-room .room-fav-btn,
+#vitrine-room .room-support-btn, #vitrine-room .room-watch-live-btn{
+  transition:background-color .15s ease, color .15s ease, filter .15s ease !important;
+}
+#vitrine-room .btn:active, #vitrine-room .my-tab-btn:active, #vitrine-room .level-arrow:active,
+#vitrine-room .room-fav-btn:active, #vitrine-room button:active{
+  transform:none !important;opacity:1 !important;filter:brightness(1.12);
+}
+#vitrine-room .btn:hover, #vitrine-room .my-tab-btn:hover{transform:none !important;}
+/* Onglets Profile / Gallery / Tip Menu / Private show / Community : même taille tout le temps */
+#vitrine-room .my-tabs .my-tab-btn{
+  min-height:52px;box-sizing:border-box;border:1px solid var(--border) !important;
+  font-weight:600 !important;border-radius:14px !important;
+}
+#vitrine-room .my-tabs .my-tab-btn:not(.active):hover{
+  background:rgba(255,255,255,.07) !important;color:var(--text) !important;
+  border-color:var(--border) !important;box-shadow:none !important;
+}
+#vitrine-room .my-tabs .my-tab-btn.active{
+  border-color:transparent !important;box-shadow:none !important;
+}
+/* Le contenu d'un onglet apparaît en fondu, sans glisser */
+#vitrine-room .my-tab-panel.active{animation:hmRoomFade .18s ease both !important;}
+@keyframes hmRoomFade{from{opacity:0;}to{opacity:1;}}

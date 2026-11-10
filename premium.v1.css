@@ -612,3 +612,111 @@ img[src*="logo-honeymooncherry"]{
 #guestuniverse-modal button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 #guestuniverse-modal button:active{transform:none !important;}
 @media (prefers-reduced-motion: reduce){ #gu-body > *{animation:none;} }
+
+/* =====================================================================
+   ESPACE MEMBRE (10/11/2026)
+   ===================================================================== */
+
+/* ---------- 24. Nom du membre juste sous le logo (ordi et mobile) ----------
+   Le badge est déplacé sous le logo par app.v89.js (classe hm-has-member). */
+#vitrine-shell .topbar.hm-has-member .topbar-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;overflow:visible;}
+#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge{
+  height:auto !important;padding:0 2px !important;margin:0 !important;border:none !important;background:none !important;box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  font-size:12.5px !important;font-weight:600 !important;color:var(--honey) !important;letter-spacing:.01em !important;
+  max-width:min(220px, 46vw);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;gap:5px;line-height:1.2;
+}
+#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge svg{width:13px !important;height:13px !important;}
+#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge:hover{background:none !important;filter:brightness(1.15);}
+#vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge:active{background:none !important;}
+#vitrine-shell .topbar.hm-has-member .logo img{height:60px !important;}
+@media (max-width:600px){
+  #vitrine-shell .topbar.hm-has-member .logo img{height:46px !important;}
+  #vitrine-shell .topbar.hm-has-member .topbar-left #topbar-member-badge{font-size:11.5px !important;}
+}
+
+/* ---------- 25. Fond de l'espace membre : comme l'accueil ---------- */
+html:not([data-theme="light"]) #member-shell{
+  position:relative;isolation:isolate;background:#17131a !important;
+}
+html:not([data-theme="light"]) #member-shell::before{
+  content:'';position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+    radial-gradient(760px 640px at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+    radial-gradient(900px 760px at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+    radial-gradient(700px 600px at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+    linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
+}
+@media (min-width:861px){
+  html:not([data-theme="light"]) #member-shell::before{
+    background:
+      radial-gradient(231vw 62vh at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+      radial-gradient(195vw 76vh at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+      radial-gradient(231vw 90vh at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+      radial-gradient(180vw 71vh at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+      linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
+  }
+}
+
+/* ---------- 26. Cartes du menu membre : immobiles, en surbrillance ---------- */
+html body #member-modal-body .member-tab, html body #member-modal-body .member-tab:hover,
+html body #member-modal-body .member-tab:active{transform:none !important;opacity:1 !important;}
+html body #member-modal-body .member-tab{
+  transition:background-color .5s ease, border-color .5s ease, box-shadow .5s ease, color .2s ease !important;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+@media (hover:hover){
+  html body #member-modal-body .member-tab:not(.active):hover{
+    background:rgba(255,255,255,.07) !important;border-color:color-mix(in srgb, var(--honey) 45%, var(--border)) !important;
+    box-shadow:none !important;color:var(--text) !important;
+  }
+}
+html body #member-modal-body .member-tab:not(.active):active{background:rgba(255,255,255,.07) !important;box-shadow:none !important;}
+/* Toucher (mobile) ou clic : le cadre s'allume en doré pendant ~1 seconde */
+html body #member-modal-body .member-tab.hm-tap-glow{
+  border-color:var(--honey) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--honey) 22%, transparent), 0 0 22px -6px color-mix(in srgb, var(--honey) 55%, transparent) !important;
+  transition:background-color .12s ease, border-color .12s ease, box-shadow .12s ease !important;
+}
+html body #member-modal-body .member-tab:not(.active).hm-tap-glow{background:color-mix(in srgb, var(--honey) 12%, rgba(255,255,255,.04)) !important;}
+/* Ordinateur : la carte Coach a la même taille que les autres */
+@media (min-width:860px){
+  html body #member-modal-body .hm-cat-grid > :only-child{grid-column:auto !important;flex-direction:column !important;min-height:104px !important;gap:10px !important;}
+}
+/* Le contenu d'une carte / d'un onglet apparaît en fondu, sans glisser */
+#member-shell .tab-fade-in{animation:hmRoomFade .22s ease both !important;}
+
+/* ---------- 27. Cadre sous les boucliers (Popularity) : hauteur fixe ---------- */
+.level-desc-panel{box-sizing:border-box;transition:none !important;}
+
+/* ---------- 28. « Cacher mes tokens » : vraie case dorée ---------- */
+#member-shell label:has(> #member-pf-hide-tip-amount){display:flex !important;align-items:center;gap:12px !important;cursor:pointer;}
+html body #member-shell input#member-pf-hide-tip-amount{
+  -webkit-appearance:none;appearance:none;flex:0 0 24px;width:24px !important;height:24px !important;min-width:0 !important;
+  margin:0 !important;padding:0 !important;border-radius:7px !important;cursor:pointer;
+  border:1.5px solid color-mix(in srgb, var(--honey) 70%, transparent) !important;background:rgba(255,255,255,.04) !important;
+  display:inline-block;position:relative;transition:background-color .15s ease, border-color .15s ease;
+}
+html body #member-shell input#member-pf-hide-tip-amount:checked{
+  background:var(--honey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1207' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px 16px no-repeat !important;
+  border-color:var(--honey) !important;
+}
+html body #member-shell input#member-pf-hide-tip-amount:focus-visible{outline:2px solid color-mix(in srgb, var(--honey) 70%, transparent);outline-offset:2px;}
+.hm-tip-state{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:13px;font-weight:600;color:var(--text);}
+.hm-tip-state.on{color:var(--honey);}
+.hm-tip-state svg{flex:0 0 auto;}
+
+/* ---------- 29. Espace membre : petites finitions ---------- */
+/* « No photo yet » aux couleurs du site (au lieu du bleu) */
+#member-shell .home-photo-slot-empty{border-color:color-mix(in srgb, var(--honey) 45%, transparent) !important;color:var(--text-muted) !important;}
+#member-shell .home-photo-slot-empty .home-video-icon{color:var(--honey) !important;}
+#member-shell .home-photo-slot-empty .home-video-label{color:var(--text-muted) !important;}
+/* Bouton « Change photo » : plus de texte « Aucun fichier choisi » */
+html body #member-shell .member-avatar-upload input[type="file"]{
+  position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;opacity:0 !important;
+  margin:0 !important;padding:0 !important;border:0 !important;cursor:pointer;font-size:0 !important;
+}
+/* Onglets My info / My photos / Password : immobiles */
+#member-shell .member-subtab{transform:none !important;transition:background-color .15s ease, color .15s ease, border-color .15s ease !important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+#member-subtab-body.hm-sub-in{animation:hmRoomFade .2s ease both;}

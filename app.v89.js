@@ -19145,3 +19145,6 @@ async function submitComment(profileId, creatorName){
     }
   }, true);
 })();
+
+/* Mobile (iPhone) : sans ceci, Safari n'affiche pas la surbrillance quand le doigt touche un bouton (10/11/2026) */
+document.addEventListener('touchstart', function(){}, { passive: true });

@@ -114,6 +114,7 @@ function guSpin(){
   const number = chosen.type === 'mystery' ? 0 : themesOrdered.slice(0, chosenIdx + 1).filter(s => s.type !== 'mystery').length;
   setTimeout(() => {
     if(wheel) wheel.classList.remove('spinning');
+    if(!hgGuStillHere(holder)) return; // retour au menu / fenêtre fermée pendant la rotation
     hgGuAnnounce(number ? (hgIsFr() ? `N° ${number} !` : `No. ${number}!`) : (hgIsFr() ? 'Mystère ?' : 'Mystery?'), () => {
       guState.pendingId = chosen.id;
       guState.view = 'drawn';
@@ -160,9 +161,12 @@ function guRollDice(){
   if(dscene) hdsRoll(dscene);
   if(typeof hmGamesTicks === 'function') hmGamesTicks(dscene ? 1.9 : 1.1);
   if(dscene) setTimeout(() => hdsLand(dscene), 1800);
+  const stage = dscene || cube;
   setTimeout(() => {
+    if(!hgGuStillHere(stage)) return; // retour au menu / fenêtre fermée pendant le lancer
     guState.diceFace = chosen.face;
     setTimeout(() => {
+      if(!hgGuStillHere(stage)) return;
       hgGuAnnounce(chosen.face === 6 ? (hgIsFr() ? 'Mystère ?' : 'Mystery?') : (hgIsFr() ? `Le ${chosen.face} !` : `Number ${chosen.face}!`), () => {
         if(chosen.face === 6){
           const picks = guPickTeases(1, guState.mysteryUnlocked);
@@ -208,7 +212,30 @@ function hgGuAnnounce(text, done){
   const frame = party.querySelector('.hg-win-frame');
   frame.style.setProperty('--fw', frame.getBoundingClientRect().width + 'px');
   if(typeof hmGamesWinSound === 'function') hmGamesWinSound();
-  party.onclick = () => { if(Date.now() - t0 > 1200) end(); };
+  party.onclick = () => { if(Date.now() - t0 > 450) end(); };
   const t0 = Date.now();
   setTimeout(end, 5200);
 }
+
+/* ---------- Protections (10/11/2026) ----------
+   - hgGuStillHere : l'écran du jeu est toujours affiché (pas de retour au menu,
+     fenêtre pas fermée) → sinon la roue / le dé ne relance rien tout seul.
+   - Double appui : un 2e toucher sur le même bouton dans les 700 ms est ignoré
+     (évite de lancer 2 fois une partie, un choix ou un lancer). */
+function hgGuStillHere(el){
+  const modal = document.getElementById('guestuniverse-modal');
+  return !!(el && el.isConnected && modal && modal.classList.contains('open'));
+}
+(function hgGuNoDoubleTap(){
+  let lastBtn = null, lastAt = 0;
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('#guestuniverse-modal #gu-body button');
+    if(!btn) return;
+    const now = Date.now();
+    if(btn === lastBtn && now - lastAt < 700){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      return;
+    }
+    lastBtn = btn; lastAt = now;
+  }, true);
+})();

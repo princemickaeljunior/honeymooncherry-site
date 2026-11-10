@@ -19148,3 +19148,139 @@ async function submitComment(profileId, creatorName){
 
 /* Mobile (iPhone) : sans ceci, Safari n'affiche pas la surbrillance quand le doigt touche un bouton (10/11/2026) */
 document.addEventListener('touchstart', function(){}, { passive: true });
+
+/* =====================================================================
+   ESPACE MEMBRE (10/11/2026) — navigation calme et nette
+   1. Nom du membre connecté juste sous le logo (barre du haut).
+   2. Cartes du menu : le cadre s'allume en doré ~1 s au toucher / clic,
+      et la page descend en douceur jusqu'au contenu ouvert.
+   3. Onglets My info / My photos / Password : plus de saut de page.
+   4. Cadre sous les boucliers : hauteur fixe (rien ne saute en dessous).
+   5. « Cacher mes tokens » : phrase d'état (cachés / visibles).
+   ===================================================================== */
+(function hmMemberCalm(){
+  const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
+
+  /* ---------- 1. Nom du membre sous le logo ---------- */
+  function placeMemberName(){
+    try{
+      const bar = document.querySelector('#vitrine-shell .topbar');
+      const badge = document.getElementById('topbar-member-badge');
+      if(!bar || !badge) return;
+      const left = bar.querySelector('.topbar-left'), right = bar.querySelector('.right');
+      if(!left || !right) return;
+      const isMember = typeof badge.onclick === 'function' && badge.style.display !== 'none';
+      let moved = false;
+      if(isMember && badge.parentElement !== left){
+        left.appendChild(badge); moved = true;
+      }else if(!isMember && badge.parentElement === left){
+        right.insertBefore(badge, right.firstChild); moved = true;
+      }
+      // La pastille tokens reste toujours à droite
+      const pill = document.getElementById('topbar-token-pill');
+      if(pill && pill.parentElement !== right) right.insertBefore(pill, right.firstChild);
+      if(bar.classList.contains('hm-has-member') !== isMember){ bar.classList.toggle('hm-has-member', isMember); moved = true; }
+      if(moved && typeof updateTopbarHeight === 'function') setTimeout(updateTopbarHeight, 50);
+    }catch(e){}
+  }
+  setInterval(placeMemberName, 700);
+  document.addEventListener('DOMContentLoaded', placeMemberName);
+
+  /* ---------- 2. Cartes du menu membre ---------- */
+  function scroller(el){ return (el && el.closest && el.closest('.fullpage-body')) || document.scrollingElement; }
+  document.addEventListener('click', (e) => {
+    const tile = e.target && e.target.closest && e.target.closest('#member-modal-body .member-tab');
+    if(!tile) return;
+    tile.classList.add('hm-tap-glow');
+    clearTimeout(tile._hmGlow);
+    tile._hmGlow = setTimeout(() => tile.classList.remove('hm-tap-glow'), 1000);
+    if(tile.id === 'member-tab-discover') return; // celle-ci ramène à l'accueil
+    const main = document.querySelector('#member-shell main');
+    if(main) main.style.paddingBottom = ''; // nouvelle page : on retire l'espace ajouté par les onglets
+    // Après l'ouverture : on descend en douceur jusqu'au contenu s'il est hors de l'écran
+    setTimeout(() => {
+      const body = document.getElementById('member-tab-body');
+      if(!body || !body.isConnected || body.offsetParent === null) return;
+      const r = body.getBoundingClientRect();
+      if(r.top > window.innerHeight * 0.55 || r.top < 0){
+        const sc = scroller(body);
+        const y = (sc === document.scrollingElement ? window.scrollY : sc.scrollTop) + r.top - 16;
+        if(sc === document.scrollingElement) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        else sc.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }, 60);
+  }, false);
+
+  /* ---------- 3. Onglets My info / My photos / Password ---------- */
+  let sub = null;
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('#member-shell .member-subtab');
+    sub = b ? { id: b.id, top: b.getBoundingClientRect().top } : null;
+  }, true);
+  document.addEventListener('click', () => {
+    if(!sub) return;
+    const { id, top } = sub; sub = null;
+    try{
+      // L'onglet est redessiné : pas d'animation sur les boutons, seulement sur le contenu
+      const tabBody = document.getElementById('member-tab-body');
+      if(tabBody) tabBody.classList.remove('tab-fade-in');
+      const sb = document.getElementById('member-subtab-body');
+      if(sb){ sb.classList.remove('hm-sub-in'); void sb.offsetWidth; sb.classList.add('hm-sub-in'); }
+      const btn = document.getElementById(id);
+      if(!btn) return;
+      const sc = scroller(btn);
+      const delta = btn.getBoundingClientRect().top - top;
+      if(Math.abs(delta) < 1) return;
+      const main = document.querySelector('#member-shell main') || document.getElementById('member-shell');
+      const target = sc.scrollTop + delta;
+      for(let i = 0; i < 4; i++){
+        const max = sc.scrollHeight - sc.clientHeight;
+        if(target > max && main) main.style.paddingBottom = ((parseFloat(main.style.paddingBottom) || 0) + (target - max) + 2) + 'px';
+        sc.scrollTop = target;
+        if(Math.abs(sc.scrollTop - target) < 1) break;
+      }
+    }catch(err){}
+  }, false);
+
+  /* ---------- 4. Cadre sous les boucliers : hauteur fixe ---------- */
+  function lockLevelPanels(){
+    document.querySelectorAll('.level-desc-panel').forEach(panel => {
+      try{
+        const wrap = panel.parentElement;
+        const steps = wrap ? wrap.querySelectorAll('.level-step') : [];
+        if(!steps.length || panel.offsetParent === null) return;
+        const w = Math.round(panel.getBoundingClientRect().width);
+        if(panel._hmW === w) return; // déjà calé pour cette largeur
+        const lit = [...steps].findIndex(s => s.classList.contains('lit'));
+        panel.style.minHeight = '';
+        let max = 0;
+        steps.forEach(s => { if(typeof s.onclick === 'function'){ s.onclick(); max = Math.max(max, panel.getBoundingClientRect().height); } });
+        if(lit >= 0 && typeof steps[lit].onclick === 'function') steps[lit].onclick();
+        if(max > 0){ panel.style.minHeight = Math.ceil(max) + 'px'; panel._hmW = w; }
+      }catch(e){}
+    });
+  }
+  setInterval(lockLevelPanels, 800);
+  window.addEventListener('resize', () => document.querySelectorAll('.level-desc-panel').forEach(p => { p._hmW = null; }));
+
+  /* ---------- 5. « Cacher mes tokens » : phrase d'état ---------- */
+  const EYE_OFF = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a19.8 19.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a19.9 19.9 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
+  const EYE_ON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function tipState(){
+    const cb = document.getElementById('member-pf-hide-tip-amount');
+    if(!cb) return;
+    const label = cb.closest('label');
+    if(!label) return;
+    let p = label.nextElementSibling && label.nextElementSibling.classList.contains('hm-tip-state') ? label.nextElementSibling : null;
+    if(!p){ p = document.createElement('p'); p.className = 'hm-tip-state'; label.insertAdjacentElement('afterend', p); }
+    const on = cb.checked;
+    const txt = on
+      ? (FR() ? 'Mes tokens sont cachés à la créatrice' : 'My tokens are hidden from the creator')
+      : (FR() ? 'Mes tokens sont visibles par la créatrice' : 'My tokens are visible to the creator');
+    const html = (on ? EYE_OFF : EYE_ON) + '<span>' + txt + '</span>';
+    if(p.innerHTML !== html) p.innerHTML = html;
+    p.classList.toggle('on', on);
+  }
+  document.addEventListener('change', (e) => { if(e.target && e.target.id === 'member-pf-hide-tip-amount') tipState(); });
+  setInterval(tipState, 700);
+})();

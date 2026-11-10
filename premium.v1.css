@@ -315,19 +315,7 @@ html:not([data-theme="light"]) #vitrine-shell .topbar{
 .vitrine-enter-btn:hover, .room-watch-live-btn:hover{filter:brightness(1.05);box-shadow:0 8px 20px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.45) !important;}
 .vitrine-enter-btn::after{background:linear-gradient(115deg, transparent, rgba(255,255,255,.28), transparent) !important;}
 
-/* ---------- 10. Sélection des icônes et onglets : même surbrillance que le menu ---------- */
-.bottom-nav-item, .room-tab-btn, .my-tab-btn, .member-tab, .member-subtab, .chat-tab-btn, .icon-btn, .member-bio-icon-btn{
-  position:relative;transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
-}
-@media (hover:hover){
-  .bottom-nav-item:not(.active):hover, .room-tab-btn:not(.active):hover, .my-tab-btn:not(.active):hover,
-  .member-tab:not(.active):hover, .member-subtab:not(.active):hover, .chat-tab-btn:not(.active):hover,
-  .icon-btn:hover, .member-bio-icon-btn:hover{
-    background:rgba(255,255,255,.07) !important;color:var(--text) !important;
-    border-color:color-mix(in srgb, var(--honey) 55%, transparent) !important;
-    box-shadow:0 0 0 3px color-mix(in srgb, var(--honey) 14%, transparent) !important;
-  }
-}
+/* ---------- 10. Sélection des icônes et onglets : voir section 13 ---------- */
 .bottom-nav-item.active{background:rgba(255,255,255,.07) !important;color:var(--honey) !important;box-shadow:inset 0 -2px 0 var(--honey);}
 
 /* =====================================================================
@@ -370,13 +358,74 @@ html:not([data-theme="light"]) #vitrine-shell .topbar{
   min-height:52px;box-sizing:border-box;border:1px solid var(--border) !important;
   font-weight:600 !important;border-radius:14px !important;
 }
-#vitrine-room .my-tabs .my-tab-btn:not(.active):hover{
-  background:rgba(255,255,255,.07) !important;color:var(--text) !important;
-  border-color:var(--border) !important;box-shadow:none !important;
-}
 #vitrine-room .my-tabs .my-tab-btn.active{
   border-color:transparent !important;box-shadow:none !important;
 }
 /* Le contenu d'un onglet apparaît en fondu, sans glisser */
 #vitrine-room .my-tab-panel.active{animation:hmRoomFade .18s ease both !important;}
 @keyframes hmRoomFade{from{opacity:0;}to{opacity:1;}}
+
+/* =====================================================================
+   ÉTAPE 1 ter (10/11/2026)
+   ===================================================================== */
+
+/* ---------- 13. Surbrillance façon menu : fond verre doux + trait doré à gauche ----------
+   Ordinateur : au passage de la souris.  Mobile : dès que le doigt touche le bouton.
+   Les boutons ne bougent pas et ne changent pas de taille. */
+html, html *{-webkit-tap-highlight-color:transparent;}
+
+/* Boutons « sombres » : fond verre + trait doré */
+@media (hover:hover){
+  .burger-nav-item:not(.burger-nav-primary):hover,
+  #faq-modal .faq-item:hover, .universe-card:hover,
+  .modal-box .btn-ghost:hover, .fullpage-modal .btn-ghost:hover, .modal-back-btn:hover,
+  .my-tab-btn:not(.active):hover, .member-tab:not(.active):hover, .member-subtab:not(.active):hover,
+  .room-tab-btn:not(.active):hover, .chat-tab-btn:not(.active):hover, .bottom-nav-item:not(.active):hover,
+  #vitrine-room .room-chat-cta:hover, #vitrine-room .btn-ghost:hover{
+    background-color:rgba(255,255,255,.07) !important;color:var(--text) !important;
+    box-shadow:inset 3px 0 0 var(--honey) !important;
+  }
+}
+.burger-nav-item:not(.burger-nav-primary):active,
+#faq-modal .faq-item:active, .universe-card:active,
+.modal-box .btn-ghost:active, .fullpage-modal .btn-ghost:active, .modal-back-btn:active,
+.my-tab-btn:not(.active):active, .member-tab:not(.active):active, .member-subtab:not(.active):active,
+.room-tab-btn:not(.active):active, .chat-tab-btn:not(.active):active, .bottom-nav-item:not(.active):active,
+#vitrine-room .room-chat-cta:active, #vitrine-room .btn-ghost:active{
+  background-color:rgba(255,255,255,.09) !important;color:var(--text) !important;
+  box-shadow:inset 3px 0 0 var(--honey) !important;
+  transform:none !important;opacity:1 !important;
+}
+.burger-nav-item:active::before{height:20px;}
+/* Le trait du menu a déjà son propre ::before : pas de trait en double */
+.burger-nav-item:not(.burger-nav-primary):hover, .burger-nav-item:not(.burger-nav-primary):active{box-shadow:none !important;}
+
+/* Boutons dorés ou déjà sélectionnés : ils s'éclaircissent quand on appuie */
+button:active, .btn:active, [role="button"]:active{filter:brightness(1.14);}
+
+/* Petites icônes : zone à toucher un peu plus grande (le dessin ne change pas) */
+.icon-btn, .ig-comment-bar-icon{position:relative;}
+.icon-btn::after, .ig-comment-bar-icon::after{content:'';position:absolute;inset:-7px;}
+
+/* ---------- 14. Menu : plus de petite croix (ordi et mobile) ----------
+   Ordinateur : clic en dehors du menu pour le fermer.  Mobile : bouton « Accueil ». */
+.burger-close-btn{display:none !important;}
+.burger-panel-clock{margin-top:0 !important;}
+
+/* ---------- 15. Logo : plus sobre et plus grand ---------- */
+img[src*="logo-honeymooncherry"]{
+  filter:saturate(.72) brightness(.9) contrast(1.06) !important;
+  -webkit-filter:saturate(.72) brightness(.9) contrast(1.06) !important;
+  image-rendering:-webkit-optimize-contrast;
+}
+#vitrine-shell .topbar{padding-top:10px !important;padding-bottom:10px !important;}
+#vitrine-shell .topbar .logo img{height:72px !important;width:auto !important;}
+.burger-panel-logo img{height:84px !important;width:auto !important;}
+@media (max-width:600px){
+  #vitrine-shell .topbar{padding-left:14px !important;padding-right:14px !important;}
+  #vitrine-shell .topbar .logo img{height:58px !important;}
+  .burger-panel-logo img{height:76px !important;}
+}
+@media (max-width:360px){
+  #vitrine-shell .topbar .logo img{height:50px !important;}
+}

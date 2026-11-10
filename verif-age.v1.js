@@ -28,7 +28,10 @@
   const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
 
   // Zones jamais floutées (admin, agence, créatrice dans son espace, vérification créatrice)
-  const EXEMPT = '#hm-director, #app-shell, #my-profile-shell, .kyc-wrap, #hm-invite-box, #hm-age-modal';
+  // + 10/11/2026 : logo du site (barre du haut, menu, écran d'âge) et jeux des visiteurs (Guest Universe).
+  const EXEMPT = '#hm-director, #app-shell, #my-profile-shell, .kyc-wrap, #hm-invite-box, #hm-age-modal, '
+    + '.logo, .burger-panel-logo, .gate-card, #age-gate, '
+    + '#guestuniverse-modal, [id*="guestgame"], [id*="guest-game"], [class*="guestgame"], [class*="guest-game"], [data-hm-noblur]';
 
   function isAgencyPage(){ try{ return typeof HM_AGENCY_PAGE !== 'undefined' && HM_AGENCY_PAGE; }catch(e){ return false; } }
   function ss(get, k, v){ try{ if(get) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); }catch(e){ return null; } }

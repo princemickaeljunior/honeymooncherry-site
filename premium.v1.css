@@ -647,6 +647,13 @@ img[src*="logo-honeymooncherry"]{
   #hm-welcome-pill .hm-welcome-inner{font-size:12.5px;gap:8px;padding:5px 14px 5px 5px;min-height:36px;}
   #hm-welcome-pill .hm-welcome-ico{flex-basis:26px;width:26px;height:26px;}
 }
+/* Ordinateur : vignette un peu plus grande, même place que sur mobile (centrée sous la barre) */
+@media (min-width:861px){
+  #hm-welcome-pill{padding-top:20px;}
+  #hm-welcome-pill .hm-welcome-inner{font-size:15px;min-height:48px;gap:12px;padding:7px 22px 7px 7px;}
+  #hm-welcome-pill .hm-welcome-ico{flex-basis:34px;width:34px;height:34px;}
+  #hm-welcome-pill .hm-welcome-ico svg{width:17px;height:17px;}
+}
 /* La langue reste à droite, juste en dessous */
 #vitrine-shell .vitrine-lang-row{margin-top:10px !important;}
 

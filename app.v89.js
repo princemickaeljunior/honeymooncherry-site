@@ -18730,7 +18730,7 @@ async function submitComment(profileId, creatorName){
           transform:none !important;width:100% !important;height:100% !important;max-height:100% !important;
           border:none !important;border-radius:0 !important;box-shadow:none !important;
           display:block !important;overflow-y:auto !important;overflow-x:hidden !important;
-          padding:0 ${SIDE} 72px !important;box-sizing:border-box !important;
+          padding:0 ${SIDE} 180px !important;box-sizing:border-box !important; /* 180 px en bas : « Fermer » jamais coupé ni caché par le bandeau */
         }
         html body #faq-modal > .modal-back-btn, html body #legal-modal > .modal-back-btn, html body #report-modal > .modal-back-btn{display:none !important;}
         .hm-doc-head{
@@ -18945,3 +18945,165 @@ async function submitComment(profileId, creatorName){
     if(e.target.closest && e.target.closest('#faq-body')) setTimeout(() => updateArrows(document.getElementById('faq-modal')), 50);
   });
 })();
+
+/* ===== PARTIE 3 (10/11/2026, demande explicite) — look premium (avec premium.v1.css) =====
+   - Bouton de langue : pastille (globe + FR ▾) + petit menu en verre dépoli, partout.
+     La vraie liste (select.lang-select) reste en place, cachée : tout le reste du code
+     continue de l'utiliser exactement comme avant.
+   - Menu : fines icônes homogènes, logo image, bouton fermer rond (rien n'est retiré).
+   - Flèches : fines flèches dessinées (carrousels, retour).
+   - « 1 créatrices actives » → « 1 créatrice active » (singulier / pluriel). */
+(function hmPremiumLook(){
+  const SV = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 18}" height="${w || 18}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const P = {
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>',
+    chevDown: '<path d="M6 9l6 6 6-6"/>', chevLeft: '<path d="M15 18l-6-6 6-6"/>', chevRight: '<path d="M9 18l6-6-6-6"/>',
+    check: '<path d="M5 12.5l4.2 4.2L19 7"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+    home: '<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+    orbit: '<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-25 12 12)"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2h.01"/>',
+    doc: '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    building: '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/>',
+    logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/>'
+  };
+
+  /* ---------- Bouton de langue ---------- */
+  const LANG_NAMES = { fr: 'Français', en: 'English', es: 'Español', it: 'Italiano' };
+  let openPill = null;
+  function closeMenus(){ if(openPill){ openPill.classList.remove('open'); openPill = null; } }
+  document.addEventListener('click', (e) => { if(openPill && !openPill.contains(e.target)) closeMenus(); }, true);
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenus(); });
+  function enhanceSelect(sel){
+    if(!sel || sel.dataset.hmPill || !sel.options || !sel.options.length) return;
+    sel.dataset.hmPill = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'hm-lang';
+    // Les listes centrées dans les cartes de connexion restent centrées
+    const inl = sel.getAttribute('style') || '';
+    if(/margin:\s*[^;]*auto/.test(inl) || /display:\s*block/.test(inl)){ wrap.classList.add('hm-lang-center'); wrap.style.margin = (sel.style.margin || '0 auto 18px'); }
+    if(sel.parentNode && sel.parentNode.classList && sel.parentNode.classList.contains('lang-group')) sel.parentNode.classList.add('hm-lang-host');
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add('hm-lang-native');
+    sel.tabIndex = -1;
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'hm-lang-pill';
+    pill.setAttribute('aria-haspopup', 'listbox');
+    const menu = document.createElement('div');
+    menu.className = 'hm-lang-menu';
+    menu.setAttribute('role', 'listbox');
+    wrap.appendChild(pill);
+    wrap.appendChild(menu);
+    const build = () => {
+      const v = sel.value;
+      pill.innerHTML = `<span class="hm-lang-globe">${SV(P.globe, 16)}</span><span>${String(v || '').toUpperCase()}</span><span class="hm-lang-chev">${SV(P.chevDown, 14)}</span>`;
+      pill.dataset.v = v;
+      menu.innerHTML = Array.from(sel.options).map(o => `<button type="button" class="hm-lang-opt${o.value === v ? ' on' : ''}" role="option" data-v="${o.value}"><span class="hm-lang-check">${SV(P.check, 16)}</span><span>${LANG_NAMES[o.value] || o.textContent}</span><span class="hm-lang-code">${o.value.toUpperCase()}</span></button>`).join('');
+      menu.querySelectorAll('.hm-lang-opt').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        closeMenus();
+        if(sel.value !== b.dataset.v){
+          sel.value = b.dataset.v;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        build();
+      });
+    };
+    pill.onclick = (e) => {
+      e.stopPropagation();
+      const was = wrap.classList.contains('open');
+      closeMenus();
+      if(!was){ build(); wrap.classList.add('open'); openPill = wrap; }
+    };
+    sel.addEventListener('change', build);
+    wrap._hmBuild = build;
+    build();
+  }
+  function scanLang(){
+    document.querySelectorAll('select.lang-select').forEach(enhanceSelect);
+    // La langue peut changer ailleurs (autre liste, chargement) : on remet les pastilles à jour
+    document.querySelectorAll('.hm-lang').forEach(w => {
+      const sel = w.querySelector('select'); const pill = w.querySelector('.hm-lang-pill');
+      if(sel && pill && pill.dataset.v !== sel.value && w._hmBuild) w._hmBuild();
+    });
+  }
+
+  /* ---------- Menu ---------- */
+  const NAV_ICONS = {
+    'burger-become-member': P.sparkle, 'burger-home': P.home, 'burger-universe': P.orbit, 'burger-apply-model': P.star,
+    'burger-faq': P.help, 'burger-rules': P.doc, 'burger-report-item': P.flag, 'burger-agency-login': P.building,
+    'burger-logout-item': P.logout, 'burger-creator-login': P.key
+  };
+  function enhanceBurger(){
+    Object.keys(NAV_ICONS).forEach(id => {
+      const b = document.getElementById(id);
+      if(!b || b.dataset.hmIcon) return;
+      b.dataset.hmIcon = '1';
+      let ic = b.querySelector('.burger-nav-icon');
+      if(!ic){
+        // « Signaler un contenu » avait l'émoji 🚩 dans son texte : il devient une icône
+        ic = document.createElement('span');
+        ic.className = 'burger-nav-icon';
+        b.insertBefore(ic, b.firstChild);
+        const label = b.querySelector('[data-i18n]');
+        if(label && !label.dataset.hmNoFlag){
+          label.dataset.hmNoFlag = '1';
+          const strip = () => { const t = label.textContent; const c = t.replace(/^\s*🚩\s*/, ''); if(c !== t) label.textContent = c; };
+          strip();
+          new MutationObserver(strip).observe(label, { childList: true, characterData: true, subtree: true });
+        }
+      }
+      ic.innerHTML = SV(NAV_ICONS[id], 19);
+    });
+    const close = document.getElementById('burger-close-btn');
+    if(close && !close.dataset.hmIcon){ close.dataset.hmIcon = '1'; close.innerHTML = SV(P.close, 17); close.setAttribute('aria-label', 'Fermer / Close'); }
+    const logo = document.querySelector('.burger-panel-logo');
+    if(logo && !logo.querySelector('img')){
+      logo.innerHTML = '<img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry" width="900" height="539" decoding="async">';
+      const img = logo.querySelector('img');
+      img.onerror = () => { logo.textContent = 'honeymooncherry'; };
+    }
+  }
+
+  /* ---------- Flèches dessinées ---------- */
+  function enhanceArrows(){
+    document.querySelectorAll('.carousel-arrow').forEach(b => {
+      if(b.dataset.hmIcon) return;
+      b.dataset.hmIcon = '1';
+      const left = b.dataset.dir === '-1' || /‹|←|</.test(b.textContent);
+      b.innerHTML = SV(left ? P.chevLeft : P.chevRight, 17);
+    });
+    document.querySelectorAll('.fullpage-back-btn, .chat-back-btn').forEach(b => {
+      if(b.dataset.hmIcon || b.children.length) return;
+      if(!/^\s*[←‹<]\s*$/.test(b.textContent)) return;
+      b.dataset.hmIcon = '1';
+      b.innerHTML = SV(P.chevLeft, 18);
+    });
+  }
+
+  /* ---------- « créatrice active » au singulier ---------- */
+  function fixTrust(){
+    const n = document.getElementById('vitrine-hero-stat-count');
+    const sfx = document.getElementById('t-vitrine-trust-suffix');
+    if(!n || !sfx) return;
+    const count = parseInt(n.textContent, 10);
+    const want = count === 1 ? tr('créatrice active', 'active creator') : (typeof t === 'function' ? t('vitrineHeroTrustSuffix') : sfx.textContent);
+    if(sfx.textContent !== want) sfx.textContent = want;
+  }
+
+  function run(){
+    try{ scanLang(); }catch(e){ console.error('lang pill error', e); }
+    try{ enhanceBurger(); }catch(e){ console.error('burger look error', e); }
+    try{ enhanceArrows(); }catch(e){ console.error('arrow look error', e); }
+    try{ fixTrust(); }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(run, 0));
+  else setTimeout(run, 0);
+  setInterval(run, 1000);
+})();
+

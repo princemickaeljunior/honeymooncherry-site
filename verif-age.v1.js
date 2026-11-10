@@ -46,7 +46,7 @@
   /* ---------- styles ---------- */
   const st = document.createElement('style');
   st.textContent = `
-    html.hm-age-locked img:not(:is(${EXEMPT}) img),
+    html.hm-age-locked img:not(:is(${EXEMPT}) img):not([src*="logo-honeymooncherry"]),
     html.hm-age-locked video:not(:is(${EXEMPT}) video),
     html.hm-age-locked iframe:not(:is(${EXEMPT}) iframe),
     html.hm-age-locked [style*="background-image"]:not(:is(${EXEMPT}) [style*="background-image"]):not(:is(${EXEMPT})){
@@ -175,6 +175,7 @@
     const t = e.target;
     if(!t || isExempt(t) || (t.closest && t.closest('#hm-age-bar, #hm-age-modal'))) return;
     const media = t.closest && t.closest('img, video, [style*="background-image"]');
+    if(media && media.tagName === 'IMG' && /logo-honeymooncherry/.test(media.getAttribute('src') || '')) return;
     if(media && !isExempt(media)){
       e.preventDefault();
       e.stopPropagation();

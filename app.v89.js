@@ -19107,3 +19107,41 @@ async function submitComment(profileId, creatorName){
   setInterval(run, 1000);
 })();
 
+
+/* =====================================================================
+   Fiche créatrice : changer d'onglet ne fait plus sauter la page (10/11/2026)
+   Le bouton touché reste exactement à la même place à l'écran.
+   ===================================================================== */
+(function hmRoomStable(){
+  let pending = null;
+  function scroller(el){
+    return (el && el.closest && el.closest('.fullpage-body')) || document.scrollingElement;
+  }
+  // Avant le clic : on note où est le bouton
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('#vitrine-room [id^="room-tab-btn-"]');
+    pending = btn ? { btn, top: btn.getBoundingClientRect().top } : null;
+  }, true);
+  // Après le clic (l'onglet est déjà changé) : on remet le bouton à sa place, avant l'affichage
+  document.addEventListener('click', () => {
+    if(!pending) return;
+    const { btn, top } = pending;
+    pending = null;
+    try{
+      const sc = scroller(btn);
+      const delta = btn.getBoundingClientRect().top - top;
+      if(Math.abs(delta) < 1) return;
+      // Si le nouvel onglet est court, on garde assez de place pour ne pas remonter d'un coup
+      const need = sc.scrollTop + delta + sc.clientHeight - sc.scrollHeight;
+      if(need > 0 && sc !== document.scrollingElement) sc.style.paddingBottom = (parseFloat(getComputedStyle(sc).paddingBottom) || 0) + need + 'px';
+      sc.scrollTop += delta;
+    }catch(err){}
+  }, false);
+  // Nouvelle fiche ouverte : on enlève l'espace ajouté
+  document.addEventListener('click', (e) => {
+    if(e.target && e.target.closest && e.target.closest('#vitrine-room-close')){
+      const b = document.getElementById('vitrine-room-body');
+      if(b) b.style.paddingBottom = '';
+    }
+  }, true);
+})();

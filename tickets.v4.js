@@ -319,11 +319,30 @@ function hmRenderMyTickets(container, opts){
         d.style.setProperty('--tk-sev', HM_TK_SEV_COLOR[x.data.severity] || '#999');
         d.innerHTML = hmTkSummaryHtml(x.id, x.data, 'user') + `<div class="tk-body"><div class="tk-thread"></div>${hmTkIsOpen(x.data) ? `<div class="tk-reply"><textarea maxlength="2000" placeholder="${hmTkT('Écris ta réponse…', 'Write your reply…')}"></textarea><button type="button" class="tk-send" aria-label="Send">${hmTkIco('send', 17)}</button></div>` : `<div class="tk-empty">${hmTkT('Ce ticket est clôturé. Si besoin, ouvre une nouvelle plainte.', 'This ticket is closed. If needed, open a new complaint.')}</div>`}</div>`;
         body.appendChild(d);
+        /* 11/11/2026 : la carte s'ouvre en UNE seule fois — on charge d'abord les messages
+           (carte encore fermée), puis on l'ouvre déjà complète. */
+        const sum = d.querySelector('summary');
+        sum.addEventListener('click', (e) => {
+          if(d.open) return; // fermeture : comportement normal
+          e.preventDefault();
+          if(d._hmLoading) return;
+          d._hmLoading = true;
+          let opened = false;
+          const openNow = () => { if(opened) return; opened = true; d._hmLoading = false; d.open = true; const th = d.querySelector('.tk-thread'); if(th) th.scrollTop = th.scrollHeight; };
+          hmTkUserOpenThread(d, x, who, openNow);
+          setTimeout(openNow, 2500); // filet : jamais bloquée
+        });
         d.addEventListener('toggle', () => {
-          if(d.open){ openItems.add(x.id); hmTkUserOpenThread(d, x, who); }
+          if(d.open){ openItems.add(x.id); if(!hmTkUserThreadUnsubs[x.id]) hmTkUserOpenThread(d, x, who); }
           else { openItems.delete(x.id); if(hmTkUserThreadUnsubs[x.id]){ hmTkUserThreadUnsubs[x.id](); delete hmTkUserThreadUnsubs[x.id]; } }
         });
-        if(openItems.has(x.id)) d.open = true;
+        // Liste redessinée (ex. plainte marquée comme lue) : une carte ouverte garde son contenu affiché
+        if(openItems.has(x.id)){
+          const th = d.querySelector('.tk-thread');
+          if(th && hmTkThreadCache[x.id]) th.innerHTML = hmTkThreadCache[x.id];
+          d.open = true;
+          if(th) th.scrollTop = th.scrollHeight;
+        }
       });
     });
   };
@@ -340,15 +359,24 @@ function hmRenderMyTickets(container, opts){
     root.querySelector('[data-drawer="open"] .tk-drawer-body').innerHTML = `<div class="tk-empty">${hmTkT('Impossible de charger tes plaintes pour le moment.', 'Could not load your complaints right now.')}</div>`;
   });
 }
-function hmTkUserOpenThread(d, x, who){
+const hmTkThreadCache = {};
+function hmTkUserOpenThread(d, x, who, onFirst){
   const ref = who.dbInst.collection('tickets').doc(x.id);
   const thread = d.querySelector('.tk-thread');
   if(hmTkUserThreadUnsubs[x.id]) hmTkUserThreadUnsubs[x.id]();
+  let first = true;
   hmTkUserThreadUnsubs[x.id] = ref.collection('messages').orderBy('createdAt', 'asc').onSnapshot(s => {
-    thread.innerHTML = hmTkThreadHtml(s.docs.map(m => m.data()), 'user');
+    const html = hmTkThreadHtml(s.docs.map(m => m.data()), 'user');
+    hmTkThreadCache[x.id] = html;
+    if(thread.innerHTML !== html) thread.innerHTML = html;
     thread.scrollTop = thread.scrollHeight;
-  }, e => console.error('ticket thread error', e));
-  if(x.data.userUnread > 0) ref.update({ userUnread: 0 }).catch(() => {});
+    if(first){
+      first = false;
+      if(typeof onFirst === 'function') onFirst();
+      // marquée comme lue seulement une fois la carte ouverte et remplie
+      if(x.data.userUnread > 0) setTimeout(() => ref.update({ userUnread: 0 }).catch(() => {}), 400);
+    }
+  }, e => { console.error('ticket thread error', e); if(typeof onFirst === 'function') onFirst(); });
   const ta = d.querySelector('.tk-reply textarea');
   const btn = d.querySelector('.tk-send');
   if(!ta || !btn) return;

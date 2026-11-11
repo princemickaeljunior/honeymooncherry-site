@@ -19810,15 +19810,19 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 })();
 
 /* =====================================================================
-   BARRE DE CHARGEMENT À LA CONNEXION (11/11/2026) — membre et créatrice
-   Fine barre dorée en haut de l'écran + bouton « Connexion… » pendant
-   la connexion ; elle se termine dès que l'espace s'affiche, ou disparaît
-   si la connexion échoue (le message d'erreur habituel reste affiché).
-   Rien n'est changé dans la façon de se connecter.
+   BARRE DE CHARGEMENT DORÉE (11/11/2026) — ordinateur et mobile
+   Une seule barre fine en haut de l'écran, partagée par tout le site.
+   Elle va TOUJOURS jusqu'au bout de l'écran avant de disparaître.
+   - connexions membre et créatrice (bouton « Connexion… ») ;
+   - accueil ⇄ espace membre ;
+   - membre : ouvrir un message, ouvrir une créatrice depuis ses Favoris ;
+   - créatrice : ses Favoris (Members) et sa messagerie ;
+   - photos et vidéos : la barre accompagne leur chargement, puis elles
+     apparaissent en fondu (au lieu de se dessiner morceau par morceau).
    ===================================================================== */
-(function hmLoginProgress(){
+(function hmProgressBar(){
   const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
-  let bar = null, timer = null, watch = null, pct = 0;
+  let bar = null, timer = null, pct = 0, count = 0, ending = null;
   function ensure(){
     if(bar) return bar;
     bar = document.createElement('div');
@@ -19827,28 +19831,48 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     document.body.appendChild(bar);
     return bar;
   }
-  function start(){
+  function begin(){
     ensure();
-    clearInterval(timer);
-    pct = 8;
-    bar.classList.remove('done');
-    bar.classList.add('on');
-    bar.firstChild.style.width = pct + '%';
-    // avance vite au début puis ralentit (sans jamais atteindre 100 % seule)
-    timer = setInterval(() => { pct += (90 - pct) * 0.08; bar.firstChild.style.width = pct.toFixed(1) + '%'; }, 120);
+    count++;
+    if(ending){ clearTimeout(ending); ending = null; }
+    if(count === 1){
+      clearInterval(timer);
+      // nouvelle progression (si l'ancienne finissait juste, elle repart proprement)
+      pct = bar.classList.contains('on') && !bar.classList.contains('done') && pct < 60 ? pct : 6;
+      bar.classList.remove('done');
+      bar.classList.add('on');
+      bar.firstChild.style.width = pct + '%';
+      // avance vite au début, puis ralentit en attendant la fin
+      timer = setInterval(() => { pct += (92 - pct) * 0.07; bar.firstChild.style.width = pct.toFixed(1) + '%'; }, 120);
+    }
+    let closed = false;
+    return function end(){ if(closed) return; closed = true; count = Math.max(0, count - 1); if(count === 0) complete(); };
   }
-  function finish(ok){
+  function complete(){
     if(!bar) return;
     clearInterval(timer);
-    if(ok){
-      bar.firstChild.style.width = '100%';
+    // toujours jusqu'au bout de l'écran, puis disparition douce
+    bar.firstChild.style.width = '100%';
+    ending = setTimeout(() => {
       bar.classList.add('done');
-      setTimeout(() => { bar.classList.remove('on', 'done'); bar.firstChild.style.width = '0%'; }, 450);
-    }else{
-      bar.classList.remove('on');
-      bar.firstChild.style.width = '0%';
-    }
+      ending = setTimeout(() => { bar.classList.remove('on', 'done'); bar.firstChild.style.width = '0%'; ending = null; }, 420);
+    }, 260);
   }
+  // Attente d'un état (ex. le chat est ouvert), avec durée minimale pour un rendu naturel
+  function track(isDone, opts){
+    opts = opts || {};
+    const end = begin();
+    const t0 = Date.now(), min = opts.min || 350, max = opts.max || 12000;
+    const iv = setInterval(() => {
+      const el = Date.now() - t0;
+      let ok = false; try{ ok = isDone(); }catch(e){}
+      if((ok && el >= min) || el > max){ clearInterval(iv); end(); }
+    }, 80);
+    return end;
+  }
+  window.hmProgress = { begin, track };
+
+  /* ---------- Connexions ---------- */
   function busyBtn(btn, on){
     if(!btn) return;
     const label = btn.querySelector('span') || btn;
@@ -19865,42 +19889,124 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       btn.classList.remove('hm-btn-busy');
     }
   }
-  // Chaque connexion : quel bouton, comment savoir que c'est réussi ou raté
   const FLOWS = [
     { btn: 'member-login-submit', inputs: ['member-login-id', 'member-login-pass'], err: 'member-login-err',
       ok: () => !!document.getElementById('member-tab-body') },
     { btn: 'creator-submit', inputs: ['creator-email', 'creator-pass'], err: 'creator-err',
-      ok: () => { const s = document.getElementById('my-profile-shell'); return !!(s && s.style.display !== 'none' && document.getElementById('my-profile-body') && document.getElementById('my-profile-body').children.length); } }
+      ok: () => { const s = document.getElementById('my-profile-shell'), b = document.getElementById('my-profile-body'); return !!(s && s.style.display !== 'none' && b && b.children.length); } }
   ];
-  function begin(flow){
+  function login(flow){
     const btn = document.getElementById(flow.btn);
     if(!btn || btn.dataset.hmBusy) return;
     const errEl = document.getElementById(flow.err);
-    const errBefore = errEl ? errEl.textContent : '';
-    start();
+    const errBefore = errEl ? errEl.textContent.trim() : '';
     busyBtn(btn, true);
-    clearInterval(watch);
     const t0 = Date.now();
-    watch = setInterval(() => {
+    track(() => {
       const e = document.getElementById(flow.err);
       const errNow = e ? e.textContent.trim() : '';
-      const b = document.getElementById(flow.btn);
-      if(flow.ok()){ clearInterval(watch); finish(true); busyBtn(b, false); return; }
-      if((errNow && errNow !== errBefore.trim()) || (errNow && Date.now() - t0 > 1500) || Date.now() - t0 > 20000){
-        clearInterval(watch); finish(false); busyBtn(b, false);
-      }
-    }, 150);
+      const done = flow.ok() || (errNow && (errNow !== errBefore || Date.now() - t0 > 1500));
+      if(done) busyBtn(document.getElementById(flow.btn), false);
+      return done;
+    }, { min: 500, max: 20000 });
   }
   document.addEventListener('click', (e) => {
     const t = e.target && e.target.closest && e.target.closest('#member-login-submit, #creator-submit');
     if(!t) return;
     const flow = FLOWS.find(f => f.btn === t.id);
-    // On laisse d'abord partir la connexion d'origine, puis on affiche la progression
-    if(flow) setTimeout(() => begin(flow), 0);
+    if(flow) setTimeout(() => login(flow), 0);
   }, true);
   document.addEventListener('keydown', (e) => {
     if(e.key !== 'Enter' || !e.target) return;
     const flow = FLOWS.find(f => f.inputs.includes(e.target.id));
-    if(flow) setTimeout(() => begin(flow), 0);
+    if(flow) setTimeout(() => login(flow), 0);
   }, true);
+
+  /* ---------- Accueil ⇄ espace membre ---------- */
+  function wrapNav(name){
+    try{
+      const orig = window[name];
+      if(typeof orig !== 'function') return;
+      window[name] = function(){
+        const end = begin();
+        const t0 = Date.now();
+        let r;
+        try{ r = orig.apply(this, arguments); }
+        finally{ Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 400 - (Date.now() - t0)))); }
+        return r;
+      };
+    }catch(e){}
+  }
+  wrapNav('openMemberModal');
+  wrapNav('openVitrine');
+
+  /* ---------- Membre : messages et Favoris / Créatrice : messagerie ---------- */
+  const isOpen = (sel) => !!document.querySelector(sel);
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    // ouvrir une conversation (membre ou créatrice) → jusqu'à l'ouverture du chat
+    if(t.closest('#member-tab-body .conv-list-row, #my-messages-zone .conv-list-row')){
+      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000 });
+      return;
+    }
+    // membre : ouvrir une créatrice depuis ses Favoris → jusqu'à l'affichage de sa fiche
+    if(t.closest('#member-tab-body .member-fav-row')){
+      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000 });
+    }
+  }, true);
+  // Créatrice : Favoris (Members) et messagerie → pendant le chargement de la liste
+  function wrapAsync(name){
+    try{
+      const orig = window[name];
+      if(typeof orig !== 'function') return;
+      window[name] = function(){
+        const end = begin();
+        const t0 = Date.now();
+        const r = orig.apply(this, arguments);
+        Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 350 - (Date.now() - t0))));
+        return r;
+      };
+    }catch(e){}
+  }
+  wrapAsync('renderMyMembers');
+  wrapAsync('renderMyMessages');
+
+  /* ---------- Photos et vidéos : apparition en fondu une fois prêtes ---------- */
+  const ZONES = '#vitrine-room, #member-modal-body, #my-profile-body, #vitrine-shell, #chat-modal, #gallery-modal';
+  let mediaEnd = null, pending = 0;
+  function mediaDone(el){
+    if(!el.classList.contains('hm-media-wait')) return;
+    el.classList.remove('hm-media-wait');
+    el.classList.add('hm-media-in');
+    if(el.dataset.hmCounted !== '1') return;
+    pending = Math.max(0, pending - 1);
+    if(pending === 0 && mediaEnd){ mediaEnd(); mediaEnd = null; }
+  }
+  function watchMedia(el){
+    if(el.dataset.hmMedia) return;
+    el.dataset.hmMedia = '1';
+    if(!el.closest(ZONES)) return;
+    const ready = el.tagName === 'IMG' ? (el.complete && el.naturalWidth > 0) : (el.readyState >= 2);
+    if(ready || !(el.getAttribute('src') || el.currentSrc)) return;
+    el.classList.add('hm-media-wait');
+    // La barre suit seulement les photos chargées tout de suite (les photos « plus bas »,
+    // chargées au défilement, et les vidéos apparaissent juste en fondu)
+    const counted = el.tagName === 'IMG' && el.getAttribute('loading') !== 'lazy';
+    if(counted){ pending++; if(!mediaEnd) mediaEnd = begin(); }
+    el.dataset.hmCounted = counted ? '1' : '';
+    const fin = () => mediaDone(el);
+    el.addEventListener(el.tagName === 'IMG' ? 'load' : 'loadeddata', fin, { once: true });
+    el.addEventListener('error', fin, { once: true });
+    setTimeout(fin, 6000); // jamais bloqué
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    if(root.tagName === 'IMG' || root.tagName === 'VIDEO') watchMedia(root);
+    root.querySelectorAll('img, video').forEach(watchMedia);
+  }
+  if(window.MutationObserver){
+    new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1) scan(n); })); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();

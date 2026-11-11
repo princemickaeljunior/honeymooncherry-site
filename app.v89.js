@@ -19849,6 +19849,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
         <div class="hm-ld-logo"><img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry"></div>
         <div class="hm-ld-track"><span></span></div>
         <div class="hm-ld-pct"><b>1</b><i>%</i></div>
+        <div class="hm-ld-word"><span class="hm-ld-word-txt"></span><span class="hm-ld-dots" aria-hidden="true"><em></em><em></em><em></em></span></div>
         <button type="button" class="hm-ld-express"></button>
       </div>`;
     document.body.appendChild(ov);
@@ -19866,9 +19867,9 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   function ovBegin(steady){
     ovEnsure();
     ovCount++;
-    if(steady && ovCount > 1) ovSteady = Math.max(ovSteady, steady);
+    if(ovCount > 1) ovSteady = Math.max(ovSteady, steady || 3000);
     if(ovCount === 1){
-      ovSteady = steady || 0;
+      ovSteady = steady || 3000; // tous les chargements : 3 secondes, progression régulière
       if(ovEnd){ clearTimeout(ovEnd); ovEnd = null; }
       clearInterval(ovTimer);
       if(!ov.classList.contains('on') || ov.classList.contains('out')) ovSet(1);
@@ -19879,6 +19880,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       ov.classList.remove('slow');
       const ex = ov.querySelector('.hm-ld-express');
       ex.textContent = (typeof LANG === 'undefined' || LANG === 'fr') ? 'Accès express ›' : 'Express access ›';
+      ov.querySelector('.hm-ld-word-txt').textContent = (typeof LANG === 'undefined' || LANG === 'fr') ? 'Chargement' : 'Loading';
       // 1 → 95 % en 3 secondes au plus ; au-delà, « Accès express » apparaît en bas
       ovTimer = setInterval(() => {
         if(ovSteady){
@@ -20068,53 +20070,55 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       return !!(r && r.classList.contains('open') && f && f.dataset.id === id);
     });
 
-  /* ---------- Membre : messages et Favoris / Créatrice : messagerie ---------- */
+  /* ---------- Cartes de conversation et de Favoris (11/11/2026) ----------
+     Le chargement s'affiche UNIQUEMENT au clic sur une carte (pas sur les rubriques
+     du menu), et reste en place jusqu'à ce que la page ouverte soit entièrement prête :
+     plus rien ne s'affiche en plusieurs fois derrière. */
   const isOpen = (sel) => !!document.querySelector(sel);
+  // Conversation prête : messages chargés (plus « Chargement… »), images prêtes, placée sur le dernier message
+  function chatReady(){
+    if(!isOpen('#chat-modal.open')) return false;
+    const cm = document.getElementById('chat-messages');
+    if(!cm) return false;
+    const only = cm.children.length === 1 && cm.firstElementChild.classList.contains('chat-empty-note');
+    if(only && cm.textContent.trim() === t('chatLoading')) return false;
+    const imgs = [...cm.querySelectorAll('img')].filter(i => i.getAttribute('loading') !== 'lazy');
+    if(imgs.some(i => !i.complete)) return false;
+    cm.scrollTop = cm.scrollHeight;
+    return true;
+  }
+  function roomReady(){
+    const r = document.getElementById('vitrine-room'), b = document.getElementById('vitrine-room-body');
+    if(!(r && r.classList.contains('open') && b && b.children.length)) return false;
+    const cover = b.querySelector('.vitrine-cover img');
+    return !cover || cover.complete;
+  }
+  let roomFromFav = false, chatFromCard = false;
   document.addEventListener('click', (e) => {
     const t = e.target;
     if(!t || !t.closest) return;
-    // ouvrir une conversation (membre ou créatrice) → jusqu'à l'ouverture du chat
+    // Carte de conversation (membre ou créatrice)
     if(t.closest('#member-tab-body .conv-list-row, #my-messages-zone .conv-list-row')){
-      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000, page: true, steady: 3000 });
+      chatFromCard = true;
+      track(chatReady, { min: 350, max: 9000, page: true });
       return;
     }
-    // membre : ouvrir une créatrice depuis ses Favoris → jusqu'à l'affichage de sa fiche
+    // Carte de créatrice dans les Favoris du membre → sa fiche
     if(t.closest('#member-tab-body .member-fav-row')){
-      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000, page: true, steady: 3000 });
+      roomFromFav = true;
+      track(roomReady, { min: 350, max: 9000, page: true });
+      return;
     }
-  }, true);
-  // Créatrice : Favoris (Members) et messagerie → pendant le chargement de la liste
-  function wrapAsync(name, page, steady){
-    try{
-      const orig = window[name];
-      if(typeof orig !== 'function') return;
-      window[name] = function(){
-        const end = begin(!!page, steady || 0);
-        const t0 = Date.now();
-        const r = orig.apply(this, arguments);
-        Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 350 - (Date.now() - t0))));
-        return r;
-      };
-    }catch(e){}
-  }
-  wrapAsync('renderMyMembers', true);
-  wrapAsync('renderMyMessages');
-  // Créatrice : ouverture de sa messagerie client
-  document.addEventListener('click', (e) => {
-    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-members') && !(document.getElementById('my-tab-panel-members') || {classList:{contains:()=>false}}).classList.contains('active')){
-      track(() => { const p = document.getElementById('my-tab-panel-members'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true, steady: 3000 });
+    // Sortie d'une conversation
+    if(t.closest('#chat-back-btn') && chatFromCard){
+      chatFromCard = false;
+      track(() => !isOpen('#chat-modal.open'), { min: 350, max: 6000, page: true });
+      return;
     }
-    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-messages') && !(document.getElementById('my-tab-panel-messages') || {classList:{contains:()=>false}}).classList.contains('active')){
-      track(() => { const p = document.getElementById('my-tab-panel-messages'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true, steady: 3000 });
-    }
-    // Sortie d'une conversation (membre et créatrice) : même chargement fluide
-    if(e.target && e.target.closest && e.target.closest('#chat-back-btn')){
-      track(() => !isOpen('#chat-modal.open'), { min: 350, max: 6000, page: true, steady: 3000 });
-    }
-    // Membre : entrée dans Messages et Favoris
-    const mt = e.target && e.target.closest && e.target.closest('#member-tab-messages, #member-tab-favorites');
-    if(mt && !mt.classList.contains('active')){
-      track(() => { const b = document.getElementById('member-tab-body'); return !!(b && b.children.length); }, { min: 350, max: 6000, page: true, steady: 3000 });
+    // Sortie d'une fiche ouverte depuis les Favoris → retour sur l'espace membre
+    if(t.closest('#vitrine-room-close') && roomFromFav){
+      roomFromFav = false;
+      track(() => !isOpen('#vitrine-room.open') && !!document.getElementById('member-tab-body'), { min: 350, max: 6000, page: true });
     }
   }, true);
   window.hmProgress.page = (isDone, opts) => track(isDone, Object.assign({}, opts || {}, { page: true }));

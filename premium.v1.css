@@ -971,3 +971,35 @@ select#member-lang-select:not(.hm-lang-native), select#my-lang-select:not(.hm-la
 .hm-btn-busy{pointer-events:none;opacity:.92;}
 .hm-btn-busy::after{content:'';display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;
   border:2px solid rgba(27,18,7,.25);border-top-color:#1b1207;animation:hmSpin .8s linear infinite;}
+
+/* =====================================================================
+   MOBILE : HAUT SANS BANDE (11/11/2026)
+   Les boutons du haut restent posés sur le fond du site. Le « fond » de la
+   zone du haut est exactement celui de la page (même dégradé, fixé à
+   l'écran) : on ne voit pas de bande, et la page qui défile disparaît en
+   douceur sous une ligne invisible, sans jamais chevaucher les boutons.
+   ===================================================================== */
+@media (max-width:600px){
+  html:not([data-theme="light"]) #vitrine-shell .topbar,
+  html:not([data-theme="light"]) #hm-mmenu-bar{
+    background:
+      radial-gradient(900px 520px at 10% -12%, rgba(246,228,200,.10), transparent 64%),
+      radial-gradient(760px 640px at 108% 14%, rgba(132,84,196,.30), transparent 62%),
+      radial-gradient(900px 760px at 96% 78%, rgba(92,52,150,.26), transparent 66%),
+      radial-gradient(700px 600px at -8% 92%, rgba(118,74,170,.16), transparent 66%),
+      linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%) !important;
+    background-size:100vw 100vh !important;background-size:100vw 100lvh !important;
+    background-position:0 0 !important;background-repeat:no-repeat !important;
+    border-bottom:none !important;box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  }
+  #my-profile-shell .topbar{
+    background:var(--bg) !important;border-bottom:none !important;box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  }
+}
+
+/* Photos et vidéos : elles apparaissent en fondu une fois chargées */
+img.hm-media-wait, video.hm-media-wait{opacity:0 !important;}
+img.hm-media-in, video.hm-media-in{animation:hmMediaIn .35s ease both;}
+@keyframes hmMediaIn{from{opacity:0;}to{opacity:1;}}

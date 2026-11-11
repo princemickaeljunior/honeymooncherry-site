@@ -18996,7 +18996,7 @@ async function submitComment(profileId, creatorName){
   document.addEventListener('click', (e) => { if(openPill && !openPill.contains(e.target)) closeMenus(); }, true);
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenus(); });
   // Espace membre et espace créatrice : 2 boutons bien séparés « Français » | « English » (11/11/2026)
-  const SEG_IDS = ['my-lang-select', 'member-lang-select', 'vitrine-lang-select'];
+  const SEG_IDS = ['my-lang-select', 'member-lang-select'];
   function enhanceSeg(sel){
     sel.dataset.hmPill = '1';
     const wrap = document.createElement('div');
@@ -20452,7 +20452,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   function toTop(){
     const go = () => {
       try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }catch(e){ window.scrollTo(0, 0); }
-      const v = document.getElementById('vitrine-shell'); if(v) v.scrollTop = 0; // accueil mobile : défile dans son propre cadre
+      const v = document.getElementById('hm-vit-scroller'); if(v) v.scrollTop = 0; // accueil mobile : défile dans son propre cadre
     };
     go(); requestAnimationFrame(go); setTimeout(go, 120); setTimeout(go, 450);
   }
@@ -20460,7 +20460,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const orig = window.openVitrine;
     window.openVitrine = function(creatorId){
       const r = orig.apply(this, arguments);
-      if(!creatorId) toTop();
+      if(!creatorId && typeof arguments[1] !== 'function') toTop(); // (« Univers » du menu garde son propre défilement)
       return r;
     };
   }catch(e){}
@@ -20631,28 +20631,56 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
 })();
 
 (function hmVitrineMobile(){
-  /* Accueil sur mobile : comme le menu, la page défile dans son propre cadre sous
-     un header fixe — la barre d'adresse du navigateur ne bouge plus, le header non plus. */
+  /* Accueil sur mobile, construit comme le menu : un header fixe, et SOUS lui un cadre
+     plein écran qui défile tout seul (#hm-vit-scroller). Le header n'est plus dans ce
+     qui défile : il ne peut plus sauter, ni être étiré par l'effet de rebond du téléphone.
+     Sur ordinateur, le cadre est une simple boîte : rien ne change. */
+  function scroller(){
+    const shell = document.getElementById('vitrine-shell');
+    if(!shell) return null;
+    const bar = shell.querySelector(':scope > .topbar');
+    let sc = document.getElementById('hm-vit-scroller');
+    if(!sc){
+      sc = document.createElement('div');
+      sc.id = 'hm-vit-scroller';
+      if(bar) bar.insertAdjacentElement('afterend', sc); else shell.insertBefore(sc, shell.firstChild);
+    }
+    // Tout le contenu de l'accueil (sauf le header) va dans le cadre, dans le même ordre
+    const kids = [...shell.children], idx = kids.indexOf(sc);
+    const pre = kids.slice(0, idx).filter(c => c !== bar), post = kids.slice(idx + 1).filter(c => c !== bar);
+    pre.reverse().forEach(c => sc.insertBefore(c, sc.firstChild));
+    post.forEach(c => sc.appendChild(c));
+    return sc;
+  }
   const mq = window.matchMedia('(max-width: 860px)');
   function sync(){
+    scroller();
     const v = document.getElementById('vitrine-shell');
     const on = !!(mq.matches && v && v.style.display !== 'none' && getComputedStyle(v).display !== 'none');
     document.documentElement.classList.toggle('hm-vit-scroll', on);
+    // le cadre commence exactement sous le header (la page s'arrête à la ligne invisible)
+    if(on){
+      const bar = v.querySelector(':scope > .topbar');
+      const h = bar ? Math.round(bar.getBoundingClientRect().height) + 'px' : '';
+      if(h && document.documentElement.style.getPropertyValue('--hm-vit-top') !== h) document.documentElement.style.setProperty('--hm-vit-top', h);
+    }
   }
-  setInterval(sync, 200);
-  try{ mq.addEventListener('change', sync); }catch(e){}
   sync();
+  setInterval(sync, 150);
+  try{ mq.addEventListener('change', sync); }catch(e){}
+  window.hmVitScroller = () => document.getElementById('hm-vit-scroller');
 
-  /* Boutons de langue de l'accueil : juste à côté du burger */
+  /* Bouton de langue de l'accueil (globe) : juste à côté du burger */
   function placeLang(){
     try{
       const sel = document.getElementById('vitrine-lang-select');
-      const wrap = sel && sel.closest('.hm-lang-seg-wrap');
+      const wrap = sel && sel.closest('.hm-lang');
       const right = document.querySelector('#vitrine-shell .topbar .right');
       const burger = document.getElementById('burger-menu-btn');
       if(!wrap || !right || !burger) return;
       if(wrap.parentNode !== right || wrap.nextElementSibling !== burger){
         right.insertBefore(wrap, burger);
+        wrap.classList.add('hm-lang-topbar');
         const row = document.querySelector('#vitrine-shell .vitrine-lang-row');
         if(row) row.classList.add('hm-lang-moved');
       }

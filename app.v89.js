@@ -16647,10 +16647,10 @@ async function openVitrineRoom(id, isBackgroundRefresh){
           <div>
             <h3 class="hm-pvt-showcase-title">${tr('Show privé', 'Private show')}</h3>
             <p class="hm-pvt-showcase-sub">${tr('En tête-à-tête, uniquement entre vous deux.', 'One-on-one, just between the two of you.')}</p>
+            <p class="hm-pvt-showcase-sub hm-pvt-live-note">${tr('Le show privé se demande pendant le live de la créatrice.', "Private shows are requested during the creator's live.")}</p>
           </div>
         </div>
         <div id="room-pvt-zone" class="hm-pvt-showcase-body"></div>
-        <p class="hm-pvt-showcase-sub" style="margin:10px 0 8px;">${tr('Le show privé se demande pendant le live de la créatrice.', "Private shows are requested during the creator's live.")}</p>
         <button type="button" class="btn btn-primary hm-pvt-showcase-cta" id="room-pvt-request-btn">${tr('Rejoindre le live', 'Join the live')}</button>
       </div>
     </div>
@@ -19382,12 +19382,11 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   let quietT = null;
   async function smoothSwitch(body, fn){
     window.hmQuiet = true; clearTimeout(quietT);
-    if(body) body.classList.add('hm-lang-switching');
-    loader(true);
+    // 11/11/2026 : la page reste visible ; le cercle doré au centre est géré par hmLangCircle
     const minWait = new Promise(r => setTimeout(r, 350));
     try{ await fn(); }catch(e){ console.error('language switch error', e); }
     await minWait;
-    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); loader(false); });
+    // (le cercle se retire dans hmLangCircle, une fois tout en place)
     quietT = setTimeout(() => { window.hmQuiet = false; }, 600);
   }
   async function keepPlace(fn){
@@ -20697,9 +20696,9 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
    - tous les boutons de langue : la langue change après le cercle.
    ===================================================================== */
 (function hmButtonSpin(){
-  const SPIN_MS = 2000;
+  const SPIN_MS = 1000;
   const ROOM_TABS = '#vitrine-room .room-tabs .my-tab-btn';
-  const LANG_BTNS = '.hm-lang-seg-btn, .hm-lang-opt';
+  const LANG_BTNS = '.hm-lang-none-'; // langue : plus de cercle dans le bouton (voir hmLangCircle)
   let spinning = false;
   function spinThen(spinEl, go){
     spinning = true;
@@ -20742,4 +20741,45 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
     }
     spinThen(lang, () => pass(lang));
   }, true);
+})();
+
+/* =====================================================================
+   11/11/2026 — Changement de langue : la page reste visible, un cercle
+   doré tourne au centre de l'écran pendant que tout se met en place
+   (2 secondes minimum), puis il disparaît — sans saut ni clignotement.
+   ===================================================================== */
+(function hmLangCircle(){
+  const MIN_MS = 2000;
+  let depth = 0, t0 = 0, hideT = null;
+  function el(){
+    let l = document.getElementById('hm-lang-loader');
+    if(!l){ l = document.createElement('div'); l.id = 'hm-lang-loader'; l.innerHTML = '<span></span>'; document.body.appendChild(l); }
+    return l;
+  }
+  function show(){
+    depth++;
+    if(depth === 1){ clearTimeout(hideT); t0 = Date.now(); el().classList.add('on'); }
+  }
+  function hide(){
+    depth = Math.max(0, depth - 1);
+    if(depth) return;
+    const wait = Math.max(0, MIN_MS - (Date.now() - t0));
+    hideT = setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if(!depth){ el().classList.remove('on'); document.querySelectorAll('.hm-lang-seg.busy').forEach(x => x.classList.remove('busy')); }
+    })), wait);
+  }
+  function wrap(name){
+    try{
+      const orig = window[name];
+      if(typeof orig !== 'function') return;
+      window[name] = async function(){
+        show();
+        try{ return await orig.apply(this, arguments); }
+        finally{ hide(); }
+      };
+    }catch(e){}
+  }
+  wrap('setMemberLang');
+  wrap('setMyProfileLang');
+  wrap('setVitrineLang');
 })();

@@ -20135,6 +20135,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     if(pending === 0 && mediaEnd){ mediaEnd(); mediaEnd = null; }
   }
   function watchMedia(el){
+    return; // 11/11/2026 : remplacé par hmMediaDots (3 points dorés pendant le chargement des photos/vidéos)
     if(el.dataset.hmMedia) return;
     el.dataset.hmMedia = '1';
     if(!el.closest(ZONES)) return;
@@ -20890,7 +20891,8 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
    - Tokens et messages du membre : dans le header de l'espace membre
      (mobile : retirés du header de l'accueil ; ordinateur : aux deux endroits).
    ===================================================================== */
-function hmLuxeLoading(container, ms){
+function hmLuxeLoading(container, ms, opts){
+  opts = opts || {};
   if(!container) return;
   const FR = (typeof LANG === 'undefined' || LANG === 'fr');
   let ld = container.querySelector(':scope > .hm-luxe-ld');
@@ -20898,7 +20900,7 @@ function hmLuxeLoading(container, ms){
     ld = document.createElement('div');
     ld.className = 'hm-luxe-ld';
     ld.setAttribute('data-hm-noblur', '');
-    ld.innerHTML = '<span class="hm-luxe-cherry">🍒</span><span class="hm-luxe-row"><span class="hm-luxe-txt"></span><span class="hm-luxe-dots" aria-hidden="true"><em></em><em></em><em></em></span></span>';
+    ld.innerHTML = (opts.cherry === false ? '' : '<span class="hm-luxe-cherry">🍒</span>') + '<span class="hm-luxe-row"><span class="hm-luxe-txt"></span><span class="hm-luxe-dots" aria-hidden="true"><em></em><em></em><em></em></span></span>';
     container.insertBefore(ld, container.firstChild);
   }
   ld.querySelector('.hm-luxe-txt').textContent = FR ? 'Chargement en cours' : 'Loading';
@@ -20937,11 +20939,11 @@ function hmLuxeLoading(container, ms){
     const tab = t.closest('#my-tab-btn-members');
     const p = document.getElementById('my-tab-panel-members');
     if(tab && p && !p.classList.contains('active')){
-      setTimeout(() => hmLuxeLoading(document.getElementById('my-tab-panel-members'), 2000), 0);
+      setTimeout(() => hmLuxeLoading(document.getElementById('my-tab-panel-members'), 2000, { cherry: false }), 0);
       return;
     }
     const f = t.closest('.my-members-filter-btn');
-    if(f && !f.classList.contains('active')) setTimeout(() => hmLuxeLoading(document.getElementById('my-members-zone'), 2000), 0);
+    if(f && !f.classList.contains('active')) setTimeout(() => hmLuxeLoading(document.getElementById('my-members-zone'), 2000, { cherry: false }), 0);
   }, true);
 
   /* ---- Tokens + messages dans le header de l'espace membre ---- */
@@ -20976,4 +20978,93 @@ function hmLuxeLoading(container, ms){
   }
   setInterval(syncBar, 400);
   syncBar();
+})();
+
+/* =====================================================================
+   11/11/2026 — Étape 2
+   - Photos et vidéos : 3 points dorés en vague pendant 2 à 3 secondes, puis
+     apparition en douceur (une seule fois par photo/vidéo pendant la visite).
+   - Sortie de l'espace membre : le logo du header ramène aussi à l'accueil
+     (avec l'écran de chargement, comme « Découvrir »).
+   ===================================================================== */
+(function hmMediaDots(){
+  const MIN_MS = 2500, MAX_MS = 6000;
+  const ZONES = '#vitrine-shell, #vitrine-room, #member-shell, #my-profile-shell, #chat-modal, #gallery-modal, #hm-reel-viewer, #story-viewer-modal, .story-viewer';
+  const SKIP = '.topbar, #hm-mmenu-bar, .logo, .burger-panel, #hm-loader, #hm-dialog, .hm-luxe-ld, .chat-header, #hm-join-modal';
+  const seen = new Set();
+  const srcOf = (el) => el.currentSrc || el.getAttribute('src') || '';
+  const isReady = (el) => el.tagName === 'IMG' ? (el.complete && el.naturalWidth > 0) : (el.readyState >= 2);
+  function hostOk(el){
+    const h = el.parentElement;
+    if(!h) return false;
+    const r = h.getBoundingClientRect();
+    return r.width >= 60 && r.height >= 60;
+  }
+  function reveal(el){
+    if(el._hmMdDone) return;
+    el._hmMdDone = true;
+    try{ io && io.unobserve(el); }catch(e){}
+    const s = srcOf(el); if(s) seen.add(s);
+    if(el._hmDots){ el._hmDots.remove(); el._hmDots = null; }
+    if(el.classList.contains('hm-md-wait')){
+      el.classList.remove('hm-md-wait');
+      el.classList.add('hm-md-in');
+      setTimeout(() => el.classList.remove('hm-md-in'), 600);
+    }
+  }
+  function start(el){
+    if(el._hmMdStarted || el._hmMdDone) return;
+    if(!hostOk(el)){ reveal(el); return; } // petite image (avatar, icône) : pas concernée
+    el._hmMdStarted = Date.now();
+    const host = el.parentElement;
+    if(getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const d = document.createElement('span');
+    d.className = 'hm-md-dots';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<em></em><em></em><em></em>';
+    host.appendChild(d);
+    el._hmDots = d;
+    const check = () => {
+      if(el._hmMdDone) return;
+      const t = Date.now() - el._hmMdStarted;
+      if(!el.isConnected){ if(el._hmDots) el._hmDots.remove(); return; }
+      if((isReady(el) && t >= MIN_MS) || t >= MAX_MS) reveal(el);
+      else setTimeout(check, 120);
+    };
+    el.addEventListener('error', () => reveal(el), { once: true });
+    check();
+  }
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting) start(en.target); });
+  }, { threshold: 0.01 }) : null;
+  function watch(el){
+    if(el._hmMdSeen) return;
+    el._hmMdSeen = true;
+    if(!el.closest(ZONES) || el.closest(SKIP)) return;
+    const s = srcOf(el);
+    if(!s || /logo-honeymooncherry/.test(s)) return;
+    if(seen.has(s)) return; // déjà chargée une fois pendant la visite : affichage direct
+    // visible et petite tout de suite (avatar, icône) : pas concernée
+    const h = el.parentElement;
+    if(h){ const r = h.getBoundingClientRect(); if(r.width > 0 && r.height > 0 && (r.width < 60 || r.height < 60)) return; }
+    el.classList.add('hm-md-wait');
+    if(io) io.observe(el); else start(el);
+  }
+  function scan(root){
+    if(!root || root.nodeType !== 1) return;
+    if(root.tagName === 'IMG' || root.tagName === 'VIDEO') watch(root);
+    root.querySelectorAll && root.querySelectorAll('img, video').forEach(watch);
+  }
+  if(window.MutationObserver){
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scan)))
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
+  scan(document.body);
+
+  // Logo du header de l'espace membre → retour à l'accueil (avec l'écran de chargement)
+  document.addEventListener('click', (e) => {
+    if(e.target && e.target.closest && e.target.closest('#hm-mmenu-bar .hm-mbar-logo')){
+      try{ closeMemberModal(); }catch(err){}
+    }
+  });
 })();

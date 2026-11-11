@@ -19368,6 +19368,22 @@ document.addEventListener('touchstart', function(){}, { passive: true });
    restait en anglais, ailleurs aussi, ex. la connexion créatrice.)
    ===================================================================== */
 (function hmLangFix(){
+  /* Changement de langue en douceur (11/11/2026) : la page s'estompe, un petit
+     cercle doré tourne au centre, puis la page revient d'un coup dans la
+     nouvelle langue. Durée minimale ~0,35 s pour un fondu naturel. */
+  function loader(on){
+    let el = document.getElementById('hm-lang-loader');
+    if(!el){ el = document.createElement('div'); el.id = 'hm-lang-loader'; el.innerHTML = '<span></span>'; document.body.appendChild(el); }
+    el.classList.toggle('on', !!on);
+  }
+  async function smoothSwitch(body, fn){
+    if(body) body.classList.add('hm-lang-switching');
+    loader(true);
+    const minWait = new Promise(r => setTimeout(r, 350));
+    try{ await fn(); }catch(e){ console.error('language switch error', e); }
+    await minWait;
+    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); loader(false); });
+  }
   async function keepPlace(fn){
     const y = window.scrollY;
     await fn();
@@ -19384,8 +19400,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const activeBtn = document.querySelector('.member-tab.active');
     const activeTab = activeBtn ? activeBtn.id.replace('member-tab-', '') : 'profile';
     const body = document.getElementById('member-modal-body');
-    if(body) body.classList.add('hm-lang-switching');
-    await keepPlace(async () => {
+    await smoothSwitch(body, () => keepPlace(async () => {
       if(body){ body.dataset.memberHomeBuilt = ''; body.style.minHeight = body.offsetHeight + 'px'; }
       await loadMemberHome(user, activeTab);
       const tb = document.getElementById('member-tab-body');
@@ -19393,8 +19408,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       // Boutons de langue et menu remis en place tout de suite (pas d'apparition en plusieurs fois)
       try{ if(window.hmLangScan) window.hmLangScan(); }catch(e){}
       try{ if(window.hmMenusEnhance) window.hmMenusEnhance(); }catch(e){}
-    });
-    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); });
+    }));
     setTimeout(() => { if(body) body.style.minHeight = ''; }, 1500);
   };
   setMyProfileLang = async function(lang){
@@ -19406,13 +19420,11 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     try{ document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(k) el.textContent = t(k); }); }catch(e){}
     const slot = sessionStorage.getItem('hm_creator_slot');
     const body = document.getElementById('my-profile-body');
-    if(body) body.classList.add('hm-lang-switching');
-    if(slot) await keepPlace(async () => {
+    if(slot) await smoothSwitch(body, () => keepPlace(async () => {
       await renderMyProfile(slot);
       try{ if(window.hmLangScan) window.hmLangScan(); }catch(e){}
       try{ if(window.hmMenusEnhance) window.hmMenusEnhance(); }catch(e){}
-    });
-    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); });
+    }));
     // Le bouton de la barre du haut (créatrice) n'est pas redessiné : on le libère
     document.querySelectorAll('.hm-lang-seg.busy').forEach(x => x.classList.remove('busy'));
   };
@@ -19702,13 +19714,40 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       document.documentElement.classList.toggle('hm-member-bar-on', !!on);
     },
     placeButton: (btn, shell) => {
-      // Bande fixe en haut de l'écran, de la couleur du fond : le bouton y est posé,
-      // les pages défilent en dessous sans jamais passer sous le bouton.
+      // Barre fixe en haut de l'écran (11/11/2026) :
+      // à gauche  : Menu + Français / English + Log out ;  à droite : logo du site.
       let bar = document.getElementById('hm-mmenu-bar');
-      if(!bar){ bar = document.createElement('div'); bar.id = 'hm-mmenu-bar'; document.body.appendChild(bar); } // dans <body> : toujours au-dessus du menu ouvert
-      bar.appendChild(btn);
+      if(!bar){
+        bar = document.createElement('div');
+        bar.id = 'hm-mmenu-bar';
+        bar.innerHTML = '<div class="hm-mbar-left"><div class="hm-mbar-tools"></div></div><div class="hm-mbar-logo"><img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry" decoding="async"></div>';
+        document.body.appendChild(bar); // dans <body> : toujours au-dessus du menu ouvert
+      }
+      const left = bar.querySelector('.hm-mbar-left');
+      left.insertBefore(btn, left.firstChild);
     }
   });
+  // Langue + Log out de l'espace membre : déplacés de sous la photo vers la barre du haut.
+  // L'espace est redessiné à chaque changement de langue : on reprend à chaque fois
+  // les boutons tout neufs (leurs actions d'origine sont conservées).
+  function moveMemberTools(){
+    try{
+      const bar = document.getElementById('hm-mmenu-bar');
+      const tools = bar && bar.querySelector('.hm-mbar-tools');
+      const row = document.querySelector('#member-modal-body .member-home-quickrow');
+      if(!tools || !row) return;
+      const lang = row.querySelector('.hm-lang') || row.querySelector('select.lang-select');
+      const out = row.querySelector('#member-home-logout');
+      if(!lang && !out) return;
+      if(!lang || !lang.classList || !lang.classList.contains('hm-lang')){ if(window.hmLangScan) window.hmLangScan(); }
+      const lang2 = row.querySelector('.hm-lang');
+      if(!lang2 || !out) return; // on attend que les 2 boutons de langue soient prêts
+      tools.innerHTML = '';
+      tools.appendChild(lang2);
+      tools.appendChild(out);
+      row.classList.add('hm-moved-to-bar');
+    }catch(e){}
+  }
 
   try{
     HM_I18N_OVERRIDE.fr = HM_I18N_OVERRIDE.fr || {}; HM_I18N_OVERRIDE.en = HM_I18N_OVERRIDE.en || {};
@@ -19719,7 +19758,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const orig = renderMyProfile;
     renderMyProfile = function(){ const r = orig.apply(this, arguments); creator.enhance(); return r; };
   }catch(e){}
-  window.hmMenusEnhance = () => { creator.enhance(); creator.update(); member.enhance(); member.update(); };
+  window.hmMenusEnhance = () => { creator.enhance(); creator.update(); member.enhance(); member.update(); moveMemberTools(); };
   setInterval(window.hmMenusEnhance, 400);
 })();
 
@@ -19765,4 +19804,100 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       ['my-members-zone', 'my-messages-zone'].forEach(id => { const z = document.getElementById(id); if(z) z.style.minHeight = ''; });
       return r; };
   }catch(e){}
+})();
+
+/* =====================================================================
+   BARRE DE CHARGEMENT À LA CONNEXION (11/11/2026) — membre et créatrice
+   Fine barre dorée en haut de l'écran + bouton « Connexion… » pendant
+   la connexion ; elle se termine dès que l'espace s'affiche, ou disparaît
+   si la connexion échoue (le message d'erreur habituel reste affiché).
+   Rien n'est changé dans la façon de se connecter.
+   ===================================================================== */
+(function hmLoginProgress(){
+  const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
+  let bar = null, timer = null, watch = null, pct = 0;
+  function ensure(){
+    if(bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'hm-progress';
+    bar.innerHTML = '<span></span>';
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function start(){
+    ensure();
+    clearInterval(timer);
+    pct = 8;
+    bar.classList.remove('done');
+    bar.classList.add('on');
+    bar.firstChild.style.width = pct + '%';
+    // avance vite au début puis ralentit (sans jamais atteindre 100 % seule)
+    timer = setInterval(() => { pct += (90 - pct) * 0.08; bar.firstChild.style.width = pct.toFixed(1) + '%'; }, 120);
+  }
+  function finish(ok){
+    if(!bar) return;
+    clearInterval(timer);
+    if(ok){
+      bar.firstChild.style.width = '100%';
+      bar.classList.add('done');
+      setTimeout(() => { bar.classList.remove('on', 'done'); bar.firstChild.style.width = '0%'; }, 450);
+    }else{
+      bar.classList.remove('on');
+      bar.firstChild.style.width = '0%';
+    }
+  }
+  function busyBtn(btn, on){
+    if(!btn) return;
+    const label = btn.querySelector('span') || btn;
+    if(on){
+      if(btn.dataset.hmBusy) return;
+      btn.dataset.hmBusy = '1';
+      btn.dataset.hmLabel = label.textContent;
+      label.textContent = FR() ? 'Connexion…' : 'Signing in…';
+      btn.classList.add('hm-btn-busy');
+    }else{
+      if(!btn.dataset.hmBusy) return;
+      label.textContent = btn.dataset.hmLabel || label.textContent;
+      delete btn.dataset.hmBusy;
+      btn.classList.remove('hm-btn-busy');
+    }
+  }
+  // Chaque connexion : quel bouton, comment savoir que c'est réussi ou raté
+  const FLOWS = [
+    { btn: 'member-login-submit', inputs: ['member-login-id', 'member-login-pass'], err: 'member-login-err',
+      ok: () => !!document.getElementById('member-tab-body') },
+    { btn: 'creator-submit', inputs: ['creator-email', 'creator-pass'], err: 'creator-err',
+      ok: () => { const s = document.getElementById('my-profile-shell'); return !!(s && s.style.display !== 'none' && document.getElementById('my-profile-body') && document.getElementById('my-profile-body').children.length); } }
+  ];
+  function begin(flow){
+    const btn = document.getElementById(flow.btn);
+    if(!btn || btn.dataset.hmBusy) return;
+    const errEl = document.getElementById(flow.err);
+    const errBefore = errEl ? errEl.textContent : '';
+    start();
+    busyBtn(btn, true);
+    clearInterval(watch);
+    const t0 = Date.now();
+    watch = setInterval(() => {
+      const e = document.getElementById(flow.err);
+      const errNow = e ? e.textContent.trim() : '';
+      const b = document.getElementById(flow.btn);
+      if(flow.ok()){ clearInterval(watch); finish(true); busyBtn(b, false); return; }
+      if((errNow && errNow !== errBefore.trim()) || (errNow && Date.now() - t0 > 1500) || Date.now() - t0 > 20000){
+        clearInterval(watch); finish(false); busyBtn(b, false);
+      }
+    }, 150);
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest && e.target.closest('#member-login-submit, #creator-submit');
+    if(!t) return;
+    const flow = FLOWS.find(f => f.btn === t.id);
+    // On laisse d'abord partir la connexion d'origine, puis on affiche la progression
+    if(flow) setTimeout(() => begin(flow), 0);
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if(e.key !== 'Enter' || !e.target) return;
+    const flow = FLOWS.find(f => f.inputs.includes(e.target.id));
+    if(flow) setTimeout(() => begin(flow), 0);
+  }, true);
 })();

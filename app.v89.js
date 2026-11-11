@@ -20988,7 +20988,7 @@ function hmLuxeLoading(container, ms, opts){
      (avec l'écran de chargement, comme « Découvrir »).
    ===================================================================== */
 (function hmMediaDots(){
-  const MIN_MS = 2500, MAX_MS = 6000;
+  const MIN_MS = 1000, MAX_MS = 6000; // 1 seconde (demande du 11/11/2026)
   const ZONES = '#vitrine-shell, #vitrine-room, #member-shell, #my-profile-shell, #chat-modal, #gallery-modal, #hm-reel-viewer, #story-viewer-modal, .story-viewer';
   const SKIP = '.topbar, #hm-mmenu-bar, .logo, .burger-panel, #hm-loader, #hm-dialog, .hm-luxe-ld, .chat-header, #hm-join-modal';
   const seen = new Set();

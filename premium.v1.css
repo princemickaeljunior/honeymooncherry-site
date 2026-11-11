@@ -869,3 +869,49 @@ html body .hm-smenu .hm-cat-grid > :last-child:nth-child(odd), html body .hm-sme
   grid-column:auto !important;flex-direction:row !important;min-height:48px !important;gap:14px !important;
   justify-content:flex-start !important;align-items:center !important;text-align:left !important;
 }
+
+/* =====================================================================
+   RETOUCHES MENUS ET ESPACES (11/11/2026)
+   ===================================================================== */
+/* Le bouton « Menu » sert aussi à fermer (« Fermer ») */
+.hm-smenu-btn.is-open .hm-smenu-cur{display:none !important;}
+.hm-smenu-btn.is-open .hm-smenu-ico{background:rgba(255,255,255,.12);color:var(--text);box-shadow:none;}
+/* Espace membre : bande fixe en haut, de la couleur du fond, avec le bouton à droite */
+#hm-mmenu-bar{
+  position:fixed;top:0;left:0;right:0;z-index:210;height:calc(64px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;justify-content:flex-end;
+  background:rgba(23,19,26,.94);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+#hm-mmenu-bar .hm-smenu-btn.hm-smenu-float{position:static;}
+html.hm-member-bar-on #member-shell{padding-top:calc(80px + env(safe-area-inset-top)) !important;}
+/* Créatrice : la barre du haut reste au-dessus du menu ouvert (bouton « Fermer » visible) */
+html.hm-smenu-on #my-profile-shell .topbar{z-index:210 !important;}
+/* Mobile : le menu prend tout l'écran sous la barre du haut */
+@media (max-width:600px){
+  .hm-smenu{top:var(--hm-smenu-top, 0px);width:100vw;border-right:none;box-shadow:none;}
+  .hm-smenu .hm-smenu-head{padding-top:18px;}
+  .hm-smenu-backdrop.open{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
+/* Barre du haut de la créatrice : sans le nom coupé « honey… » */
+#my-profile-shell .topbar.hm-has-smenu .logo{display:none !important;}
+#my-profile-shell .topbar.hm-has-smenu{justify-content:space-between;}
+/* Langue : 2 boutons distincts, séparés (français | anglais) */
+.hm-lang-seg{background:none !important;border:none !important;box-shadow:none !important;padding:0 !important;gap:8px !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+.hm-lang-seg-btn{
+  min-height:36px;padding:0 16px;border:1px solid var(--hm-glass-border) !important;
+  background:var(--hm-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--hm-shadow);
+}
+.hm-lang-seg-btn.on{border-color:transparent !important;}
+@media (max-width:600px){ #my-profile-shell .topbar .hm-lang-seg{gap:6px !important;} #my-profile-shell .topbar .hm-lang-seg-btn{min-height:34px;padding:0 12px;} }
+/* Cadre du teaser : deux fois plus petit (mêmes proportions qu'une vidéo verticale) */
+#my-teaser-preview{max-width:190px !important;margin-left:auto !important;margin-right:auto !important;}
+/* Listes : pendant le chargement, l'ancienne liste reste en place, estompée */
+.hm-zone-loading{opacity:.45;pointer-events:none;transition:opacity .2s ease;}
+.hm-zone-in{animation:hmRoomFade .25s ease both;}
+.conv-list-row.hm-conv-opening{opacity:.7;}
+/* Le menu commence sous la barre du haut (ordinateur et mobile) : le bouton « Fermer » reste visible */
+.hm-smenu{top:var(--hm-smenu-top, 0px);}
+.hm-smenu .hm-smenu-head{padding-top:18px;}
+/* Les boutons de langue gardent la police du site (pas la police « code » de l'ancienne barre) */
+.hm-lang-seg-btn, .lang-group .hm-lang-seg-btn{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}

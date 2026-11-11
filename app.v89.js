@@ -20689,3 +20689,57 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
   setInterval(placeLang, 300);
   placeLang();
 })();
+
+/* =====================================================================
+   11/11/2026 — Cercle doré de 2 secondes dans le bouton cliqué :
+   - les 5 boutons de la fiche d'une créatrice (Profil, Galerie, Tip Menu,
+     Show privé, Communauté) : la rubrique s'ouvre après le cercle ;
+   - tous les boutons de langue : la langue change après le cercle.
+   ===================================================================== */
+(function hmButtonSpin(){
+  const SPIN_MS = 2000;
+  const ROOM_TABS = '#vitrine-room .room-tabs .my-tab-btn';
+  const LANG_BTNS = '.hm-lang-seg-btn, .hm-lang-opt';
+  let spinning = false;
+  function spinThen(spinEl, go){
+    spinning = true;
+    spinEl.classList.add('hm-btn-spin');
+    setTimeout(() => {
+      spinEl.classList.remove('hm-btn-spin');
+      spinning = false;
+      try{ go(); }catch(e){ console.error('spin action error', e); }
+    }, SPIN_MS);
+  }
+  function pass(el){ el.dataset.hmPass = '1'; el.click(); }
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const tab = t.closest(ROOM_TABS);
+    const lang = !tab && t.closest(LANG_BTNS);
+    const el = tab || lang;
+    if(!el) return;
+    if(el.dataset.hmPass === '1'){ delete el.dataset.hmPass; return; } // 2e passage : action normale
+    // Rubrique déjà ouverte / langue déjà choisie : rien à faire, pas d'attente
+    if(tab && tab.classList.contains('active')) return;
+    if(lang){
+      const v = lang.dataset.v;
+      const wrap = lang.closest('.hm-lang');
+      const sel = wrap && wrap.querySelector('select');
+      if(sel && sel.value === v){ if(lang.classList.contains('hm-lang-opt')) wrap.classList.remove('open'); return; }
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if(spinning) return; // un seul à la fois
+    if(tab){ spinThen(tab, () => pass(tab)); return; }
+    // Liste du globe : on la referme, le cercle tourne dans le bouton globe
+    if(lang.classList.contains('hm-lang-opt')){
+      const wrap = lang.closest('.hm-lang');
+      const pill = wrap && wrap.querySelector('.hm-lang-pill');
+      if(wrap) wrap.classList.remove('open');
+      spinThen(pill || lang, () => pass(lang));
+      return;
+    }
+    spinThen(lang, () => pass(lang));
+  }, true);
+})();

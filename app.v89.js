@@ -3718,7 +3718,7 @@ async function renderMyComments(m){
     });
     zone.querySelectorAll('.my-comment-delete-btn').forEach(btn => {
       btn.onclick = async () => {
-        if(!confirm(t('myCommentsConfirmDelete'))) return;
+        if(!(await hmConfirm(t('myCommentsConfirmDelete')))) return;
         btn.disabled = true;
         try{
           await db.collection('profiles').doc(m.id).collection('comments').doc(btn.dataset.docid).delete();
@@ -4683,7 +4683,7 @@ function renderToolBanner(m){
   const removeBtn = document.getElementById('banner-remove-btn');
   if(removeBtn){
     removeBtn.onclick = async () => {
-      if(!confirm(t('bannerRemoveConfirm'))) return;
+      if(!(await hmConfirm(t('bannerRemoveConfirm')))) return;
       removeBtn.disabled = true;
       try{
         await db.collection('profiles').doc(m.id).set({ eventBanner: firebase.firestore.FieldValue.delete() }, { merge: true });
@@ -6416,7 +6416,7 @@ function wireMyTeaserPanel(m){
   };
   const deleteBtn = document.getElementById('my-teaser-delete-btn');
   if(deleteBtn) deleteBtn.onclick = async () => {
-    if(!confirm(tr('Supprimer ton teaser principal ? Il disparaîtra de la page Cherry Teasers et de l\'accueil.', 'Delete your main teaser? It will disappear from the Cherry Teasers page and the homepage.'))) return;
+    if(!(await hmConfirm(tr('Supprimer ton teaser principal ? Il disparaîtra de la page Cherry Teasers et de l\'accueil.', 'Delete your main teaser? It will disappear from the Cherry Teasers page and the homepage.')))) return;
     deleteBtn.disabled = true;
     try{
       await db.collection('profiles').doc(m.id).set({ teaserUrl: '', teaserType: 'video', teaserVisible: false, teaserCaption: '' }, { merge: true });
@@ -9922,8 +9922,8 @@ function openLightbox(src, type, onDelete){
     delBtn.type = 'button';
     delBtn.className = 'lightbox-delete-btn';
     delBtn.textContent = t('memberPhotoDeleteBtn');
-    delBtn.onclick = () => {
-      if(!confirm(t('memberPhotoDeleteConfirm'))) return;
+    delBtn.onclick = async () => {
+      if(!(await hmConfirm(t('memberPhotoDeleteConfirm')))) return;
       document.getElementById('lightbox-close').click();
       onDelete();
     };
@@ -11684,8 +11684,8 @@ async function memberChangePassword(){
 }
 
 async function memberDeleteAccount(user, data){
-  if(!confirm(t('memberDeleteAccountConfirm1'))) return;
-  if(!confirm(t('memberDeleteAccountConfirm2'))) return;
+  if(!(await hmConfirm(t('memberDeleteAccountConfirm1')))) return;
+  if(!(await hmConfirm(t('memberDeleteAccountConfirm2')))) return;
   const email = user.email;
   const uid = user.uid;
   try{
@@ -12527,7 +12527,7 @@ function openChatMessageMenu(e, docId, text, isMine){
   if(deleteBtn) deleteBtn.onclick = async () => {
     pop.remove();
     if(!chatCtx || !docId) return;
-    if(!confirm(t('chatDeleteMessageConfirm'))) return;
+    if(!(await hmConfirm(t('chatDeleteMessageConfirm')))) return;
     try{
       const msgRef = chatDb(chatCtx.viewerType).collection('profiles').doc(chatCtx.profileId)
         .collection('conversations').doc(chatCtx.memberUid).collection('messages').doc(docId);
@@ -13875,7 +13875,7 @@ async function sendChatMessage(){
     playChatSendSound();
   }catch(e){
     console.error('send chat message error', e);
-    alert(tr('Erreur d\'envoi (chat).', 'Sending error (chat).') + '\n' + (e.code || e.message || e) + '\n' + hmAuthDiag({ viewerType: ctx.viewerType, profileId: ctx.profileId, memberUid: ctx.memberUid, path: `profiles/${ctx.profileId}/conversations/${ctx.memberUid}/messages` }));
+    hmAlert(tr('Erreur d\'envoi (chat).', 'Sending error (chat).') + '\n' + (e.code || e.message || e) + '\n' + hmAuthDiag({ viewerType: ctx.viewerType, profileId: ctx.profileId, memberUid: ctx.memberUid, path: `profiles/${ctx.profileId}/conversations/${ctx.memberUid}/messages` }));
     input.value = text;
   }
 }
@@ -14466,8 +14466,8 @@ function refreshMemberBadgeFromSession(){
     updateTopbarMemberBadge(username);
   }).catch(() => updateTopbarMemberBadge(u.displayName || ''));
 }
-function memberLogout(){
-  if(!confirm(t('logoutConfirm'))) return;
+async function memberLogout(){
+  if(!(await hmConfirm(t('logoutConfirm')))) return;
   if(memberAuth){ memberAuth.signOut().catch(() => {}); }
   updateTopbarMemberBadge(null);
   toast(t('memberLoggedOutToast'));
@@ -14993,7 +14993,7 @@ function hmWireApplicationButtons(body, snap){
   body.querySelectorAll('[data-app-reject]').forEach(btn => {
     btn.onclick = async () => {
       const id = btn.dataset.appReject;
-      if(!confirm(tr('Refuser cette candidature ?', 'Decline this application?'))) return;
+      if(!(await hmConfirm(tr('Refuser cette candidature ?', 'Decline this application?')))) return;
       btn.disabled = true;
       try{
         await db.collection('model_applications').doc(id).update({ status: 'rejected', decidedAt: firebase.firestore.FieldValue.serverTimestamp() });
@@ -15076,7 +15076,7 @@ document.getElementById('deletions-close').onclick = () => {
 document.getElementById('deletions-backdrop').onclick = () => document.getElementById('deletions-close').click();
 
 async function confirmCreatorDeletion(requestId, profileId, creatorName){
-  if(!confirm(t('deletionFinalConfirm').replace('{name}', creatorName || profileId))) return;
+  if(!(await hmConfirm(t('deletionFinalConfirm').replace('{name}', creatorName || profileId)))) return;
   try{
     // Purge des sous-collections connues du profil.
     const profileRef = db.collection('profiles').doc(profileId);
@@ -15127,9 +15127,9 @@ document.getElementById('burger-agency-login').onclick = () => {
   closeBurgerMenu();
   if(HM_AGENCY_PAGE) openPrivateAccessGate();
 };
-document.getElementById('burger-logout-item').onclick = () => {
+document.getElementById('burger-logout-item').onclick = async () => {
   closeBurgerMenu();
-  if(!confirm(t('logoutConfirm'))) return;
+  if(!(await hmConfirm(t('logoutConfirm')))) return;
   sessionStorage.removeItem('hm_age_ok');
   if(memberAuth){ memberAuth.signOut().catch(() => {}); }
   hideAllShells();
@@ -18996,7 +18996,7 @@ async function submitComment(profileId, creatorName){
   document.addEventListener('click', (e) => { if(openPill && !openPill.contains(e.target)) closeMenus(); }, true);
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenus(); });
   // Espace membre et espace créatrice : 2 boutons bien séparés « Français » | « English » (11/11/2026)
-  const SEG_IDS = ['my-lang-select', 'member-lang-select'];
+  const SEG_IDS = ['my-lang-select', 'member-lang-select', 'vitrine-lang-select'];
   function enhanceSeg(sel){
     sel.dataset.hmPill = '1';
     const wrap = document.createElement('div');
@@ -20450,7 +20450,10 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 
   /* ---- Retour à l'accueil : haut de page ---- */
   function toTop(){
-    const go = () => { try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }catch(e){ window.scrollTo(0, 0); } };
+    const go = () => {
+      try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }catch(e){ window.scrollTo(0, 0); }
+      const v = document.getElementById('vitrine-shell'); if(v) v.scrollTop = 0; // accueil mobile : défile dans son propre cadre
+    };
     go(); requestAnimationFrame(go); setTimeout(go, 120); setTimeout(go, 450);
   }
   try{
@@ -20531,4 +20534,130 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     };
   }catch(e){}
   setInterval(() => { ensureHomeBtn(); syncView(); }, 250);
+})();
+
+/* =====================================================================
+   11/11/2026 — Fenêtres de confirmation HoneymoonCherry (remplacent les
+   fenêtres grises du navigateur), boutons « Choisir un fichier » premium,
+   accueil mobile qui défile sous un header fixe, langue à côté du burger.
+   ===================================================================== */
+function hmDialog(msg, opts){
+  opts = opts || {};
+  const FR = (typeof LANG === 'undefined' || LANG === 'fr');
+  return new Promise(resolve => {
+    const old = document.getElementById('hm-dialog'); if(old) old.remove();
+    const m = document.createElement('div');
+    m.id = 'hm-dialog';
+    m.setAttribute('role', 'alertdialog');
+    m.setAttribute('aria-modal', 'true');
+    m.setAttribute('data-hm-noblur', '');
+    const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    m.innerHTML = `<div class="hm-dialog-box">
+        <img class="hm-dialog-logo" src="/logo-honeymooncherry.webp" alt="HoneymoonCherry">
+        <p class="hm-dialog-msg">${esc(msg).replace(/\n/g, '<br>')}</p>
+        <div class="hm-dialog-actions">
+          ${opts.alert ? '' : `<button type="button" class="hm-dialog-cancel">${FR ? 'Annuler' : 'Cancel'}</button>`}
+          <button type="button" class="hm-dialog-ok">${opts.alert ? 'OK' : (FR ? 'Confirmer' : 'Confirm')}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(m);
+    let done = false;
+    const close = (val) => {
+      if(done) return; done = true;
+      document.removeEventListener('keydown', onKey, true);
+      m.classList.remove('show');
+      setTimeout(() => m.remove(), 220);
+      resolve(val);
+    };
+    const onKey = (e) => {
+      if(e.key === 'Escape'){ e.preventDefault(); close(!!opts.alert); }
+      else if(e.key === 'Enter'){ e.preventDefault(); close(true); }
+    };
+    document.addEventListener('keydown', onKey, true);
+    m.addEventListener('click', (e) => { if(e.target === m) close(!!opts.alert); });
+    m.querySelector('.hm-dialog-ok').onclick = () => close(true);
+    const c = m.querySelector('.hm-dialog-cancel'); if(c) c.onclick = () => close(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('show')));
+    setTimeout(() => { try{ m.querySelector('.hm-dialog-ok').focus({ preventScroll: true }); }catch(e){} }, 60);
+  });
+}
+function hmConfirm(msg){ return hmDialog(msg); }
+function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
+
+(function hmFileButtons(){
+  const FR = () => (typeof LANG === 'undefined' || LANG === 'fr');
+  const CLIP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg>';
+  function nameOf(inp){
+    const f = inp.files;
+    if(!f || !f.length) return FR() ? 'Aucun fichier' : 'No file';
+    if(f.length > 1) return f.length + (FR() ? ' fichiers' : ' files');
+    return f[0].name;
+  }
+  function refresh(inp){
+    const ui = inp._hmFileUi; if(!ui) return;
+    const lbl = ui.querySelector('.hm-file-lbl'), nm = ui.querySelector('.hm-file-name');
+    const want = inp.multiple ? (FR() ? 'Choisir des fichiers' : 'Choose files') : (FR() ? 'Choisir un fichier' : 'Choose a file');
+    if(lbl.textContent !== want) lbl.textContent = want;
+    const n = nameOf(inp);
+    if(nm.textContent !== n) nm.textContent = n;
+    ui.classList.toggle('has-file', !!(inp.files && inp.files.length));
+  }
+  function enhance(inp){
+    if(inp._hmFileUi || inp.dataset.hmFile === 'skip') return;
+    const cs = getComputedStyle(inp);
+    // Déjà caché ou habillé ailleurs (boutons « Photo / Vidéo », etc.) : on n'y touche pas
+    if(cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1 || cs.position === 'absolute' || cs.position === 'fixed'){
+      inp.dataset.hmFile = 'skip'; return;
+    }
+    const ui = document.createElement('span');
+    ui.className = 'hm-file';
+    ui.innerHTML = `<button type="button" class="hm-file-btn">${CLIP}<span class="hm-file-lbl"></span></button><span class="hm-file-name"></span>`;
+    inp.insertAdjacentElement('afterend', ui);
+    inp.classList.add('hm-file-native');
+    inp._hmFileUi = ui;
+    ui.querySelector('.hm-file-btn').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if(!inp.disabled) inp.click(); });
+    inp.addEventListener('change', () => refresh(inp));
+    refresh(inp);
+  }
+  function scan(){ document.querySelectorAll('input[type=file]').forEach(enhance); }
+  let sched = false;
+  if(window.MutationObserver){
+    new MutationObserver(() => { if(sched) return; sched = true; requestAnimationFrame(() => { sched = false; scan(); }); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
+  // Langue changée, champ vidé après envoi… : le texte se remet à jour
+  setInterval(() => document.querySelectorAll('input[type=file].hm-file-native').forEach(refresh), 800);
+  scan();
+})();
+
+(function hmVitrineMobile(){
+  /* Accueil sur mobile : comme le menu, la page défile dans son propre cadre sous
+     un header fixe — la barre d'adresse du navigateur ne bouge plus, le header non plus. */
+  const mq = window.matchMedia('(max-width: 860px)');
+  function sync(){
+    const v = document.getElementById('vitrine-shell');
+    const on = !!(mq.matches && v && v.style.display !== 'none' && getComputedStyle(v).display !== 'none');
+    document.documentElement.classList.toggle('hm-vit-scroll', on);
+  }
+  setInterval(sync, 200);
+  try{ mq.addEventListener('change', sync); }catch(e){}
+  sync();
+
+  /* Boutons de langue de l'accueil : juste à côté du burger */
+  function placeLang(){
+    try{
+      const sel = document.getElementById('vitrine-lang-select');
+      const wrap = sel && sel.closest('.hm-lang-seg-wrap');
+      const right = document.querySelector('#vitrine-shell .topbar .right');
+      const burger = document.getElementById('burger-menu-btn');
+      if(!wrap || !right || !burger) return;
+      if(wrap.parentNode !== right || wrap.nextElementSibling !== burger){
+        right.insertBefore(wrap, burger);
+        const row = document.querySelector('#vitrine-shell .vitrine-lang-row');
+        if(row) row.classList.add('hm-lang-moved');
+      }
+    }catch(e){}
+  }
+  setInterval(placeLang, 300);
+  placeLang();
 })();

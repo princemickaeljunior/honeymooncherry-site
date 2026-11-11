@@ -14469,6 +14469,8 @@ function refreshMemberBadgeFromSession(){
 }
 async function memberLogout(){
   if(!(await hmConfirm(t('logoutConfirm')))) return;
+  // 12/11/2026 : écran de chargement pendant la déconnexion, puis la page de connexion
+  try{ if(window.hmProgress && window.hmProgress.page) window.hmProgress.page(() => !!document.getElementById('member-login-submit'), { min: 350, max: 6000 }); }catch(e){}
   if(memberAuth){ memberAuth.signOut().catch(() => {}); }
   updateTopbarMemberBadge(null);
   toast(t('memberLoggedOutToast'));
@@ -15223,6 +15225,8 @@ document.getElementById('age-yes-btn').onclick = () => {
 };
 document.getElementById('age-no-btn').onclick = () => {
   pendingAgeAction = null;
+  // 12/11/2026 : moins de 18 ans → direction Google (plus de page vide)
+  try{ window.location.replace('https://www.google.com'); return; }catch(e){}
   document.getElementById('age-gate').style.display = 'none';
   document.getElementById('t-age-blocked-title').textContent = t('ageBlockedTitle');
   document.getElementById('t-age-blocked-body').textContent = t('ageBlockedBody');
@@ -15231,7 +15235,7 @@ document.getElementById('age-no-btn').onclick = () => {
   document.getElementById('age-blocked').style.display = 'flex';
 };
 document.getElementById('age-leave-btn').onclick = () => {
-  window.location.href = 'about:blank';
+  window.location.replace('https://www.google.com');
 };
 document.getElementById('age-gate-lang-select').onchange = (e) => setAgeGateLang(e.target.value);
 async function setAgeGateLang(lang){

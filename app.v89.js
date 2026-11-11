@@ -19837,7 +19837,8 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   /* ---- 11/11/2026 : écran de chargement plein écran (logo + pourcentage 1 → 100 %).
      La page reste cachée derrière tant que le chargement n'est pas arrivé à 100 %. ---- */
   let ov = null, ovCount = 0, ovPct = 1, ovTimer = null, ovEnd = null, ovT0 = 0, ovSafety = null;
-  const OV_MIN = 700, OV_MAX = 9000;
+  const OV_MIN = 500, OV_MAX = 9000;
+  let ovGen = 0;
   function ovEnsure(){
     if(ov) return ov;
     ov = document.createElement('div');
@@ -19848,8 +19849,11 @@ document.addEventListener('touchstart', function(){}, { passive: true });
         <div class="hm-ld-logo"><img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry"></div>
         <div class="hm-ld-track"><span></span></div>
         <div class="hm-ld-pct"><b>1</b><i>%</i></div>
+        <button type="button" class="hm-ld-express"></button>
       </div>`;
     document.body.appendChild(ov);
+    // « Accès express » : si le chargement dépasse 3 secondes, on entre tout de suite
+    ov.querySelector('.hm-ld-express').onclick = () => { ovGen++; ovCount = 0; ovExpress(); };
     return ov;
   }
   function ovSet(p){
@@ -19869,13 +19873,30 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       ov.classList.add('on');
       document.documentElement.classList.add('hm-loading');
       ovT0 = Date.now();
-      // monte vite au début, puis ralentit en attendant la vraie fin (jamais au-delà de 90 %)
-      ovTimer = setInterval(() => { ovSet(Math.min(90, ovPct + (90 - ovPct) * 0.05 + 0.15)); }, 40);
+      ov.classList.remove('slow');
+      const ex = ov.querySelector('.hm-ld-express');
+      ex.textContent = (typeof LANG === 'undefined' || LANG === 'fr') ? 'Accès express ›' : 'Express access ›';
+      // 1 → 95 % en 3 secondes au plus ; au-delà, « Accès express » apparaît en bas
+      ovTimer = setInterval(() => {
+        const k = Math.min(1, (Date.now() - ovT0) / 3000);
+        const target = 1 + 94 * (1 - Math.pow(1 - k, 2));
+        ovSet(Math.max(ovPct, k < 1 ? target : Math.min(99, ovPct + 0.05)));
+        if(k >= 1) ov.classList.add('slow');
+      }, 30);
       clearTimeout(ovSafety);
-      ovSafety = setTimeout(() => { if(ovCount > 0){ ovCount = 0; ovFinish(); } }, OV_MAX);
+      ovSafety = setTimeout(() => { if(ovCount > 0){ ovGen++; ovCount = 0; ovFinish(); } }, OV_MAX);
     }
     let closed = false;
-    return function(){ if(closed) return; closed = true; ovCount = Math.max(0, ovCount - 1); if(ovCount === 0) ovFinish(); };
+    const gen = ovGen;
+    return function(){ if(closed || gen !== ovGen) return; closed = true; ovCount = Math.max(0, ovCount - 1); if(ovCount === 0) ovFinish(); };
+  }
+  function ovExpress(){
+    clearTimeout(ovSafety); clearInterval(ovTimer);
+    if(ovEnd){ clearTimeout(ovEnd); ovEnd = null; }
+    ovSet(100);
+    ov.classList.add('out');
+    document.documentElement.classList.remove('hm-loading');
+    ovEnd = setTimeout(() => { ov.classList.remove('on', 'out', 'slow'); ovEnd = null; }, 420);
   }
   function ovFinish(){
     if(!ov) return;
@@ -19886,14 +19907,14 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       clearInterval(ovTimer);
       // course finale jusqu'à 100 %, puis la page apparaît
       ovTimer = setInterval(() => {
-        ovSet(ovPct + Math.max(1.5, (100 - ovPct) * 0.16));
+        ovSet(ovPct + Math.max(2.5, (100 - ovPct) * 0.22));
         if(ovPct >= 100){
           clearInterval(ovTimer);
           ovEnd = setTimeout(() => {
             ov.classList.add('out');
             document.documentElement.classList.remove('hm-loading');
-            ovEnd = setTimeout(() => { ov.classList.remove('on', 'out'); ovEnd = null; }, 420);
-          }, 220);
+            ovEnd = setTimeout(() => { ov.classList.remove('on', 'out', 'slow'); ovEnd = null; }, 420);
+          }, 160);
         }
       }, 22);
     }, wait);
@@ -20251,82 +20272,22 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   window.hmShowJoinChoice = showChoice;
 })();
 
-(function hmPortal(){
-  /* Portail (11/11/2026, v2) : un seul bloc au milieu de l'accueil qui rassemble
-     un titre court, les Reels, puis les cartes de profil de TOUTES les créatrices.
-     Les sections d'origine (Reels / cartes) sont simplement déplacées dedans :
-     leurs boutons, favoris, flèches… gardent exactement leur fonctionnement. */
-  const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
-  function texts(sec){
-    const set = (sel, v) => { const el = sec.querySelector(sel); if(el && el.textContent !== v) el.textContent = v; };
-    set('.hm-portal-eyebrow', T('Le portail', 'The portal'));
-    set('.hm-portal-title-a', T('Bienvenue dans le portail', 'Welcome to the portal'));
-    set('.hm-portal-title-b', T('de tes créatrices', 'of your creators'));
-    set('.hm-portal-sub', T('sélectionnées par HoneymoonCherry', 'selected by HoneymoonCherry'));
-  }
-  function build(){
+(function hmCamContentBadge(){
+  /* 11/11/2026 : le portail a été retiré à la demande ; Reels et cartes des créatrices
+     restent à leur place d'origine. On garde seulement le badge « Cam & Content »
+     (dégradé violet) sur chaque carte de créatrice. */
+  function badges(){
     try{
-      let sec = document.getElementById('hm-portal');
-      const teaser = document.getElementById('vitrine-teaser-section');
       const row = document.getElementById('vitrine-grid-row1');
-      const cards = row && row.closest('.creator-carousel-section');
-      if(!sec){
-        if(!cards || !cards.parentNode) return;
-        sec = document.createElement('section');
-        sec.id = 'hm-portal';
-        sec.className = 'hm-portal';
-        const anchor = (teaser && teaser.parentNode === cards.parentNode) ? teaser : cards;
-        anchor.parentNode.insertBefore(sec, anchor);
-      }
-      if(!sec.querySelector('.hm-portal-card')){
-        sec.innerHTML = `
-          <div class="hm-portal-card">
-            <div class="hm-portal-aura" aria-hidden="true"></div>
-            <div class="hm-portal-head">
-              <span class="hm-portal-eyebrow"></span>
-              <h3 class="hm-portal-title"><span class="hm-portal-title-a"></span> <b class="hm-portal-title-b"></b></h3>
-              <p class="hm-portal-sub"></p>
-            </div>
-            <div class="hm-portal-slot hm-portal-reels"></div>
-            <div class="hm-portal-slot hm-portal-cards"></div>
-          </div>`;
-      }
-      texts(sec);
-      sec.style.display = '';
-      const sr = sec.querySelector('.hm-portal-reels'), sc = sec.querySelector('.hm-portal-cards');
-      if(teaser && teaser.parentNode !== sr) sr.appendChild(teaser);
-      if(cards && cards.parentNode !== sc) sc.appendChild(cards);
-      // Badge « Cam & Content » sur chaque carte de créatrice
       if(row) row.querySelectorAll('.social-feed-card .model-photo').forEach(ph => {
         if(!ph.querySelector('.hm-cc-badge')) ph.insertAdjacentHTML('beforeend', '<span class="hm-cc-badge">Cam &amp; Content</span>');
       });
-    }catch(e){ console.error('portal build error', e); }
+    }catch(e){}
   }
-  // Entrée sur une fiche depuis le portail : les éléments apparaissent en douceur
-  // juste quand l'écran de chargement s'efface
-  document.addEventListener('click', (e) => {
-    const t = e.target;
-    if(!t || !t.closest || !t.closest('#hm-portal')) return;
-    if(!t.closest('.vitrine-enter-btn, .teaser-strip-card, .teaser-strip-viewprofile, [data-reel-profile]')) return;
-    const room = document.getElementById('vitrine-room'), body = document.getElementById('vitrine-room-body');
-    const t0 = Date.now();
-    const iv = setInterval(() => {
-      const ready = room && room.classList.contains('open') && body && body.children.length > 0 && !document.documentElement.classList.contains('hm-loading');
-      if(ready || Date.now() - t0 > 10000){
-        clearInterval(iv);
-        if(!room || !ready) return;
-        room.classList.remove('hm-portal-enter');
-        void room.offsetWidth;
-        room.classList.add('hm-portal-enter');
-        setTimeout(() => room.classList.remove('hm-portal-enter'), 1400);
-      }
-    }, 40);
-  }, true);
   const orig = renderVitrineGrid;
-  renderVitrineGrid = function(){ const r = orig.apply(this, arguments); build(); return r; };
-  window.hmPortalRender = build;
-  build();
-  setInterval(() => { const v = document.getElementById('vitrine-shell'); if(v && v.style.display !== 'none') build(); }, 1500);
+  renderVitrineGrid = function(){ const r = orig.apply(this, arguments); badges(); return r; };
+  badges();
+  setInterval(() => { const v = document.getElementById('vitrine-shell'); if(v && v.style.display !== 'none') badges(); }, 1500);
 })();
 
 (function hmReels(){

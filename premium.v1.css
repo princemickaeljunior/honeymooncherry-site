@@ -916,8 +916,58 @@ html.hm-smenu-on #my-profile-shell .topbar{z-index:210 !important;}
 /* Les boutons de langue gardent la police du site (pas la police « code » de l'ancienne barre) */
 .hm-lang-seg-btn, .lang-group .hm-lang-seg-btn{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}
 /* Changement de langue : fondu très court, puis tout apparaît d'un coup (plus de clignotement) */
-.hm-lang-switching{opacity:.35;transition:none !important;}
+.hm-lang-switching{opacity:.3;pointer-events:none;}
 #member-modal-body, #my-profile-body{transition:opacity .18s ease;}
 /* La liste déroulante d'origine n'apparaît jamais, même une fraction de seconde */
 select#member-lang-select:not(.hm-lang-native), select#my-lang-select:not(.hm-lang-native){visibility:hidden;width:150px;}
 .hm-lang-seg.busy{pointer-events:none;}
+
+/* =====================================================================
+   BARRE DU HAUT MEMBRE, LANGUE EN DOUCEUR, CONNEXION (11/11/2026)
+   ===================================================================== */
+/* Barre du haut de l'espace membre : à gauche Menu + langues + Log out, à droite le logo */
+#hm-mmenu-bar{justify-content:space-between !important;gap:12px;padding-left:16px !important;padding-right:16px !important;}
+#hm-mmenu-bar .hm-mbar-left{display:flex;align-items:center;gap:10px;min-width:0;}
+#hm-mmenu-bar .hm-mbar-tools{display:flex;align-items:center;gap:8px;min-width:0;}
+#hm-mmenu-bar .hm-mbar-tools .btn{width:auto !important;margin:0 !important;min-height:36px;padding:0 16px !important;border-radius:999px !important;
+  font-family:'Inter',sans-serif !important;font-size:13px !important;font-weight:600 !important;white-space:nowrap;}
+#hm-mmenu-bar .hm-mbar-logo{flex:0 0 auto;display:flex;align-items:center;}
+#hm-mmenu-bar .hm-mbar-logo img{display:block;height:44px;width:auto;}
+/* L'ancienne place sous la photo est refermée */
+#member-modal-body .member-home-quickrow.hm-moved-to-bar{display:none !important;}
+@media (max-width:600px){
+  #hm-mmenu-bar{gap:8px;padding-left:10px !important;padding-right:10px !important;}
+  #hm-mmenu-bar .hm-mbar-left{gap:6px;}
+  #hm-mmenu-bar .hm-mbar-tools{gap:5px;}
+  #hm-mmenu-bar .hm-smenu-btn .hm-smenu-word{display:none;}
+  #hm-mmenu-bar .hm-smenu-btn{padding:0 3px;}
+  #hm-mmenu-bar .hm-lang-seg{gap:5px !important;}
+  #hm-mmenu-bar .hm-lang-seg-btn{min-height:34px;padding:0 10px;font-size:12px;}
+  #hm-mmenu-bar .hm-lang-seg-btn .hm-seg-long{display:none;}
+  #hm-mmenu-bar .hm-lang-seg-btn .hm-seg-short{display:inline;}
+  /* Log out : petite icône */
+  #hm-mmenu-bar #member-home-logout{width:36px !important;min-height:36px;padding:0 !important;font-size:0 !important;position:relative;}
+  #hm-mmenu-bar #member-home-logout::before{content:'';position:absolute;inset:0;margin:auto;width:17px;height:17px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat;}
+  #hm-mmenu-bar .hm-mbar-logo img{height:34px;}
+}
+@media (max-width:360px){ #hm-mmenu-bar .hm-mbar-logo{display:none;} }
+
+/* Changement de langue : fondu doux + petit cercle doré au centre */
+#member-modal-body, #my-profile-body{transition:opacity .22s ease !important;}
+#hm-lang-loader{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s ease;}
+#hm-lang-loader.on{opacity:1;}
+#hm-lang-loader span{width:34px;height:34px;border-radius:50%;border:2.5px solid color-mix(in srgb, var(--honey) 25%, transparent);border-top-color:var(--honey);animation:hmSpin .8s linear infinite;}
+@keyframes hmSpin{to{transform:rotate(360deg);}}
+
+/* Connexion : fine barre dorée en haut de l'écran */
+#hm-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10050;pointer-events:none;opacity:0;transition:opacity .25s ease;}
+#hm-progress.on{opacity:1;}
+#hm-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg, var(--honey-deep), var(--honey), #f3dca8);
+  box-shadow:0 0 10px color-mix(in srgb, var(--honey) 70%, transparent);transition:width .25s ease;border-radius:0 3px 3px 0;}
+#hm-progress.done{opacity:0;transition:opacity .35s ease .15s;}
+/* Bouton « Connexion… » avec petit cercle doré */
+.hm-btn-busy{pointer-events:none;opacity:.92;}
+.hm-btn-busy::after{content:'';display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;
+  border:2px solid rgba(27,18,7,.25);border-top-color:#1b1207;animation:hmSpin .8s linear infinite;}

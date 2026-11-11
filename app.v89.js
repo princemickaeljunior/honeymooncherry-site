@@ -20104,7 +20104,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       return;
     }
     // Carte de créatrice dans les Favoris du membre → sa fiche
-    if(t.closest('#member-tab-body .member-fav-row')){
+    if(t.closest('#member-tab-body button.member-fav-row[data-id]')){
       roomFromFav = true;
       track(roomReady, { min: 350, max: 9000, page: true });
       return;
@@ -20787,6 +20787,8 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
     if(el.dataset.hmPass === '1'){ delete el.dataset.hmPass; return; } // 2e passage : action normale
     // Rubrique déjà ouverte / langue déjà choisie : rien à faire, pas d'attente
     if(tab && tab.classList.contains('active')) return;
+    // Show privé sur ordinateur : chargement « Chargement en cours » dans la rubrique à la place (hmStep1)
+    if(tab && tab.id === 'room-tab-btn-pvt' && window.matchMedia('(min-width: 861px)').matches) return;
     if(lang){
       const v = lang.dataset.v;
       const wrap = lang.closest('.hm-lang');
@@ -20879,4 +20881,99 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
       toast(t('memberErrUnknown'));
     }
   });
+})();
+
+/* =====================================================================
+   11/11/2026 — Étape 1
+   - Chargement de luxe « Chargement en cours » 🍒 + 3 points dorés en vague
+     (Show privé de la fiche sur ordinateur, page Members de la créatrice).
+   - Tokens et messages du membre : dans le header de l'espace membre
+     (mobile : retirés du header de l'accueil ; ordinateur : aux deux endroits).
+   ===================================================================== */
+function hmLuxeLoading(container, ms){
+  if(!container) return;
+  const FR = (typeof LANG === 'undefined' || LANG === 'fr');
+  let ld = container.querySelector(':scope > .hm-luxe-ld');
+  if(!ld){
+    ld = document.createElement('div');
+    ld.className = 'hm-luxe-ld';
+    ld.setAttribute('data-hm-noblur', '');
+    ld.innerHTML = '<span class="hm-luxe-cherry">🍒</span><span class="hm-luxe-row"><span class="hm-luxe-txt"></span><span class="hm-luxe-dots" aria-hidden="true"><em></em><em></em><em></em></span></span>';
+    container.insertBefore(ld, container.firstChild);
+  }
+  ld.querySelector('.hm-luxe-txt').textContent = FR ? 'Chargement en cours' : 'Loading';
+  container.classList.remove('hm-luxe-done');
+  container.classList.add('hm-luxe-busy');
+  clearTimeout(container._hmLuxeT);
+  container._hmLuxeT = setTimeout(() => {
+    container.classList.remove('hm-luxe-busy');
+    container.classList.add('hm-luxe-done');
+    if(ld.parentNode) ld.remove();
+    setTimeout(() => container.classList.remove('hm-luxe-done'), 600);
+  }, ms || 2000);
+}
+
+(function hmStep1(){
+  const desktop = () => window.matchMedia('(min-width: 861px)').matches;
+  // Show privé (fiche, ordinateur) : chargement 2,5 s avant le contenu
+  document.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest && e.target.closest('#room-tab-btn-pvt');
+    if(!b || !desktop()) return;
+    if(b.classList.contains('active') || b.dataset.hmPvtLd) return;
+    b.dataset.hmPvtLd = '1';
+    setTimeout(() => { delete b.dataset.hmPvtLd; }, 300);
+    // le contenu s'affiche juste après l'ouverture de la rubrique : on le couvre aussitôt
+    const tryCover = (n) => {
+      const p = document.getElementById('room-tab-panel-pvt');
+      if(p && p.classList.contains('active')) return hmLuxeLoading(p, 2500);
+      if(n < 60) setTimeout(() => tryCover(n + 1), 25);
+    };
+    tryCover(0);
+  }, true);
+  // Page Members de la créatrice : 2 s à l'ouverture et au clic sur All / Favorites
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const tab = t.closest('#my-tab-btn-members');
+    const p = document.getElementById('my-tab-panel-members');
+    if(tab && p && !p.classList.contains('active')){
+      setTimeout(() => hmLuxeLoading(document.getElementById('my-tab-panel-members'), 2000), 0);
+      return;
+    }
+    const f = t.closest('.my-members-filter-btn');
+    if(f && !f.classList.contains('active')) setTimeout(() => hmLuxeLoading(document.getElementById('my-members-zone'), 2000), 0);
+  }, true);
+
+  /* ---- Tokens + messages dans le header de l'espace membre ---- */
+  function syncBar(){
+    try{
+      const bar = document.getElementById('hm-mmenu-bar');
+      const tools = bar && bar.querySelector('.hm-mbar-tools');
+      if(!tools) return;
+      const pill = document.getElementById('topbar-token-pill');
+      const msg = document.getElementById('topbar-msg-btn');
+      let box = document.getElementById('hm-mbar-extra');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'hm-mbar-extra';
+        box.innerHTML = '<button type="button" class="hm-mbar-tok" aria-label="Tokens"></button><button type="button" class="hm-mbar-msg" aria-label="Messages"></button>';
+        box.querySelector('.hm-mbar-tok').onclick = () => { const o = document.getElementById('topbar-token-pill'); if(o) o.click(); };
+        box.querySelector('.hm-mbar-msg').onclick = () => { const o = document.getElementById('topbar-msg-btn'); if(o) o.click(); };
+      }
+      // juste après la langue, avant « Se déconnecter »
+      const out = tools.querySelector('#member-home-logout');
+      if(box.parentNode !== tools || (out && box.nextElementSibling !== out)){
+        if(out) tools.insertBefore(box, out); else tools.appendChild(box);
+      }
+      const tok = box.querySelector('.hm-mbar-tok'), mb = box.querySelector('.hm-mbar-msg');
+      const pillOn = !!(pill && pill.style.display !== 'none');
+      tok.style.display = pillOn ? '' : 'none';
+      if(pillOn){ const h = pill.innerHTML; if(tok._h !== h){ tok.innerHTML = h; tok._h = h; } }
+      const msgOn = !!(msg && msg.style.display !== 'none');
+      mb.style.display = msgOn ? '' : 'none';
+      if(msgOn){ const h = msg.innerHTML.replace(/id="[^"]*"/g, ''); if(mb._h !== h){ mb.innerHTML = h; mb._h = h; } }
+    }catch(e){}
+  }
+  setInterval(syncBar, 400);
+  syncBar();
 })();

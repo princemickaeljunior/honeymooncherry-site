@@ -10558,7 +10558,10 @@ function renderMemberHome(user, data, activeTab){
     try{ memberAuth.signOut(); }catch(e){}
     return;
   }
-  const skeletonAlreadyBuilt = body.dataset.memberHomeBuilt === user.uid;
+  // 11/11/2026 : après une déconnexion puis reconnexion, la page affichait encore le
+  // formulaire de connexion alors que l'espace était noté « déjà construit » → erreur
+  // « Cannot set properties of null (setting 'onclick') ». On vérifie qu'il est vraiment là.
+  const skeletonAlreadyBuilt = body.dataset.memberHomeBuilt === user.uid && !!document.getElementById('member-tab-body') && body.contains(document.getElementById('member-tab-body'));
 
   if(!skeletonAlreadyBuilt){
     const photoBlock = data.photoURL

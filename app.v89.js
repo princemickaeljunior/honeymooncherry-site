@@ -14033,14 +14033,14 @@ async function renderMyMessages(m){
   zone.innerHTML = `<span class="gallery-empty">${t('chatLoading')}</span>`;
   try{
     if(auth && !auth.currentUser){ try{ await auth.signInAnonymously(); }catch(e){} }
+    // 11/11/2026 : conversations et abonnés chargés en même temps (plus rapide)
+    const subsPromise = db.collection('profiles').doc(m.id).collection('subscribers').get()
+      .then(sn => new Set(sn.docs.map(d => d.id)))
+      .catch(e => { console.error('load subscribers list error', e); return new Set(); });
     const snap = await db.collection('profiles').doc(m.id).collection('conversations')
       .orderBy('lastMessageAt', 'desc').limit(100).get();
-    let subscriberUids = new Set();
-    try{
-      // Lecture avec la connexion créatrice : la liste des abonnés n'est plus publique.
-      const subsSnap = await db.collection('profiles').doc(m.id).collection('subscribers').get();
-      subscriberUids = new Set(subsSnap.docs.map(d => d.id));
-    }catch(e){ console.error('load subscribers list error', e); }
+    // Lecture avec la connexion créatrice : la liste des abonnés n'est plus publique.
+    let subscriberUids = await subsPromise;
     const badgeEl = document.getElementById('creator-msg-badge-' + m.id);
     const customBadgeEl = document.getElementById('creator-orders-custom-badge-' + m.id);
     const tipBadgeEl = document.getElementById('creator-orders-tip-badge-' + m.id);
@@ -14090,12 +14090,18 @@ async function renderMyMessages(m){
     zone.querySelectorAll('.conv-list-row').forEach(btn => {
       btn.onclick = async () => {
         const c = snap.docs.find(d => d.id === btn.dataset.uid).data();
-        const avatarInfo = await resolveMemberAvatarForCreator(btn.dataset.uid, m.id);
-        let otherUxd = 0;
-        try{
-          const memberDoc = await memberDb.collection('members').doc(btn.dataset.uid).get();
-          otherUxd = (memberDoc.exists && memberDoc.data().uxd) || 0;
-        }catch(e){ console.error('load member uxd error', e); }
+        // 11/11/2026 : photo et niveau chargés EN MÊME TEMPS, et le chat s'ouvre
+        // au plus tard après 800 ms (avant : 2 chargements l'un après l'autre).
+        if(btn.dataset.opening) return;
+        btn.dataset.opening = '1';
+        btn.classList.add('hm-conv-opening');
+        const capped = (p, fallback) => Promise.race([p.catch(() => fallback), new Promise(r => setTimeout(() => r(fallback), 800))]);
+        const [avatarInfo, otherUxd] = await Promise.all([
+          capped(Promise.resolve().then(() => resolveMemberAvatarForCreator(btn.dataset.uid, m.id)), {}),
+          capped(memberDb.collection('members').doc(btn.dataset.uid).get().then(d => (d.exists && d.data().uxd) || 0), 0)
+        ]);
+        delete btn.dataset.opening;
+        btn.classList.remove('hm-conv-opening');
         openChat({
           profileId: m.id, viewerType: 'creator', memberUid: btn.dataset.uid,
           memberUsername: c.memberUsername || '', creatorName: m.name || '',
@@ -19553,13 +19559,25 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       });
       return drawer;
     }
+    function setWord(isOpen){
+      const btn = document.getElementById(cfg.id + '-open');
+      if(!btn) return;
+      const w = btn.querySelector('.hm-smenu-word');
+      if(w) w.textContent = isOpen ? (FR() ? 'Fermer' : 'Close') : 'Menu';
+      btn.classList.toggle('is-open', isOpen);
+      document.documentElement.classList.toggle('hm-smenu-on', isOpen);
+    }
+    function toggle(){ if(drawer && drawer.classList.contains('open')) close(); else open(); }
     function open(){
       const d = ensureDrawer();
+      // Sur mobile, le menu commence sous la barre du haut (le bouton reste visible)
+      d.style.setProperty('--hm-smenu-top', (cfg.headerH ? cfg.headerH() : 0) + 'px');
       d.querySelector('.hm-smenu-title').textContent = FR() ? 'Mon espace' : 'My space';
       d.querySelector('.hm-smenu-sub').textContent = FR() ? 'Choisis une rubrique' : 'Choose a section';
       backdrop.classList.add('open');
       d.classList.add('open');
       d.setAttribute('aria-hidden', 'false');
+      setWord(true);
       const act = d.querySelector(cfg.btnSel + '.active');
       if(act) act.scrollIntoView({ block: 'nearest' });
     }
@@ -19568,6 +19586,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       drawer.classList.remove('open');
       drawer.setAttribute('aria-hidden', 'true');
       backdrop.classList.remove('open');
+      setWord(false);
     }
     function labelOf(btn){
       const c = btn.cloneNode(true);
@@ -19606,11 +19625,13 @@ document.addEventListener('touchstart', function(){}, { passive: true });
           btn.className = 'hm-smenu-btn';
           btn.setAttribute('aria-haspopup', 'true');
           btn.innerHTML = `<span class="hm-smenu-ico">${BURGER}</span><span class="hm-smenu-word">Menu</span><span class="hm-smenu-cur"></span>`;
-          btn.onclick = open;
+          btn.onclick = toggle;
           cfg.placeButton(btn, shell);
         }
-        if(btn) btn.style.display = visible ? '' : 'none';
-        if(!visible){ close(); return; }
+        // Le bouton n'apparaît que quand l'espace est vraiment affiché (membre : une fois connecté)
+        const ready = visible && (!cfg.ready || cfg.ready());
+        if(btn){ btn.style.display = ready ? '' : 'none'; if(cfg.onReady) cfg.onReady(ready); }
+        if(!ready){ close(); return; }
         if(!body) return;
         const tabs = body.querySelector(cfg.tabsSel);
         if(!tabs) return; // déjà rangé dans le menu
@@ -19638,6 +19659,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     contentSel: '#my-profile-body .my-tab-panel.active',
     hintSel: '#my-tab-panel-empty .banner-active-card',
     topOffset: topbarH,
+    headerH: () => { const b = document.querySelector('#my-profile-shell .topbar'); return b ? Math.round(b.getBoundingClientRect().bottom) : 0; },
     placeButton: (btn, shell) => {
       const bar = shell.querySelector('.topbar');
       if(bar){ bar.classList.add('hm-has-smenu'); bar.insertBefore(btn, bar.firstChild); }
@@ -19650,7 +19672,20 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     tabsSel: '.member-tabs.hm-cat-wrap', btnSel: '.member-tab',
     contentSel: '#member-tab-body',
     topOffset: () => 70,
-    placeButton: (btn, shell) => { btn.classList.add('hm-smenu-float'); shell.insertBefore(btn, shell.firstChild); }
+    headerH: () => { const b = document.getElementById('hm-mmenu-bar'); return b ? Math.round(b.getBoundingClientRect().bottom) : 0; },
+    ready: () => !!document.getElementById('member-tab-body'),
+    onReady: (on) => {
+      const bar = document.getElementById('hm-mmenu-bar');
+      if(bar) bar.style.display = on ? '' : 'none';
+      document.documentElement.classList.toggle('hm-member-bar-on', !!on);
+    },
+    placeButton: (btn, shell) => {
+      // Bande fixe en haut de l'écran, de la couleur du fond : le bouton y est posé,
+      // les pages défilent en dessous sans jamais passer sous le bouton.
+      let bar = document.getElementById('hm-mmenu-bar');
+      if(!bar){ bar = document.createElement('div'); bar.id = 'hm-mmenu-bar'; document.body.appendChild(bar); } // dans <body> : toujours au-dessus du menu ouvert
+      bar.appendChild(btn);
+    }
   });
 
   try{
@@ -19663,4 +19698,48 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     renderMyProfile = function(){ const r = orig.apply(this, arguments); creator.enhance(); return r; };
   }catch(e){}
   setInterval(() => { creator.enhance(); creator.update(); member.enhance(); member.update(); }, 400);
+})();
+
+/* =====================================================================
+   LISTES QUI NE SAUTENT PLUS (11/11/2026)
+   « Members sharing their profile » et « Messages » de la créatrice :
+   pendant le chargement, l'ancienne liste reste à sa place (estompée)
+   au lieu d'être remplacée par une ligne « Chargement… » — la hauteur
+   ne s'effondre plus, puis le nouveau contenu apparaît en fondu.
+   ===================================================================== */
+(function hmStableLists(){
+  function wrap(name, zoneId){
+    try{
+      const orig = window[name];
+      if(typeof orig !== 'function') return null;
+      return function(){
+        const z = document.getElementById(zoneId);
+        const old = z ? z.innerHTML : '';
+        const h = z ? z.offsetHeight : 0;
+        const p = orig.apply(this, arguments);
+        if(z && old && !/gallery-empty/.test(old.slice(0, 60))){
+          z.innerHTML = old;               // l'ancienne liste reste affichée…
+          z.classList.add('hm-zone-loading'); // …estompée et non cliquable
+        }
+        if(z && h) z.style.minHeight = Math.max(h, parseFloat(z.style.minHeight) || 0) + 'px';
+        Promise.resolve(p).finally(() => {
+          if(!z) return;
+          z.classList.remove('hm-zone-loading');
+          z.classList.remove('hm-zone-in'); void z.offsetWidth; z.classList.add('hm-zone-in');
+        });
+        return p;
+      };
+    }catch(e){ return null; }
+  }
+  const w1 = wrap('renderMyMembers', 'my-members-zone');
+  if(w1) renderMyMembers = w1;
+  const w2 = wrap('renderMyMessages', 'my-messages-zone');
+  if(w2) renderMyMessages = w2;
+  // Nouvel affichage de l'espace créatrice : on oublie les hauteurs gardées
+  try{
+    const o = renderMyProfile;
+    renderMyProfile = function(){ const r = o.apply(this, arguments);
+      ['my-members-zone', 'my-messages-zone'].forEach(id => { const z = document.getElementById(id); if(z) z.style.minHeight = ''; });
+      return r; };
+  }catch(e){}
 })();

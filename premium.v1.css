@@ -1231,3 +1231,11 @@ html.hm-loading #hm-progress{opacity:0 !important;}
 #hm-cmenu .hm-cat-home .hm-cat-grid{grid-template-columns:1fr !important;}
 #hm-cmenu .hm-home-btn{border-color:rgba(214,169,78,.45) !important;}
 #hm-cmenu .hm-home-btn.active{background:linear-gradient(135deg,rgba(214,169,78,.22),rgba(214,169,78,.08)) !important;}
+
+/* Écran de chargement : « Accès express » (apparaît si le chargement dépasse 3 s) */
+#hm-loader .hm-ld-express{margin-top:18px;background:none;border:1px solid rgba(214,169,78,.38);border-radius:999px;
+  padding:6px 14px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#D6A94E;cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .3s ease, transform .3s ease, background .2s ease;}
+#hm-loader.slow .hm-ld-express{opacity:1;visibility:visible;transform:none;}
+#hm-loader .hm-ld-express:hover{background:rgba(214,169,78,.1);}
+html[data-theme="light"] #hm-loader .hm-ld-express{color:#8a6a2c;}

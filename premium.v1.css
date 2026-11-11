@@ -1340,3 +1340,16 @@ html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgb
 #hm-mmenu-bar .hm-lang .hm-lang-menu, #my-profile-shell .topbar .hm-lang .hm-lang-menu{left:0;right:auto;z-index:260;}
 #my-profile-shell .topbar .hm-lang-pill, #my-profile-shell .topbar .hm-lang-opt,
 #hm-mmenu-bar .hm-lang-pill, #hm-mmenu-bar .hm-lang-opt{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}
+
+/* Écran de chargement : « Chargement » + 3 points en vague (dégradé rose → rouge) */
+#hm-loader .hm-ld-word{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(243,233,210,.62);}
+#hm-loader .hm-ld-dots{display:inline-flex;align-items:flex-end;gap:4px;height:10px;}
+#hm-loader .hm-ld-dots em{display:block;width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,#ff8fb3 0%,#e2627e 50%,#c81e3a 100%);box-shadow:0 0 6px rgba(226,98,126,.55);
+  animation:hmLdWave 1.1s ease-in-out infinite;}
+#hm-loader .hm-ld-dots em:nth-child(2){animation-delay:.15s;}
+#hm-loader .hm-ld-dots em:nth-child(3){animation-delay:.3s;}
+@keyframes hmLdWave{0%,60%,100%{transform:translateY(0);opacity:.55;}30%{transform:translateY(-5px);opacity:1;}}
+html[data-theme="light"] #hm-loader .hm-ld-word{color:rgba(42,29,20,.6);}
+@media (prefers-reduced-motion:reduce){ #hm-loader .hm-ld-dots em{animation:none;opacity:.9;} }

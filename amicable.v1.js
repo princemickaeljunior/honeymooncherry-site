@@ -65,7 +65,7 @@ function hmAmEnsureStyle(){
   st.id = 'hm-am-style';
   st.textContent = `
     .hm-am-ov{position:fixed;inset:0;z-index:12000;background:rgba(10,6,14,.72);display:flex;align-items:center;justify-content:center;padding:14px;}
-    .hm-am-box{width:100%;max-width:560px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--bg-elev,#1f1a26);border:1px solid rgba(217,183,101,.3);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;color:var(--text,#eee);}
+    .hm-am-box{width:100%;max-width:560px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--bg-elev,#1f1a26);border:1px solid rgba(217,183,101,.3);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;color:var(--text,#eee);}
     .hm-am-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(217,183,101,.18);}
     .hm-am-head .am-ico{width:36px;height:36px;border-radius:50%;background:rgba(217,183,101,.14);color:#d9b765;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .hm-am-head .am-title{flex:1;min-width:0;}
@@ -111,7 +111,11 @@ function hmAmEnsureStyle(){
     .hm-am-dot{width:9px;height:9px;border-radius:50%;background:#e0566b;box-shadow:0 0 0 3px rgba(224,86,107,.2);flex-shrink:0;}
     .hm-am-empty{color:var(--text-muted,#aaa);font-size:12.5px;padding:10px 4px;}
     .hm-am-buy-btn{margin-left:8px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(217,183,101,.35);background:none;color:#d9b765;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
-    @media (max-width: 520px){ .hm-am-box{max-height:calc(100vh - 16px);border-radius:16px;} .hm-am-ov{padding:8px;} }
+    @media (max-width: 520px){ .hm-am-box{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:16px;} .hm-am-ov{padding:8px;} }
+    /* 12/11/2026 : le haut (titre, statut, croix) et le bas (boutons, écriture) restent toujours entiers ; seuls les messages défilent */
+    .hm-am-head, .hm-am-note, .hm-am-foot{flex-shrink:0;}
+    .hm-am-msgs{min-height:120px;}
+    .hm-am-ov{height:100vh;height:100dvh;box-sizing:border-box;}
   `;
   document.head.appendChild(st);
 }

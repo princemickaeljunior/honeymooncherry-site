@@ -253,8 +253,11 @@
     ss(false, KEY, now);
     ss(false, ACT, now);
     apply();
+    // 11/11/2026 : après une vérification réussie → fenêtre Membre / Visiteur (app.v89.js)
+    try{ if(typeof window.hmAfterAgeVerified === 'function') setTimeout(window.hmAfterAgeVerified, 250); }catch(e){}
   };
   window.hmAgeLocked = locked;
+  window.hmGoCamReady = gocamReady;
 
   // Nouveaux contenus chargés, changement de langue, expiration : on revérifie régulièrement
   if(window.MutationObserver){

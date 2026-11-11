@@ -6796,8 +6796,9 @@ function wireCarouselCard(grid){
       if(isOpen){ panel.style.display = 'none'; return; }
       const rect = btn.getBoundingClientRect();
       panel.style.display = 'flex';
-      panel.style.top = Math.min(rect.bottom + window.scrollY + 4, window.scrollY + window.innerHeight - 10) + 'px';
-      panel.style.left = Math.max(8, Math.min(rect.left + window.scrollX, window.scrollX + window.innerWidth - 230)) + 'px';
+      const docY = (document.scrollingElement || document.documentElement).scrollTop, docX = (document.scrollingElement || document.documentElement).scrollLeft;
+      panel.style.top = Math.min(rect.bottom + docY + 4, docY + window.innerHeight - 10) + 'px';
+      panel.style.left = Math.max(8, Math.min(rect.left + docX, docX + window.innerWidth - 230)) + 'px';
       const dismiss = (ev) => {
         if(!panel.contains(ev.target) && ev.target !== btn){
           panel.style.display = 'none';
@@ -12496,8 +12497,8 @@ function openChatMessageMenu(e, docId, text, isMine){
   const rect = btn.getBoundingClientRect();
   const pop = document.createElement('div');
   pop.className = 'dm-menu-popover';
-  pop.style.top = (rect.bottom + window.scrollY + 4) + 'px';
-  pop.style.left = Math.max(8, rect.left + window.scrollX - 100) + 'px';
+  pop.style.top = (rect.bottom + (document.scrollingElement || document.documentElement).scrollTop + 4) + 'px';
+  pop.style.left = Math.max(8, rect.left + (document.scrollingElement || document.documentElement).scrollLeft - 100) + 'px';
   pop.innerHTML = `
     <button type="button" id="dm-menu-report">${ICON_FLAG} ${t('chatReportMessage')}</button>
     ${isMine ? `<button type="button" id="dm-menu-delete">${ICON_TRASH} ${t('chatDeleteMessage')}</button>` : ''}
@@ -18996,7 +18997,7 @@ async function submitComment(profileId, creatorName){
   document.addEventListener('click', (e) => { if(openPill && !openPill.contains(e.target)) closeMenus(); }, true);
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeMenus(); });
   // Espace membre et espace créatrice : 2 boutons bien séparés « Français » | « English » (11/11/2026)
-  const SEG_IDS = ['my-lang-select', 'member-lang-select'];
+  const SEG_IDS = []; // 11/11/2026 : bouton globe partout (accueil, espace membre, espace créatrice)
   function enhanceSeg(sel){
     sel.dataset.hmPill = '1';
     const wrap = document.createElement('div');
@@ -19861,10 +19862,13 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     ov.querySelector('.hm-ld-track span').style.width = v + '%';
     ov.querySelector('.hm-ld-pct b').textContent = v;
   }
-  function ovBegin(){
+  let ovSteady = 0; // 11/11/2026 : chargement « régulier » (messages, favoris) : 1 → 100 % en douceur sur X ms
+  function ovBegin(steady){
     ovEnsure();
     ovCount++;
+    if(steady && ovCount > 1) ovSteady = Math.max(ovSteady, steady);
     if(ovCount === 1){
+      ovSteady = steady || 0;
       if(ovEnd){ clearTimeout(ovEnd); ovEnd = null; }
       clearInterval(ovTimer);
       if(!ov.classList.contains('on') || ov.classList.contains('out')) ovSet(1);
@@ -19877,6 +19881,14 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       ex.textContent = (typeof LANG === 'undefined' || LANG === 'fr') ? 'Accès express ›' : 'Express access ›';
       // 1 → 95 % en 3 secondes au plus ; au-delà, « Accès express » apparaît en bas
       ovTimer = setInterval(() => {
+        if(ovSteady){
+          // progression régulière et douce, sans à-coup
+          const k = Math.min(1, (Date.now() - ovT0) / ovSteady);
+          const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          ovSet(Math.max(ovPct, 1 + 98 * e));
+          if(k >= 1 && ovCount > 0) ov.classList.add('slow');
+          return;
+        }
         const k = Math.min(1, (Date.now() - ovT0) / 3000);
         const target = 1 + 94 * (1 - Math.pow(1 - k, 2));
         ovSet(Math.max(ovPct, k < 1 ? target : Math.min(99, ovPct + 0.05)));
@@ -19900,7 +19912,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   function ovFinish(){
     if(!ov) return;
     clearTimeout(ovSafety);
-    const wait = Math.max(0, OV_MIN - (Date.now() - ovT0));
+    const wait = Math.max(0, (ovSteady || OV_MIN) - (Date.now() - ovT0));
     if(ovEnd) clearTimeout(ovEnd);
     ovEnd = setTimeout(() => {
       clearInterval(ovTimer);
@@ -19919,10 +19931,10 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     }, wait);
   }
 
-  function begin(page){
+  function begin(page, steady){
     // Changement de langue : seulement le petit cercle, ni barre ni écran de chargement
     if(window.hmQuiet) return function(){};
-    const ovDone = page ? ovBegin() : null;
+    const ovDone = page ? ovBegin(steady) : null;
     const endBar = beginBar();
     if(!ovDone) return endBar;
     let closed = false;
@@ -19958,7 +19970,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   // Attente d'un état (ex. le chat est ouvert), avec durée minimale pour un rendu naturel
   function track(isDone, opts){
     opts = opts || {};
-    const end = begin(!!opts.page);
+    const end = begin(!!opts.page, opts.steady || 0);
     const t0 = Date.now(), min = opts.min || 350, max = opts.max || 12000;
     const iv = setInterval(() => {
       const el = Date.now() - t0;
@@ -20063,21 +20075,21 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     if(!t || !t.closest) return;
     // ouvrir une conversation (membre ou créatrice) → jusqu'à l'ouverture du chat
     if(t.closest('#member-tab-body .conv-list-row, #my-messages-zone .conv-list-row')){
-      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000, page: true });
+      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000, page: true, steady: 3000 });
       return;
     }
     // membre : ouvrir une créatrice depuis ses Favoris → jusqu'à l'affichage de sa fiche
     if(t.closest('#member-tab-body .member-fav-row')){
-      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000, page: true });
+      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000, page: true, steady: 3000 });
     }
   }, true);
   // Créatrice : Favoris (Members) et messagerie → pendant le chargement de la liste
-  function wrapAsync(name, page){
+  function wrapAsync(name, page, steady){
     try{
       const orig = window[name];
       if(typeof orig !== 'function') return;
       window[name] = function(){
-        const end = begin(!!page);
+        const end = begin(!!page, steady || 0);
         const t0 = Date.now();
         const r = orig.apply(this, arguments);
         Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 350 - (Date.now() - t0))));
@@ -20089,8 +20101,20 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   wrapAsync('renderMyMessages');
   // Créatrice : ouverture de sa messagerie client
   document.addEventListener('click', (e) => {
-    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-messages')){
-      track(() => { const p = document.getElementById('my-tab-panel-messages'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true });
+    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-members') && !(document.getElementById('my-tab-panel-members') || {classList:{contains:()=>false}}).classList.contains('active')){
+      track(() => { const p = document.getElementById('my-tab-panel-members'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true, steady: 3000 });
+    }
+    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-messages') && !(document.getElementById('my-tab-panel-messages') || {classList:{contains:()=>false}}).classList.contains('active')){
+      track(() => { const p = document.getElementById('my-tab-panel-messages'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true, steady: 3000 });
+    }
+    // Sortie d'une conversation (membre et créatrice) : même chargement fluide
+    if(e.target && e.target.closest && e.target.closest('#chat-back-btn')){
+      track(() => !isOpen('#chat-modal.open'), { min: 350, max: 6000, page: true, steady: 3000 });
+    }
+    // Membre : entrée dans Messages et Favoris
+    const mt = e.target && e.target.closest && e.target.closest('#member-tab-messages, #member-tab-favorites');
+    if(mt && !mt.classList.contains('active')){
+      track(() => { const b = document.getElementById('member-tab-body'); return !!(b && b.children.length); }, { min: 350, max: 6000, page: true, steady: 3000 });
     }
   }, true);
   window.hmProgress.page = (isDone, opts) => track(isDone, Object.assign({}, opts || {}, { page: true }));
@@ -20630,21 +20654,30 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
 })();
 
 (function hmVitrineMobile(){
-  /* Accueil sur mobile, construit comme le menu : un header fixe, et SOUS lui un cadre
-     plein écran qui défile tout seul (#hm-vit-scroller). Le header n'est plus dans ce
-     qui défile : il ne peut plus sauter, ni être étiré par l'effet de rebond du téléphone.
-     Sur ordinateur, le cadre est une simple boîte : rien ne change. */
-  function scroller(){
-    const shell = document.getElementById('vitrine-shell');
+  /* Sur mobile, accueil + espace membre + espace créatrice construits comme le menu :
+     un header fixe, et SOUS lui un cadre plein écran qui défile tout seul.
+     Le header n'est pas dans ce qui défile : il ne peut plus sauter.
+     Sur ordinateur, les cadres sont de simples boîtes : rien ne change. */
+  const SPACES = [
+    { cls: 'hm-vit-scroll', shell: 'vitrine-shell', sc: 'hm-vit-scroller', top: '--hm-vit-top',
+      header: (sh) => sh.querySelector(':scope > .topbar') },
+    { cls: 'hm-cr-scroll', shell: 'my-profile-shell', sc: 'hm-cr-scroller', top: '--hm-cr-top',
+      header: (sh) => sh.querySelector(':scope > .topbar') },
+    { cls: 'hm-mem-scroll', shell: 'member-shell', sc: 'hm-mem-scroller', top: '--hm-mem-top',
+      header: () => null, // la barre du membre est dans <body>
+      outside: () => { const b = document.getElementById('hm-mmenu-bar'); return (b && b.style.display !== 'none' && getComputedStyle(b).display !== 'none') ? b : null; } }
+  ];
+  function scroller(sp){
+    const shell = document.getElementById(sp.shell);
     if(!shell) return null;
-    const bar = shell.querySelector(':scope > .topbar');
-    let sc = document.getElementById('hm-vit-scroller');
+    const bar = sp.header(shell);
+    let sc = document.getElementById(sp.sc);
     if(!sc){
       sc = document.createElement('div');
-      sc.id = 'hm-vit-scroller';
+      sc.id = sp.sc;
+      sc.className = 'hm-space-scroller';
       if(bar) bar.insertAdjacentElement('afterend', sc); else shell.insertBefore(sc, shell.firstChild);
     }
-    // Tout le contenu de l'accueil (sauf le header) va dans le cadre, dans le même ordre
     const kids = [...shell.children], idx = kids.indexOf(sc);
     const pre = kids.slice(0, idx).filter(c => c !== bar), post = kids.slice(idx + 1).filter(c => c !== bar);
     pre.reverse().forEach(c => sc.insertBefore(c, sc.firstChild));
@@ -20652,22 +20685,52 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
     return sc;
   }
   const mq = window.matchMedia('(max-width: 860px)');
+  const root = document.documentElement;
   function sync(){
-    scroller();
-    const v = document.getElementById('vitrine-shell');
-    const on = !!(mq.matches && v && v.style.display !== 'none' && getComputedStyle(v).display !== 'none');
-    document.documentElement.classList.toggle('hm-vit-scroll', on);
-    // le cadre commence exactement sous le header (la page s'arrête à la ligne invisible)
-    if(on){
-      const bar = v.querySelector(':scope > .topbar');
-      const h = bar ? Math.round(bar.getBoundingClientRect().height) + 'px' : '';
-      if(h && document.documentElement.style.getPropertyValue('--hm-vit-top') !== h) document.documentElement.style.setProperty('--hm-vit-top', h);
-    }
+    SPACES.forEach(sp => {
+      scroller(sp);
+      const v = document.getElementById(sp.shell);
+      const on = !!(mq.matches && v && v.style.display !== 'none' && getComputedStyle(v).display !== 'none');
+      root.classList.toggle(sp.cls, on);
+      if(!on) return;
+      // le cadre commence exactement sous le header
+      const head = sp.outside ? sp.outside() : sp.header(v);
+      const h = head ? Math.round(head.getBoundingClientRect().bottom) + 'px' : '0px';
+      if(root.style.getPropertyValue(sp.top) !== h) root.style.setProperty(sp.top, h);
+    });
   }
   sync();
   setInterval(sync, 150);
   try{ mq.addEventListener('change', sync); }catch(e){}
   window.hmVitScroller = () => document.getElementById('hm-vit-scroller');
+
+  /* Le code existant fait défiler « la fenêtre » : quand un cadre est actif,
+     on renvoie ces défilements vers lui (positions, retour en haut, menu…). */
+  function active(){
+    for(const sp of SPACES){ if(root.classList.contains(sp.cls)) return document.getElementById(sp.sc); }
+    return null;
+  }
+  window.hmActiveScroller = active;
+  const docEl = () => document.scrollingElement || document.documentElement;
+  try{
+    const getY = () => { const a = active(); return a ? a.scrollTop : docEl().scrollTop; };
+    Object.defineProperty(window, 'scrollY', { configurable: true, get: getY });
+    Object.defineProperty(window, 'pageYOffset', { configurable: true, get: getY });
+  }catch(e){}
+  try{
+    const oTo = window.scrollTo.bind(window), oBy = window.scrollBy.bind(window);
+    window.scrollTo = function(a, b){
+      const sc = active();
+      if(!sc) return oTo.apply(window, arguments);
+      if(a && typeof a === 'object') sc.scrollTo(a); else sc.scrollTo(a || 0, b || 0);
+    };
+    window.scroll = window.scrollTo;
+    window.scrollBy = function(a, b){
+      const sc = active();
+      if(!sc) return oBy.apply(window, arguments);
+      if(a && typeof a === 'object') sc.scrollBy(a); else sc.scrollBy(a || 0, b || 0);
+    };
+  }catch(e){}
 
   /* Bouton de langue de l'accueil (globe) : juste à côté du burger */
   function placeLang(){
@@ -20782,4 +20845,34 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
   wrap('setMemberLang');
   wrap('setMyProfileLang');
   wrap('setVitrineLang');
+})();
+
+/* =====================================================================
+   11/11/2026 — Case « Masquer mes montants de tips » : enregistrée tout de
+   suite (sans attendre « Enregistrer »), et gardée cochée ensuite.
+   Le live et le chat relisent ce réglage à chaque tip (live.v24.js).
+   ===================================================================== */
+(function hmHideTipAutosave(){
+  let lastData = null;
+  try{
+    const orig = renderMemberProfileInfosSubtab;
+    renderMemberProfileInfosSubtab = function(user, data){ lastData = data || lastData; return orig.apply(this, arguments); };
+  }catch(e){}
+  document.addEventListener('change', async (e) => {
+    const cb = e.target;
+    if(!cb || cb.id !== 'member-pf-hide-tip-amount') return;
+    const val = !!cb.checked;
+    if(lastData) lastData.hideTipAmountFromCreator = val;
+    try{
+      const u = memberAuth && memberAuth.currentUser;
+      if(!u || u.isAnonymous) return;
+      await memberDb.collection('members').doc(u.uid).set({ hideTipAmountFromCreator: val }, { merge: true });
+      toast(tr('Enregistré', 'Saved'));
+    }catch(err){
+      console.error('hide tip autosave error', err);
+      cb.checked = !val;
+      if(lastData) lastData.hideTipAmountFromCreator = !val;
+      toast(t('memberErrUnknown'));
+    }
+  });
 })();

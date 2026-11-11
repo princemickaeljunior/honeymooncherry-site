@@ -1319,5 +1319,11 @@ html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgb
 .hm-lang-seg-btn.hm-btn-spin > *, .hm-lang-pill.hm-btn-spin > *{visibility:hidden;}
 .hm-lang-seg-btn.hm-btn-spin::after, .hm-lang-pill.hm-btn-spin::after{left:50%;right:auto;margin-left:-9px;}
 .hm-lang-seg-btn.on.hm-btn-spin::after{border-color:rgba(27,18,7,.25);border-top-color:#1b1207;}
-/* L'ancien cercle au centre de l'écran est remplacé par celui du bouton */
-#hm-lang-loader{display:none !important;}
+/* Changement de langue : cercle doré au centre, la page reste visible (clics bloqués le temps du changement) */
+#hm-lang-loader{z-index:10070 !important;}
+#hm-lang-loader.on{pointer-events:auto !important;cursor:progress;}
+#hm-lang-loader span{width:42px !important;height:42px !important;border-width:2.5px !important;
+  border-color:rgba(214,169,78,.2) !important;border-top-color:#D6A94E !important;border-right-color:#e9c98a !important;
+  box-shadow:0 0 18px rgba(214,169,78,.28);animation:hmBtnSpin .9s cubic-bezier(.45,.05,.55,.95) infinite !important;}
+/* Show privé : la phrase « se demande pendant le live » sous le sous-titre */
+.hm-pvt-showcase-head .hm-pvt-live-note{margin-top:6px !important;}

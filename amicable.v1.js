@@ -250,8 +250,21 @@ function hmAmOpen(id, role){
     <div class="hm-am-foot" id="hm-am-foot"></div>`);
   ov.querySelectorAll('[data-x]').forEach(b => b.onclick = hmAmClose);
   if(typeof hmBoxScrollArrows === 'function') hmBoxScrollArrows(ov.querySelector('#hm-am-msgs'));
+  /* 11/11/2026 : la fenêtre ne s'affiche qu'une fois TOUT prêt (titre, statut, messages,
+     boutons) — en une seule fois. Filet : affichée au plus tard après 2,5 s. */
+  const box0 = ov.querySelector('.hm-am-box');
+  box0.style.visibility = 'hidden';
+  let docReady = false, msgsReady = false, shown = false;
+  const showWhenReady = (force) => {
+    if(shown || (!force && !(docReady && msgsReady))) return;
+    shown = true;
+    box0.style.visibility = '';
+    const mb = ov.querySelector('#hm-am-msgs'); if(mb) mb.scrollTop = mb.scrollHeight;
+  };
+  setTimeout(() => showWhenReady(true), 2500);
   const unreadKey = { member: 'unreadMember', creator: 'unreadCreator', admin: 'unreadAdmin' }[role];
   let current = null;
+  let footSig = null;
   const renderFoot = () => {
     const d = current; if(!d) return;
     const foot = ov.querySelector('#hm-am-foot');
@@ -265,7 +278,12 @@ function hmAmOpen(id, role){
       creator: hmAmT('Le membre signale un problème sur un contenu acheté. Réponds poliment et renvoie-lui le bon contenu depuis ta messagerie (pack ou envoi de fichier). Tout est visible par l’administrateur.', 'The member reports a problem with purchased content. Reply politely and send the right content from your messages (pack or file). Everything is visible to the administrator.'),
       admin: hmAmT('Règle du site : pas de remboursement après achat ; la créatrice renvoie le bon contenu à l’amiable. Si le membre conteste, une plainte officielle est créée et tu tranches (voir « Plaintes »).', 'Site rule: no refund after purchase; the creator sends the right content amicably. If the member disputes, an official complaint is created and you decide (see “Complaints”).')
     };
-    note.innerHTML = `${hmAmIco('info', 15, '#d9b765')}<span>${hmAmEsc(notes[role])}</span>`;
+    const noteHtml = `${hmAmIco('info', 15, '#d9b765')}<span>${hmAmEsc(notes[role])}</span>`;
+    if(note.innerHTML !== noteHtml) note.innerHTML = noteHtml;
+    // Le bas (boutons, zone d'écriture) n'est redessiné que si le statut change
+    const sig = d.status + '|' + (d.ticketId || '');
+    if(sig === footSig) return;
+    footSig = sig;
     if(d.status !== 'open'){
       const txt = d.status === 'resolved'
         ? hmAmT('Ce chat est réglé ✅', 'This chat is settled ✅')
@@ -309,14 +327,17 @@ function hmAmOpen(id, role){
     if(!s.exists){ hmAmToast(hmAmT('Chat introuvable.', 'Chat not found.')); hmAmClose(); return; }
     current = s.data();
     renderFoot();
+    docReady = true; showWhenReady();
     if(unreadKey && current[unreadKey] > 0) ref.update({ [unreadKey]: 0 }).catch(() => {});
-  }, e => { console.error('amicable doc error', e); hmAmToast(hmAmT('Accès refusé à ce chat.', 'Access denied to this chat.')); hmAmClose(); });
+  }, e => { console.error('amicable doc error', e); showWhenReady(true); hmAmToast(hmAmT('Accès refusé à ce chat.', 'Access denied to this chat.')); hmAmClose(); });
   hmAmThreadUnsub = ref.collection('messages').orderBy('createdAt', 'asc').onSnapshot(s => {
     const box = ov.querySelector('#hm-am-msgs');
     const msgs = s.docs.map(m => m.data());
-    box.innerHTML = msgs.length ? msgs.map(m => hmAmMsgHtml(m, role)).join('') : `<div class="hm-am-empty">${hmAmT('Aucun message.', 'No messages.')}</div>`;
+    const html = msgs.length ? msgs.map(m => hmAmMsgHtml(m, role)).join('') : `<div class="hm-am-empty">${hmAmT('Aucun message.', 'No messages.')}</div>`;
+    if(box.innerHTML !== html) box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
-  }, e => console.error('amicable thread error', e));
+    msgsReady = true; showWhenReady();
+  }, e => { console.error('amicable thread error', e); showWhenReady(true); });
 }
 
 /* Confirmation « Oui / Non » dans le style du site (au-dessus du chat). */

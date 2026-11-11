@@ -19831,7 +19831,79 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     document.body.appendChild(bar);
     return bar;
   }
-  function begin(){
+  /* ---- 11/11/2026 : écran de chargement plein écran (logo + pourcentage 1 → 100 %).
+     La page reste cachée derrière tant que le chargement n'est pas arrivé à 100 %. ---- */
+  let ov = null, ovCount = 0, ovPct = 1, ovTimer = null, ovEnd = null, ovT0 = 0, ovSafety = null;
+  const OV_MIN = 700, OV_MAX = 9000;
+  function ovEnsure(){
+    if(ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'hm-loader';
+    ov.setAttribute('data-hm-noblur', '');
+    ov.setAttribute('aria-live', 'polite');
+    ov.innerHTML = `<div class="hm-ld-box">
+        <div class="hm-ld-logo"><img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry"></div>
+        <div class="hm-ld-track"><span></span></div>
+        <div class="hm-ld-pct"><b>1</b><i>%</i></div>
+      </div>`;
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function ovSet(p){
+    ovPct = Math.max(1, Math.min(100, p));
+    const v = Math.round(ovPct);
+    ov.querySelector('.hm-ld-track span').style.width = v + '%';
+    ov.querySelector('.hm-ld-pct b').textContent = v;
+  }
+  function ovBegin(){
+    ovEnsure();
+    ovCount++;
+    if(ovCount === 1){
+      if(ovEnd){ clearTimeout(ovEnd); ovEnd = null; }
+      clearInterval(ovTimer);
+      if(!ov.classList.contains('on') || ov.classList.contains('out')) ovSet(1);
+      ov.classList.remove('out');
+      ov.classList.add('on');
+      document.documentElement.classList.add('hm-loading');
+      ovT0 = Date.now();
+      // monte vite au début, puis ralentit en attendant la vraie fin (jamais au-delà de 90 %)
+      ovTimer = setInterval(() => { ovSet(Math.min(90, ovPct + (90 - ovPct) * 0.05 + 0.15)); }, 40);
+      clearTimeout(ovSafety);
+      ovSafety = setTimeout(() => { if(ovCount > 0){ ovCount = 0; ovFinish(); } }, OV_MAX);
+    }
+    let closed = false;
+    return function(){ if(closed) return; closed = true; ovCount = Math.max(0, ovCount - 1); if(ovCount === 0) ovFinish(); };
+  }
+  function ovFinish(){
+    if(!ov) return;
+    clearTimeout(ovSafety);
+    const wait = Math.max(0, OV_MIN - (Date.now() - ovT0));
+    if(ovEnd) clearTimeout(ovEnd);
+    ovEnd = setTimeout(() => {
+      clearInterval(ovTimer);
+      // course finale jusqu'à 100 %, puis la page apparaît
+      ovTimer = setInterval(() => {
+        ovSet(ovPct + Math.max(1.5, (100 - ovPct) * 0.16));
+        if(ovPct >= 100){
+          clearInterval(ovTimer);
+          ovEnd = setTimeout(() => {
+            ov.classList.add('out');
+            document.documentElement.classList.remove('hm-loading');
+            ovEnd = setTimeout(() => { ov.classList.remove('on', 'out'); ovEnd = null; }, 420);
+          }, 220);
+        }
+      }, 22);
+    }, wait);
+  }
+
+  function begin(page){
+    const ovDone = page ? ovBegin() : null;
+    const endBar = beginBar();
+    if(!ovDone) return endBar;
+    let closed = false;
+    return function(){ if(closed) return; closed = true; endBar(); ovDone(); };
+  }
+  function beginBar(){
     ensure();
     count++;
     if(ending){ clearTimeout(ending); ending = null; }
@@ -19861,7 +19933,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   // Attente d'un état (ex. le chat est ouvert), avec durée minimale pour un rendu naturel
   function track(isDone, opts){
     opts = opts || {};
-    const end = begin();
+    const end = begin(!!opts.page);
     const t0 = Date.now(), min = opts.min || 350, max = opts.max || 12000;
     const iv = setInterval(() => {
       const el = Date.now() - t0;
@@ -19908,7 +19980,7 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       const done = flow.ok() || (errNow && (errNow !== errBefore || Date.now() - t0 > 1500));
       if(done) busyBtn(document.getElementById(flow.btn), false);
       return done;
-    }, { min: 500, max: 20000 });
+    }, { min: 500, max: 20000, page: true });
   }
   document.addEventListener('click', (e) => {
     const t = e.target && e.target.closest && e.target.closest('#member-login-submit, #creator-submit');
@@ -19923,22 +19995,41 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   }, true);
 
   /* ---------- Accueil ⇄ espace membre ---------- */
-  function wrapNav(name){
+  function wrapNav(name, ready, skip){
     try{
       const orig = window[name];
       if(typeof orig !== 'function') return;
       window[name] = function(){
-        const end = begin();
+        if(skip && skip.apply(this, arguments)) return orig.apply(this, arguments);
+        const end = begin(true);
         const t0 = Date.now();
         let r;
         try{ r = orig.apply(this, arguments); }
-        finally{ Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 400 - (Date.now() - t0)))); }
+        finally{
+          Promise.resolve(r).catch(() => {}).finally(() => {
+            // la page n'apparaît que lorsqu'elle est vraiment prête
+            const go = () => setTimeout(end, Math.max(0, 400 - (Date.now() - t0)));
+            if(!ready) return go();
+            const iv = setInterval(() => {
+              let ok = false; try{ ok = ready(); }catch(e){}
+              if(ok || Date.now() - t0 > 8000){ clearInterval(iv); go(); }
+            }, 80);
+          });
+        }
         return r;
       };
     }catch(e){}
   }
-  wrapNav('openMemberModal');
+  wrapNav('openMemberModal', () => !!document.querySelector('#member-tab-body, #member-login-submit, #member-su-username, #member-error-close'));
   wrapNav('openVitrine');
+  // Fiche d'une créatrice (pas pour un simple rafraîchissement en silence)
+  wrapNav('openVitrineRoom',
+    () => { const r = document.getElementById('vitrine-room'), b = document.getElementById('vitrine-room-body'); return !!(r && r.classList.contains('open') && b && b.children.length); },
+    function(id, isBackgroundRefresh){
+      if(isBackgroundRefresh) return true;
+      const r = document.getElementById('vitrine-room'), f = document.querySelector('#vitrine-room-body .room-fav-btn');
+      return !!(r && r.classList.contains('open') && f && f.dataset.id === id);
+    });
 
   /* ---------- Membre : messages et Favoris / Créatrice : messagerie ---------- */
   const isOpen = (sel) => !!document.querySelector(sel);
@@ -19947,21 +20038,21 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     if(!t || !t.closest) return;
     // ouvrir une conversation (membre ou créatrice) → jusqu'à l'ouverture du chat
     if(t.closest('#member-tab-body .conv-list-row, #my-messages-zone .conv-list-row')){
-      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000 });
+      track(() => isOpen('#chat-modal.open'), { min: 350, max: 8000, page: true });
       return;
     }
     // membre : ouvrir une créatrice depuis ses Favoris → jusqu'à l'affichage de sa fiche
     if(t.closest('#member-tab-body .member-fav-row')){
-      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000 });
+      track(() => isOpen('#vitrine-room.open') || (document.getElementById('vitrine-shell') || {}).style?.display === 'block', { min: 350, max: 8000, page: true });
     }
   }, true);
   // Créatrice : Favoris (Members) et messagerie → pendant le chargement de la liste
-  function wrapAsync(name){
+  function wrapAsync(name, page){
     try{
       const orig = window[name];
       if(typeof orig !== 'function') return;
       window[name] = function(){
-        const end = begin();
+        const end = begin(!!page);
         const t0 = Date.now();
         const r = orig.apply(this, arguments);
         Promise.resolve(r).catch(() => {}).finally(() => setTimeout(end, Math.max(0, 350 - (Date.now() - t0))));
@@ -19969,8 +20060,15 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       };
     }catch(e){}
   }
-  wrapAsync('renderMyMembers');
+  wrapAsync('renderMyMembers', true);
   wrapAsync('renderMyMessages');
+  // Créatrice : ouverture de sa messagerie client
+  document.addEventListener('click', (e) => {
+    if(e.target && e.target.closest && e.target.closest('#my-tab-btn-messages')){
+      track(() => { const p = document.getElementById('my-tab-panel-messages'); return !!(p && p.classList.contains('active')); }, { min: 450, max: 6000, page: true });
+    }
+  }, true);
+  window.hmProgress.page = (isDone, opts) => track(isDone, Object.assign({}, opts || {}, { page: true }));
 
   /* ---------- Photos et vidéos : apparition en fondu une fois prêtes ---------- */
   const ZONES = '#vitrine-room, #member-modal-body, #my-profile-body, #vitrine-shell, #chat-modal, #gallery-modal';
@@ -20009,4 +20107,366 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     new MutationObserver(ms => { ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1) scan(n); })); })
       .observe(document.documentElement, { childList: true, subtree: true });
   }
+})();
+
+/* =====================================================================
+   11/11/2026 — Âge vérifié → Membre ou Visiteur, Portail, Reels
+   1. Inscription : impossible sans vérification d'âge (seulement si Go.cam
+      est branché — sinon l'inscription reste ouverte comme avant).
+   2. Après une vérification Go.cam réussie (visiteur non connecté) :
+      fenêtre « ✓ Âge vérifié » avec le choix Membre / Visiteur.
+   3. Portail premium au milieu de l'accueil → fiche de la modèle (live inclus).
+   4. Bande « Reels » au-dessus des cartes : Cherry Teasers + vidéos
+      gratuites et publiques de la galerie (le contenu payant n'y va jamais).
+   Rien n'est bloqué en plus côté live / chat / tips.
+   ===================================================================== */
+(function hmAgeMembership(){
+  const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
+  let wantSignup = false;
+  function isMember(){
+    try{ const u = memberAuth && memberAuth.currentUser; return !!(u && !u.isAnonymous); }catch(e){ return false; }
+  }
+  function needAge(){
+    try{
+      return typeof window.hmAgeLocked === 'function' && window.hmAgeLocked()
+        && typeof window.hmGoCamReady === 'function' && window.hmGoCamReady();
+    }catch(e){ return false; }
+  }
+  function creatorSpaceOpen(){
+    const s = document.getElementById('my-profile-shell');
+    return !!(s && s.style.display !== 'none' && s.offsetParent !== null);
+  }
+  function closeBox(){
+    const m = document.getElementById('hm-join-modal');
+    if(!m) return;
+    m.classList.remove('show');
+    setTimeout(() => { if(m.parentNode) m.remove(); }, 260);
+    document.removeEventListener('keydown', onKey, true);
+  }
+  function onKey(e){ if(e.key === 'Escape') closeBox(); }
+  function openBox(html, wide){
+    const old = document.getElementById('hm-join-modal');
+    if(old) old.remove();
+    const m = document.createElement('div');
+    m.id = 'hm-join-modal';
+    m.setAttribute('data-hm-noblur', '');
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="hm-join-box${wide ? ' hm-join-wide' : ''}">
+      <button type="button" class="hm-join-x" data-act="close" aria-label="${T('Fermer', 'Close')}">×</button>${html}</div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if(e.target === m) closeBox(); });
+    m.querySelectorAll('[data-act=close]').forEach(b => b.onclick = closeBox);
+    document.addEventListener('keydown', onKey, true);
+    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('show')));
+    return m;
+  }
+  const ICON_OK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  const ICON_NO = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  const li = (ok, txt) => `<li class="${ok ? 'ok' : 'no'}"><i>${ok ? ICON_OK : ICON_NO}</i><span>${txt}</span></li>`;
+
+  // Fenêtre « vérifie ton âge pour créer ton compte »
+  function showGate(){
+    const m = openBox(`
+      <div class="hm-join-seal">18+</div>
+      <h3>${T('Vérifie ton âge pour créer ton compte', 'Verify your age to create your account')}</h3>
+      <p class="hm-join-sub">${T('Sur HoneymoonCherry, chaque membre est majeur. La vérification prend quelques secondes et HoneymoonCherry ne conserve aucune pièce d’identité.',
+        'On HoneymoonCherry, every member is an adult. The check takes a few seconds and HoneymoonCherry keeps no ID document.')}</p>
+      <button type="button" class="hm-join-gold" data-act="verify">${T('Vérifier mon âge', 'Verify my age')}</button>
+      <button type="button" class="hm-join-ghost" data-act="close">${T('Plus tard', 'Later')}</button>`);
+    m.querySelector('[data-act=verify]').onclick = () => {
+      closeBox();
+      try{ window.hmStartGoCam(); }catch(e){ console.error('hmStartGoCam error', e); }
+    };
+  }
+
+  // Fenêtre « ✓ Âge vérifié » : Membre ou Visiteur
+  function showChoice(){
+    const m = openBox(`
+      <div class="hm-join-okpill">${ICON_OK} ${T('Âge vérifié', 'Age verified')}</div>
+      <h3>${T('Bienvenue sur HoneymoonCherry', 'Welcome to HoneymoonCherry')}</h3>
+      <p class="hm-join-sub">${T('Choisis comment tu veux profiter du site.', 'Choose how you want to enjoy the site.')}</p>
+      <div class="hm-join-cols">
+        <div class="hm-join-col hm-join-member">
+          <div class="hm-join-col-head"><span class="hm-join-col-title">${T('Membre', 'Member')}</span><span class="hm-join-free">${T('Gratuit', 'Free')}</span></div>
+          <ul>
+            ${li(true, T('Discuter avec les créatrices', 'Chat with creators'))}
+            ${li(true, T('Envoyer des tips', 'Send tips'))}
+            ${li(true, T('Demander des shows privés', 'Request private shows'))}
+            ${li(true, T('Débloquer et garder tes contenus (Collection)', 'Unlock and keep content (Collection)'))}
+            ${li(true, T('Favoris et abonnements', 'Favorites and subscriptions'))}
+            ${li(true, T('Coach HoneymoonCherry', 'HoneymoonCherry Coach'))}
+          </ul>
+          <button type="button" class="hm-join-gold" data-act="signup">${T('Créer mon compte', 'Create my account')}</button>
+        </div>
+        <div class="hm-join-col hm-join-visitor">
+          <div class="hm-join-col-head"><span class="hm-join-col-title">${T('Visiteur', 'Visitor')}</span></div>
+          <ul>
+            ${li(true, T('Voir les profils et les lives', 'See profiles and lives'))}
+            ${li(true, T('Regarder les reels', 'Watch the reels'))}
+            ${li(true, T('Lire le chat du live', 'Read the live chat'))}
+            ${li(false, T('Pas de discussion avec les créatrices', 'No chat with creators'))}
+            ${li(false, T('Pas de tips ni de shows privés', 'No tips or private shows'))}
+            ${li(false, T('Pas d’achats ni de favoris', 'No purchases or favorites'))}
+          </ul>
+          <button type="button" class="hm-join-ghost" data-act="close">${T('Continuer en visiteur', 'Continue as visitor')}</button>
+        </div>
+      </div>
+      <p class="hm-join-foot">${T('Tu pourras créer ton compte gratuit à tout moment.', 'You can create your free account anytime.')}</p>`, true);
+    m.querySelector('[data-act=signup]').onclick = () => { closeBox(); goSignup(); };
+  }
+
+  const origSignup = renderMemberSignup;
+  function goSignup(){
+    try{ openMemberModal(); }catch(e){ console.error('openMemberModal error', e); }
+    origSignup();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  // L'inscription passe d'abord par la vérification d'âge (seulement si Go.cam est branché)
+  renderMemberSignup = function(){
+    if(needAge()){ wantSignup = true; showGate(); return; }
+    return origSignup.apply(this, arguments);
+  };
+  try{ window.renderMemberSignup = renderMemberSignup; }catch(e){}
+
+  // Appelé par verif-age.v1.js après une vérification réussie
+  window.hmAfterAgeVerified = function(){
+    try{
+      if(isMember() || creatorSpaceOpen()){ wantSignup = false; return; }
+      if(wantSignup){ wantSignup = false; goSignup(); return; }
+      showChoice();
+    }catch(e){ console.error('hmAfterAgeVerified error', e); }
+  };
+  window.hmShowJoinChoice = showChoice;
+})();
+
+(function hmPortal(){
+  const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
+  function pick(){
+    const list = (typeof roster !== 'undefined' ? roster : []).filter(m => m && m.filled);
+    if(!list.length) return null;
+    return list.find(m => m.bio && m.bio.status === 'online' && m.photo) || list.find(m => m.photo) || list[0];
+  }
+  function ensureSection(){
+    let sec = document.getElementById('hm-portal');
+    if(sec) return sec;
+    const row = document.getElementById('vitrine-grid-row1');
+    const after = row && row.closest('.creator-carousel-section');
+    if(!after || !after.parentNode) return null;
+    sec = document.createElement('section');
+    sec.id = 'hm-portal';
+    sec.className = 'hm-portal';
+    after.parentNode.insertBefore(sec, after.nextSibling);
+    return sec;
+  }
+  function enter(id){
+    try{
+      const room = document.getElementById('vitrine-room');
+      const body = document.getElementById('vitrine-room-body');
+      // Les éléments de la fiche apparaissent en douceur, juste quand l'écran de chargement s'efface
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        const ready = room && room.classList.contains('open') && body && body.children.length > 0 && !document.documentElement.classList.contains('hm-loading');
+        if(ready || Date.now() - t0 > 10000){
+          clearInterval(iv);
+          if(!room) return;
+          room.classList.remove('hm-portal-enter');
+          void room.offsetWidth;
+          room.classList.add('hm-portal-enter');
+          setTimeout(() => room.classList.remove('hm-portal-enter'), 1400);
+        }
+      }, 40);
+      window.location.hash = 'vitrine/' + id;
+      Promise.resolve(openVitrineRoom(id)).catch(err => console.error('portal open error', err));
+    }catch(e){ console.error('portal enter error', e); }
+  }
+  function render(){
+    try{
+      const sec = ensureSection();
+      if(!sec) return;
+      const m = pick();
+      if(!m){ sec.style.display = 'none'; sec.dataset.k = ''; return; }
+      const online = !!(m.bio && m.bio.status === 'online');
+      const name = m.name || '';
+      const key = [m.id, online, m.photo, m.photoType, name, (typeof LANG !== 'undefined' ? LANG : '')].join('|');
+      sec.style.display = '';
+      if(sec.dataset.k === key) return;
+      sec.dataset.k = key;
+      const media = !m.photo ? `<span class="hm-portal-initial">${escText((name || '?').charAt(0))}</span>`
+        : (m.photoType === 'video'
+          ? `<video src="${escAttr(m.photo)}" muted loop autoplay playsinline preload="metadata"></video>`
+          : `<img src="${escAttr(m.photo)}" alt="" loading="lazy" decoding="async">`);
+      sec.innerHTML = `
+        <div class="hm-portal-card" data-id="${escAttr(m.id)}">
+          <div class="hm-portal-aura" aria-hidden="true"></div>
+          <span class="hm-portal-eyebrow">${T('Le portail', 'The portal')}</span>
+          <div class="hm-portal-ring${online ? ' is-live' : ''}">
+            <div class="hm-portal-avatar">${media}</div>
+            ${online ? `<span class="hm-portal-live"><i></i>LIVE</span>` : ''}
+          </div>
+          <h3 class="hm-portal-title">${T('Entre dans l’univers de', 'Step into the world of')} <b>${escText(name)}</b></h3>
+          <p class="hm-portal-sub">${online
+            ? T('Elle est en live maintenant. Son profil, son live et ses contenus t’attendent.', 'She is live right now. Her profile, her live and her content are waiting for you.')
+            : T('Son profil, son live et ses contenus, réunis au même endroit.', 'Her profile, her live and her content, all in one place.')}</p>
+          <button type="button" class="hm-portal-btn">${T('Entrer', 'Enter')}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>`;
+      const card = sec.querySelector('.hm-portal-card');
+      card.onclick = () => enter(card.dataset.id);
+    }catch(e){ console.error('portal render error', e); }
+  }
+  const orig = renderVitrineGrid;
+  renderVitrineGrid = function(){ const r = orig.apply(this, arguments); render(); return r; };
+  window.hmPortalRender = render;
+  render();
+  setInterval(() => { const v = document.getElementById('vitrine-shell'); if(v && v.style.display !== 'none') render(); }, 5000);
+})();
+
+(function hmReels(){
+  const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
+  const MAX_GALLERY_REELS = 12;
+  let queue = [], qi = 0;
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(en => { const v = en.target; if(en.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+  }, { threshold: 0.5 }) : null;
+
+  function galleryReels(){
+    const out = [];
+    (typeof roster !== 'undefined' ? roster : []).forEach(m => {
+      if(!m || !m.filled || !Array.isArray(m.galleryVideos)) return;
+      // Galerie publique uniquement (collection « media ») — le contenu payant est ailleurs (paidContent)
+      m.galleryVideos.forEach(v => { if(v && v.url) out.push({ id: m.id, name: m.name || '', url: v.url, kind: 'video' }); });
+    });
+    return out.slice(0, MAX_GALLERY_REELS);
+  }
+  function locked(){ try{ return typeof window.hmAgeLocked === 'function' && window.hmAgeLocked(); }catch(e){ return false; } }
+
+  function closeViewer(){
+    const v = document.getElementById('hm-reel-viewer');
+    if(!v) return;
+    v.classList.remove('show');
+    const vid = v.querySelector('video'); if(vid) try{ vid.pause(); }catch(e){}
+    setTimeout(() => v.remove(), 240);
+    document.removeEventListener('keydown', onKey, true);
+  }
+  function onKey(e){
+    if(e.key === 'Escape') closeViewer();
+    else if(e.key === 'ArrowRight') step(1);
+    else if(e.key === 'ArrowLeft') step(-1);
+  }
+  function step(d){ if(queue.length < 2) return; qi = (qi + d + queue.length) % queue.length; paint(); }
+  function paint(){
+    const v = document.getElementById('hm-reel-viewer');
+    const r = queue[qi];
+    if(!v || !r) return;
+    const stage = v.querySelector('.hm-reel-stage');
+    stage.innerHTML = r.kind === 'image'
+      ? `<img src="${escAttr(r.url)}" alt="">`
+      : `<video src="${escAttr(r.url)}" playsinline loop autoplay muted></video>`;
+    v.querySelector('.hm-reel-name').textContent = r.name;
+    v.querySelector('.hm-reel-count').textContent = queue.length > 1 ? (qi + 1) + ' / ' + queue.length : '';
+    v.querySelector('.hm-reel-profile').dataset.id = r.id;
+    const vid = stage.querySelector('video');
+    if(vid){
+      vid.play().catch(() => {});
+      const snd = v.querySelector('.hm-reel-sound');
+      snd.textContent = T('Son', 'Sound') + (vid.muted ? ' ✕' : ' ✓');
+      snd.style.display = '';
+      snd.onclick = (e) => { e.stopPropagation(); vid.muted = !vid.muted; snd.textContent = T('Son', 'Sound') + (vid.muted ? ' ✕' : ' ✓'); };
+    } else v.querySelector('.hm-reel-sound').style.display = 'none';
+  }
+  function openViewer(list, index){
+    if(locked()){ const bar = document.getElementById('hm-age-bar'); if(bar) bar.click(); return; }
+    queue = list; qi = Math.max(0, Math.min(index, list.length - 1));
+    let v = document.getElementById('hm-reel-viewer');
+    if(v) v.remove();
+    v = document.createElement('div');
+    v.id = 'hm-reel-viewer';
+    v.innerHTML = `
+      <div class="hm-reel-frame">
+        <div class="hm-reel-stage"></div>
+        <div class="hm-reel-top"><span class="hm-reel-count"></span><button type="button" class="hm-reel-x" aria-label="${T('Fermer', 'Close')}">×</button></div>
+        ${list.length > 1 ? `<button type="button" class="hm-reel-nav prev" aria-label="‹">‹</button><button type="button" class="hm-reel-nav next" aria-label="›">›</button>` : ''}
+        <div class="hm-reel-bottom">
+          <span class="hm-reel-name"></span>
+          <div class="hm-reel-actions">
+            <button type="button" class="hm-reel-sound"></button>
+            <button type="button" class="hm-reel-profile">${T('Voir le profil', 'View profile')}</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(v);
+    v.addEventListener('click', (e) => { if(e.target === v) closeViewer(); });
+    v.querySelector('.hm-reel-x').onclick = closeViewer;
+    const p = v.querySelector('.hm-reel-nav.prev'), n = v.querySelector('.hm-reel-nav.next');
+    if(p) p.onclick = (e) => { e.stopPropagation(); step(-1); };
+    if(n) n.onclick = (e) => { e.stopPropagation(); step(1); };
+    // Balayage gauche / droite sur téléphone
+    let x0 = null;
+    v.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    v.addEventListener('touchend', e => {
+      if(x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if(Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    v.querySelector('.hm-reel-profile').onclick = (e) => {
+      const id = e.currentTarget.dataset.id;
+      closeViewer();
+      window.location.hash = 'vitrine/' + id;
+      Promise.resolve(openVitrineRoom(id)).catch(err => console.error('reel profile error', err));
+    };
+    document.addEventListener('keydown', onKey, true);
+    paint();
+    requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('show')));
+  }
+
+  function enhance(){
+    try{
+      const section = document.getElementById('vitrine-teaser-section');
+      const row = document.getElementById('vitrine-teaser-row');
+      if(!section || !row) return;
+      section.classList.add('hm-reels');
+      const h2 = section.querySelector('.creator-carousel-title');
+      if(h2 && !h2.querySelector('.hm-reels-title')){
+        h2.innerHTML = `<span class="hm-reels-title"><span class="hm-reels-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Reels</span>`;
+      }
+      if(h2){
+        let sub = section.querySelector('.hm-reels-sub');
+        if(!sub){ sub = document.createElement('span'); sub.className = 'hm-reels-sub'; h2.appendChild(sub); }
+        sub.textContent = T('Cherry Teasers et vidéos gratuites', 'Cherry Teasers and free videos');
+      }
+      // Les vidéos gratuites de la galerie, à la suite des Cherry Teasers
+      row.querySelectorAll('.hm-reel-item').forEach(el => el.remove());
+      const reels = galleryReels();
+      const html = reels.map((r, i) => `
+        <div class="teaser-strip-item hm-reel-item">
+          <div class="teaser-strip-card hm-reel-card" data-reel="${i}">
+            <video src="${escAttr(r.url)}#t=0.1" playsinline loop muted preload="metadata"></video>
+            <span class="hm-reel-tag">${T('Gratuit', 'Free')}</span>
+            <div class="teaser-strip-name">${escText(r.name)}</div>
+            <button type="button" class="teaser-strip-viewprofile" data-reel-profile="${escAttr(r.id)}">${tr('Voir profil', 'View profile')}</button>
+          </div>
+        </div>`).join('');
+      if(html) row.insertAdjacentHTML('beforeend', html);
+      const hasTeasers = !!row.querySelector('.teaser-strip-item:not(.hm-reel-item)');
+      section.style.display = (hasTeasers || reels.length) ? 'block' : 'none';
+      row.classList.toggle('hm-reels-few', row.children.length <= 2);
+      row.querySelectorAll('.hm-reel-card').forEach(card => {
+        const v = card.querySelector('video');
+        if(v && io) io.observe(v);
+        card.onclick = () => openViewer(reels, parseInt(card.dataset.reel, 10) || 0);
+      });
+      row.querySelectorAll('[data-reel-profile]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.reelProfile;
+          window.location.hash = 'vitrine/' + id;
+          Promise.resolve(openVitrineRoom(id)).catch(() => {});
+        };
+      });
+    }catch(e){ console.error('reels enhance error', e); }
+  }
+  const orig = renderVitrineTeaserRow;
+  renderVitrineTeaserRow = function(){ const r = orig.apply(this, arguments); enhance(); return r; };
+  window.hmReelsRender = enhance;
+  enhance();
 })();

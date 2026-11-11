@@ -1284,25 +1284,24 @@ input[type=file].hm-file-native{position:absolute !important;width:1px !importan
 html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgba(60,36,20,.14);}
 
 /* =====================================================================
-   38. Accueil mobile : la page défile dans son propre cadre, sous le header fixe
+   38. Accueil mobile construit comme le menu : header fixe + cadre qui défile
+   dessous (#hm-vit-scroller). Le header n'est pas dans ce qui défile.
    ===================================================================== */
+#hm-vit-scroller{display:block;}
 @media (max-width:860px){
-  html.hm-vit-scroll, html.hm-vit-scroll body{height:100%;overflow:hidden !important;}
-  html.hm-vit-scroll #vitrine-shell{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  html.hm-vit-scroll, html.hm-vit-scroll body{height:100%;overflow:hidden !important;overscroll-behavior:none;}
+  html.hm-vit-scroll #vitrine-shell{padding-top:0 !important;}
+  html.hm-vit-scroll #hm-vit-scroller{position:fixed;left:0;right:0;bottom:0;top:var(--hm-vit-top, var(--topbar-h, 76px));
+    overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;z-index:1;}
+  html.hm-vit-scroll #vitrine-shell > .topbar{z-index:40;}
 }
 
 /* =====================================================================
-   39. Accueil : boutons de langue juste à côté du burger
+   39. Accueil : bouton de langue (globe) juste à côté du burger
    ===================================================================== */
 #vitrine-shell .topbar .right{display:flex;align-items:center;gap:10px;}
-#vitrine-shell .topbar .right .hm-lang-seg-wrap{flex:0 0 auto;}
-#vitrine-shell .topbar .hm-lang-seg-btn{min-height:36px;}
+#vitrine-shell .topbar .hm-lang-topbar{position:relative;flex:0 0 auto;margin:0 !important;}
+#vitrine-shell .topbar .hm-lang-topbar .hm-lang-menu{right:0;left:auto;z-index:60;}
 #vitrine-shell .vitrine-lang-row.hm-lang-moved .lang-group{display:none !important;}
 #vitrine-shell .vitrine-lang-row.hm-lang-moved{margin-top:0 !important;padding-top:0 !important;}
-@media (max-width:600px){
-  #vitrine-shell .topbar .right{gap:6px;}
-  #vitrine-shell .topbar .hm-lang-seg{gap:5px !important;}
-  #vitrine-shell .topbar .hm-lang-seg-btn{min-height:34px;padding:0 10px;font-size:12px;}
-  #vitrine-shell .topbar .hm-lang-seg-btn .hm-seg-long{display:none;}
-  #vitrine-shell .topbar .hm-lang-seg-btn .hm-seg-short{display:inline;}
-}
+@media (max-width:600px){ #vitrine-shell .topbar .right{gap:8px;} }

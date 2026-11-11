@@ -1305,3 +1305,19 @@ html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgb
 #vitrine-shell .vitrine-lang-row.hm-lang-moved .lang-group{display:none !important;}
 #vitrine-shell .vitrine-lang-row.hm-lang-moved{margin-top:0 !important;padding-top:0 !important;}
 @media (max-width:600px){ #vitrine-shell .topbar .right{gap:8px;} }
+
+/* =====================================================================
+   40. Cercle doré de 2 s dans le bouton cliqué (fiche créatrice + langue)
+   ===================================================================== */
+.hm-btn-spin{position:relative !important;pointer-events:none;}
+.hm-btn-spin::after{content:"";position:absolute;top:50%;right:14px;width:18px;height:18px;margin-top:-9px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(214,169,78,.22);border-top-color:#D6A94E;border-right-color:#e9c98a;
+  animation:hmBtnSpin .9s cubic-bezier(.45,.05,.55,.95) infinite;box-shadow:0 0 10px rgba(214,169,78,.25);z-index:2;}
+@keyframes hmBtnSpin{to{transform:rotate(360deg);}}
+/* Petits boutons de langue : le cercle prend la place du texte, au centre */
+.hm-lang-seg-btn.hm-btn-spin, .hm-lang-pill.hm-btn-spin{color:transparent !important;}
+.hm-lang-seg-btn.hm-btn-spin > *, .hm-lang-pill.hm-btn-spin > *{visibility:hidden;}
+.hm-lang-seg-btn.hm-btn-spin::after, .hm-lang-pill.hm-btn-spin::after{left:50%;right:auto;margin-left:-9px;}
+.hm-lang-seg-btn.on.hm-btn-spin::after{border-color:rgba(27,18,7,.25);border-top-color:#1b1207;}
+/* L'ancien cercle au centre de l'écran est remplacé par celui du bouton */
+#hm-lang-loader{display:none !important;}

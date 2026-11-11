@@ -19017,8 +19017,14 @@ async function submitComment(profileId, creatorName){
         seg.innerHTML = html;
         seg.querySelectorAll('.hm-lang-seg-btn').forEach(b => b.onclick = (e) => {
           e.stopPropagation();
-          if(sel.value !== b.dataset.v){ sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-          build();
+          if(seg.classList.contains('busy')) return; // un changement à la fois
+          if(sel.value === b.dataset.v) return;
+          // Retour immédiat : le bouton choisi passe en doré tout de suite
+          seg.querySelectorAll('.hm-lang-seg-btn').forEach(x => x.classList.toggle('on', x === b));
+          seg.classList.add('busy');
+          setTimeout(() => seg.classList.remove('busy'), 1500);
+          sel.value = b.dataset.v;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
         });
       }
       seg.dataset.v = v;
@@ -19076,6 +19082,7 @@ async function submitComment(profileId, creatorName){
     build();
   }
   function scanLang(){
+    window.hmLangScan = scanLang;
     document.querySelectorAll('select.lang-select').forEach(enhanceSelect);
     // La langue peut changer ailleurs (autre liste, chargement) : on remet les pastilles à jour
     document.querySelectorAll('.hm-lang').forEach(w => {
@@ -19346,8 +19353,8 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const txt = on
       ? (FR() ? 'Mes tokens sont cachés à la créatrice' : 'My tokens are hidden from the creator')
       : (FR() ? 'Mes tokens sont visibles par la créatrice' : 'My tokens are visible to the creator');
-    const html = (on ? EYE_OFF : EYE_ON) + '<span>' + txt + '</span>';
-    if(p.innerHTML !== html) p.innerHTML = html;
+    const key = (on ? '1' : '0') + txt;
+    if(p.dataset.k !== key){ p.innerHTML = (on ? EYE_OFF : EYE_ON) + '<span>' + txt + '</span>'; p.dataset.k = key; }
     p.classList.toggle('on', on);
   }
   document.addEventListener('change', (e) => { if(e.target && e.target.id === 'member-pf-hide-tip-amount') tipState(); });
@@ -19377,12 +19384,17 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const activeBtn = document.querySelector('.member-tab.active');
     const activeTab = activeBtn ? activeBtn.id.replace('member-tab-', '') : 'profile';
     const body = document.getElementById('member-modal-body');
+    if(body) body.classList.add('hm-lang-switching');
     await keepPlace(async () => {
       if(body){ body.dataset.memberHomeBuilt = ''; body.style.minHeight = body.offsetHeight + 'px'; }
       await loadMemberHome(user, activeTab);
       const tb = document.getElementById('member-tab-body');
       if(tb) tb.classList.remove('tab-fade-in'); // pas d'animation au changement de langue
+      // Boutons de langue et menu remis en place tout de suite (pas d'apparition en plusieurs fois)
+      try{ if(window.hmLangScan) window.hmLangScan(); }catch(e){}
+      try{ if(window.hmMenusEnhance) window.hmMenusEnhance(); }catch(e){}
     });
+    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); });
     setTimeout(() => { if(body) body.style.minHeight = ''; }, 1500);
   };
   setMyProfileLang = async function(lang){
@@ -19393,7 +19405,16 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     applyStaticText();
     try{ document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(k) el.textContent = t(k); }); }catch(e){}
     const slot = sessionStorage.getItem('hm_creator_slot');
-    if(slot) await keepPlace(async () => { await renderMyProfile(slot); });
+    const body = document.getElementById('my-profile-body');
+    if(body) body.classList.add('hm-lang-switching');
+    if(slot) await keepPlace(async () => {
+      await renderMyProfile(slot);
+      try{ if(window.hmLangScan) window.hmLangScan(); }catch(e){}
+      try{ if(window.hmMenusEnhance) window.hmMenusEnhance(); }catch(e){}
+    });
+    requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); });
+    // Le bouton de la barre du haut (créatrice) n'est pas redessiné : on le libère
+    document.querySelectorAll('.hm-lang-seg.busy').forEach(x => x.classList.remove('busy'));
   };
   // Filet de sécurité : si la langue choisie n'est pas encore chargée, on la charge
   // puis on remet tous les textes fixes dans la bonne langue.
@@ -19673,7 +19694,8 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     contentSel: '#member-tab-body',
     topOffset: () => 70,
     headerH: () => { const b = document.getElementById('hm-mmenu-bar'); return b ? Math.round(b.getBoundingClientRect().bottom) : 0; },
-    ready: () => !!document.getElementById('member-tab-body'),
+    // Pas de bande « Menu » par-dessus une fenêtre ouverte (chat avec son nom et sa flèche retour…)
+    ready: () => !!document.getElementById('member-tab-body') && !document.querySelector('.modal-box.open'),
     onReady: (on) => {
       const bar = document.getElementById('hm-mmenu-bar');
       if(bar) bar.style.display = on ? '' : 'none';
@@ -19697,7 +19719,8 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     const orig = renderMyProfile;
     renderMyProfile = function(){ const r = orig.apply(this, arguments); creator.enhance(); return r; };
   }catch(e){}
-  setInterval(() => { creator.enhance(); creator.update(); member.enhance(); member.update(); }, 400);
+  window.hmMenusEnhance = () => { creator.enhance(); creator.update(); member.enhance(); member.update(); };
+  setInterval(window.hmMenusEnhance, 400);
 })();
 
 /* =====================================================================

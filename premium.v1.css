@@ -1239,3 +1239,70 @@ html.hm-loading #hm-progress{opacity:0 !important;}
 #hm-loader.slow .hm-ld-express{opacity:1;visibility:visible;transform:none;}
 #hm-loader .hm-ld-express:hover{background:rgba(214,169,78,.1);}
 html[data-theme="light"] #hm-loader .hm-ld-express{color:#8a6a2c;}
+
+/* =====================================================================
+   36. Fenêtres de confirmation HoneymoonCherry (#hm-dialog)
+   ===================================================================== */
+#hm-dialog{position:fixed;inset:0;z-index:10120;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(7,3,14,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);
+  transition:background .22s ease, backdrop-filter .22s ease, -webkit-backdrop-filter .22s ease;font-family:'Inter',sans-serif;}
+#hm-dialog.show{background:rgba(7,3,14,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+#hm-dialog .hm-dialog-box{width:100%;max-width:360px;box-sizing:border-box;text-align:center;padding:24px 20px 18px;border-radius:22px;
+  background:linear-gradient(180deg,#1d1720 0%,#141016 100%);border:1px solid rgba(214,169,78,.38);color:#f7f1ea;
+  box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+  opacity:0;transform:translateY(10px) scale(.97);transition:opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1);}
+#hm-dialog.show .hm-dialog-box{opacity:1;transform:none;}
+#hm-dialog .hm-dialog-logo{display:block;width:118px;height:auto;margin:0 auto 14px;filter:none !important;-webkit-filter:none !important;}
+#hm-dialog .hm-dialog-msg{margin:0 0 20px;font-size:15px;line-height:1.5;font-weight:500;color:#f3ece4;word-break:break-word;}
+#hm-dialog .hm-dialog-actions{display:flex;gap:10px;}
+#hm-dialog .hm-dialog-actions button{flex:1;min-height:44px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;cursor:pointer;
+  transition:transform .15s ease, filter .15s ease, background .15s ease;}
+#hm-dialog .hm-dialog-cancel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e8dfd8;}
+#hm-dialog .hm-dialog-cancel:hover{background:rgba(255,255,255,.1);}
+#hm-dialog .hm-dialog-ok{border:none;color:#1a1206;background:linear-gradient(135deg,#f1d79a,#D6A94E 60%,#c0923c);box-shadow:0 6px 18px rgba(214,169,78,.28);}
+#hm-dialog .hm-dialog-ok:hover{filter:brightness(1.06);}
+#hm-dialog .hm-dialog-actions button:active{transform:scale(.97);}
+#hm-dialog .hm-dialog-ok:focus-visible,#hm-dialog .hm-dialog-cancel:focus-visible{outline:2px solid rgba(214,169,78,.7);outline-offset:2px;}
+
+/* =====================================================================
+   37. Boutons « Choisir un fichier » premium
+   ===================================================================== */
+input[type=file].hm-file-native{position:absolute !important;width:1px !important;height:1px !important;opacity:0 !important;overflow:hidden !important;
+  clip:rect(0 0 0 0) !important;clip-path:inset(50%) !important;white-space:nowrap !important;border:0 !important;padding:0 !important;margin:-1px !important;}
+.hm-file{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%;padding:6px;box-sizing:border-box;
+  border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);}
+.hm-file-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:12px;cursor:pointer;
+  font-family:'Inter',sans-serif !important;font-size:13.5px;font-weight:700;letter-spacing:.005em;text-transform:none !important;color:#1a1206;
+  background:linear-gradient(135deg,#f1d79a,#D6A94E 60%,#c0923c);border:none;box-shadow:0 4px 14px rgba(214,169,78,.25), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .15s ease, filter .15s ease;}
+.hm-file-btn:hover{filter:brightness(1.06);}
+.hm-file-btn:active{transform:scale(.97);}
+.hm-file-btn svg{flex:0 0 auto;}
+.hm-file-name{flex:1;min-width:0;font-family:'Inter',sans-serif;font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hm-file.has-file{border-color:rgba(214,169,78,.45);}
+.hm-file.has-file .hm-file-name{color:var(--text);font-weight:600;}
+html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgba(60,36,20,.14);}
+
+/* =====================================================================
+   38. Accueil mobile : la page défile dans son propre cadre, sous le header fixe
+   ===================================================================== */
+@media (max-width:860px){
+  html.hm-vit-scroll, html.hm-vit-scroll body{height:100%;overflow:hidden !important;}
+  html.hm-vit-scroll #vitrine-shell{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+}
+
+/* =====================================================================
+   39. Accueil : boutons de langue juste à côté du burger
+   ===================================================================== */
+#vitrine-shell .topbar .right{display:flex;align-items:center;gap:10px;}
+#vitrine-shell .topbar .right .hm-lang-seg-wrap{flex:0 0 auto;}
+#vitrine-shell .topbar .hm-lang-seg-btn{min-height:36px;}
+#vitrine-shell .vitrine-lang-row.hm-lang-moved .lang-group{display:none !important;}
+#vitrine-shell .vitrine-lang-row.hm-lang-moved{margin-top:0 !important;padding-top:0 !important;}
+@media (max-width:600px){
+  #vitrine-shell .topbar .right{gap:6px;}
+  #vitrine-shell .topbar .hm-lang-seg{gap:5px !important;}
+  #vitrine-shell .topbar .hm-lang-seg-btn{min-height:34px;padding:0 10px;font-size:12px;}
+  #vitrine-shell .topbar .hm-lang-seg-btn .hm-seg-long{display:none;}
+  #vitrine-shell .topbar .hm-lang-seg-btn .hm-seg-short{display:inline;}
+}

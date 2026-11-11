@@ -915,3 +915,9 @@ html.hm-smenu-on #my-profile-shell .topbar{z-index:210 !important;}
 .hm-smenu .hm-smenu-head{padding-top:18px;}
 /* Les boutons de langue gardent la police du site (pas la police « code » de l'ancienne barre) */
 .hm-lang-seg-btn, .lang-group .hm-lang-seg-btn{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}
+/* Changement de langue : fondu très court, puis tout apparaît d'un coup (plus de clignotement) */
+.hm-lang-switching{opacity:.35;transition:none !important;}
+#member-modal-body, #my-profile-body{transition:opacity .18s ease;}
+/* La liste déroulante d'origine n'apparaît jamais, même une fraction de seconde */
+select#member-lang-select:not(.hm-lang-native), select#my-lang-select:not(.hm-lang-native){visibility:hidden;width:150px;}
+.hm-lang-seg.busy{pointer-events:none;}

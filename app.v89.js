@@ -19379,13 +19379,16 @@ document.addEventListener('touchstart', function(){}, { passive: true });
     if(!el){ el = document.createElement('div'); el.id = 'hm-lang-loader'; el.innerHTML = '<span></span>'; document.body.appendChild(el); }
     el.classList.toggle('on', !!on);
   }
+  let quietT = null;
   async function smoothSwitch(body, fn){
+    window.hmQuiet = true; clearTimeout(quietT);
     if(body) body.classList.add('hm-lang-switching');
     loader(true);
     const minWait = new Promise(r => setTimeout(r, 350));
     try{ await fn(); }catch(e){ console.error('language switch error', e); }
     await minWait;
     requestAnimationFrame(() => { if(body) body.classList.remove('hm-lang-switching'); loader(false); });
+    quietT = setTimeout(() => { window.hmQuiet = false; }, 600);
   }
   async function keepPlace(fn){
     const y = window.scrollY;
@@ -19897,6 +19900,8 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   }
 
   function begin(page){
+    // Changement de langue : seulement le petit cercle, ni barre ni écran de chargement
+    if(window.hmQuiet) return function(){};
     const ovDone = page ? ovBegin() : null;
     const endBar = beginBar();
     if(!ovDone) return endBar;
@@ -20173,7 +20178,13 @@ document.addEventListener('touchstart', function(){}, { passive: true });
       <p class="hm-join-sub">${T('Sur HoneymoonCherry, chaque membre est majeur. La vérification prend quelques secondes et HoneymoonCherry ne conserve aucune pièce d’identité.',
         'On HoneymoonCherry, every member is an adult. The check takes a few seconds and HoneymoonCherry keeps no ID document.')}</p>
       <button type="button" class="hm-join-gold" data-act="verify">${T('Vérifier mon âge', 'Verify my age')}</button>
-      <button type="button" class="hm-join-ghost" data-act="close">${T('Plus tard', 'Later')}</button>`);
+      <button type="button" class="hm-join-ghost" data-act="later">${T('Plus tard', 'Later')}</button>`);
+    // « Plus tard » : écran de chargement avec le logo, puis retour à l'accueil (en haut)
+    m.querySelector('[data-act=later]').onclick = () => {
+      wantSignup = false;
+      closeBox();
+      try{ window.location.hash = 'vitrine'; openVitrine(); }catch(e){ console.error('later → home error', e); }
+    };
     m.querySelector('[data-act=verify]').onclick = () => {
       closeBox();
       try{ window.hmStartGoCam(); }catch(e){ console.error('hmStartGoCam error', e); }
@@ -20241,84 +20252,81 @@ document.addEventListener('touchstart', function(){}, { passive: true });
 })();
 
 (function hmPortal(){
+  /* Portail (11/11/2026, v2) : un seul bloc au milieu de l'accueil qui rassemble
+     un titre court, les Reels, puis les cartes de profil de TOUTES les créatrices.
+     Les sections d'origine (Reels / cartes) sont simplement déplacées dedans :
+     leurs boutons, favoris, flèches… gardent exactement leur fonctionnement. */
   const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
-  function pick(){
-    const list = (typeof roster !== 'undefined' ? roster : []).filter(m => m && m.filled);
-    if(!list.length) return null;
-    return list.find(m => m.bio && m.bio.status === 'online' && m.photo) || list.find(m => m.photo) || list[0];
+  function texts(sec){
+    const set = (sel, v) => { const el = sec.querySelector(sel); if(el && el.textContent !== v) el.textContent = v; };
+    set('.hm-portal-eyebrow', T('Le portail', 'The portal'));
+    set('.hm-portal-title-a', T('Bienvenue dans le portail', 'Welcome to the portal'));
+    set('.hm-portal-title-b', T('de tes créatrices', 'of your creators'));
+    set('.hm-portal-sub', T('sélectionnées par HoneymoonCherry', 'selected by HoneymoonCherry'));
   }
-  function ensureSection(){
-    let sec = document.getElementById('hm-portal');
-    if(sec) return sec;
-    const row = document.getElementById('vitrine-grid-row1');
-    const after = row && row.closest('.creator-carousel-section');
-    if(!after || !after.parentNode) return null;
-    sec = document.createElement('section');
-    sec.id = 'hm-portal';
-    sec.className = 'hm-portal';
-    after.parentNode.insertBefore(sec, after.nextSibling);
-    return sec;
-  }
-  function enter(id){
+  function build(){
     try{
-      const room = document.getElementById('vitrine-room');
-      const body = document.getElementById('vitrine-room-body');
-      // Les éléments de la fiche apparaissent en douceur, juste quand l'écran de chargement s'efface
-      const t0 = Date.now();
-      const iv = setInterval(() => {
-        const ready = room && room.classList.contains('open') && body && body.children.length > 0 && !document.documentElement.classList.contains('hm-loading');
-        if(ready || Date.now() - t0 > 10000){
-          clearInterval(iv);
-          if(!room) return;
-          room.classList.remove('hm-portal-enter');
-          void room.offsetWidth;
-          room.classList.add('hm-portal-enter');
-          setTimeout(() => room.classList.remove('hm-portal-enter'), 1400);
-        }
-      }, 40);
-      window.location.hash = 'vitrine/' + id;
-      Promise.resolve(openVitrineRoom(id)).catch(err => console.error('portal open error', err));
-    }catch(e){ console.error('portal enter error', e); }
-  }
-  function render(){
-    try{
-      const sec = ensureSection();
-      if(!sec) return;
-      const m = pick();
-      if(!m){ sec.style.display = 'none'; sec.dataset.k = ''; return; }
-      const online = !!(m.bio && m.bio.status === 'online');
-      const name = m.name || '';
-      const key = [m.id, online, m.photo, m.photoType, name, (typeof LANG !== 'undefined' ? LANG : '')].join('|');
+      let sec = document.getElementById('hm-portal');
+      const teaser = document.getElementById('vitrine-teaser-section');
+      const row = document.getElementById('vitrine-grid-row1');
+      const cards = row && row.closest('.creator-carousel-section');
+      if(!sec){
+        if(!cards || !cards.parentNode) return;
+        sec = document.createElement('section');
+        sec.id = 'hm-portal';
+        sec.className = 'hm-portal';
+        const anchor = (teaser && teaser.parentNode === cards.parentNode) ? teaser : cards;
+        anchor.parentNode.insertBefore(sec, anchor);
+      }
+      if(!sec.querySelector('.hm-portal-card')){
+        sec.innerHTML = `
+          <div class="hm-portal-card">
+            <div class="hm-portal-aura" aria-hidden="true"></div>
+            <div class="hm-portal-head">
+              <span class="hm-portal-eyebrow"></span>
+              <h3 class="hm-portal-title"><span class="hm-portal-title-a"></span> <b class="hm-portal-title-b"></b></h3>
+              <p class="hm-portal-sub"></p>
+            </div>
+            <div class="hm-portal-slot hm-portal-reels"></div>
+            <div class="hm-portal-slot hm-portal-cards"></div>
+          </div>`;
+      }
+      texts(sec);
       sec.style.display = '';
-      if(sec.dataset.k === key) return;
-      sec.dataset.k = key;
-      const media = !m.photo ? `<span class="hm-portal-initial">${escText((name || '?').charAt(0))}</span>`
-        : (m.photoType === 'video'
-          ? `<video src="${escAttr(m.photo)}" muted loop autoplay playsinline preload="metadata"></video>`
-          : `<img src="${escAttr(m.photo)}" alt="" loading="lazy" decoding="async">`);
-      sec.innerHTML = `
-        <div class="hm-portal-card" data-id="${escAttr(m.id)}">
-          <div class="hm-portal-aura" aria-hidden="true"></div>
-          <span class="hm-portal-eyebrow">${T('Le portail', 'The portal')}</span>
-          <div class="hm-portal-ring${online ? ' is-live' : ''}">
-            <div class="hm-portal-avatar">${media}</div>
-            ${online ? `<span class="hm-portal-live"><i></i>LIVE</span>` : ''}
-          </div>
-          <h3 class="hm-portal-title">${T('Entre dans l’univers de', 'Step into the world of')} <b>${escText(name)}</b></h3>
-          <p class="hm-portal-sub">${online
-            ? T('Elle est en live maintenant. Son profil, son live et ses contenus t’attendent.', 'She is live right now. Her profile, her live and her content are waiting for you.')
-            : T('Son profil, son live et ses contenus, réunis au même endroit.', 'Her profile, her live and her content, all in one place.')}</p>
-          <button type="button" class="hm-portal-btn">${T('Entrer', 'Enter')}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>`;
-      const card = sec.querySelector('.hm-portal-card');
-      card.onclick = () => enter(card.dataset.id);
-    }catch(e){ console.error('portal render error', e); }
+      const sr = sec.querySelector('.hm-portal-reels'), sc = sec.querySelector('.hm-portal-cards');
+      if(teaser && teaser.parentNode !== sr) sr.appendChild(teaser);
+      if(cards && cards.parentNode !== sc) sc.appendChild(cards);
+      // Badge « Cam & Content » sur chaque carte de créatrice
+      if(row) row.querySelectorAll('.social-feed-card .model-photo').forEach(ph => {
+        if(!ph.querySelector('.hm-cc-badge')) ph.insertAdjacentHTML('beforeend', '<span class="hm-cc-badge">Cam &amp; Content</span>');
+      });
+    }catch(e){ console.error('portal build error', e); }
   }
+  // Entrée sur une fiche depuis le portail : les éléments apparaissent en douceur
+  // juste quand l'écran de chargement s'efface
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest || !t.closest('#hm-portal')) return;
+    if(!t.closest('.vitrine-enter-btn, .teaser-strip-card, .teaser-strip-viewprofile, [data-reel-profile]')) return;
+    const room = document.getElementById('vitrine-room'), body = document.getElementById('vitrine-room-body');
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      const ready = room && room.classList.contains('open') && body && body.children.length > 0 && !document.documentElement.classList.contains('hm-loading');
+      if(ready || Date.now() - t0 > 10000){
+        clearInterval(iv);
+        if(!room || !ready) return;
+        room.classList.remove('hm-portal-enter');
+        void room.offsetWidth;
+        room.classList.add('hm-portal-enter');
+        setTimeout(() => room.classList.remove('hm-portal-enter'), 1400);
+      }
+    }, 40);
+  }, true);
   const orig = renderVitrineGrid;
-  renderVitrineGrid = function(){ const r = orig.apply(this, arguments); render(); return r; };
-  window.hmPortalRender = render;
-  render();
-  setInterval(() => { const v = document.getElementById('vitrine-shell'); if(v && v.style.display !== 'none') render(); }, 5000);
+  renderVitrineGrid = function(){ const r = orig.apply(this, arguments); build(); return r; };
+  window.hmPortalRender = build;
+  build();
+  setInterval(() => { const v = document.getElementById('vitrine-shell'); if(v && v.style.display !== 'none') build(); }, 1500);
 })();
 
 (function hmReels(){
@@ -20469,4 +20477,97 @@ document.addEventListener('touchstart', function(){}, { passive: true });
   renderVitrineTeaserRow = function(){ const r = orig.apply(this, arguments); enhance(); return r; };
   window.hmReelsRender = enhance;
   enhance();
+})();
+
+/* =====================================================================
+   11/11/2026 — Retour à l'accueil toujours en haut de page
+   + Espace créatrice : rubrique « Live et profil » (page d'arrivée à part
+   entière) ; les autres rubriques s'ouvrent seules, en page entière.
+   ===================================================================== */
+(function hmHomeTopAndCreatorHome(){
+  const T = (fr, en) => (typeof LANG !== 'undefined' && LANG === 'fr') ? fr : en;
+
+  /* ---- Retour à l'accueil : haut de page ---- */
+  function toTop(){
+    const go = () => { try{ window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }catch(e){ window.scrollTo(0, 0); } };
+    go(); requestAnimationFrame(go); setTimeout(go, 120); setTimeout(go, 450);
+  }
+  try{
+    const orig = window.openVitrine;
+    window.openVitrine = function(creatorId){
+      const r = orig.apply(this, arguments);
+      if(!creatorId) toTop();
+      return r;
+    };
+  }catch(e){}
+  // Fermeture d'une fiche créatrice → retour sur l'accueil, en haut
+  document.addEventListener('click', (e) => {
+    if(e.target && e.target.closest && e.target.closest('#vitrine-room-close')) setTimeout(toTop, 0);
+  }, true);
+
+  /* ---- Espace créatrice : « Live et profil » ---- */
+  const ICON = '<span class="my-tab-icon"><span class="hm-tab-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></span></span>';
+  function body(){ return document.getElementById('my-profile-body'); }
+  function markHomePart(b){
+    const row = b.querySelector(':scope > .tabs-slide-row');
+    let inHome = !!row;
+    [...b.children].forEach(c => {
+      if(c === row){ inHome = false; return; }
+      if(inHome) c.classList.add('hm-home-part');
+    });
+  }
+  function isHomeView(b){
+    const act = b.querySelector('.my-tab-panel.active');
+    return !act || act.id === 'my-tab-panel-empty';
+  }
+  function syncView(){
+    const b = body();
+    if(!b) return;
+    markHomePart(b);
+    const home = isHomeView(b);
+    b.classList.toggle('hm-cview-section', !home);
+    b.classList.toggle('hm-cview-home', home);
+    const hb = document.getElementById('my-tab-btn-home');
+    if(hb){
+      hb.classList.toggle('active', home);
+      const lbl = hb.querySelector('.hm-home-lbl');
+      const want = T('Live et profil', 'Live & profile');
+      if(lbl && lbl.textContent !== want) lbl.textContent = want;
+    }
+  }
+  function goHome(){
+    const b = body();
+    if(!b) return;
+    b.querySelectorAll('.my-tab-panel').forEach(p => p.classList.toggle('active', p.id === 'my-tab-panel-empty'));
+    document.querySelectorAll('#hm-cmenu .my-tab-btn').forEach(x => x.classList.remove('active'));
+    syncView();
+  }
+  function ensureHomeBtn(){
+    const list = document.querySelector('#hm-cmenu .hm-smenu-list');
+    if(!list || document.getElementById('my-tab-btn-home')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'hm-cat hm-cat-home';
+    wrap.innerHTML = `<div class="hm-cat-grid"><button type="button" class="my-tab-btn hm-home-btn" id="my-tab-btn-home">${ICON}<span class="hm-home-lbl">${T('Live et profil', 'Live & profile')}</span></button></div>`;
+    list.insertBefore(wrap, list.firstChild);
+    document.getElementById('my-tab-btn-home').onclick = goHome;
+    syncView();
+  }
+  // Choix d'une rubrique dans le menu : la page s'affiche seule, depuis le haut
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn');
+    if(!btn) return;
+    setTimeout(() => { syncView(); }, 0);
+    setTimeout(() => { syncView(); try{ window.scrollTo({ top: 0, behavior: 'instant' }); }catch(err){ window.scrollTo(0, 0); } }, 40);
+  }, true);
+  try{
+    const orig = renderMyProfile;
+    renderMyProfile = function(){
+      const r = orig.apply(this, arguments);
+      try{ if(window.hmMenusEnhance) window.hmMenusEnhance(); }catch(e){}
+      ensureHomeBtn(); syncView();
+      Promise.resolve(r).then(() => { ensureHomeBtn(); syncView(); }).catch(() => {});
+      return r;
+    };
+  }catch(e){}
+  setInterval(() => { ensureHomeBtn(); syncView(); }, 250);
 })();

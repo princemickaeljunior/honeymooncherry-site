@@ -1182,7 +1182,7 @@ img.hm-media-in, video.hm-media-in{animation:hmMediaIn .35s ease both;}
     radial-gradient(700px 600px at -8% 92%, rgba(118,74,170,.16), transparent 66%),
     linear-gradient(180deg, #1a161c 0%, #17131a 45%, #151119 100%);
   opacity:1;transition:opacity .4s ease;font-family:'Inter',sans-serif;cursor:progress;}
-#hm-loader.on{display:flex;animation:hmLdIn .18s ease both;}
+#hm-loader.on{display:flex;} /* 11/11/2026 : couvre la page tout de suite (le fondu laissait voir la page dessous) */
 #hm-loader.out{opacity:0;pointer-events:none;}
 @keyframes hmLdIn{from{opacity:0;}to{opacity:1;}}
 #hm-loader .hm-ld-box{display:flex;flex-direction:column;align-items:center;width:min(300px,72vw);}
@@ -1353,3 +1353,50 @@ html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgb
 @keyframes hmLdWave{0%,60%,100%{transform:translateY(0);opacity:.55;}30%{transform:translateY(-5px);opacity:1;}}
 html[data-theme="light"] #hm-loader .hm-ld-word{color:rgba(42,29,20,.6);}
 @media (prefers-reduced-motion:reduce){ #hm-loader .hm-ld-dots em{animation:none;opacity:.9;} }
+
+/* =====================================================================
+   41. Chargement de luxe : 🍒 « Chargement en cours » + 3 points dorés en vague
+   ===================================================================== */
+.hm-luxe-busy{position:relative !important;min-height:180px;}
+.hm-luxe-busy > :not(.hm-luxe-ld){visibility:hidden !important;}
+.hm-luxe-done > :not(.hm-luxe-ld){animation:hmLuxeIn .5s ease both;}
+@keyframes hmLuxeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.hm-luxe-ld{position:absolute;left:0;right:0;top:0;height:min(100%, 320px);min-height:170px;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;}
+.hm-luxe-cherry{font-size:34px;line-height:1;filter:drop-shadow(0 6px 14px rgba(200,30,58,.35));animation:hmLuxeCherry 1.6s ease-in-out infinite;}
+.hm-luxe-row{display:inline-flex;align-items:baseline;gap:8px;}
+.hm-luxe-txt{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  background:linear-gradient(135deg,#f1d79a,#D6A94E 55%,#a9874e);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hm-luxe-dots{display:inline-flex;align-items:flex-end;gap:4px;height:10px;}
+.hm-luxe-dots em{display:block;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#f6e0a6,#D6A94E 60%,#a9874e);
+  box-shadow:0 0 6px rgba(214,169,78,.5);animation:hmLdWave 1.1s ease-in-out infinite;}
+.hm-luxe-dots em:nth-child(2){animation-delay:.15s;}
+.hm-luxe-dots em:nth-child(3){animation-delay:.3s;}
+@keyframes hmLuxeCherry{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-4px) scale(1.06);}}
+@keyframes hmLdWave{0%,60%,100%{transform:translateY(0);opacity:.55;}30%{transform:translateY(-5px);opacity:1;}}
+
+/* Popularity : les cartes ne sont plus cliquables */
+#member-tab-body div.member-fav-row{cursor:default;pointer-events:none;}
+#member-tab-body div.member-fav-row:active{background:var(--bg-elev-2);}
+
+/* Tokens + messages dans le header de l'espace membre */
+#hm-mbar-extra{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+#hm-mbar-extra .hm-mbar-tok{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:#f0c66a;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(240,185,74,.18),rgba(232,90,155,.18));border:1px solid rgba(240,185,74,.55);}
+#hm-mbar-extra .hm-mbar-msg{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--honey);}
+#hm-mbar-extra .hm-mbar-msg svg{width:19px;height:19px;}
+#hm-mbar-extra .hm-mbar-msg .topbar-msg-badge{position:absolute;top:-4px;right:-4px;}
+@media (max-width:860px){
+  /* Mobile : ils quittent le header de l'accueil (le logo n'est plus écrasé) */
+  #vitrine-shell .topbar #topbar-token-pill, #vitrine-shell .topbar #topbar-msg-btn{display:none !important;}
+}
+@media (max-width:600px){
+  #hm-mbar-extra{gap:5px;}
+  #hm-mbar-extra .hm-mbar-tok{min-height:34px;padding:0 8px;font-size:11.5px;gap:3px;}
+  #hm-mbar-extra .hm-mbar-msg{width:34px;height:34px;}
+  #hm-mbar-extra .hm-mbar-msg svg{width:17px;height:17px;}
+  #hm-mmenu-bar .hm-lang .hm-lang-chev{display:none;}
+  #hm-mmenu-bar .hm-lang-pill{padding-left:9px !important;padding-right:9px !important;gap:4px !important;}
+}

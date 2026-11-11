@@ -1284,16 +1284,23 @@ input[type=file].hm-file-native{position:absolute !important;width:1px !importan
 html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgba(60,36,20,.14);}
 
 /* =====================================================================
-   38. Accueil mobile construit comme le menu : header fixe + cadre qui défile
-   dessous (#hm-vit-scroller). Le header n'est pas dans ce qui défile.
+   38. Mobile : accueil, espace membre et espace créatrice construits comme le
+   menu — header fixe + cadre qui défile dessous. Le header n'est pas dans ce qui défile.
    ===================================================================== */
-#hm-vit-scroller{display:block;}
+.hm-space-scroller{display:block;}
 @media (max-width:860px){
-  html.hm-vit-scroll, html.hm-vit-scroll body{height:100%;overflow:hidden !important;overscroll-behavior:none;}
-  html.hm-vit-scroll #vitrine-shell{padding-top:0 !important;}
-  html.hm-vit-scroll #hm-vit-scroller{position:fixed;left:0;right:0;bottom:0;top:var(--hm-vit-top, var(--topbar-h, 76px));
-    overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;z-index:1;}
-  html.hm-vit-scroll #vitrine-shell > .topbar{z-index:40;}
+  html.hm-vit-scroll, html.hm-vit-scroll body,
+  html.hm-cr-scroll, html.hm-cr-scroll body,
+  html.hm-mem-scroll, html.hm-mem-scroll body{height:100%;overflow:hidden !important;overscroll-behavior:none;}
+  html.hm-vit-scroll #hm-vit-scroller, html.hm-cr-scroll #hm-cr-scroller, html.hm-mem-scroll #hm-mem-scroller{
+    position:fixed;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;z-index:1;}
+  html.hm-vit-scroll #hm-vit-scroller{top:var(--hm-vit-top, var(--topbar-h, 76px));}
+  html.hm-cr-scroll #hm-cr-scroller{top:var(--hm-cr-top, var(--topbar-h, 76px));}
+  html.hm-mem-scroll #hm-mem-scroller{top:var(--hm-mem-top, 0px);padding-top:calc(28px + env(safe-area-inset-top));box-sizing:border-box;}
+  html.hm-mem-scroll.hm-member-bar-on #hm-mem-scroller{padding-top:14px;}
+  html.hm-vit-scroll #vitrine-shell, html.hm-cr-scroll #my-profile-shell{padding-top:0 !important;}
+  html.hm-mem-scroll #member-shell{padding-top:0 !important;}
+  html.hm-vit-scroll #vitrine-shell > .topbar, html.hm-cr-scroll #my-profile-shell > .topbar{z-index:40;}
 }
 
 /* =====================================================================
@@ -1327,3 +1334,9 @@ html[data-theme="light"] .hm-file{background:rgba(60,36,20,.04);border-color:rgb
   box-shadow:0 0 18px rgba(214,169,78,.28);animation:hmBtnSpin .9s cubic-bezier(.45,.05,.55,.95) infinite !important;}
 /* Show privé : la phrase « se demande pendant le live » sous le sous-titre */
 .hm-pvt-showcase-head .hm-pvt-live-note{margin-top:6px !important;}
+
+/* Bouton globe dans les barres des espaces membre et créatrice */
+#hm-mmenu-bar .hm-lang, #my-profile-shell .topbar .hm-lang{position:relative;margin:0 !important;flex:0 0 auto;}
+#hm-mmenu-bar .hm-lang .hm-lang-menu, #my-profile-shell .topbar .hm-lang .hm-lang-menu{left:0;right:auto;z-index:260;}
+#my-profile-shell .topbar .hm-lang-pill, #my-profile-shell .topbar .hm-lang-opt,
+#hm-mmenu-bar .hm-lang-pill, #hm-mmenu-bar .hm-lang-opt{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}

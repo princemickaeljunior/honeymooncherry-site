@@ -1062,52 +1062,46 @@ img.hm-media-in, video.hm-media-in{animation:hmMediaIn .35s ease both;}
 }
 
 /* =====================================================================
-   31. Portail premium (milieu de l'accueil)
+   31. Portail premium (milieu de l'accueil) — titre court, Reels, cartes
    ===================================================================== */
-#hm-portal{margin:26px 0 30px;display:flex;justify-content:center;}
-#hm-portal .hm-portal-card{position:relative;overflow:hidden;width:100%;max-width:560px;box-sizing:border-box;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px 26px;border-radius:26px;
-  background:var(--hm-glass);border:1px solid rgba(214,169,78,.38);box-shadow:var(--hm-shadow);
+#hm-portal{margin:22px 0 30px;}
+#hm-portal .hm-portal-card{position:relative;overflow:hidden;width:100%;box-sizing:border-box;
+  padding:30px 22px 22px;border-radius:28px;
+  background:var(--hm-glass);border:1px solid rgba(214,169,78,.34);box-shadow:var(--hm-shadow);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:'Inter',sans-serif;
-  transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
   animation:hmPortalIn .7s cubic-bezier(.2,.8,.2,1) both;}
-#hm-portal .hm-portal-card:hover{transform:translateY(-3px);border-color:rgba(214,169,78,.7);box-shadow:0 18px 48px rgba(0,0,0,.4), 0 0 0 1px rgba(214,169,78,.18);}
-#hm-portal .hm-portal-aura{position:absolute;inset:-40%;pointer-events:none;z-index:0;
-  background:radial-gradient(closest-side at 50% 38%, rgba(214,169,78,.20), transparent 70%), radial-gradient(closest-side at 70% 80%, rgba(226,98,126,.12), transparent 70%);
-  animation:hmPortalAura 9s ease-in-out infinite alternate;}
+#hm-portal .hm-portal-aura{position:absolute;inset:-30% -20% auto;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side at 50% 30%, rgba(214,169,78,.18), transparent 70%), radial-gradient(closest-side at 78% 60%, rgba(140,86,214,.16), transparent 70%);
+  animation:hmPortalAura 10s ease-in-out infinite alternate;}
 #hm-portal .hm-portal-card > *:not(.hm-portal-aura){position:relative;z-index:1;}
-#hm-portal .hm-portal-eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#D6A94E;margin-bottom:16px;}
-#hm-portal .hm-portal-ring{position:relative;width:132px;height:132px;border-radius:50%;padding:3px;margin-bottom:16px;box-sizing:border-box;}
-#hm-portal .hm-portal-ring:before{content:"";position:absolute;inset:0;border-radius:50%;z-index:0;
-  background:conic-gradient(from 0deg,#f1d79a,#D6A94E,#a9874e,#e2627e,#f1d79a);animation:hmPortalSpin 8s linear infinite;}
-#hm-portal .hm-portal-ring.is-live:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(226,98,126,.55);z-index:0;
-  animation:hmPortalPulse 2.2s ease-out infinite;}
-#hm-portal .hm-portal-avatar{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg-elev-2);border:3px solid var(--bg);box-sizing:border-box;}
-#hm-portal .hm-portal-live{z-index:2;}
-#hm-portal .hm-portal-avatar img,#hm-portal .hm-portal-avatar video{width:100%;height:100%;object-fit:cover;display:block;}
-#hm-portal .hm-portal-initial{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:44px;color:#D6A94E;}
-#hm-portal .hm-portal-live{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;
-  padding:3px 9px;border-radius:999px;background:#e2627e;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;box-shadow:0 4px 12px rgba(226,98,126,.45);}
-#hm-portal .hm-portal-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:hmPortalBlink 1.4s ease-in-out infinite;}
-#hm-portal .hm-portal-title{margin:4px 0 6px;font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1.25;color:var(--text);}
-#hm-portal .hm-portal-title b{color:#D6A94E;font-weight:600;}
-#hm-portal .hm-portal-sub{margin:0 0 18px;max-width:400px;font-size:13.5px;line-height:1.55;color:var(--text-muted);}
-#hm-portal .hm-portal-btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 26px;cursor:pointer;
-  font-family:'Inter',sans-serif;font-weight:700;font-size:14.5px;color:#1a1206;background:linear-gradient(135deg,#f1d79a,#D6A94E 60%,#c0923c);
-  box-shadow:0 8px 22px rgba(214,169,78,.3);transition:transform .2s ease, filter .2s ease;}
-#hm-portal .hm-portal-card:hover .hm-portal-btn{filter:brightness(1.06);}
-#hm-portal .hm-portal-card:hover .hm-portal-btn svg{transform:translateX(3px);}
-#hm-portal .hm-portal-btn svg{transition:transform .2s ease;}
+#hm-portal .hm-portal-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px;}
+#hm-portal .hm-portal-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#D6A94E;margin-bottom:12px;}
+#hm-portal .hm-portal-eyebrow:before,#hm-portal .hm-portal-eyebrow:after{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,#D6A94E);}
+#hm-portal .hm-portal-eyebrow:after{transform:scaleX(-1);}
+#hm-portal .hm-portal-title{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:30px;line-height:1.18;letter-spacing:-.005em;color:var(--text);}
+#hm-portal .hm-portal-title b{font-weight:600;font-style:italic;
+  background:linear-gradient(135deg,#f1d79a,#D6A94E 55%,#c0923c);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#hm-portal .hm-portal-sub{margin:8px 0 0;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);}
+#hm-portal .hm-portal-slot > .teaser-strip-section,
+#hm-portal .hm-portal-slot > .creator-carousel-section{margin-top:0 !important;margin-bottom:0 !important;}
+#hm-portal .hm-portal-reels:not(:empty){margin-bottom:18px;}
+#hm-portal .hm-portal-reels:has(> .teaser-strip-section[style*="display: none"]){margin-bottom:0;}
+#hm-portal .creator-carousel-header{margin-bottom:12px;}
+#hm-portal .creator-carousel-title{font-size:20px !important;}
+/* Badge « Cam & Content » (dégradé violet) sur les cartes */
+#hm-portal .model-photo{position:relative;}
+.hm-cc-badge{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;
+  background:linear-gradient(135deg,#5b2bd6 0%,#8b3ff2 50%,#c04fe0 100%);box-shadow:0 4px 14px rgba(123,63,242,.45);
+  border:1px solid rgba(255,255,255,.22);pointer-events:none;}
+.hm-cc-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;}
 @keyframes hmPortalIn{from{opacity:0;transform:translateY(16px) scale(.985);}to{opacity:1;transform:none;}}
-@keyframes hmPortalAura{from{transform:rotate(0deg) scale(1);}to{transform:rotate(18deg) scale(1.08);}}
-@keyframes hmPortalSpin{to{transform:rotate(360deg);}}
-@keyframes hmPortalPulse{0%{transform:scale(.96);opacity:.9;}100%{transform:scale(1.14);opacity:0;}}
-@keyframes hmPortalBlink{0%,100%{opacity:1;}50%{opacity:.25;}}
+@keyframes hmPortalAura{from{transform:rotate(0deg) scale(1);}to{transform:rotate(10deg) scale(1.08);}}
 @media (max-width:600px){
-  #hm-portal{margin:20px 0 24px;}
-  #hm-portal .hm-portal-card{padding:24px 16px 22px;border-radius:22px;}
-  #hm-portal .hm-portal-ring{width:112px;height:112px;}
-  #hm-portal .hm-portal-title{font-size:21px;}
+  #hm-portal{margin:16px 0 24px;}
+  #hm-portal .hm-portal-card{padding:24px 14px 16px;border-radius:22px;}
+  #hm-portal .hm-portal-title{font-size:24px;}
+  #hm-portal .hm-portal-sub{font-size:11px;letter-spacing:.12em;}
 }
 /* Entrée par le portail : la fiche apparaît en douceur, élément par élément */
 #vitrine-room.hm-portal-enter #vitrine-room-body > *{animation:hmPortalIn .55s cubic-bezier(.2,.8,.2,1) both;}
@@ -1117,7 +1111,7 @@ img.hm-media-in, video.hm-media-in{animation:hmMediaIn .35s ease both;}
 #vitrine-room.hm-portal-enter #vitrine-room-body > *:nth-child(5){animation-delay:.24s;}
 #vitrine-room.hm-portal-enter #vitrine-room-body > *:nth-child(n+6){animation-delay:.3s;}
 @media (prefers-reduced-motion:reduce){
-  #hm-portal .hm-portal-card,#hm-portal .hm-portal-aura,#hm-portal .hm-portal-ring:before,#hm-portal .hm-portal-ring:after,
+  #hm-portal .hm-portal-card,#hm-portal .hm-portal-aura,
   #vitrine-room.hm-portal-enter #vitrine-room-body > *{animation:none !important;}
 }
 
@@ -1226,3 +1220,14 @@ html.hm-loading #hm-progress{opacity:0 !important;}
   .fullpage-header{position:relative;z-index:3;flex:0 0 auto !important;transform:translateZ(0);}
   html, body{overscroll-behavior-y:none;}
 }
+
+/* =====================================================================
+   35. Espace créatrice : « Live et profil » = page d'arrivée à part entière ;
+   les autres rubriques s'affichent seules, en page entière.
+   ===================================================================== */
+#my-profile-body.hm-cview-section > .hm-home-part{display:none !important;}
+#my-profile-body.hm-cview-section > .my-tab-panel.active{animation:hmPortalIn .35s ease both;}
+#hm-cmenu .hm-cat-home{margin-bottom:6px;}
+#hm-cmenu .hm-cat-home .hm-cat-grid{grid-template-columns:1fr !important;}
+#hm-cmenu .hm-home-btn{border-color:rgba(214,169,78,.45) !important;}
+#hm-cmenu .hm-home-btn.active{background:linear-gradient(135deg,rgba(214,169,78,.22),rgba(214,169,78,.08)) !important;}

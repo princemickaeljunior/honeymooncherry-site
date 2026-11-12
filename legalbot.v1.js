@@ -214,6 +214,34 @@ function hmLbEnsureStyle(){
     .lg-act.red{border-color:rgba(224,86,107,.6);color:#ff9fae;}
     .lg-in{width:100%;box-sizing:border-box;background:var(--bg,#120e14);color:var(--text,#eee);border:1px solid var(--border,#333);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:12.5px;margin:4px 0 8px;}
     .lg-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;}
+    /* 12/11/2026 : plus de place, lecture rapide, style Apple */
+    .lg-wrap{border:1px solid rgba(217,183,101,.22);border-radius:20px;background:rgba(255,255,255,.025);}
+    .lg-glance{margin:14px 14px 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(214,169,78,.12),rgba(214,169,78,.04));border:1px solid rgba(214,169,78,.3);display:flex;flex-direction:column;gap:8px;}
+    .lg-glance-h{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--honey,#d9b765);}
+    .lg-glance-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;}
+    .lg-glance-row span{color:var(--text-muted,#aaa);font-size:12px;}
+    .lg-glance-row b{font-weight:700;font-size:15px;line-height:1.3;}
+    .lg-gold{color:var(--honey,#d9b765);} .lg-red{color:#ff8f9a;}
+    .lg-apply{margin-top:4px;min-height:44px;border:none;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#1a1206;
+      background:linear-gradient(180deg,#e7c27a,#d6a94e);box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 6px 16px rgba(214,169,78,.25);}
+    .lg-apply:active{transform:scale(.98);}
+    .lg-tabs-wrap{position:relative;display:flex;align-items:center;gap:6px;padding:10px 12px 0;}
+    .lg-tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;border-bottom:none;scrollbar-width:none;scroll-behavior:smooth;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);}
+    .lg-tabs::-webkit-scrollbar{display:none;}
+    .lg-tab{flex:0 0 auto;border:none;border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--text-muted,#aaa);border-bottom:none !important;}
+    .lg-tab.on{background:var(--honey,#d9b765);color:#1a1206;}
+    .lg-arrow{display:none;flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,183,101,.3);background:rgba(255,255,255,.04);color:var(--honey,#d9b765);font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center;}
+    .lg-arrow:disabled{opacity:.3;cursor:default;}
+    @media (min-width:861px){ .lg-tabs-wrap.has-over .lg-arrow{display:flex;} }
+    .lg-body{padding:14px;gap:12px;}
+    .lg-block{border-radius:14px;padding:14px 16px;}
+    .lg-block h5{font-size:11.5px;margin-bottom:8px;}
+    .lg-block p{font-size:14px;line-height:1.6;}
+    .lg-copy{padding:5px 12px;font-size:11.5px;background:transparent;border-color:rgba(217,183,101,.3);}
+    .lg-acts{gap:8px;}
+    .lg-act{min-height:42px;padding:10px 12px;font-size:13px;}
+    .lg-in{font-size:14px;padding:12px 14px;border-radius:12px;}
+    textarea.lg-in{min-height:80px;line-height:1.5;}
   `;
   document.head.appendChild(st);
 }
@@ -295,7 +323,35 @@ function hmLegalPanel(container, ctx){
             <button type="button" class="lg-act best" id="lg-j-save" style="width:100%;">💾 ${lgT(['Enregistrer dans la jurisprudence', 'Save to case law'])}</button>
           </div>`;
     }
-    wrap.innerHTML = `<div class="lg-tabs">${tabs.map(t => `<button type="button" class="lg-tab ${t[0] === tab ? 'on' : ''}" data-t="${t[0]}">${hmLbEsc(t[1])}</button>`).join('')}</div><div class="lg-body">${body}</div>`;
+    /* 12/11/2026 : carte « En un coup d'œil » (comprendre tout de suite) + onglets avec flèches */
+    const prevTabs = wrap.querySelector('.lg-tabs');
+    const keepScroll = prevTabs ? prevTabs.scrollLeft : 0;
+    const bestNow = (similar[0] && similar[0].data.sanction && HM_LEGAL_ACTS[similar[0].data.sanction]) ? similar[0].data.sanction : best;
+    const glance = `<div class="lg-glance">
+        <div class="lg-glance-h">${lgT(['En un coup d’œil', 'At a glance'])}</div>
+        <div class="lg-glance-row"><span>${lgT(['Motif', 'Reason'])}</span><b>${hmLbEsc(lgT(kb.label))}</b></div>
+        <div class="lg-glance-row"><span>${lgT(['Cas précédents', 'Earlier cases'])}</span><b>${(ctx.prior || 0) ? (ctx.prior + ' ' + lgT(['contre cette personne', 'against this person'])) : lgT(['premier cas', 'first case'])}</b></div>
+        <div class="lg-glance-row"><span>${lgT(['Sanction proposée', 'Suggested sanction'])}</span><b class="${bestNow === 'ban' ? 'lg-red' : 'lg-gold'}">${hmLbEsc(lgT(HM_LEGAL_ACTS[bestNow]))}</b></div>
+        ${ctx.onAction ? `<button type="button" class="lg-apply" data-apply-best="${bestNow}">${lgT(['Appliquer', 'Apply'])} · ${hmLbEsc(lgT(HM_LEGAL_ACTS[bestNow]))}</button>` : ''}
+      </div>`;
+    wrap.innerHTML = glance + `<div class="lg-tabs-wrap"><button type="button" class="lg-arrow prev" aria-label="‹">‹</button><div class="lg-tabs">${tabs.map(t => `<button type="button" class="lg-tab ${t[0] === tab ? 'on' : ''}" data-t="${t[0]}">${hmLbEsc(t[1])}</button>`).join('')}</div><button type="button" class="lg-arrow next" aria-label="›">›</button></div><div class="lg-body">${body}</div>`;
+    const tabsEl = wrap.querySelector('.lg-tabs');
+    tabsEl.scrollLeft = keepScroll;
+    const updArrows = () => {
+      const p = wrap.querySelector('.lg-arrow.prev'), n = wrap.querySelector('.lg-arrow.next');
+      const over = tabsEl.scrollWidth > tabsEl.clientWidth + 2;
+      wrap.querySelector('.lg-tabs-wrap').classList.toggle('has-over', over);
+      if(p) p.disabled = tabsEl.scrollLeft <= 2;
+      if(n) n.disabled = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
+    };
+    wrap.querySelector('.lg-arrow.prev').onclick = () => tabsEl.scrollBy({ left: -Math.max(120, tabsEl.clientWidth * .7), behavior: 'smooth' });
+    wrap.querySelector('.lg-arrow.next').onclick = () => tabsEl.scrollBy({ left: Math.max(120, tabsEl.clientWidth * .7), behavior: 'smooth' });
+    tabsEl.addEventListener('scroll', updArrows, { passive: true });
+    requestAnimationFrame(updArrows);
+    const on = tabsEl.querySelector('.lg-tab.on');
+    if(on && (on.offsetLeft < tabsEl.scrollLeft || on.offsetLeft + on.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth)) tabsEl.scrollLeft = Math.max(0, on.offsetLeft - 20);
+    const ap = wrap.querySelector('[data-apply-best]');
+    if(ap) ap.onclick = () => ctx.onAction && ctx.onAction(ap.dataset.applyBest, hmLegalDecisionText(key, ap.dataset.applyBest));
     wrap.querySelectorAll('.lg-tab').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
     wrap.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => hmLegalCopy(b.dataset.copy));
     wrap.querySelectorAll('[data-act]').forEach(b => b.onclick = () => ctx.onAction && ctx.onAction(b.dataset.act, hmLegalDecisionText(key, b.dataset.act)));

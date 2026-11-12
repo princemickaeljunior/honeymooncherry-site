@@ -20672,6 +20672,8 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
       header: (sh) => sh.querySelector(':scope > .topbar') },
     { cls: 'hm-cr-scroll', shell: 'my-profile-shell', sc: 'hm-cr-scroller', top: '--hm-cr-top',
       header: (sh) => sh.querySelector(':scope > .topbar') },
+    { cls: 'hm-adm-scroll', shell: 'app-shell', sc: 'hm-adm-scroller', top: '--hm-adm-top',
+      header: (sh) => sh.querySelector(':scope > .topbar') },
     { cls: 'hm-mem-scroll', shell: 'member-shell', sc: 'hm-mem-scroller', top: '--hm-mem-top',
       header: () => null, // la barre du membre est dans <body>
       outside: () => { const b = document.getElementById('hm-mmenu-bar'); return (b && b.style.display !== 'none' && getComputedStyle(b).display !== 'none') ? b : null; } }
@@ -20856,6 +20858,7 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
   wrap('setMemberLang');
   wrap('setMyProfileLang');
   wrap('setVitrineLang');
+  wrap('setLang'); // page administrateur (agence.html)
 })();
 
 /* =====================================================================
@@ -21071,4 +21074,62 @@ function hmLuxeLoading(container, ms, opts){
       try{ closeMemberModal(); }catch(err){}
     }
   });
+})();
+
+/* =====================================================================
+   12/11/2026 — Page administrateur (agence.html), étape 1 :
+   logo dans le header, écran de chargement à chaque changement de page.
+   (Langue : cercle au centre via hmLangCircle ; header fixe mobile via hmVitrineMobile.)
+   ===================================================================== */
+(function hmAdminStep1(){
+  // Logo HoneymoonCherry à la place du texte
+  function logo(){
+    const l = document.querySelector('#app-shell > .topbar .logo');
+    if(!l || l.querySelector('img')) return;
+    l.innerHTML = '<img src="/logo-honeymooncherry.webp" alt="HoneymoonCherry" decoding="async">';
+    l.classList.add('hm-adm-logo');
+  }
+  logo();
+  setInterval(logo, 1000);
+
+  const page = (ready, opts) => { try{ if(window.hmProgress && window.hmProgress.page) window.hmProgress.page(ready, Object.assign({ min: 350, max: 9000 }, opts || {})); }catch(e){} };
+  const admin = () => { try{ return typeof isAdmin === 'function' && isAdmin(); }catch(e){ return false; } };
+  const open = (id) => { const m = document.getElementById(id); return !!(m && m.classList.contains('open')); };
+  const filled = (id) => { const b = document.getElementById(id); return !!(b && b.children.length && !b.querySelector(':scope > .gallery-empty:only-child')); };
+  const PANELS = {
+    'reports-panel-btn': ['reports-modal', 'reports-body'],
+    'applications-panel-btn': ['applications-modal', 'applications-body'],
+    'deletions-panel-btn': ['deletions-modal', 'deletions-body']
+  };
+  const CLOSES = { 'reports-close': 'reports-modal', 'applications-close': 'applications-modal', 'deletions-close': 'deletions-modal' };
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const pb = t.closest('#reports-panel-btn, #applications-panel-btn, #deletions-panel-btn');
+    if(pb){
+      if(!admin()) return; // le code administrateur est demandé d'abord : pas de chargement par-dessus
+      const [m, b] = PANELS[pb.id];
+      page(() => open(m) && filled(b));
+      return;
+    }
+    const cb = t.closest('#reports-close, #applications-close, #deletions-close');
+    if(cb){ const m = CLOSES[cb.id]; if(open(m)) page(() => !open(m)); return; }
+    // Se déconnecter (page administrateur)
+    if(t.closest('#agency-logout')){
+      page(() => { const g = document.getElementById('gate'), a = document.getElementById('app-shell'); return !!(a && a.style.display === 'none'); });
+      return;
+    }
+    // Connexions : accès agence et code administrateur
+    if(t.closest('#gate-submit')){
+      const err = document.getElementById('gate-err'), before = err ? err.textContent.trim() : '', t0 = Date.now();
+      page(() => { const a = document.getElementById('app-shell'); const e2 = document.getElementById('gate-err'); const now = e2 ? e2.textContent.trim() : '';
+        return !!(a && a.style.display !== 'none') || (now && (now !== before || Date.now() - t0 > 1500)); }, { max: 15000 });
+      return;
+    }
+    if(t.closest('#admin-submit')){
+      const err = document.getElementById('admin-err'), before = err ? err.textContent.trim() : '', t0 = Date.now();
+      page(() => { const g = document.getElementById('admin-gate'); const e2 = document.getElementById('admin-err'); const now = e2 ? e2.textContent.trim() : '';
+        return (g && g.style.display === 'none') || (now && (now !== before || Date.now() - t0 > 1500)); }, { max: 15000 });
+    }
+  }, true);
 })();

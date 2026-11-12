@@ -1156,10 +1156,11 @@ function hmDirAfterData(){
   if(hmDir.tab === 'inbox') hmDirInbox();
 }
 function hmDirShow(tab){
-  // 12/11/2026 : écran de chargement du site à chaque changement de rubrique (et à l'ouverture)
+  // 12/11/2026 : écran de chargement seulement à l'ouverture du dashboard (changement d'espace),
+  // jamais entre les rubriques du dashboard
   try{
     const c = document.getElementById('hd-content');
-    if(window.hmProgress && window.hmProgress.page && (tab !== hmDir.tab || !(c && c.children.length))){
+    if(window.hmProgress && window.hmProgress.page && !(c && c.children.length)){
       window.hmProgress.page(() => { const k = document.getElementById('hd-content'); return !!(k && k.children.length); }, { min: 350, max: 9000 });
     }
   }catch(e){}

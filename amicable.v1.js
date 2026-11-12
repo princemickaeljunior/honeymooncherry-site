@@ -110,6 +110,8 @@ function hmAmEnsureStyle(){
     .hm-am-chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 9px;color:#fff;white-space:nowrap;}
     .hm-am-dot{width:9px;height:9px;border-radius:50%;background:#e0566b;box-shadow:0 0 0 3px rgba(224,86,107,.2);flex-shrink:0;}
     .hm-am-empty{color:var(--text-muted,#aaa);font-size:12.5px;padding:10px 4px;}
+    .hm-am-arch{flex-shrink:0;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.06);color:var(--text-muted,#aaa);cursor:pointer;}
+    .hm-am-arch:hover{color:#d9b765;background:rgba(217,183,101,.12);}
     .hm-am-buy-btn{margin-left:8px;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(217,183,101,.35);background:none;color:#d9b765;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
     @media (max-width: 520px){ .hm-am-box{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:16px;} .hm-am-ov{padding:8px;} }
     /* 12/11/2026 : le haut (titre, statut, croix) et le bas (boutons, écriture) restent toujours entiers ; seuls les messages défilent */
@@ -423,6 +425,7 @@ function hmRenderAmicableList(container, opts){
         <button type="button" class="tk-filter active" data-f="open">${hmAmT('En cours', 'Open')}</button>
         <button type="button" class="tk-filter" data-f="escalated">${hmAmT('Contestés', 'Disputed')}</button>
         <button type="button" class="tk-filter" data-f="resolved">${hmAmT('Réglés', 'Settled')}</button>
+${role === 'admin' ? `<button type="button" class="tk-filter" data-f="archived">${hmAmT('Archivés', 'Archived')}</button>` : ''}
         <button type="button" class="tk-filter" data-f="all">${hmAmT('Tous', 'All')}</button>
       </div>
       <div class="hm-am-list" id="hm-am-list"><div class="hm-am-empty">${hmAmT('Chargement…', 'Loading…')}</div></div>
@@ -432,7 +435,13 @@ function hmRenderAmicableList(container, opts){
   const unreadKey = { member: 'unreadMember', creator: 'unreadCreator', admin: 'unreadAdmin' }[role];
   const paint = () => {
     const box = container.querySelector('#hm-am-list'); if(!box) return;
-    let list = rows.filter(x => filter === 'all' || x.data.status === filter);
+    // 12/11/2026 : archives (administrateur) — rien n'est effacé, juste rangé
+    const isArch = (x) => role === 'admin' && typeof window.hmDirIsArchived === 'function' && window.hmDirIsArchived('amicable', x);
+    let list = rows.filter(x => {
+      if(filter === 'archived') return isArch(x);
+      if(isArch(x)) return false;
+      return filter === 'all' || x.data.status === filter;
+    });
     if(opts.memberUid) list = list.filter(x => x.data.memberUid === opts.memberUid);
     box.innerHTML = list.length ? list.map(x => {
       const d = x.data, st = HM_AM_STATUS[d.status] || HM_AM_STATUS.open;
@@ -441,9 +450,15 @@ function hmRenderAmicableList(container, opts){
         ${d[unreadKey] > 0 ? '<span class="hm-am-dot"></span>' : ''}
         <span class="r-main"><b>${hmAmEsc((d.subject && d.subject.title) || hmAmT('Contenu acheté', 'Purchased content'))}</b><span>${hmAmEsc(other)} · ${hmAmEsc(hmAmDate(d.lastMessageAt || d.createdAt))}</span></span>
         <span class="hm-am-chip" style="background:${st.color};">${hmAmEsc(hmAmT(st.fr, st.en))}</span>
+        ${role === 'admin' && typeof window.hmDirSetArchived === 'function' ? `<span class="hm-am-arch" role="button" tabindex="0" data-arch="${hmAmEsc(x.id)}">${filter === 'archived' ? hmAmT('Désarchiver', 'Unarchive') : hmAmT('Archiver', 'Archive')}</span>` : ''}
       </button>`;
     }).join('') : `<div class="hm-am-empty">${hmAmT('Rien ici pour le moment 👍', 'Nothing here for now 👍')}</div>`;
     box.querySelectorAll('.hm-am-row').forEach(b => b.onclick = () => hmAmOpen(b.dataset.id, role));
+    box.querySelectorAll('.hm-am-arch').forEach(b => b.onclick = (e) => {
+      e.stopPropagation();
+      const x = rows.find(r => r.id === b.dataset.arch); if(!x) return;
+      Promise.resolve(window.hmDirSetArchived('amicable', x, !isArch(x), who.dbInst.collection('amicable').doc(x.id))).then(paint);
+    });
   };
   container.querySelectorAll('#hm-am-filters .tk-filter').forEach(b => b.onclick = () => {
     filter = b.dataset.f;

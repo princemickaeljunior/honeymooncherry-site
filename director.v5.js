@@ -201,7 +201,7 @@ function hmDirChatReports(){
   hmDir.crFilter = hmDir.crFilter || 'new';
   el.innerHTML = hmDirHead(hmDT('Signalements chat', 'Chat reports')) + `
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="hd-cr-filters">
-      ${[['new', hmDT('À traiter', 'To review')], ['done', hmDT('Traités', 'Done')], ['all', hmDT('Tous', 'All')]].map(f => `<button type="button" class="hd-chip ${hmDir.crFilter === f[0] ? 'active' : ''}" data-f="${f[0]}" style="${hmDir.crFilter === f[0] ? 'background:var(--hd-accent);color:var(--hd-ink);' : ''}">${hmDEsc(f[1])}</button>`).join('')}
+      ${[['new', hmDT('À traiter', 'To review')], ['done', hmDT('Traités', 'Done')], ['archived', hmDT('Archivés', 'Archived')], ['all', hmDT('Tous', 'All')]].map(f => `<button type="button" class="hd-chip ${hmDir.crFilter === f[0] ? 'active' : ''}" data-f="${f[0]}" style="${hmDir.crFilter === f[0] ? 'background:var(--hd-accent);color:var(--hd-ink);' : ''}">${hmDEsc(f[1])}</button>`).join('')}
     </div>
     <div id="hd-cr-list"></div>`;
   el.querySelectorAll('#hd-cr-filters .hd-chip').forEach(b => b.onclick = () => { hmDir.crFilter = b.dataset.f; hmDirChatReports(); });
@@ -215,7 +215,12 @@ function hmDirChatReportsRender(){
   const all = hmDir.chatReports || [];
   const countBy = {};
   all.forEach(x => { const k = x.data.authorKey || ''; if(k) countBy[k] = (countBy[k] || 0) + 1; });
-  const rows = all.filter(x => hmDir.crFilter === 'all' || (x.data.status || 'new') === hmDir.crFilter);
+  const rows = all.filter(x => {
+    const arch = hmDirIsArchived('chat', x);
+    if(hmDir.crFilter === 'archived') return arch;
+    if(arch) return false;
+    return hmDir.crFilter === 'all' || (x.data.status || 'new') === hmDir.crFilter;
+  });
   if(!rows.length){ list.innerHTML = `<div class="hd-card"><p class="hd-muted" style="margin:0;">${hmDT('Aucun signalement ici.', 'No reports here.')}</p></div>`; return; }
   const loc = (typeof LANG !== 'undefined' && LANG === 'fr') ? 'fr-FR' : 'en-GB';
   const fmt = (ts) => { const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (typeof ts === 'number' ? new Date(ts) : null); return d ? d.toLocaleString(loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; };
@@ -247,6 +252,7 @@ function hmDirChatReportsRender(){
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           ${typeof hmLegalPanel === 'function' ? `<button type="button" class="hd-btn gold hd-cr-legal" data-id="${x.id}">⚖️ ${hmDT('Décision', 'Decision')}</button>` : ''}
           <button type="button" class="hd-btn hd-cr-toggle" data-id="${x.id}">${isNew ? '✓ ' + hmDT('Marquer traité', 'Mark as done') : '↺ ' + hmDT('Remettre à traiter', 'Reopen')}</button>
+          <button type="button" class="hd-btn hd-cr-arch" data-id="${x.id}">${HM_DIR_ARCH_ICO} ${hmDirIsArchived('chat', x) ? hmDT('Désarchiver', 'Unarchive') : hmDT('Archiver', 'Archive')}</button>
         </div>
         <div class="hd-cr-legal-zone" data-zone="${x.id}"></div>
       </div>`;
@@ -271,6 +277,10 @@ function hmDirChatReportsRender(){
     };
   });
   hmDir.crOpen.forEach(id => openLegal(id));
+  list.querySelectorAll('.hd-cr-arch').forEach(b => b.onclick = () => {
+    const item = (hmDir.chatReports || []).find(x => x.id === b.dataset.id); if(!item) return;
+    hmDirSetArchived('chat', item, !hmDirIsArchived('chat', item), item.ref);
+  });
   list.querySelectorAll('.hd-cr-toggle').forEach(b => {
     b.onclick = async () => {
       const item = (hmDir.chatReports || []).find(x => x.id === b.dataset.id); if(!item) return;
@@ -405,7 +415,7 @@ const hmDirOpen = x => typeof hmTkIsOpen === 'function' ? hmTkIsOpen(x.data) : t
 /* ---------------- Plaintes : messagerie ---------------- */
 const HM_DIR_FILTERS = [
   ['todo', 'À traiter', 'To handle'], ['zero', 'Tolérance zéro', 'Zero tolerance'], ['refund', 'Remboursements', 'Refunds'],
-  ['behavior', 'Comportement', 'Behaviour'], ['tech', 'Techniques', 'Technical'], ['done', 'Clôturées', 'Closed'], ['all', 'Toutes', 'All']
+  ['behavior', 'Comportement', 'Behaviour'], ['tech', 'Techniques', 'Technical'], ['done', 'Clôturées', 'Closed'], ['archived', 'Archivées', 'Archived'], ['all', 'Toutes', 'All']
 ];
 function hmDirComplaints(){
   const el = document.getElementById('hd-content'); if(!el) return;
@@ -433,6 +443,9 @@ function hmDirFilterRows(){
   const f = hmDir.filter, q = hmDir.search.trim().toLowerCase();
   let rows = hmDir.tickets.filter(x => {
     const d = x.data, open = hmDirOpen(x);
+    const arch = hmDirIsArchived('ticket', x);
+    if(f === 'archived') return arch;
+    if(arch) return false; // les archivées ne s'affichent que dans « Archivées »
     if(f === 'todo') return open && d.type !== 'technical';
     if(f === 'zero') return open && d.severity === 'zero';
     if(f === 'refund') return open && (d.cat === 'refund' || d.cat === 'payment');
@@ -455,11 +468,16 @@ function hmDirRenderConvs(){
       <span class="hd-av">${hmDEsc((d.fromName || '?')[0].toUpperCase())}</span>
       <div class="hd-conv-main">
         <div class="hd-conv-top"><span class="hd-conv-name">${hmDEsc(d.fromName || '—')}</span>${d.adminUnread > 0 ? '<span class="hd-dot"></span>' : ''}<span class="hd-conv-time">${hmDEsc(hmTkDate(d.lastMessageAt))}</span></div>
-        <div class="hd-conv-sub">${hmDEsc(hmTkId(x.id))} · ${hmDEsc(hmDT(c.fr, c.en))}</div>
+        <div class="hd-conv-sub">${hmDEsc(hmTkId(x.id))} · ${hmDEsc(hmDT(c.fr, c.en))}<button type="button" class="hd-arch-btn" data-arch="${x.id}" title="${hmDir.filter === 'archived' ? hmDT('Désarchiver', 'Unarchive') : hmDT('Archiver', 'Archive')}">${HM_DIR_ARCH_ICO}<span>${hmDir.filter === 'archived' ? hmDT('Désarchiver', 'Unarchive') : hmDT('Archiver', 'Archive')}</span></button></div>
         <div class="hd-conv-tags"><span class="hd-tag" style="background:${st.color};">${hmDEsc(hmDT(st.fr, st.en))}</span>${d.severity === 'zero' ? `<span class="hd-tag" style="background:#e0566b;">${hmDT('TOLÉRANCE ZÉRO', 'ZERO TOLERANCE')}</span>` : ''}<span class="hd-tag" style="background:rgba(255,255,255,.12);">${d.fromRole === 'creator' ? hmDT('Créatrice', 'Creator') : hmDT('Membre', 'Member')}</span></div>
       </div></div>`;
   }).join('') : `<div class="hd-empty" style="padding:40px 20px;">${hmDIco('check', 28, '#3fbf7f')}<span>${hmDT('Aucune plainte ici.', 'No complaints here.')}</span></div>`;
   box.querySelectorAll('.hd-conv').forEach(r => r.onclick = () => hmDirOpenConv(r.dataset.id));
+  box.querySelectorAll('.hd-arch-btn').forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    const x = hmDirTicket(b.dataset.arch); if(!x) return;
+    hmDirSetArchived('ticket', x, !hmDirIsArchived('ticket', x), db.collection('tickets').doc(x.id));
+  });
   if(hmDir.activeId) hmDirRenderInfo();
 }
 function hmDirTicket(id){ return hmDir.tickets.find(x => x.id === id); }
@@ -995,21 +1013,42 @@ function hmDirAgo(ms){
   const d = new Date(ms);
   return d.toLocaleString((typeof LANG !== 'undefined' && LANG === 'fr') ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
+/* ---------- 12/11/2026 : Archives (comme WhatsApp) — rien n'est effacé, juste rangé ---------- */
+const HM_DIR_ARCH_KEY = 'hm_dir_archived';
+function hmDirArchLocal(){ try{ return new Set(JSON.parse(localStorage.getItem(HM_DIR_ARCH_KEY) || '[]')); }catch(e){ return new Set(); } }
+function hmDirIsArchived(kind, x){ return !!(x && ((x.data && x.data.dirArchived) || hmDirArchLocal().has(kind + ':' + x.id))); }
+const HM_DIR_ARCH_ICO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1.5"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>';
+async function hmDirSetArchived(kind, x, val, ref){
+  if(!x) return;
+  const set = hmDirArchLocal(), k = kind + ':' + x.id;
+  if(val) set.add(k); else set.delete(k);
+  try{ localStorage.setItem(HM_DIR_ARCH_KEY, JSON.stringify(Array.from(set))); }catch(e){}
+  if(x.data) x.data.dirArchived = val;
+  try{ if(ref) await ref.update({ dirArchived: val }); }catch(e){ console.warn('archive saved on this device only', e); }
+  if(typeof toast === 'function') toast(val ? hmDT('Archivé ✓ — retrouve-le dans « Archivés »', 'Archived ✓ — find it in “Archived”') : hmDT('Désarchivé ✓', 'Unarchived ✓'));
+  hmDirRefreshCounts();
+  if(hmDir.tab === 'complaints') hmDirRenderConvs();
+  if(hmDir.tab === 'chatreports') hmDirChatReportsRender();
+  if(hmDir.tab === 'overview') hmDirOverview();
+  if(hmDir.tab === 'inbox') hmDirInbox();
+}
+window.hmDirSetArchived = hmDirSetArchived;
+window.hmDirIsArchived = hmDirIsArchived;
 /* Toutes les choses à traiter, dans une seule liste */
 function hmDirAllTodo(){
   const items = [];
-  (hmDir.tickets || []).filter(x => hmDirOpen(x)).forEach(x => {
+  (hmDir.tickets || []).filter(x => hmDirOpen(x) && !hmDirIsArchived('ticket', x)).forEach(x => {
     const d = x.data, c = typeof hmTkCat === 'function' ? hmTkCat(d.cat) : { fr: d.cat, en: d.cat };
     const tech = d.type === 'technical';
     items.push({ kind: tech ? 'tech' : 'complaint', id: x.id, level: tech ? 'minor' : hmDirLevelOfTicket(d),
       name: d.fromName || '—', sub: hmDT(c.fr, c.en) + (d.subject ? ' · ' + d.subject : ''), at: hmDirTsMs(d.lastMessageAt || d.createdAt), unread: d.adminUnread > 0 });
   });
-  (hmDir.chatReports || []).filter(x => (x.data.status || 'new') === 'new').forEach(x => {
+  (hmDir.chatReports || []).filter(x => (x.data.status || 'new') === 'new' && !hmDirIsArchived('chat', x)).forEach(x => {
     const r = x.data;
     items.push({ kind: 'chat', id: x.id, level: hmDirLevelOfReport(r), name: r.authorName || '—',
       sub: (typeof hmChatReasonLabel === 'function' ? hmChatReasonLabel(r.reason) : r.reason) + ' · « ' + String(r.text || '').slice(0, 60) + ' »', at: hmDirTsMs(r.createdAt), unread: true });
   });
-  (hmDir.amicables || []).forEach(x => {
+  (hmDir.amicables || []).filter(x => !hmDirIsArchived('amicable', x)).forEach(x => {
     const a = x.data;
     items.push({ kind: 'amicable', id: x.id, level: a.status === 'escalated' ? 'medium' : 'minor', name: (a.memberName || '?') + ' ↔ ' + (a.creatorName || '?'),
       sub: (a.subject && a.subject.title) || a.reason || '', at: hmDirTsMs(a.lastMessageAt || a.updatedAt), unread: true });
@@ -1206,54 +1245,71 @@ function hmDirWireSearch(page){
 
 /* ---------- Tableau de bord ---------- */
 function hmDirOverview(){
+  /* 12/11/2026 : tableau de bord exécutif — Urgences en haut, puis des cartes carrées
+     (titre + gros chiffre + une phrase), puis les derniers paiements. */
   const el = document.getElementById('hd-content'); if(!el) return;
   const all = hmDirAllTodo();
-  const zero = (hmDir.tickets || []).filter(x => hmDirOpen(x) && hmDirLevelOfTicket(x.data) === 'urgent');
-  const tech = (hmDir.tickets || []).filter(x => hmDirOpen(x) && x.data.type === 'technical');
-  const toHandle = all.filter(x => x.kind !== 'tech').length;
+  const urg = all.filter(x => x.level !== 'minor').slice(0, 6);
+  const live = (hmDir.tickets || []).filter(x => hmDirOpen(x) && !hmDirIsArchived('ticket', x));
+  const zero = live.filter(x => hmDirLevelOfTicket(x.data) === 'urgent' && x.data.type !== 'technical').length;
+  const openC = live.filter(x => x.data.type !== 'technical').length;
+  const tech = live.filter(x => x.data.type === 'technical').length;
+  const cr = all.filter(x => x.kind === 'chat').length;
+  const am = all.filter(x => x.kind === 'amicable').length;
   const creators = (typeof roster !== 'undefined' && Array.isArray(roster)) ? roster.filter(m => m && m.name).length : 0;
+  const apps = hmDir.newAppsCount || 0;
   const today = new Date().toLocaleDateString((typeof LANG !== 'undefined' && LANG === 'fr') ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const priority = all.filter(x => x.level !== 'minor').slice(0, 5);
+  const tiles = [
+    { go: 'inbox', ic: 'inbox', t: hmDT('À traiter', 'To handle'), n: all.length, s: hmDT('éléments en attente', 'items waiting') },
+    { go: 'urgent', ic: 'shield', t: hmDT('Tolérance zéro', 'Zero tolerance'), n: zero, s: hmDT('cas critiques', 'critical cases'), red: zero > 0 },
+    { go: 'complaints', ic: 'chat', t: hmDT('Plaintes', 'Complaints'), n: openC, s: hmDT('ouvertes', 'open') },
+    { go: 'chatreports', ic: 'flag', t: hmDT('Signalements chat', 'Chat reports'), n: cr, s: hmDT('à examiner', 'to review') },
+    { go: 'amicable', ic: 'hand', t: hmDT('À l’amiable', 'Amicable'), n: am, s: hmDT('non lus', 'unread') },
+    { go: 'accounts', ic: 'users', t: hmDT('Créatrices', 'Creators'), n: creators, s: hmDT('au catalogue', 'in catalogue') },
+    { go: 'accounts', ic: 'user', t: hmDT('Membres', 'Members'), n: hmDir.membersCount != null ? hmDir.membersCount : '…', s: hmDT('inscrits', 'registered'), id: 'hx-members' },
+    { go: 'payments', ic: 'card', t: hmDT('Revenus du mois', 'Revenue this month'), n: hmDir.monthSales != null ? h5eur(hmDir.monthSales) : '…', s: hmDT('ventes du site', 'site sales'), id: 'hx-rev', small: true },
+    { go: 'maintenance', ic: 'wrench', t: hmDT('Technique', 'Technical'), n: tech, s: hmDT('problèmes ouverts', 'open issues') },
+    { go: 'onboarding', ic: 'userPlus', t: hmDT('Candidatures', 'Applications'), n: apps, s: hmDT('nouvelles', 'new') }
+  ];
   el.innerHTML = `
-    <div class="h5-hello">
-      <div style="flex:1;min-width:220px;"><h1>${hmDT('Bonjour, directeur', 'Hello, director')}</h1><p>${hmDT('Voici votre plateforme aujourd’hui.', 'Overview of your platform today.')}</p></div>
-      <div class="h5-status">${h5i('cal', 26)}<div><b style="text-transform:capitalize;">${hmDEsc(today)}</b><small>${hmDT('État du site', 'Platform status')} · <span class="h5-ok">● ${hmDir.ticketsError ? hmDT('Lecture des plaintes impossible', 'Complaints unreadable') : hmDT('Tout fonctionne', 'All systems operational')}</span></small></div></div>
-    </div>
-    <div class="h5-kpis">
-      <button type="button" class="h5-kpi" data-go="accounts"><span class="h5-ic">${h5i('users', 22)}</span><span><b>${creators}</b><span>${hmDT('Créatrices au catalogue', 'Creators in catalogue')}</span></span></button>
-      <button type="button" class="h5-kpi" data-go="accounts"><span class="h5-ic">${h5i('users', 22)}</span><span><b id="hd-kpi-members">…</b><span>${hmDT('Membres inscrits', 'Registered members')}</span></span></button>
-      <button type="button" class="h5-kpi red" data-urgent="1"><span class="h5-ic">${h5i('shield', 22)}</span><span><b>${zero.length}</b><span>${hmDT('Tolérance zéro', 'Zero tolerance')}</span></span></button>
-      <button type="button" class="h5-kpi" data-go="inbox"><span class="h5-ic">${h5i('chat', 22)}</span><span><b>${toHandle}</b><span>${hmDT('Messages à traiter', 'Items to handle')}</span></span></button>
-    </div>
-    <div class="h5-grid">
-      <div class="h5-card">
-        <div class="h5-card-h"><span style="color:#e5484d;">${h5i('alert', 24)}</span><b>${hmDT('Priorité', 'Priority')}</b><a data-go="inbox">${hmDT('Tout voir', 'See all')} ›</a></div>
-        ${priority.map(hmDirItemRow).join('') || `<p class="hd-muted" style="margin:6px 0;">${hmDT('Rien d’urgent. Tout est sous contrôle 👍', 'Nothing urgent. All under control 👍')}</p>`}
+    <div class="hx-hello"><h1>${hmDT('Bonjour, directeur', 'Hello, director')}</h1><p style="text-transform:capitalize;">${hmDEsc(today)}</p></div>
+    <section class="hx-urgent">
+      <div class="hx-urgent-h">
+        <span class="hx-urgent-ic">${h5i('alert', 20)}</span>
+        <b>${hmDT('Urgences', 'Urgent')}</b>
+        ${urg.length ? `<span class="hx-badge">${urg.length}</span>` : ''}
+        <a data-go="inbox">${hmDT('Tout voir', 'See all')} ›</a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div class="h5-card"><div class="h5-card-h">${h5i('wrench', 22)}<b>${hmDT('Technique', 'Technical')}</b><a data-go="maintenance">${hmDT('Maintenance', 'Maintenance')} ›</a></div>
-          <div class="h5-row" data-go="complaints"><b style="font-size:22px;">${tech.length}</b><span class="h5-mid"><span>${hmDT('problème(s) technique(s) ouvert(s)', 'open technical issue(s)')}</span></span>›</div></div>
-        <div class="h5-card"><div class="h5-card-h">${h5i('grid', 22)}<b>${hmDT('Raccourcis', 'Shortcuts')}</b></div>
-          <div class="h5-shortcuts">
-            <button type="button" class="h5-sc" data-go="rules">${h5i('doc')} ${hmDT('Règles du site', 'Site rules')}</button>
-            <button type="button" class="h5-sc" data-go="onboarding">${h5i('userPlus')} ${hmDT('Nouvelle créatrice', 'New creator')}</button>
-            <button type="button" class="h5-sc" data-go="accounts">${h5i('users')} ${hmDT('Comptes', 'Accounts')}</button>
-          </div></div>
-      </div>
+      ${urg.length ? `<div class="hx-urgent-list">${urg.map(hmDirItemRow).join('')}</div>`
+        : `<div class="hx-calm">${h5i('shield', 22)}<span>${hmDT('Tout est sous contrôle ✓', 'All under control ✓')}</span></div>`}
+    </section>
+    <div class="hx-grid">
+      ${tiles.map(t => `<button type="button" class="hx-tile${t.red ? ' red' : ''}" data-tile="${t.go}">
+        <span class="hx-tile-ic">${h5i(t.ic, 20)}</span>
+        <span class="hx-tile-n${t.small ? ' sm' : ''}"${t.id ? ` id="${t.id}"` : ''}>${hmDEsc(String(t.n))}</span>
+        <span class="hx-tile-t">${hmDEsc(t.t)}</span>
+        <span class="hx-tile-s">${hmDEsc(t.s)}</span>
+      </button>`).join('')}
     </div>
-    <div class="h5-grid">
-      <div class="h5-card"><div class="h5-card-h">${h5i('card', 22)}<b>${hmDT('Paiements · ce mois', 'Payments · this month')}</b><a data-go="payments">${hmDT('Voir tous les paiements', 'View all payments')} ›</a></div><div id="h5-money"><p class="hd-muted">${hmDT('Calcul…', 'Calculating…')}</p></div></div>
-      <div class="h5-card"><div class="h5-card-h">${h5i('clock', 22)}<b>${hmDT('Derniers paiements', 'Recent payments')}</b><a data-go="payments">${hmDT('Tout voir', 'View all')} ›</a></div><div id="h5-recent" class="h5-scroll"><p class="hd-muted">${hmDT('Chargement…', 'Loading…')}</p></div></div>
-    </div>`;
+    <section class="h5-card hx-pay">
+      <div class="h5-card-h">${h5i('clock', 22)}<b>${hmDT('Derniers paiements', 'Recent payments')}</b><a data-go="payments">${hmDT('Tout voir', 'View all')} ›</a></div>
+      <div id="h5-recent" class="h5-scroll"><p class="hd-muted">${hmDT('Calcul…', 'Calculating…')}</p></div>
+    </section>`;
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => hmDirShow(b.dataset.go));
-  el.querySelectorAll('[data-urgent]').forEach(b => b.onclick = () => { hmDir.inboxLevel = 'urgent'; hmDirShow('inbox'); });
-  hmDirWireItems(el);
-  if(hmDir.membersCount != null){ const k = document.getElementById('hd-kpi-members'); if(k) k.textContent = hmDir.membersCount; }
-  else db.collection('members').limit(2000).get().then(s => { hmDir.membersCount = s.size >= 2000 ? '2000+' : s.size; const k = document.getElementById('hd-kpi-members'); if(k) k.textContent = hmDir.membersCount; }).catch(() => { const k = document.getElementById('hd-kpi-members'); if(k) k.textContent = '—'; });
-  hmDirFinance('month').then(f => {
-    const m = document.getElementById('h5-money'); if(m) m.innerHTML = hmDirMoneyBoxes(f);
-    const r = document.getElementById('h5-recent'); if(r) r.innerHTML = hmDirPaymentsTable(f.rows.slice(0, 6));
+  el.querySelectorAll('[data-tile]').forEach(b => b.onclick = () => {
+    if(b.dataset.tile === 'urgent'){ hmDir.inboxLevel = 'urgent'; hmDirShow('inbox'); }
+    else hmDirShow(b.dataset.tile);
   });
+  hmDirWireItems(el);
+  if(hmDir.membersCount == null){
+    db.collection('members').limit(2000).get().then(s => { hmDir.membersCount = s.size >= 2000 ? '2000+' : s.size; const k = document.getElementById('hx-members'); if(k) k.textContent = hmDir.membersCount; })
+      .catch(() => { const k = document.getElementById('hx-members'); if(k) k.textContent = '—'; });
+  }
+  hmDirFinance('month').then(f => {
+    hmDir.monthSales = f.sales;
+    const r = document.getElementById('hx-rev'); if(r) r.textContent = h5eur(f.sales);
+    const t = document.getElementById('h5-recent'); if(t) t.innerHTML = hmDirPaymentsTable(f.rows.slice(0, 6));
+  }).catch(() => {});
 }
 
 /* ---------- À traiter : tout au même endroit ---------- */
@@ -1512,6 +1568,81 @@ function hmDirEnsureStyle6(){
       #hm-director .h5-burger-word{display:none;}
       #hm-director .h5-hello h1, #hm-director .hd-head h1{font-size:24px;}
     }
+
+    /* ===== Tableau de bord exécutif ===== */
+    #hm-director .hx-hello{margin:0 0 18px;}
+    #hm-director .hx-hello h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.025em;}
+    #hm-director .hx-hello p{margin:4px 0 0;color:var(--hd-muted);font-size:15px;}
+    #hm-director .hx-urgent{background:var(--hd-panel);border:1px solid var(--hd-line);border-radius:22px;padding:18px 18px 10px;margin:0 0 18px;
+      box-shadow:0 1px 2px rgba(0,0,0,.10), 0 10px 30px rgba(0,0,0,.10);position:relative;overflow:hidden;}
+    #hm-director .hx-urgent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#e5484d,#d97706);}
+    #hm-director .hx-urgent-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+    #hm-director .hx-urgent-h b{font-size:19px;font-weight:700;letter-spacing:-.01em;}
+    #hm-director .hx-urgent-ic{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(229,72,77,.12);color:#e5484d;}
+    #hm-director .hx-badge{background:#e5484d;color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:24px;height:24px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;}
+    #hm-director .hx-urgent-h a{margin-left:auto;color:var(--hd-accent);font-weight:600;font-size:14px;cursor:pointer;}
+    #hm-director .hx-urgent-list .h5-row{padding:14px 8px;border-top:1px solid var(--hd-line);}
+    #hm-director .hx-urgent-list .h5-row:first-child{border-top:none;}
+    #hm-director .hx-urgent-list .h5-row::after{content:"›";margin-left:4px;color:var(--hd-muted);font-size:20px;line-height:1;}
+    #hm-director .hx-calm{display:flex;align-items:center;gap:10px;padding:14px 4px 12px;color:#22a35a;font-weight:600;font-size:15px;}
+    #hm-director .hx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px;}
+    #hm-director .hx-tile{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;text-align:left;cursor:pointer;
+      background:var(--hd-panel);border:1px solid var(--hd-line);border-radius:22px;padding:16px;color:var(--hd-text);position:relative;
+      box-shadow:0 1px 2px rgba(0,0,0,.10);transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;min-width:0;}
+    #hm-director .hx-tile:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18);border-color:color-mix(in srgb, var(--hd-accent) 45%, transparent);}
+    #hm-director .hx-tile:active{transform:scale(.98);}
+    #hm-director .hx-tile-ic{position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--hd-hover);color:var(--hd-accent);}
+    #hm-director .hx-tile-n{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    #hm-director .hx-tile-n.sm{font-size:24px;}
+    #hm-director .hx-tile-t{font-size:15px;font-weight:600;line-height:1.2;}
+    #hm-director .hx-tile-s{font-size:12.5px;color:var(--hd-muted);}
+    #hm-director .hx-tile.red .hx-tile-ic{background:rgba(229,72,77,.12);color:#e5484d;}
+    #hm-director .hx-tile.red .hx-tile-n{color:#e5484d;}
+    @media (min-width:900px){ #hm-director .hx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;} }
+    @media (min-width:1280px){ #hm-director .hx-grid{grid-template-columns:repeat(5,minmax(0,1fr));} }
+    @media (max-width:380px){ #hm-director .hx-tile-n{font-size:28px;} #hm-director .hx-tile-n.sm{font-size:19px;} }
+
+    /* ===== Archiver ===== */
+    #hm-director .hd-conv-sub{display:flex;align-items:center;gap:6px;}
+    #hm-director .hd-arch-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:none;background:var(--hd-soft);color:var(--hd-muted);
+      border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;cursor:pointer;flex-shrink:0;}
+    #hm-director .hd-arch-btn:hover{color:var(--hd-accent);background:var(--hd-hover);}
+    #hm-director .hd-arch-btn svg{width:14px;height:14px;}
+    @media (max-width:600px){ #hm-director .hd-arch-btn{padding:6px 8px;} #hm-director .hd-arch-btn span{display:none;} }
+    @media (min-width:860px) and (max-width:1499px){ #hm-director .hd-arch-btn span{display:none;} #hm-director .hd-arch-btn{padding:6px 8px;} }
+
+    /* ===== Plus d'espace, lecture simple ===== */
+    #hm-director .hd-main-inner > * + *{margin-top:2px;}
+    #hm-director .hd-card{margin-bottom:14px;}
+    #hm-director .h5-grid{gap:16px;margin-bottom:16px;}
+    #hm-director .hd-conv{padding:14px 14px;margin:2px 6px;border-bottom:none;}
+    #hm-director .hd-convs{padding:6px 0;}
+    #hm-director .h5-table th{border-bottom:1px solid var(--hd-line);padding:10px 10px;text-transform:none;}
+    #hm-director .h5-table td{border-bottom:none;padding:14px 10px;}
+    #hm-director .h5-table tbody tr:nth-child(odd) td{background:var(--hd-soft);}
+    #hm-director .h5-table tbody tr td:first-child{border-radius:10px 0 0 10px;} #hm-director .h5-table tbody tr td:last-child{border-radius:0 10px 10px 0;}
+    #hm-director .hd-composer{padding:12px 14px 14px;gap:10px;}
+    #hm-director .hd-composer textarea{height:64px;min-height:64px;max-height:220px;border-radius:18px;padding:14px 16px;font-size:15px;border:1px solid var(--hd-line);background:var(--hd-soft);}
+    #hm-director textarea, #hm-director input:not([type=checkbox]):not([type=radio]):not(#h5-q):not(#hd-search){font-size:15px;padding:12px 14px;border:1px solid var(--hd-line);background:var(--hd-soft);color:var(--hd-text);}
+    #hm-director textarea{min-height:96px;line-height:1.5;}
+    #hm-director .hd-composer textarea{min-height:64px;}
+    #hm-director textarea:focus, #hm-director input:focus, #hm-director select:focus{outline:none;border-color:var(--hd-accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--hd-accent) 22%, transparent);}
+    #hm-director .hd-btn{min-height:42px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 1px 2px rgba(0,0,0,.18);transition:transform .15s ease, filter .15s ease;}
+    #hm-director .hd-btn:active{transform:scale(.97);}
+    #hm-director .hd-btn.gold{background:linear-gradient(180deg,#e7c27a,var(--hd-accent));box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 6px 16px rgba(214,169,78,.25);}
+    #hm-director[data-theme="light"] .hd-btn.gold{background:var(--hd-accent);}
+    #hm-director .hd-actions{gap:10px;}
+    /* Menu encore plus haut de gamme */
+    #hm-director .h5-side{box-shadow:none;}
+    @media (max-width:899px){ #hm-director .h5-side.open{box-shadow:0 30px 80px rgba(0,0,0,.45);} }
+    #hm-director .h5-group{margin-top:6px;}
+    #hm-director .h5-group:first-of-type{margin-top:0;}
+    #hm-director .h5-nav.active{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--hd-accent) 35%, transparent);}
+    /* Assistant juridique : colonne plus large */
+    @media (min-width:1200px){ #hm-director .hd-inbox{grid-template-columns:270px minmax(0,1fr) 340px;} }
+    @media (min-width:1500px){ #hm-director .hd-inbox{grid-template-columns:300px minmax(0,1fr) 420px;} }
+    @media (min-width:860px) and (max-width:1199px){ #hm-director .hd-inbox.show-info{grid-template-columns:300px minmax(0,1fr) 380px;} }
+    #hm-director .hd-col-info{padding:16px;gap:14px;}
   `;
   document.head.appendChild(st);
 }

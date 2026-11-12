@@ -1417,3 +1417,18 @@ img.hm-md-in, video.hm-md-in{animation:hmMediaIn .5s ease both;}
 @media (prefers-reduced-motion:reduce){ .hm-md-dots em{animation:none;} }
 /* Logo du header de l'espace membre : ramène à l'accueil */
 #hm-mmenu-bar .hm-mbar-logo{cursor:pointer;}
+
+/* =====================================================================
+   43. Page administrateur (agence.html) : logo + header fixe mobile
+   ===================================================================== */
+#app-shell > .topbar .logo.hm-adm-logo{display:flex;align-items:center;}
+#app-shell > .topbar .logo.hm-adm-logo img{display:block;height:46px;width:auto;}
+@media (max-width:600px){ #app-shell > .topbar .logo.hm-adm-logo img{height:38px;} }
+#app-shell > .topbar .hm-lang-pill, #app-shell > .topbar .hm-lang-opt{font-family:'Inter',sans-serif !important;letter-spacing:.01em !important;text-transform:none !important;}
+@media (max-width:860px){
+  html.hm-adm-scroll, html.hm-adm-scroll body{height:100%;overflow:hidden !important;overscroll-behavior:none;}
+  html.hm-adm-scroll #hm-adm-scroller{position:fixed;left:0;right:0;bottom:0;top:var(--hm-adm-top, var(--topbar-h, 76px));
+    overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;z-index:1;}
+  html.hm-adm-scroll #app-shell{padding-top:0 !important;}
+  html.hm-adm-scroll #app-shell > .topbar{z-index:40;}
+}

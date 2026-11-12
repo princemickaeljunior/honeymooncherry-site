@@ -215,31 +215,32 @@ function hmLbEnsureStyle(){
     .lg-in{width:100%;box-sizing:border-box;background:var(--bg,#120e14);color:var(--text,#eee);border:1px solid var(--border,#333);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:12.5px;margin:4px 0 8px;}
     .lg-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;}
     /* 12/11/2026 : plus de place, lecture rapide, style Apple */
-    .lg-wrap{border:1px solid rgba(217,183,101,.22);border-radius:20px;background:rgba(255,255,255,.025);}
-    .lg-glance{margin:14px 14px 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(214,169,78,.12),rgba(214,169,78,.04));border:1px solid rgba(214,169,78,.3);display:flex;flex-direction:column;gap:8px;}
+    .lg-wrap{border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.025);}
+    .lg-glance{margin:14px 14px 4px;padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(214,169,78,.12),rgba(214,169,78,.04));border:1px solid rgba(214,169,78,.3);display:flex;flex-direction:column;gap:8px;}
     .lg-glance-h{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--honey,#d9b765);}
     .lg-glance-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;}
     .lg-glance-row span{color:var(--text-muted,#aaa);font-size:12px;}
     .lg-glance-row b{font-weight:700;font-size:15px;line-height:1.3;}
     .lg-gold{color:var(--honey,#d9b765);} .lg-red{color:#ff8f9a;}
-    .lg-apply{margin-top:4px;min-height:44px;border:none;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#1a1206;
+    .lg-apply{margin-top:6px;min-height:46px;border:none;border-radius:12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#1a1206;
       background:linear-gradient(180deg,#e7c27a,#d6a94e);box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 6px 16px rgba(214,169,78,.25);}
     .lg-apply:active{transform:scale(.98);}
     .lg-tabs-wrap{position:relative;display:flex;align-items:center;gap:6px;padding:10px 12px 0;}
     .lg-tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;border-bottom:none;scrollbar-width:none;scroll-behavior:smooth;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);}
     .lg-tabs::-webkit-scrollbar{display:none;}
-    .lg-tab{flex:0 0 auto;border:none;border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--text-muted,#aaa);border-bottom:none !important;}
-    .lg-tab.on{background:var(--honey,#d9b765);color:#1a1206;}
-    .lg-arrow{display:none;flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(217,183,101,.3);background:rgba(255,255,255,.04);color:var(--honey,#d9b765);font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center;}
+    .lg-tab{flex:0 0 auto;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--text-muted,#aaa);border-bottom:none !important;}
+    .lg-tab.on{background:linear-gradient(90deg,#655a9c 0%,#8a5d92 50%,#b25e7d 100%);color:#fff;}
+    .lg-arrow{display:none;flex-shrink:0;width:34px;height:34px;border-radius:10px;border:1px solid rgba(217,183,101,.3);background:rgba(255,255,255,.04);color:var(--honey,#d9b765);font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center;}
     .lg-arrow:disabled{opacity:.3;cursor:default;}
     @media (min-width:861px){ .lg-tabs-wrap.has-over .lg-arrow{display:flex;} }
     .lg-body{padding:14px;gap:12px;}
     .lg-block{border-radius:14px;padding:14px 16px;}
     .lg-block h5{font-size:11.5px;margin-bottom:8px;}
     .lg-block p{font-size:14px;line-height:1.6;}
-    .lg-copy{padding:5px 12px;font-size:11.5px;background:transparent;border-color:rgba(217,183,101,.3);}
+    .lg-copy{padding:5px 12px;font-size:12px;background:transparent;border-color:rgba(217,183,101,.3);border-radius:8px;}
     .lg-acts{gap:8px;}
-    .lg-act{min-height:42px;padding:10px 12px;font-size:13px;}
+    .lg-act{min-height:44px;padding:10px 12px;font-size:14px;border-radius:12px;}
+    .lg-act.best{background:linear-gradient(90deg,#655a9c 0%,#8a5d92 50%,#b25e7d 100%);color:#fff;box-shadow:0 0 0 2px #141017, 0 0 0 3.5px #d6a94e;}
     .lg-in{font-size:14px;padding:12px 14px;border-radius:12px;}
     textarea.lg-in{min-height:80px;line-height:1.5;}
   `;

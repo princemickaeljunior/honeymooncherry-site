@@ -389,7 +389,7 @@ ${d.decisionText || ''}`); });
     const fld = (k, label, rows) => `<label class="hd-muted" style="display:block;font-size:11px;margin-top:8px;">${label}</label><textarea data-k="${k}" rows="${rows || 2}" style="width:100%;box-sizing:border-box;background:var(--bg,#120e14);color:var(--text,#eee);border:1px solid var(--border,#333);border-radius:10px;padding:8px;font-family:inherit;">${hmDEsc(d[k] || '')}</textarea>`;
     z.innerHTML = fld('title', hmDT('Titre', 'Title'), 1) + fld('summary', hmDT('Résumé', 'Summary')) + fld('siteRule', hmDT('Règle', 'Rule')) + fld('law', hmDT('Loi', 'Law')) + fld('lawSource', 'Légifrance', 1) + fld('decisionText', hmDT('Message de décision', 'Decision message'), 3)
       + `<label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input type="checkbox" data-k="verified" ${d.verified ? 'checked' : ''}> ${hmDT('Loi vérifiée sur Légifrance', 'Law checked on Légifrance')}</label>
-         <button type="button" class="hd-btn gold" data-jsave="1">💾 ${hmDT('Enregistrer', 'Save')}</button>`;
+         <button type="button" class="hd-btn gold" data-jsave="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> ${hmDT('Enregistrer', 'Save')}</button>`;
     z.querySelector('[data-jsave]').onclick = async () => {
       const upd = { updatedAt: FV.serverTimestamp() };
       z.querySelectorAll('textarea[data-k]').forEach(t => { upd[t.dataset.k] = t.value.trim().slice(0, 1200); });
@@ -1211,6 +1211,8 @@ function hmDirShow(tab){
     payments: hmDirPayments, accounts: hmDirAccounts, rules: hmDirRules,
     verifications: () => { if(typeof hmDirVerifications === 'function') hmDirVerifications(); }, onboarding: hmDirOnboarding, maintenance: hmDirMaintenance, settings: hmDirSettings }[tab];
   if(fn) fn();
+  // 12/11/2026 : la rubrique apparaît en fondu doux (navigation fluide)
+  try{ const c2 = document.getElementById('hd-content'); if(c2){ c2.classList.remove('hd-fade'); void c2.offsetWidth; c2.classList.add('hd-fade'); } }catch(e){}
   const main = document.querySelector('#hm-director .hd-main');
   if(main) main.scrollTop = 0;
   const pageArrows = document.querySelector('#hm-director .hd-main > .hm-sa');
@@ -1287,9 +1289,11 @@ function hmDirOverview(){
     <div class="hx-grid">
       ${tiles.map(t => `<button type="button" class="hx-tile${t.red ? ' red' : ''}" data-tile="${t.go}">
         <span class="hx-tile-ic">${h5i(t.ic, 20)}</span>
-        <span class="hx-tile-n${t.small ? ' sm' : ''}"${t.id ? ` id="${t.id}"` : ''}>${hmDEsc(String(t.n))}</span>
-        <span class="hx-tile-t">${hmDEsc(t.t)}</span>
-        <span class="hx-tile-s">${hmDEsc(t.s)}</span>
+        <span class="hx-tile-body">
+          <span class="hx-tile-n${t.small ? ' sm' : ''}"${t.id ? ` id="${t.id}"` : ''}>${hmDEsc(String(t.n))}</span>
+          <span class="hx-tile-t">${hmDEsc(t.t)}</span>
+          <span class="hx-tile-s">${hmDEsc(t.s)}</span>
+        </span>
       </button>`).join('')}
     </div>
     <section class="h5-card hx-pay">
@@ -1362,7 +1366,7 @@ function hmDirSettings(){
         <input id="h5-tp" type="number" min="0" max="100" value="${hmDEsc(f.creatorTokenPct)}" style="${inp}">
         <label class="hd-muted" style="display:block;margin:12px 0 4px;">${hmDT('Part de la créatrice sur les contenus (%)', 'Creator share on content (%)')}</label>
         <input id="h5-cp" type="number" min="0" max="100" value="${hmDEsc(f.creatorContentPct)}" style="${inp}">
-        <div style="margin-top:14px;"><button type="button" class="hd-btn gold" id="h5-fin-save">💾 ${hmDT('Enregistrer', 'Save')}</button></div>
+        <div style="margin-top:14px;"><button type="button" class="hd-btn gold" id="h5-fin-save"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> ${hmDT('Enregistrer', 'Save')}</button></div>
       </div>
     </div>`;
   el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { hmDirSetTheme(b.dataset.th); const t = document.getElementById('h5-theme'); if(t) t.innerHTML = h5i(b.dataset.th === 'light' ? 'moon' : 'sun'); hmDirSettings(); });
@@ -1782,6 +1786,60 @@ function hmDirEnsureStyle6(){
     #hm-director .h5-nav.active .h5-ico-tile{color:var(--hd-text) !important;}
     #hm-director .h5-group{border-top:1px solid var(--hd-line);margin-top:10px;padding-top:16px;}
     #hm-director .h5-brand-logo + .h5-group{border-top:none;margin-top:0;padding-top:8px;}
+
+    /* =====================================================================
+       12/11/2026 (v3) — Rien ne déborde, rien ne se chevauche, navigation fluide
+       ===================================================================== */
+    /* Navigation fluide (douce, sans effet qui saute) */
+    #hm-director .hd-btn, #hm-director .hd-chip, #hm-director .h5-nav, #hm-director .hx-tile, #hm-director .hd-conv, #hm-director .h5-row,
+    #hm-director .tk-filter, #hm-director .hm-am-row, #hm-director .hm-am-arch, #hm-director .lg-tab, #hm-director .lg-act, #hm-director .h5-iconbtn,
+    #hm-director input, #hm-director textarea, #hm-director select{transition:background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease !important;}
+    #hm-director .h5-side{transition:transform .32s cubic-bezier(.25,.8,.25,1) !important;}
+    #hm-director .h5-veil{transition:opacity .25s ease !important;}
+    #hm-director .hd-main{scroll-behavior:smooth;}
+    @keyframes hmDirFade{from{opacity:0;}to{opacity:1;}}
+    #hm-director #hd-content.hd-fade{animation:hmDirFade .2s ease both !important;}
+    @media (prefers-reduced-motion:reduce){ #hm-director #hd-content.hd-fade{animation:none !important;} #hm-director .h5-side{transition:none !important;} }
+
+    /* Rien ne déborde */
+    #hm-director, #hm-director *{box-sizing:border-box;}
+    #hm-director .hd-main-inner, #hm-director #hd-content, #hm-director .hd-card, #hm-director .h5-card, #hm-director .hd-col, #hm-director .hd-col-info > *{min-width:0;max-width:100%;}
+    #hm-director .hd-col-info .hd-card{width:100%;margin-left:0;margin-right:0;}
+    #hm-director .hd-card select, #hm-director .hd-card input:not([type=checkbox]):not([type=radio]), #hm-director .hd-card textarea{width:100% !important;max-width:100%;}
+    #hm-director .hd-btn{white-space:normal;text-align:center;line-height:1.25;max-width:100%;}
+    #hm-director select, #hm-director textarea{border-radius:4px !important;}
+    #hm-director .hd-actions{grid-template-columns:repeat(2,minmax(0,1fr));}
+    #hm-director .hd-actions .hd-btn{width:100%;padding:10px 8px !important;font-size:14px !important;}
+    #hm-director p, #hm-director b, #hm-director span, #hm-director h1, #hm-director h2, #hm-director h3, #hm-director td{overflow-wrap:anywhere;}
+    #hm-director .h5-table td, #hm-director .h5-table th{overflow-wrap:normal;}
+    #hm-director .hd-inbox{max-width:100%;}
+
+    /* Cartes carrées : icône en haut, chiffre et textes dessous — jamais l'un sur l'autre */
+    #hm-director .hx-tile{display:flex !important;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;aspect-ratio:1/1;min-height:0;overflow:hidden;}
+    #hm-director .hx-tile-ic{position:static !important;flex-shrink:0;}
+    #hm-director .hx-tile-body{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%;}
+    #hm-director .hx-tile-t{display:block;line-height:1.25;}
+    @media (max-width:600px){
+      #hm-director .hx-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+      #hm-director .hx-tile{padding:16px !important;gap:8px;}
+      #hm-director .hx-tile-ic{width:36px;height:36px;}
+      #hm-director .hx-tile-n{font-size:26px !important;}
+      #hm-director .hx-tile-n.sm{font-size:19px !important;}
+      #hm-director .hx-tile-t{font-size:15px !important;}
+      #hm-director .hx-tile-s{font-size:12.5px !important;}
+    }
+    @media (max-width:360px){ #hm-director .hx-tile{aspect-ratio:auto;min-height:150px;} }
+
+    /* À l'amiable (liste dans le dashboard) : tout carré, filtre actif bleu → violet */
+    #hm-director .tk-filters{gap:8px;}
+    #hm-director .tk-filter{border-radius:4px !important;min-height:40px;padding:8px 14px;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--hd-text);}
+    #hm-director .tk-filter.active{background:var(--hd-grad) !important;border-color:transparent !important;color:#fff !important;}
+    #hm-director .hm-am-row{border-radius:4px !important;border-left-width:3px;padding:14px;gap:10px;flex-wrap:wrap;}
+    #hm-director .hm-am-row .r-main{min-width:140px;}
+    #hm-director .hm-am-chip{border-radius:2px !important;}
+    #hm-director .hm-am-arch{border-radius:4px !important;border:1px solid rgba(255,255,255,.14);background:transparent;padding:7px 12px;font-size:13px;font-weight:500;}
+    #hm-director .hm-am-arch:hover{background:var(--hd-grad);color:#fff;border-color:transparent;}
+    #hm-director .hm-tk .tk-sub{font-size:15px;}
   `;
   document.head.appendChild(st);
 }

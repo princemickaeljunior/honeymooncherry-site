@@ -1728,6 +1728,60 @@ function hmDirEnsureStyle6(){
       #hm-director .h5-burger-word{display:none;}
     }
     @media (prefers-reduced-motion:reduce){ #hm-director .h5-side.open > *{animation:none !important;} }
+
+    /* =====================================================================
+       12/11/2026 (v2) — Format de la page Telegram : tout carré (4 px), même format,
+       même taille, effet brillance sur les cartes, boutons en dégradé bleu → violet,
+       aucune animation (menu compris).
+       ===================================================================== */
+    #hm-director{--hd-grad:linear-gradient(90deg,#4f63c4 0%,#6a59c8 50%,#8a4fc6 100%);--hd-r:4px;--hd-r-btn:4px;}
+    /* Aucune animation */
+    #hm-director *, #hm-director *::before, #hm-director *::after{transition:none !important;animation:none !important;}
+    #hm-director .hx-tile:hover, #hm-director .hd-btn:active, #hm-director .hx-tile:active, #hm-director .h5-kpi:hover{transform:none !important;}
+    /* Tout carré */
+    #hm-director .hd-card, #hm-director .h5-card, #hm-director .hx-urgent, #hm-director .hx-tile, #hm-director .h5-kpi, #hm-director .hd-kpi, #hm-director .hd-doc,
+    #hm-director .hd-inbox, #hm-director .h5-status, #hm-director .hd-list-row, #hm-director .hd-conv, #hm-director .h5-sc, #hm-director .h5-mbox, #hm-director .h5-cat,
+    #hm-director .h5-urg-tab, #hm-director .h5-results, #hm-director .hd-modal-box, #hm-director .h5-side, #hm-director .h5-nav,
+    #hm-director .hd-btn, #hm-director .hd-chip, #hm-director .h5-burger, #hm-director .h5-burger-ico, #hm-director .h5-iconbtn, #hm-director .hd-send, #hm-director .hd-arch-btn,
+    #hm-director .h5-search, #hm-director .hd-search, #hm-director input, #hm-director textarea, #hm-director select, #hm-director .hd-b, #hm-director .hd-sys,
+    #hm-director .hx-tile-ic, #hm-director .hx-urgent-ic, #hm-director .h5-ava, #hm-director .hd-av, #hm-director .h5-ic, #hm-director .hd-ic, #hm-director .h5-me .h5-av,
+    #hm-director .lg-wrap, #hm-director .lg-glance, #hm-director .lg-tabs, #hm-director .lg-tab, #hm-director .lg-block, #hm-director .lg-act, #hm-director .lg-apply,
+    #hm-director .lg-copy, #hm-director .lg-arrow, #hm-director .lg-in, #hm-director .hd-quick button, #hm-director .h5-table td{border-radius:4px !important;}
+    #hm-director .h5-pill, #hm-director .hd-tag, #hm-director .h5-n, #hm-director .hx-badge, #hm-director .lg-pill{border-radius:2px !important;}
+    #hm-director .h5-side{border-radius:0 !important;}
+    /* Effet brillance (fixe) */
+    #hm-director .hd-card, #hm-director .h5-card, #hm-director .hx-urgent, #hm-director .hx-tile, #hm-director .h5-kpi, #hm-director .hd-kpi, #hm-director .hd-doc,
+    #hm-director .hd-inbox, #hm-director .h5-status, #hm-director .lg-wrap{
+      background-color:var(--hd-panel) !important;
+      background-image:linear-gradient(125deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.035) 22%, rgba(255,255,255,0) 46%, rgba(255,255,255,0) 72%, rgba(255,255,255,.04) 100%) !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.14) !important;}
+    #hm-director[data-theme="light"] .hd-card, #hm-director[data-theme="light"] .h5-card, #hm-director[data-theme="light"] .hx-urgent, #hm-director[data-theme="light"] .hx-tile,
+    #hm-director[data-theme="light"] .hd-doc, #hm-director[data-theme="light"] .hd-inbox{background-image:linear-gradient(125deg, rgba(120,100,180,.06) 0%, rgba(255,255,255,0) 46%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9) !important;}
+    /* Même format, même taille */
+    #hm-director .hd-card, #hm-director .h5-card, #hm-director .hx-urgent{padding:24px !important;margin-bottom:16px;}
+    #hm-director .hx-tile{padding:24px !important;}
+    #hm-director .hx-tile-ic{top:24px;left:24px;}
+    #hm-director .h5-grid, #hm-director .hx-grid, #hm-director .hd-docs, #hm-director .h5-kpis, #hm-director .h5-shortcuts, #hm-director .h5-money{gap:16px !important;grid-auto-rows:1fr;align-items:stretch;}
+    #hm-director .hx-tile-t, #hm-director .hd-doc b, #hm-director .h5-card-h b, #hm-director .hd-card > h3, #hm-director .hx-urgent-h b, #hm-director .h5-mbox .h5-ml, #hm-director .h5-sc{font-size:17px !important;font-weight:600 !important;}
+    #hm-director .hx-tile-s, #hm-director .hd-doc span, #hm-director .h5-row .h5-mid span, #hm-director .h5-time, #hm-director .hd-muted, #hm-director .h5-mbox small{font-size:14px !important;}
+    #hm-director .hx-tile-n, #hm-director .h5-mbox b, #hm-director .h5-kpi b, #hm-director .hd-kpi b{font-size:30px !important;font-weight:700 !important;}
+    #hm-director .hx-tile-n.sm{font-size:22px !important;}
+    #hm-director .hd-btn, #hm-director .hd-chip, #hm-director .lg-act, #hm-director .lg-apply{min-height:46px !important;font-size:15px !important;font-weight:500 !important;}
+    /* Boutons : dégradé bleu → violet */
+    #hm-director .hd-btn.gold, #hm-director .lg-apply, #hm-director .lg-act.best, #hm-director .hd-chip.active, #hm-director .hd-send, #hm-director .lg-tab.on{
+      background:var(--hd-grad) !important;color:#fff !important;border:none !important;box-shadow:none !important;}
+    #hm-director .hd-btn:not(.gold):not(.red){background:transparent !important;border:1px solid rgba(255,255,255,.14) !important;color:var(--hd-text) !important;}
+    #hm-director .hd-btn:hover{filter:brightness(1.08);}
+    #hm-director .hd-b.out{background:var(--hd-grad) !important;}
+    #hm-director .h5-burger-ico{background:var(--hd-grad) !important;color:#fff !important;}
+    #hm-director .hx-hello h1::after, #hm-director .h5-hello h1::after, #hm-director .hd-head h1::after{width:64px;height:2px;border-radius:0;background:var(--hd-grad);}
+    /* Menu : style Apple simple, sans animation */
+    #hm-director .h5-nav:hover{padding-left:12px !important;background:rgba(255,255,255,.05);}
+    #hm-director .h5-nav.active{background:rgba(255,255,255,.08) !important;}
+    #hm-director .h5-nav.active::before{display:none;}
+    #hm-director .h5-nav.active .h5-ico-tile{color:var(--hd-text) !important;}
+    #hm-director .h5-group{border-top:1px solid var(--hd-line);margin-top:10px;padding-top:16px;}
+    #hm-director .h5-brand-logo + .h5-group{border-top:none;margin-top:0;padding-top:8px;}
   `;
   document.head.appendChild(st);
 }

@@ -411,11 +411,12 @@
           <span class="universe-card-desc" id="t-universe-creator-desc">Shopping assistant — curated shops for creators</span>
         </span>
       </button>
-      <button type="button" class="universe-card universe-card-guest" id="universe-guest-btn">
-        <span class="universe-card-icon">🍯</span>
+      <!-- 16/11/2026 : « Guest Universe » retiré, remplacé par la démo des jeux du live (livedemo.v1.js) -->
+      <button type="button" class="universe-card universe-card-guest" id="universe-live-btn">
+        <span class="universe-card-icon">🎡</span>
         <span class="universe-card-text">
-          <span class="universe-card-title" id="t-universe-guest-title">Guest Universe</span>
-          <span class="universe-card-desc" id="t-universe-guest-desc">Not just a site. An experience to discover.</span>
+          <span class="universe-card-title">Live Games</span>
+          <span class="universe-card-desc">The Wheel &amp; The Dice — try the free demo</span>
         </span>
       </button>
     </div>
@@ -686,7 +687,8 @@
 <script src="verif-age.v1.js?v=7" defer></script>
 <!-- Messages Premium : 2e tableau de bord admin (messages de la page vitrine /premium) -->
 <script src="premium-messages.v1.js?v=1" defer></script>
-<script src="guestgames.v3.js?v=101126a" defer></script>
+<!-- 16/11/2026 : Guest Universe retiré (guestgames.v3.js n’est plus chargé). Démo des jeux du live : -->
+<script src="livedemo.v1.js?v=1" defer></script>
 <!-- Doit rester APRÈS app.js : ce module réutilise l'app Firebase déjà
      initialisée par app.js (voir totp.js pour le détail). -->
 <script type="module" src="totp.js?v=1"></script>

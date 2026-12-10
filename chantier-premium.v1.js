@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v14 — 10/12/2026 : My complaints — « New complaint » et « Technical
+   issue » rangés dans un menu « Open a request » (ordi + mobile).
    v13 — 10/12/2026 : plus de clignotement (bas → haut) à l'ouverture
    des pages membre.
    v12 — 10/12/2026 : toutes les pages de l'espace membre s'ouvrent tout
@@ -322,6 +324,12 @@
       '#hmcn-sheet .hmcn-sh-list b{color:#f0d59c}',
       '#hmcn-sheet .hmcn-sh-x{display:block;width:100%;margin-top:8px;height:56px;color:#f0d59c;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}',
       '/* v10 : badge Collection dans le menu membre */',
+      '.hmcn-ms .hm-tk details.hmcn-tk-menu{margin:0 0 18px}',
+      '.hmcn-ms .hm-tk .hmcn-tk-menu>summary svg:first-child{color:#d9b765}',
+      '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn{display:flex !important;align-items:center;gap:12px;width:100%;margin:0;padding:14px 16px !important;background:transparent !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important;border-radius:0 !important;box-shadow:none !important;color:inherit !important;font-weight:700;text-align:left;cursor:pointer}',
+      '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn .hmcn-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(217,183,101,.16);border:1px solid rgba(217,183,101,.35);color:#f1d48c}',
+      '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn small{display:block;font-weight:500;opacity:.65;font-size:12px;margin-top:2px}',
+      '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn .hmcn-go{margin-left:auto;opacity:.5;font-size:18px}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -511,6 +519,30 @@
         bg.innerHTML = '<img src="' + PADLOCK_IMG + '" alt="">A new feature is on the way';
         var lbl = ct.querySelector('.hm-tab-lbl'); (lbl || ct).appendChild(bg);
       }
+    }
+    /* v14 — My complaints : « New complaint » et « Technical issue » rangés
+       dans un menu « Open a request » (fermé, le membre l'ouvre).
+       RÈGLE D'OR : on déplace les boutons d'origine (mêmes actions) ; rien supprimé. */
+    if (on('espaceMembre')) {
+      tb.querySelectorAll('.hm-tk > .tk-actions').forEach(function (a) {
+        var fr = LANG_FR(), bs = a.querySelectorAll('.tk-btn[data-new]');
+        if (!bs.length) return;
+        var d = document.createElement('details');
+        d.className = 'tk-drawer hmcn-tk-menu'; d.setAttribute('data-hmcn-init', '1');
+        d.innerHTML = '<summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> ' +
+          (fr ? 'Ouvrir une demande' : 'Open a request') +
+          ' <span class="tk-count"></span><svg class="tk-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hmcn-tk-rows"></div>';
+        var rows = d.querySelector('.hmcn-tk-rows');
+        bs.forEach(function (b) {
+          var tech = b.getAttribute('data-new') === 'technical', ic = b.querySelector('svg');
+          var lbl = b.textContent.trim();
+          var sub = tech ? (fr ? 'Un bug, une page qui ne charge pas, un souci de paiement' : 'A bug, a page that won\'t load, a payment error')
+                         : (fr ? 'À propos d\'une créatrice, d\'un achat ou d\'un membre' : 'About a creator, a purchase or a member');
+          b.innerHTML = '<span class="hmcn-ic">' + (ic ? ic.outerHTML : '') + '</span><span>' + lbl + '<small>' + sub + '</small></span><span class="hmcn-go">›</span>';
+          rows.appendChild(b);
+        });
+        a.replaceWith(d);
+      });
     }
     /* My complaints / Amicable : tiroirs fermés à l'arrivée sur la page */
     if (closeUntil && Date.now() < closeUntil) {

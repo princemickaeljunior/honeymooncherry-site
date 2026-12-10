@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v23 — 10/12/2026 : « Members sharing their profile » s'affiche tout de
+   suite (plus d'écran « Loading » de 2 s ; dernière liste affichée pendant
+   la mise à jour).
    v22 — 10/12/2026 : espace créatrice — « Members sharing their profile » :
    liste simple des membres, fiche en plein écran au clic (ordi + mobile).
    Clé : membresCreatrice.
@@ -485,6 +488,11 @@
       '#hmx-mp .member-view-loc{display:none}',
       '#hmx-mp .hmx-back{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
       '@media (hover:none),(max-width:700px){#hmx-mp button,#my-tab-panel-members.hmx-mem button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;filter:none !important;transition:background-color .15s ease,color .15s ease,border-color .15s ease !important}#hmx-mp button:active,#my-tab-panel-members.hmx-mem button:active{transform:none !important;filter:none !important;opacity:1 !important}#my-tab-panel-members.hmx-mem .member-view-toggle:active{background:rgba(255,255,255,.05) !important;box-shadow:none !important}}',
+      /* v23 — Members sharing their profile : affichage immédiat (plus d'attente de 2 s ni de liste estompée) */
+      '#my-tab-panel-members.hmx-mem.hm-luxe-busy,#my-tab-panel-members.hmx-mem .hm-luxe-busy{min-height:0 !important}',
+      '#my-tab-panel-members.hmx-mem.hm-luxe-busy > *,#my-tab-panel-members.hmx-mem .hm-luxe-busy > *{visibility:visible !important}',
+      '#my-tab-panel-members.hmx-mem .hm-zone-loading{opacity:1 !important;pointer-events:auto !important}',
+      '#my-tab-panel-members.hmx-mem .hm-zone-in{animation:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -967,6 +975,36 @@
   }, true);
   window.addEventListener('popstate', closeMember);
 
+  /* v23 — liste des membres instantanée : la dernière liste connue (mémorisée
+     sur l'appareil, par créatrice et par filtre) s'affiche tout de suite, puis
+     se met à jour en silence. RÈGLE D'OR : la recherche des membres du site
+     est inchangée ; on montre seulement la liste précédente pendant l'attente. */
+  function fastMembers() {
+    var orig = window.renderMyMembers;
+    if (typeof orig !== 'function' || orig.__hmx) return;
+    var w = function (m, filter) {
+      var key = 'hmx_mem_' + ((m && m.id) || '') + '_' + (filter || 'all');
+      var p = orig.apply(this, arguments);
+      if (!on('membresCreatrice')) return p;
+      var z = document.getElementById('my-members-zone');
+      var cached = null; try { cached = localStorage.getItem(key); } catch (e) {}
+      if (z && cached && (!z.innerHTML || /gallery-empty/.test(z.innerHTML.slice(0, 80)) || z.classList.contains('hm-zone-loading'))) {
+        z.innerHTML = cached; z.classList.remove('hm-zone-loading');
+        try { membersDesign(); } catch (e) {}
+      }
+      Promise.resolve(p).then(function () {
+        var z2 = document.getElementById('my-members-zone');
+        if (!z2) return;
+        var c = z2.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll('.member-view-card[data-hmx]'), function (x) { x.removeAttribute('data-hmx'); });
+        if (c.querySelector('.member-view-card') || /gallery-empty/.test(c.innerHTML)) { try { localStorage.setItem(key, c.innerHTML); } catch (e) {} }
+      });
+      return p;
+    };
+    w.__hmx = true;
+    window.renderMyMembers = w;
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -974,6 +1012,7 @@
     try { toolsDesign(); } catch (e) { console.error('chantier outils', e); }
     try { editDesign(); } catch (e) { console.error('chantier edit', e); }
     try { membersDesign(); } catch (e) { console.error('chantier membres', e); }
+    try { fastMembers(); } catch (e) {}
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

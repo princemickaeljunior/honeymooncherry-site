@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v25 — 10/12/2026 : « Profile » au lieu de « Live & profile » ; haut de
+   page fixe + cartes séparées dans Members, My complaints, Amicable. Clé :
+   navUnifiee.
    v24 — 10/12/2026 : My complaints + Amicable (membre et créatrice) —
    boutons séparés, chaque bouton ouvre sa page en plein écran. Clé :
    plaintesListe.
@@ -124,6 +127,7 @@
     editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
     membresCreatrice:{ bloque: true, nom: 'Espace créatrice : « Members sharing their profile » en liste + fiche plein écran (v22)' },
     plaintesListe: { bloque: true, nom: 'My complaints + Amicable (membre et créatrice) : boutons séparés + pages plein écran (v24)' },
+    navUnifiee:    { bloque: true, nom: '« Profile » au lieu de « Live & profile » + haut fixe et cartes séparées (Members, My complaints, Amicable) (v25)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -536,6 +540,16 @@
       '#hmx-tkp .tk-form .tk-btn{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px !important;font:600 15px Inter,system-ui,sans-serif !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.14) !important;color:#f6efe6 !important;transform:none !important;filter:none !important}',
       '#hmx-tkp .tk-form .tk-btn.primary{background:linear-gradient(180deg,#f3dc9c,#c9a052) !important;color:#2a1a08 !important;border-color:rgba(255,255,255,.35) !important;box-shadow:0 8px 20px rgba(201,160,82,.3) !important}',
       '#hmx-tkp .hm-am-chip,#hmx-tkp .tk-chip,#hmx-tkp .tk-status{white-space:nowrap;flex:none}',
+      /* v25 — « Profile » + haut fixe + cartes séparées (clé navUnifiee) */
+      'html.hmx-nav .hm-home-lbl[data-hmx-lbl]{font-size:0 !important}',
+      'html.hmx-nav .hm-home-lbl[data-hmx-lbl]::after{content:attr(data-hmx-lbl);font-size:14px;font-size:var(--hmx-lbl-fs,14px)}',
+      'html.hmx-nav .hmx-head{position:sticky;top:var(--hmx-top,0px);z-index:5;padding:16px 0 14px;margin-bottom:4px;background:rgba(29,20,34,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 100vmax rgba(29,20,34,.94),0 1px 0 100vmax rgba(255,255,255,.06);clip-path:inset(0 -100vmax 0 -100vmax)}',
+      'html.hmx-nav .hmx-head > h2{margin-top:0 !important}',
+      'html.hmx-nav .hmx-head .my-members-filter-row{margin:14px 0 0 !important}',
+      '#hmx-tkp .hm-tk > .hmx-head{display:none !important}',
+      'html.hmx-nav #my-tab-panel-members.hmx-mem #my-members-zone{display:flex;flex-direction:column;gap:10px;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important;margin-top:16px !important}',
+      'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card,html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card + .member-view-card{border-radius:18px !important;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.11) !important;box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;overflow:hidden}',
+      'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-toggle{min-height:68px;padding:12px 16px !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1172,6 +1186,39 @@
     });
   }
 
+  /* v25 — « Profile » au lieu de « Live & profile » (affichage seulement) ;
+     haut de page fixe (titre + texte, et All / Favorites pour Members) dans
+     Members, My complaints et Amicable ; cartes séparées pour Members.
+     RÈGLE D'OR : on déplace seulement le titre et le texte d'origine dans un
+     bandeau fixe. Débloquer : SW.navUnifiee.bloque = false. */
+  function navDesign() {
+    var onN = on('navUnifiee');
+    document.documentElement.classList.toggle('hmx-nav', onN);
+    if (!onN) return;
+    var want = LANG_FR() ? 'Profil' : 'Profile';
+    document.querySelectorAll('.hm-home-lbl').forEach(function (l) {
+      if (l.getAttribute('data-hmx-lbl') !== want) { l.setAttribute('data-hmx-lbl', want); l.style.setProperty('--hmx-lbl-fs', getComputedStyle(l).fontSize); }
+    });
+    /* hauteur de la barre du haut (fixe) pour que le bandeau se place juste dessous */
+    var tb = document.getElementById('topbar'), top = 0;
+    if (tb) { var cs = getComputedStyle(tb); if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none') top = Math.max(0, Math.round(tb.getBoundingClientRect().bottom)); }
+    var tv = top + 'px'; if (document.documentElement.style.getPropertyValue('--hmx-top') !== tv) document.documentElement.style.setProperty('--hmx-top', tv);
+    function head(root, items) {
+      if (!root || root.querySelector(':scope > .hmx-head')) return;
+      var first = items.filter(Boolean); if (!first.length) return;
+      var h = document.createElement('div'); h.className = 'hmx-head';
+      root.insertBefore(h, first[0]);
+      first.forEach(function (x) { h.appendChild(x); });
+    }
+    TK_ZONES.concat(AM_ZONES).forEach(function (zid) {
+      var z = document.getElementById(zid); if (!z) return;
+      var root = z.querySelector(':scope > .hm-tk.hmx-tkx'); if (!root) return;
+      head(root, [root.querySelector(':scope > h2'), root.querySelector(':scope > .tk-sub')]);
+    });
+    var P = document.getElementById('my-tab-panel-members');
+    if (P && P.classList.contains('hmx-mem')) head(P, [P.querySelector(':scope > .hmx-eyebrow'), P.querySelector(':scope > h2'), P.querySelector(':scope > p'), P.querySelector(':scope > .my-members-filter-row')]);
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1181,6 +1228,7 @@
     try { membersDesign(); } catch (e) { console.error('chantier membres', e); }
     try { fastMembers(); } catch (e) {}
     try { complaintsDesign(); } catch (e) { console.error('chantier plaintes', e); }
+    try { navDesign(); } catch (e) { console.error('chantier nav', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

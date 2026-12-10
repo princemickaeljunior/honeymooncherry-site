@@ -29,6 +29,10 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v18 — 10/12/2026 : commentaires — choix Anonymous / I'm a visitor en
+   feuille premium ; Follow / Like / Followers sur une seule ligne (mobile).
+   v17 — 10/12/2026 : sortie de la fiche modèle fluide (accueil remis en
+   haut avant le fondu, plus de saut).
    v16 — 10/12/2026 : My complaints — deux boutons séparés, même taille,
    côte à côte et compacts sur ordi, contour doré sur le choisi ; texte de
    l'offre abonné (FR/EN) ; page modèle et bouton abonnement sans saccade
@@ -354,6 +358,10 @@
       '@media (min-width:700px){#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .hmcn-tk-rows{grid-template-columns:1fr 1fr;max-width:560px;margin:0 auto}}',
       '#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.tk-btn,#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.primary.primary{height:100%;min-height:76px;border-radius:14px !important;border:1px solid rgba(255,255,255,.14) !important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)) !important;color:#f6efe6 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important}',
       '#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.hmcn-sel{border-color:rgba(217,183,101,.8) !important;box-shadow:0 0 0 1px rgba(217,183,101,.5),inset 0 1px 0 rgba(255,255,255,.12) !important}',
+      /* v18 — commentaires : choix Anonymous / I'm a visitor en feuille premium ; boutons Follow / Like / Followers sur une ligne (mobile) */
+      'html.hmcn-pm #vitrine-room .hmcn-sel-btn.hmcn-pill{width:auto;min-width:200px;min-height:44px;gap:12px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f1d48c;font-weight:600;font-size:14px}',
+      'html.hmcn-pm #vitrine-room .hmcn-sel-btn.hmcn-pill span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d9b765;box-shadow:0 0 8px rgba(217,183,101,.8);margin-right:10px;vertical-align:middle}',
+      '@media (max-width:560px){html.hmcn-pm #vitrine-room .room-support-block{display:flex !important;flex-wrap:nowrap;gap:8px !important}html.hmcn-pm #vitrine-room .follow-btn.room-support-btn,html.hmcn-pm #vitrine-room .room-follower-count{flex:1 1 0;min-width:0 !important;padding:0 8px !important;font-size:13px !important;gap:6px;white-space:nowrap}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -618,10 +626,10 @@
       tr.addEventListener('click', function () { sheet(sel, lab); });
     });
   }
-  function sheet(sel, lab) {
+  function sheet(sel, lab, title) {
     css();
     var w = document.createElement('div'); w.id = 'hmcn-sheet'; w.setAttribute('data-hm-noblur', '');
-    var h = '<div class="hmcn-sh-in"><div class="hmcn-sh-list"><div class="hmcn-sh-t">' + (LANG_FR() ? 'Choisis une catégorie' : 'Choose a category') + '</div>';
+    var h = '<div class="hmcn-sh-in"><div class="hmcn-sh-list"><div class="hmcn-sh-t">' + (title || (LANG_FR() ? 'Choisis une catégorie' : 'Choose a category')) + '</div>';
     Array.prototype.forEach.call(sel.options, function (o, i) {
       h += '<button type="button" data-i="' + i + '"><span>' + o.text.replace(/</g, '&lt;') + '</span>' + (i === sel.selectedIndex ? '<b>✓</b>' : '') + '</button>';
     });
@@ -653,6 +661,16 @@
       var lbl = LANG_FR() ? 'Accéder à la page d\'abonnement' : 'Access the subscription page';
       if (sb.textContent !== lbl) sb.textContent = lbl;
     }
+    /* v18 — choix du nom pour commenter : feuille premium au lieu du menu du téléphone */
+    var cs = room.querySelector('select#comment-name-mode:not(.hmcn-sel)');
+    if (cs) {
+      cs.classList.add('hmcn-sel');
+      var ct = document.createElement('button'); ct.type = 'button'; ct.className = 'hmcn-sel-btn hmcn-pill';
+      var clab = function () { var o = cs.options[cs.selectedIndex]; ct.innerHTML = '<span>' + (o ? o.text.replace(/</g, '&lt;') : '') + '</span><i>⌄</i>'; };
+      clab(); cs.addEventListener('change', clab);
+      cs.parentNode.insertBefore(ct, cs.nextSibling);
+      ct.addEventListener('click', function () { sheet(cs, clab, LANG_FR() ? 'Commenter en tant que' : 'Comment as'); });
+    }
     /* v16 — texte de l'offre abonné (FR / EN) */
     var sd = room.querySelector('.room-subscribe-desc');
     if (sd) {
@@ -680,6 +698,22 @@
     e.preventDefault(); e.stopImmediatePropagation();
     window.location.href = PREMIUM_URL;
   }, true);
+
+  /* v17 — sortie de la fiche modèle sans saccade : l'accueil est remis en haut
+     AVANT que la fiche ne s'efface (avant, il sautait vers le haut pendant le
+     fondu, en plusieurs fois). Rien n'est retiré : le site garde sa fermeture. */
+  function homeTopNow() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    var v = document.getElementById('hm-vit-scroller'); if (v) v.scrollTop = 0;
+  }
+  function roomOpen() { var r = document.getElementById('vitrine-room'); return !!(r && r.classList.contains('open')); }
+  window.addEventListener('click', function (e) {
+    if (!on('pageModele') || !e.target || !e.target.closest || !e.target.closest('#vitrine-room-close')) return;
+    if (roomOpen()) homeTopNow();
+  }, true);
+  window.addEventListener('popstate', function () {
+    if (on('pageModele') && roomOpen() && !/^#vitrine\//.test(location.hash)) homeTopNow();
+  });
 
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }

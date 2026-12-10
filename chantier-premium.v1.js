@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v13 — 10/12/2026 : plus de clignotement (bas → haut) à l'ouverture
+   des pages membre.
    v12 — 10/12/2026 : toutes les pages de l'espace membre s'ouvrent tout
    en haut (photo), sans exception. Collection reste bloquée.
    v11 — 10/12/2026 : My complaints et Amicable (membre) s'ouvrent avec
@@ -459,13 +461,33 @@
 
   /* ---------- v8 : espace membre ---------- */
   var lastMemberTab = null, closeUntil = 0;
-  /* v12 : chaque page membre s'ouvre tout en haut (au niveau de la photo) */
+  /* v12 : chaque page membre s'ouvre tout en haut (au niveau de la photo)
+     v13 : sans clignotement — le site faisait défiler vers le bas jusqu'au
+     contenu, puis on remontait. Maintenant, pendant l'ouverture d'une page
+     membre, ce défilement vers le bas est remplacé par « rester en haut ». */
+  var pinTopUntil = 0;
+  (function () {
+    var orig = window.scrollTo;
+    window.scrollTo = function (a, b) {
+      if (Date.now() < pinTopUntil && on('espaceMembre')) {
+        var y = (a && typeof a === 'object') ? a.top : b;
+        if (typeof y === 'number' && y > 0) return orig.call(window, { top: 0, behavior: 'instant' });
+      }
+      return orig.apply(window, arguments);
+    };
+  })();
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.member-tab') && on('espaceMembre')) {
+      pinTopUntil = Date.now() + 1500;
+      var mb = document.getElementById('member-modal-body'); if (mb) toTop(mb);
+    }
+  }, true);
   function toTop(mb) {
     for (var el = mb; el && el !== document.documentElement; el = el.parentElement) {
       var cs = getComputedStyle(el);
-      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight) el.scrollTop = 0;
+      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight) { try { el.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { el.scrollTop = 0; } }
     }
-    try { window.scrollTo(0, 0); } catch (e) {}
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
   }
   function memberSpace() {
     var mb = document.getElementById('member-modal-body'); if (!mb) return;
@@ -479,7 +501,7 @@
     if (id && id !== lastMemberTab) {
       var first = lastMemberTab === null; lastMemberTab = id;
       closeUntil = (id === 'member-tab-tickets' || id === 'member-tab-amicable') ? Date.now() + 4000 : 0;
-      toTop(mb); setTimeout(function () { toTop(mb); }, 350);
+      pinTopUntil = Date.now() + 1500; toTop(mb);
     }
     /* menu : badge cadenas sous Collection */
     if (on('collectionPage')) {

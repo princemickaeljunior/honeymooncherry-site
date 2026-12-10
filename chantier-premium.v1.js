@@ -29,6 +29,10 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v15 — 10/12/2026 : vignette accueil (tient entière à l'écran, sans
+   Cam & Content, boutons Apple premium) ; page modèle (boutons Apple
+   premium, Subscribe → « Access the subscription page » /premium, menus
+   en construction en bas). Clé : pageModele.
    v14 — 10/12/2026 : My complaints — « New complaint » et « Technical
    issue » rangés dans un menu « Open a request » (ordi + mobile).
    v13 — 10/12/2026 : plus de clignotement (bas → haut) à l'ouverture
@@ -90,6 +94,7 @@
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
+    pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -330,6 +335,16 @@
       '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn .hmcn-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(217,183,101,.16);border:1px solid rgba(217,183,101,.35);color:#f1d48c}',
       '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn small{display:block;font-weight:500;opacity:.65;font-size:12px;margin-top:2px}',
       '.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn .hmcn-go{margin-left:auto;opacity:.5;font-size:18px}',
+      /* v15 — vignette accueil + page modèle (clé pageModele) */
+      'html.hmcn-pm #vitrine-shell #vitrine-grid-row1 .social-feed-card{max-width:min(340px,max(200px,calc(100svh - 280px)))}',
+      'html.hmcn-pm #vitrine-shell .hm-cc-badge{display:none !important}',
+      'html.hmcn-pm #vitrine-shell .social-feed-card .name-row-right{display:flex;align-items:center;gap:8px}',
+      'html.hmcn-pm #vitrine-shell .social-feed-card .follower-badge,html.hmcn-pm #vitrine-shell .social-feed-card .card-fav-btn,html.hmcn-pm #vitrine-shell .social-feed-card .card-report-btn{width:32px !important;height:32px !important;min-width:32px;padding:0 !important;margin:0 !important;border-radius:50% !important;display:grid !important;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)) !important;border:1px solid rgba(255,255,255,.22) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f1d48c !important;font:700 12px/1 Inter,system-ui,sans-serif !important}',
+      'html.hmcn-pm #vitrine-shell .social-feed-card .card-fav-btn svg{width:15px;height:15px}',
+      'html.hmcn-pm #vitrine-room .room-fav-btn,html.hmcn-pm #vitrine-room .follow-btn.room-support-btn,html.hmcn-pm #vitrine-room .room-follower-count{height:38px !important;border-radius:999px !important;display:inline-flex !important;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)) !important;border:1px solid rgba(255,255,255,.22) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35) !important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f1d48c !important;font:600 13px/1 Inter,system-ui,sans-serif !important;padding:0 18px !important;min-width:112px}',
+      'html.hmcn-pm #vitrine-room .room-fav-btn{width:38px !important;min-width:38px;padding:0 !important}',
+      'html.hmcn-pm #vitrine-room .room-follower-count .follower-badge{margin:0}',
+      'html.hmcn-pm #vitrine-room .room-subscribe-btn{height:48px;border-radius:14px !important;background:linear-gradient(180deg,#f3dc9c,#c9a052) !important;color:#2a1a08 !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(201,160,82,.35) !important;font:700 15px/1 Inter,system-ui,sans-serif !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -603,9 +618,40 @@
   function LANG_FR() { try { return typeof LANG !== 'undefined' && LANG === 'fr'; } catch (e) { return false; } }
 
   /* ---------- Pose les bandeaux (relancé à chaque changement de page) ---------- */
+  /* v15 — vignette + page modèle. RÈGLE D'OR : seulement ce qui est demandé ;
+     rien supprimé (Cam & Content masqué, boutons d'origine gardés). Débloquer :
+     SW.pageModele.bloque = false. */
+  function modelPage() {
+    var pm = on('pageModele');
+    document.documentElement.classList.toggle('hmcn-pm', pm);
+    if (!pm) return;
+    var room = document.getElementById('vitrine-room');
+    if (!room) return;
+    var sb = room.querySelector('#room-subscribe-btn');
+    if (sb) {
+      var lbl = LANG_FR() ? 'Accéder à la page d\'abonnement' : 'Access the subscription page';
+      if (sb.textContent !== lbl) sb.textContent = lbl;
+      if (!sb.getAttribute('data-hmcn-pm')) {
+        sb.setAttribute('data-hmcn-pm', '1');
+        sb.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); window.open(PREMIUM_URL, '_blank', 'noopener'); }, true);
+      }
+    }
+    /* menus : accessibles en haut, « en construction » en bas */
+    var tabs = room.querySelectorAll('.my-tab-btn');
+    if (tabs.length) {
+      var par = tabs[0].parentElement, seenLock = false, wrong = false;
+      Array.prototype.forEach.call(par.children, function (c) {
+        if (!c.classList.contains('my-tab-btn')) return;
+        if (c.classList.contains('hmcn-tab')) seenLock = true; else if (seenLock) wrong = true;
+      });
+      if (wrong) Array.prototype.filter.call(par.children, function (c) { return c.classList.contains('hmcn-tab'); })
+        .forEach(function (c) { par.appendChild(c); });
+    }
+  }
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
+    try { modelPage(); } catch (e) { console.error('chantier page modele', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

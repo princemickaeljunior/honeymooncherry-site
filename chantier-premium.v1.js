@@ -23,6 +23,12 @@
    v5 — 10/12/2026 : titre Universe remis avec « One world, one HoneymoonCherry
    experience » (cartes toujours cachées) ; bouton Close de la fenêtre des
    textes légaux retiré.
+   v6 — 10/12/2026 : CHAT (maquette v21 validée) — nouveau design (fond
+   chaud, bulles verre rouge = modèle / bleu = client, boutons argent,
+   sujets transparents couleurs chaudes) ; les boutons du haut passent
+   dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
+   Subscription rangés dans « Crafted for our first members » avec
+   cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -54,7 +60,8 @@
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
-    universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' }
+    universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
+    chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
 
@@ -163,6 +170,95 @@
       '#hmcn-pop .hmcn-card .hmcn-lk{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,225,212,.35);color:#e9e1d4}',
       '#hmcn-pop .hmcn-t{font:600 21px/1.25 Fraunces,Georgia,serif;color:#D6A94E;margin:0}',
       '#hmcn-pop .hmcn-s{font:italic 500 13px/1.3 Fraunces,Georgia,serif;color:#b9a27a;margin-top:6px}',
+      "/* ===== v6 : CHAT — design (maquette v21) ===== */",
+      "html body #chat-modal.hmcn-chat{background:radial-gradient(120% 60% at 85% 0%,rgba(190,30,45,.35),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(230,120,60,.18),transparent 60%),linear-gradient(180deg,#24070d 0%,#14040a 55%,#0b0306 100%) !important;color:#f5e9e4 !important}",
+      "html body #chat-modal.hmcn-chat .chat-header{background:transparent !important;border-bottom:1px solid rgba(232,190,150,.15) !important}",
+      "html body #chat-modal.hmcn-chat .chat-header-avatar{border:2px solid #e8c9a0 !important;box-shadow:0 0 12px rgba(220,60,60,.5)}",
+      "html body #chat-modal.hmcn-chat .chat-header-name{color:#fff !important}",
+      "html body #chat-modal.hmcn-chat .chat-back-btn,html body #chat-modal.hmcn-chat .chat-cart-help-btn,html body #chat-modal.hmcn-chat .chat-cart-btn,html body #chat-modal.hmcn-chat .chat-emoji-btn,html body #chat-modal.hmcn-chat .chat-reaction-btn,html body #hmcn-cm-btn,html body #hmcn-cm .hmcn-cm-x{background:linear-gradient(180deg,#fbfbfd 0%,#e4e6ea 48%,#cdd0d6 52%,#eef0f3 100%) !important;border:1px solid rgba(255,255,255,.9) !important;box-shadow:0 0 0 1px rgba(196,20,32,.55),0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12) !important;color:#b3121f !important;backdrop-filter:none !important}",
+      "html body #chat-modal.hmcn-chat .chat-back-btn svg,html body #chat-modal.hmcn-chat .chat-cart-btn svg,html body #chat-modal.hmcn-chat .chat-cart-help-btn svg{color:#1d1d1f;stroke:currentColor}",
+      "html body #chat-modal.hmcn-chat .chat-reaction-btn[style*=\"width:auto\"]{border-radius:16px !important}",
+      "html body #chat-modal.hmcn-chat .chat-reaction-btn span{color:#7a0d18 !important}",
+      "#hmcn-cm-btn{flex-shrink:0;height:34px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 11px;font:700 12px Inter,system-ui,sans-serif;color:#1d1d1f !important;position:relative;cursor:pointer;margin-left:4px}",
+      "#hmcn-cm-btn svg{width:17px;height:17px;stroke:#b3121f;fill:none;stroke-width:2.2;stroke-linecap:round}",
+      "#hmcn-cm-btn b{font-weight:700;color:#1d1d1f}",
+      "#hmcn-cm-btn .hmcn-cm-dot{position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e2384a;box-shadow:0 0 8px #e2384a;border:2px solid #24070d}",
+      "#hmcn-cm-free{text-align:center;padding:8px 0 0;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c9a0;flex-shrink:0}",
+      "html body #chat-modal.hmcn-chat:not(.hmcn-chat-lock) #hmcn-cm-free{display:none}",
+      "html body #chat-modal.hmcn-chat.hmcn-chat-lock .chat-tabs-row{display:none !important}",
+      "html body #chat-modal.hmcn-chat .chat-messages{max-height:none !important;flex:1 1 auto !important;background:transparent !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row{max-width:80% !important}",
+      "html body #chat-modal.hmcn-chat .dm-sender-name{color:#e8c9a0 !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble{position:relative;overflow:hidden;color:#fff !important;font-size:15px !important;font-weight:500;line-height:1.4 !important;padding:12px 18px !important;border-radius:22px !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}",
+      "html body #chat-modal.hmcn-chat .dm-bubble:before{content:\"\";position:absolute;left:10%;right:10%;top:0;height:45%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row.theirs .dm-bubble,html body #chat-modal.hmcn-chat.hmcn-v-creator .dm-bubble-row.mine .dm-bubble{background:linear-gradient(160deg,rgba(226,56,74,.55),rgba(150,14,32,.45)) !important;border:1px solid rgba(255,150,160,.35) !important;box-shadow:0 8px 26px rgba(200,30,50,.35),inset 0 1px 0 rgba(255,255,255,.3) !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(160deg,rgba(70,130,255,.5),rgba(30,70,200,.42)) !important;border:1px solid rgba(150,190,255,.4) !important;box-shadow:0 8px 26px rgba(40,90,255,.35),inset 0 1px 0 rgba(255,255,255,.3) !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row.theirs .dm-bubble{border-bottom-left-radius:6px !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row.mine .dm-bubble{border-bottom-right-radius:6px !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-time{color:#d9a8a0 !important}",
+      "html body #chat-modal.hmcn-chat .dm-like-btn{color:#d9a8a0}",
+      "html body #chat-modal.hmcn-chat .dm-like-btn.liked{color:#ff5a7a}",
+      "html body #chat-modal.hmcn-chat .chat-topics-row{border-top:1px solid rgba(232,190,150,.15) !important}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip{--hw:30,95%;background:hsla(var(--hw),55%,.16) !important;border:1px solid hsla(var(--hw),70%,.45) !important;color:#ffe9e0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;backdrop-filter:blur(8px)}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip:nth-child(6n+2){--hw:18,90%}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip:nth-child(6n+3){--hw:350,80%}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip:nth-child(6n+4){--hw:8,85%}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip:nth-child(6n+5){--hw:340,80%}",
+      "html body #chat-modal.hmcn-chat .chat-topic-chip:nth-child(6n){--hw:38,90%}",
+      "html body #chat-modal.hmcn-chat .chat-input-row{border-top:0 !important}",
+      "html body #chat-modal.hmcn-chat .chat-input-row textarea{background:rgba(255,240,235,.06) !important;border:1px solid rgba(232,190,150,.35) !important;box-shadow:inset 0 2px 8px rgba(0,0,0,.4);border-radius:22px !important;color:#fff !important}",
+      "html body #chat-modal.hmcn-chat .chat-send-btn{background:linear-gradient(180deg,#e2384a,#a80f1e) !important;color:#fff !important;box-shadow:0 0 14px rgba(226,56,74,.6),inset 0 1px 0 rgba(255,255,255,.4) !important}",
+      "@media(min-width:900px){",
+      "html body #chat-modal.hmcn-chat .chat-body-wrap{width:100%;max-width:1000px;margin:0 auto}",
+      "html body #chat-modal.hmcn-chat .dm-bubble-row{max-width:68% !important}",
+      "html body #chat-modal.hmcn-chat .dm-bubble{font-size:18px !important;padding:15px 22px !important;border-radius:26px !important}",
+      "html body #chat-modal.hmcn-chat .chat-reaction-btn:not([style*=\"width:auto\"]){width:44px !important;height:44px !important}",
+      "}",
+      "/* menu tiroir */",
+      "#hmcn-cm{display:none}",
+      "html body #chat-modal.hmcn-menu-on #hmcn-cm{display:block}",
+      "#hmcn-cm .hmcn-cm-ov{position:absolute;inset:0;z-index:60;background:rgba(8,2,4,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}",
+      "#hmcn-cm .hmcn-cm-panel{position:absolute;top:0;right:0;bottom:0;z-index:61;width:34vw;min-width:420px;max-width:100%;box-sizing:border-box;overflow-y:auto;padding:22px 20px;color:#f5e9e4;background:radial-gradient(120% 50% at 100% 0%,rgba(190,30,45,.4),transparent 60%),linear-gradient(180deg,#2a0810,#12040a);border-left:1px solid rgba(232,190,150,.25);box-shadow:-20px 0 50px rgba(0,0,0,.6);animation:hmcnCmIn .25s ease-out}",
+      "@keyframes hmcnCmIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}",
+      "#hmcn-cm h3{margin:0 0 4px;font:600 22px Fraunces,Georgia,serif;color:#f1d48c}",
+      "#hmcn-cm .hmcn-cm-sub{margin:0 0 6px;font-size:12px;color:#d9a8a0}",
+      "#hmcn-cm .hmcn-cm-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:#1d1d1f !important}",
+      "#hmcn-cm .hmcn-cm-grp{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c9a0;margin:16px 2px 8px}",
+      "html body #hmcn-cm .chat-quick-actions-row{display:flex !important;flex-direction:column !important;gap:9px !important;margin:0 !important;padding:0 !important}",
+      "html body #hmcn-cm .chat-quick-actions-row > button,html body #hmcn-cm .hmcn-cm-it{position:relative;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin:0 !important;height:54px;padding:0 18px !important;border-radius:26px !important;font:600 15.5px Inter,system-ui,sans-serif !important;color:#1d1d1f !important;text-align:left;cursor:pointer;background:linear-gradient(180deg,#ffffff 0%,#f4f4f7 50%,#e4e5ea 100%) !important;border:1px solid #fff !important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.08) !important}",
+      "html body #hmcn-cm .chat-quick-actions-row > button:before,html body #hmcn-cm .hmcn-cm-it:before{content:\"\";position:absolute;left:10%;right:10%;top:0;height:48%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(180deg,#fff,rgba(255,255,255,0));pointer-events:none}",
+      "html body #hmcn-cm .chat-quick-actions-row > button > *,html body #hmcn-cm .hmcn-cm-it > *{position:relative}",
+      "html body #hmcn-cm .chat-quick-actions-row > button svg{width:17px !important;height:17px !important;color:#b3121f}",
+      "html body #chat-modal.hmcn-chat-lock #hmcn-cm #chat-mod-btn,html body #chat-modal.hmcn-chat-lock #hmcn-cm #chat-tip-btn{display:none !important}",
+      "html body #hmcn-cm #chat-subscribe-member-btn:after{content:\"↗\";margin-left:auto;font-weight:800;color:#b3121f;position:relative}",
+      "#hmcn-cm .hmcn-cm-tw{margin-top:16px;border-radius:20px;padding:6px 10px 12px;background:rgba(255,235,225,.05);border:1px solid rgba(232,190,150,.3)}",
+      "#hmcn-cm .hmcn-cm-twh{display:flex;align-items:center;gap:10px;width:100%;padding:6px 4px 8px;background:none;border:0;border-bottom:1px solid rgba(232,190,150,.2);cursor:pointer;text-align:left;color:inherit}",
+      "#hmcn-cm .hmcn-cm-tw:not(.open) .hmcn-cm-twh{border-bottom:0}",
+      "#hmcn-cm .hmcn-cm-twh img{height:36px;width:auto}",
+      "#hmcn-cm .hmcn-cm-tt{flex:1;display:flex;flex-direction:column}",
+      "#hmcn-cm .hmcn-cm-tt b{font:600 14px Fraunces,Georgia,serif;color:#f1d48c}",
+      "#hmcn-cm .hmcn-cm-tt i{font:400 11px Inter,system-ui,sans-serif;font-style:normal;color:#d9a8a0}",
+      "#hmcn-cm .hmcn-cm-ch{color:#e8c9a0;font-weight:700;transition:transform .2s}",
+      "#hmcn-cm .hmcn-cm-tw:not(.open) .hmcn-cm-ch{transform:rotate(180deg)}",
+      "#hmcn-cm .hmcn-cm-tw:not(.open) #hmcn-cm-soon{display:none}",
+      "#hmcn-cm .hmcn-cm-cat{font:700 10px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8c9a0;margin:12px 4px 6px}",
+      "html body #hmcn-cm .hmcn-cm-it{height:50px;font-size:15px !important;margin-bottom:6px !important}",
+      "#hmcn-cm .hmcn-cm-l{flex:1}",
+      "#hmcn-cm .hmcn-cm-it img{height:32px;width:auto;margin:-4px 0}",
+      "#hmcn-cm .hmcn-cm-num{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#e2384a,#a80f1e);color:#fff;font:800 11px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex:0 0 auto}",
+      "@media(max-width:600px){",
+      "#hmcn-cm-btn b{display:none}",
+      "#hmcn-cm-btn{padding:0 9px}",
+      "#hmcn-cm .hmcn-cm-panel{left:0;width:auto;min-width:0;border-left:0;padding:22px 18px;animation-name:hmcnCmUp}",
+      "@keyframes hmcnCmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}",
+      "}",
+      "/* notification cadenas */",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-card{max-width:360px;padding:26px 24px 24px;border-radius:24px;background:radial-gradient(120% 70% at 50% 0%,rgba(190,30,45,.4),transparent 60%),linear-gradient(160deg,#2a0810,#0b0306);border:1px solid rgba(232,190,150,.35);box-shadow:0 0 40px rgba(200,30,50,.4);color:#f5e9e4}",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-card img{width:150px;margin:0 auto 10px}",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-t{font:600 22px/1.25 Fraunces,Georgia,serif;color:#f1d48c;margin:4px 0 8px}",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-en{font:500 14.5px/1.5 Inter,system-ui,sans-serif;color:#f5e9e4;margin:0}",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-fr{font:italic 500 13px/1.5 Inter,system-ui,sans-serif;color:#d9a8a0;margin:8px 0 0}",
+      "#hmcn-pop.hmcn-pop-lock .hmcn-ok{display:block;width:100%;margin-top:18px;height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffffff,#e4e5ea);color:#1d1d1f;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}",
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
     ].join('\n');
     document.head.appendChild(s);
@@ -194,8 +290,112 @@
     requestAnimationFrame(function () { w.classList.add('on'); });
   }
 
+  /* ==========================================================
+     v6 — CHAT : nouveau design + menu tiroir (maquette v21 validée)
+     Rien n'est supprimé : la rangée de boutons d'origine
+     (.chat-quick-actions-row) est simplement DÉPLACÉE dans le menu,
+     avec ses propres fonctions. Les boutons en préparation
+     (Tips & rules, Tip, Orders, Subscription) sont cachés et
+     remplacés dans le menu par une liste « Crafted for our first
+     members » avec cadenas ; au clic → notification.
+     POUR DÉBLOQUER : passer chatBoutons à false (les boutons
+     reviennent dans le menu, les onglets reviennent dans le chat).
+     ========================================================== */
+  var PADLOCK_IMG = 'cadenas-argent-rouge.png';
+  var CHAT_SOON = [
+    { cat: 'Chat',       id: 'chat-mod-btn',  fb: 'Tips & rules' },
+    { cat: 'Spoil her',  id: 'chat-tip-btn',  fb: 'Tip' },
+    { cat: 'Your space', tab: 'commandes',    fb: 'Orders',       lbl: 't-chat-tab-orders' },
+    { cat: 'Your space', tab: 'abonnement',   fb: 'Subscription', lbl: 't-chat-tab-abonnement' }
+  ];
+  function chatTxt(el, fb) { var s = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; return s || fb; }
+  function popLock() {
+    css();
+    var old = document.getElementById('hmcn-pop'); if (old) old.remove();
+    var w = document.createElement('div');
+    w.id = 'hmcn-pop'; w.className = 'hmcn-pop-lock'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('data-hm-noblur', '');
+    w.innerHTML = '<div class="hmcn-card"><button type="button" class="hmcn-x" aria-label="Close">&times;</button>' +
+      '<img src="' + PADLOCK_IMG + '" alt="">' +
+      '<p class="hmcn-t">A new feature is on the way</p>' +
+      '<p class="hmcn-en">We\'re crafting it with care for you. Stay close, it\'s coming soon.</p>' +
+      '<p class="hmcn-fr">Une nouvelle fonctionnalité arrive. On la prépare avec soin pour vous, restez connectés !</p>' +
+      '<button type="button" class="hmcn-ok">I can\'t wait ✨</button></div>';
+    function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 250); document.removeEventListener('keydown', key, true); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    w.addEventListener('click', function (e) { var c = e.target.classList; if (e.target === w || c.contains('hmcn-x') || c.contains('hmcn-ok')) close(); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(w);
+    requestAnimationFrame(function () { w.classList.add('on'); });
+  }
+  function chatDrawerOpen(v) {
+    var m = document.getElementById('chat-modal'); if (!m) return;
+    if (v) chatSoonList();
+    m.classList.toggle('hmcn-menu-on', !!v);
+  }
+  function chatSoonList() {
+    var box = document.getElementById('hmcn-cm-soon'); if (!box) return;
+    var html = '', n = 0, last = '';
+    if (on('chatBoutons')) {
+      CHAT_SOON.forEach(function (s) {
+        var orig = s.id ? document.getElementById(s.id) : document.querySelector('#chat-modal .chat-tab-btn[data-tab="' + s.tab + '"]');
+        if (!orig) return;
+        var label = s.lbl ? chatTxt(document.getElementById(s.lbl), s.fb) : chatTxt(orig, s.fb);
+        if (s.cat !== last) { html += '<div class="hmcn-cm-cat">' + s.cat + '</div>'; last = s.cat; }
+        n++;
+        html += '<button type="button" class="hmcn-cm-it hmcn-cm-soon-it"><span class="hmcn-cm-num">' + n + '</span><span class="hmcn-cm-l">' + label.replace(/</g, '&lt;') + '</span><img src="' + PADLOCK_IMG + '" alt=""></button>';
+      });
+    }
+    box.innerHTML = html;
+    var tw = document.getElementById('hmcn-cm-tw');
+    if (tw) { tw.style.display = n ? '' : 'none'; var c = tw.querySelector('.hmcn-cm-count'); if (c) c.textContent = n + ' features on the way'; }
+  }
+  function chatDesign() {
+    var m = document.getElementById('chat-modal'); if (!m) return;
+    m.classList.add('hmcn-chat');
+    try { if (typeof chatCtx !== 'undefined' && chatCtx) m.classList.toggle('hmcn-v-creator', chatCtx.viewerType === 'creator'); } catch (e) {}
+    m.classList.toggle('hmcn-chat-lock', on('chatBoutons'));
+    var hd = m.querySelector('.chat-header');
+    if (hd && !document.getElementById('hmcn-cm-btn')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'hmcn-cm-btn'; b.setAttribute('data-hm-noblur', '');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><b>Menu</b><i class="hmcn-cm-dot"></i>';
+      hd.appendChild(b);
+      b.addEventListener('click', function () { chatDrawerOpen(true); });
+    }
+    if (!document.getElementById('hmcn-cm-free')) {
+      var tabs = m.querySelector('.chat-tabs-row');
+      var fr = document.createElement('div'); fr.id = 'hmcn-cm-free';
+      fr.textContent = chatTxt(document.getElementById('t-chat-tab-libre'), 'Free chat');
+      if (tabs) tabs.parentNode.insertBefore(fr, tabs);
+    } else {
+      var f2 = document.getElementById('hmcn-cm-free'), t2 = chatTxt(document.getElementById('t-chat-tab-libre'), 'Free chat');
+      if (f2.textContent !== t2) f2.textContent = t2;
+    }
+    var dr = document.getElementById('hmcn-cm');
+    if (!dr) {
+      dr = document.createElement('div'); dr.id = 'hmcn-cm'; dr.setAttribute('data-hm-noblur', '');
+      dr.innerHTML = '<div class="hmcn-cm-ov"></div><div class="hmcn-cm-panel" role="dialog" aria-modal="true">' +
+        '<button type="button" class="hmcn-cm-x" aria-label="Close">&times;</button>' +
+        '<h3>Your chat menu</h3><p class="hmcn-cm-sub">Everything for your private chat, in one place.</p>' +
+        '<div class="hmcn-cm-grp">Available now</div><div id="hmcn-cm-avail"></div>' +
+        '<div class="hmcn-cm-tw open" id="hmcn-cm-tw"><button type="button" class="hmcn-cm-twh"><img src="' + PADLOCK_IMG + '" alt=""><span class="hmcn-cm-tt"><b>Crafted for our first members</b><i class="hmcn-cm-count"></i></span><span class="hmcn-cm-ch">⌃</span></button>' +
+        '<div id="hmcn-cm-soon"></div></div></div>';
+      m.appendChild(dr);
+      dr.querySelector('.hmcn-cm-ov').addEventListener('click', function () { chatDrawerOpen(false); });
+      dr.querySelector('.hmcn-cm-x').addEventListener('click', function () { chatDrawerOpen(false); });
+      dr.querySelector('.hmcn-cm-twh').addEventListener('click', function () { document.getElementById('hmcn-cm-tw').classList.toggle('open'); });
+      dr.querySelector('#hmcn-cm-soon').addEventListener('click', function (e) { if (e.target.closest('.hmcn-cm-soon-it')) { chatDrawerOpen(false); popLock(); } });
+      /* un bouton disponible cliqué : sa fonction d'origine s'exécute, puis le menu se ferme */
+      dr.querySelector('#hmcn-cm-avail').addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(function () { chatDrawerOpen(false); }, 0); });
+    }
+    var row = m.querySelector('.chat-quick-actions-row');
+    var av = document.getElementById('hmcn-cm-avail');
+    if (row && av && row.parentNode !== av) av.appendChild(row);
+  }
+
   /* ---------- Pose les bandeaux (relancé à chaque changement de page) ---------- */
   function decorate() {
+    try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -441,6 +641,15 @@
   document.addEventListener('click', function (e) {
     var t0 = e.target && e.target.closest ? e.target : null;
     if (!t0) return;
+    if (on('chatBoutons') && t0.closest('#chat-mod-btn, #chat-tip-btn, #chat-modal .chat-tab-btn[data-tab="commandes"], #chat-modal .chat-tab-btn[data-tab="abonnement"]')) {
+      e.preventDefault(); e.stopImmediatePropagation(); popLock(); return;
+    }
+    if (on('abonnement') && t0.closest('#chat-subscribe-member-btn')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var mm = document.getElementById('chat-modal'); if (mm) mm.classList.remove('hmcn-menu-on');
+      window.open(PREMIUM_URL, '_blank', 'noopener');
+      return;
+    }
     if (on('faq') && t0.closest('#faq-body .faq-item.hmcn-faq')) {
       e.preventDefault(); e.stopImmediatePropagation(); pop(true); return;
     }

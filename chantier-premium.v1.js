@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v31 — 10/12/2026 : espace créatrice — texte des Rules + charte Live &
+   Private show sous le casque « Legal update in progress » ; Coach « Tips &
+   growing your page » sous cadenas. Clé : verrousCreatrice.
    v30 — 10/12/2026 : espace créatrice — menus Coach HoneymoonCherry, Rules
    et Legal framework débloqués (chapitres paiement / nudité toujours
    verrouillés). RÈGLE D'OR : seuls les verrous des menus changent. Clés :
@@ -149,6 +152,7 @@
     menuDeroulant: { bloque: true, nom: 'Plaintes : New complaint + Technical issue dans un menu ; catégories qui se déroulent ; Amicable par catégorie ; messages en plein écran (v29)' },
     coachCreatrice:{ bloque: false, nom: 'Coach HoneymoonCherry — menu CRÉATRICE (débloqué 10/12/2026, v30)' },
     reglesMenuCreatrice:{ bloque: false, nom: 'Rules + Legal framework — menus CRÉATRICE (débloqués 10/12/2026, v30 ; chapitres paiement/nudité toujours verrouillés via « regles »)' },
+    verrousCreatrice:{ bloque: true, nom: 'Créatrice : texte des Rules + charte Live & Private show (casque « Legal update in progress ») ; Coach « Tips & growing your page » (cadenas) (v31)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -634,6 +638,10 @@
       'html.hmx-md #hmx-tkp[data-show=chat] details.tk-item[open],html.hmx-md #hmx-tkp[data-show=chat] details.tk-item[open] *{visibility:visible}',
       'html.hmx-chatp #hmx-tkp[data-show=chat] details.tk-item[open] > summary,html.hmx-chatp #hmx-tkp[data-show=chat] details.tk-item[open] > .tk-body{display:flex !important}',
       'html.hmx-md #hmx-tkp[data-show=chat] .hm-tk > details.tk-drawer,html.hmx-md #hmx-tkp[data-show=chat] .hmx-tkl > details.tk-drawer{display:block !important}',
+      /* v31 — verrous créatrice : Rules (texte + charte) et Coach « Tips » (clé verrousCreatrice) */
+      '.hmx-lockbox{position:relative !important;overflow:hidden}',
+      '.hmx-lockbox > :not(.hmx-lockover){filter:blur(5px);opacity:.45;pointer-events:none;user-select:none}',
+      '.hmx-lockover{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(14,8,18,.35)}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1445,6 +1453,44 @@
     var p = document.getElementById('hmx-tkp'); if (p && p.getAttribute('data-show') === 'chat') setTimeout(fullClose, 0);
   }, true);
 
+  /* v31 — espace créatrice : texte des Rules et charte « Live & Private
+     show » floutés avec le casque « Legal update in progress » (comme les
+     chapitres verrouillés) ; Coach : le sujet « Tips & growing your page »
+     a le même cadenas que côté membre. RÈGLE D'OR : rien n'est supprimé ;
+     on recouvre seulement. Débloquer : SW.verrousCreatrice.bloque = false. */
+  function creatorLocks() {
+    var onV = on('verrousCreatrice');
+    var boxes = [];
+    var rp = document.getElementById('my-tab-panel-rules');
+    if (rp) {
+      var lb = rp.querySelector('.apply-legal-box'); if (lb) boxes.push(lb);
+      var sd = document.getElementById('my-signed-docs-zone');
+      var card = sd && sd.querySelector(':scope > div'); if (card) boxes.push(card);
+    }
+    boxes.forEach(function (b) {
+      var has = b.querySelector(':scope > .hmx-lockover');
+      if (onV && !has) {
+        b.classList.add('hmx-lockbox');
+        var o = document.createElement('div'); o.className = 'hmx-lockover'; o.setAttribute('data-hm-noblur', '');
+        o.innerHTML = '<span class="hmcn-badge"><img src="' + HELMET + '" alt=""><span class="hmcn-tx"><b>Legal update in progress</b><i>HoneymoonCherry team</i></span></span>';
+        b.appendChild(o);
+      } else if (!onV && has) { has.remove(); b.classList.remove('hmx-lockbox'); }
+    });
+    if (onV) {
+      document.querySelectorAll('.coach-theme-btn[data-theme="tips"]:not(.hmcn-theme-lock)').forEach(function (b) {
+        b.classList.add('hmcn-theme-lock');
+        var o = document.createElement('span'); o.className = 'hmcn-theme-over'; o.setAttribute('data-hm-noblur', '');
+        o.innerHTML = '<img src="' + PADLOCK_IMG + '" alt=""><span><b>A new feature is on the way</b><i>We\'re crafting it for you</i></span>';
+        b.appendChild(o);
+      });
+    }
+  }
+  window.addEventListener('click', function (e) {
+    if (!on('verrousCreatrice') || !e.target || !e.target.closest) return;
+    if (e.target.closest('.hmx-lockbox')) { e.preventDefault(); e.stopImmediatePropagation(); pop(true); return; }
+    if (e.target.closest('.coach-theme-btn[data-theme="tips"].hmcn-theme-lock')) { e.preventDefault(); e.stopImmediatePropagation(); popLock(); }
+  }, true);
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1459,6 +1505,7 @@
     try { framesDesign(); } catch (e) { console.error('chantier cadres', e); }
     try { chatFull(); } catch (e) {}
     try { menuDesign(); } catch (e) { console.error('chantier menu', e); }
+    try { creatorLocks(); } catch (e) { console.error('chantier verrous', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

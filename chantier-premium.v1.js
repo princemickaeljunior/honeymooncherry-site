@@ -20,6 +20,9 @@
    bouton « Model space » retiré.
    v4 — 10/12/2026 : FAQ (2 questions payantes + bouton Close), Legal
    framework (06 et 07), bloc et menu « Universe » cachés.
+   v5 — 10/12/2026 : titre Universe remis avec « One world, one HoneymoonCherry
+   experience » (cartes toujours cachées) ; bouton Close de la fenêtre des
+   textes légaux retiré.
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -51,7 +54,7 @@
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
-    universe:      { bloque: true, nom: 'Bloc « Universe » de l\'accueil + menu Universe' }
+    universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
 
@@ -340,12 +343,14 @@
           it.appendChild(badge(true));
         });
       }
-      var fc = document.getElementById('faq-close');
-      if (fc && fc.style.display !== 'none') {
-        fc.style.display = 'none';
-        var row = fc.parentElement;
-        if (row && row.children.length === 1) row.style.display = 'none';
-      }
+      ['faq-close', 'legal-modal-close'].forEach(function (cid) {
+        var fc = document.getElementById(cid);
+        if (fc && fc.style.display !== 'none') {
+          fc.style.display = 'none';
+          var row = fc.parentElement;
+          if (row && row.children.length === 1) row.style.display = 'none';
+        }
+      });
     }
     if (on('regles')) {
       LEGAL_BLOCK.forEach(function (id) {
@@ -361,10 +366,14 @@
       });
     }
     if (on('universe')) {
-      ['vitrine-universe-title', 'vitrine-universe-row', 'burger-universe'].forEach(function (id) {
+      ['vitrine-universe-row', 'burger-universe'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el && !el.classList.contains('hmcn-hide')) el.classList.add('hmcn-hide');
       });
+      // Titre gardé, nouvelle phrase
+      var sub = document.querySelector('#vitrine-universe-title .universe-section-sub');
+      var one = fr() ? 'Un monde, une seule expérience HoneymoonCherry' : 'One world, one HoneymoonCherry experience';
+      if (sub && sub.textContent !== one) sub.textContent = one;
     }
   }
 

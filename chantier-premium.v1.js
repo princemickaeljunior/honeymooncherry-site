@@ -18,6 +18,8 @@
    v3 — 10/12/2026 : menu créatrice — les fonctionnalités en préparation
    sont rangées dans un tiroir, numérotées sous leur catégorie d'origine ;
    bouton « Model space » retiré.
+   v4 — 10/12/2026 : FAQ (2 questions payantes + bouton Close), Legal
+   framework (06 et 07), bloc et menu « Universe » cachés.
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -47,7 +49,9 @@
     collection:    { bloque: true, nom: 'Collection (menu membre)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
-    ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" }
+    ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
+    faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
+    universe:      { bloque: true, nom: 'Bloc « Universe » de l\'accueil + menu Universe' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
 
@@ -115,6 +119,14 @@
       '@media (max-width:600px){#topbar-token-pill > span, .hm-mbar-tok > span{display:none !important}}',
       /* onglets du profil (Tip Menu, Private show) : bandeau sous le titre, à gauche */
       '.hmcn-tab{align-items:flex-start !important}',
+      /* FAQ et Legal framework */
+      '#faq-modal .faq-item.hmcn-faq{cursor:default}',
+      '#faq-modal .faq-item.hmcn-faq .faq-question{filter:blur(5px);-webkit-filter:blur(5px);user-select:none}',
+      '#faq-modal .faq-item.hmcn-faq > .hmcn-badge{margin:0 20px 14px}',
+      '#faq-modal .faq-item.hmcn-faq .faq-answer{display:none !important}',
+      'details.hmcn-lock > summary{flex-wrap:wrap !important;row-gap:6px}',
+      'details.hmcn-lock > summary > .hmcn-break{flex:0 0 100%;height:0;order:9}',
+      'details.hmcn-lock > summary > .hmcn-badge{order:10}',
       /* tiroir « en préparation » du menu créatrice */
       '.hmcn-drawer{border:1px solid rgba(214,169,78,.4);border-radius:18px;background:rgba(7,3,14,.6);overflow:hidden;margin-top:6px}',
       '.hmcn-dh{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;cursor:pointer;text-align:left;color:inherit}',
@@ -241,6 +253,7 @@
     }
 
     extras();
+    faqLegal();
 
     // Membre : « Payment history » (le reste de l'onglet Achats ne change pas)
     if (on('paiementsMembre')) {
@@ -312,6 +325,49 @@
     });
   }
 
+  /* ---------- FAQ, Legal framework, Universe ---------- */
+  var FAQ_BLOCK = [0, 4];  // « unlock paid content » et « paid content revenue split » (même ordre dans toutes les langues)
+  var LEGAL_BLOCK = ['hm-legal-ch-access', 'hm-legal-ch-formats'];  // 06 et 07
+  function faqLegal() {
+    if (on('faq')) {
+      var fb = document.getElementById('faq-body');
+      if (fb) {
+        var items = fb.querySelectorAll(':scope > .faq-item');
+        FAQ_BLOCK.forEach(function (i) {
+          var it = items[i];
+          if (!it || it.classList.contains('hmcn-faq')) return;
+          it.classList.add('hmcn-faq'); it.classList.remove('open');
+          it.appendChild(badge(true));
+        });
+      }
+      var fc = document.getElementById('faq-close');
+      if (fc && fc.style.display !== 'none') {
+        fc.style.display = 'none';
+        var row = fc.parentElement;
+        if (row && row.children.length === 1) row.style.display = 'none';
+      }
+    }
+    if (on('regles')) {
+      LEGAL_BLOCK.forEach(function (id) {
+        document.querySelectorAll('details[id="' + id + '"]').forEach(function (d) {
+          if (d.open) d.open = false;
+          if (d.classList.contains('hmcn-lock')) return;
+          d.classList.add('hmcn-lock');
+          var sm = d.querySelector(':scope > summary');
+          if (!sm) return;
+          var br = document.createElement('span'); br.className = 'hmcn-break';
+          sm.appendChild(br); sm.appendChild(badge(true));
+        });
+      });
+    }
+    if (on('universe')) {
+      ['vitrine-universe-title', 'vitrine-universe-row', 'burger-universe'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && !el.classList.contains('hmcn-hide')) el.classList.add('hmcn-hide');
+      });
+    }
+  }
+
   /* ---------- Ajouts du nouveau modèle (pas des blocages) ---------- */
   function fr() { try { return typeof LANG === 'undefined' || LANG === 'fr'; } catch (e) { return true; } }
   var CAM = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D6A94E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -376,6 +432,16 @@
   document.addEventListener('click', function (e) {
     var t0 = e.target && e.target.closest ? e.target : null;
     if (!t0) return;
+    if (on('faq') && t0.closest('#faq-body .faq-item.hmcn-faq')) {
+      e.preventDefault(); e.stopImmediatePropagation(); pop(true); return;
+    }
+    if (on('regles')) {
+      var lk = t0.closest('details.hmcn-lock > summary');
+      var tc = t0.closest('.lg-toc button[data-target]');
+      if (lk || (tc && LEGAL_BLOCK.indexOf(tc.getAttribute('data-target')) !== -1)) {
+        e.preventDefault(); e.stopImmediatePropagation(); pop(true); return;
+      }
+    }
     if (on('paiementsMembre') && t0.closest('#topbar-token-pill, .hm-mbar-tok')) {
       e.preventDefault(); e.stopImmediatePropagation(); pop(false); return;
     }

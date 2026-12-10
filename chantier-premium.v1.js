@@ -12,6 +12,9 @@
    ============================================================
 
    chantier-premium.v1.js — 10/12/2026 (maquettes v4 validées)
+   v2 — 10/12/2026 : profil (Tip Menu, Private show, Exclusive content),
+   tokens avec casque, Collection, bouton « Model space », pastille de
+   bienvenue (photo + « Join your space here »), rond « Add photo ».
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -37,7 +40,8 @@
     galeriePayante:{ bloque: true, nom: 'Paid gallery (Content)' },
     revenus:       { bloque: true, nom: 'Revenue & Sales' },
     coach:         { bloque: true, nom: 'Coach HoneymoonCherry (créatrice + membre)' },
-    paiementsMembre:{ bloque: true, nom: 'Payment history + tokens du membre' },
+    paiementsMembre:{ bloque: true, nom: 'Payment history + tokens du membre (casque dans la pastille)' },
+    collection:    { bloque: true, nom: 'Collection (menu membre)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" }
@@ -62,7 +66,12 @@
     { id: 'member-tab-tools',        k: 'coach',     kind: 'row' },
     { id: 'my-tab-btn-rules',        k: 'regles',    kind: 'row', legal: true },
     { id: 'my-tab-btn-legal',        k: 'regles',    kind: 'row', legal: true },
-    { id: 'member-tab-legal',        k: 'regles',    kind: 'row', legal: true }
+    { id: 'member-tab-legal',        k: 'regles',    kind: 'row', legal: true },
+    { id: 'member-tab-purchases',    k: 'collection',kind: 'row' },
+    // Profil de la créatrice vu par les membres / visiteurs : titre flouté + bandeau
+    { id: 'room-tab-btn-tipmenu',    k: 'tipMenu',   kind: 'tab',  blur: true },
+    { id: 'room-tab-btn-pvt',        k: 'showPrive', kind: 'tab',  blur: true },
+    { id: 'tab-btn-privateshow',     k: 'showPrive', kind: 'tab',  blur: true }
   ];
 
   /* ---------- Styles ---------- */
@@ -96,8 +105,24 @@
       '.hmcn-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;z-index:2}',
       '.hmcn-center{display:flex;justify-content:center;margin:10px auto 0}',
       '.hmcn-hide{display:none !important}',
-      /* tokens du membre retirés du haut */
-      '#topbar-token-pill{display:none !important}',
+      /* tokens du membre : casque doré + nombre flouté (mobile : casque seul) */
+      '#topbar-token-pill, .hm-mbar-tok{font-size:0 !important;gap:6px !important;align-items:center !important}',
+      '#topbar-token-pill::before, .hm-mbar-tok::before{content:"";flex:0 0 auto;width:22px;height:16px;background:url(' + HELMET + ') center/contain no-repeat}',
+      '#topbar-token-pill > span, .hm-mbar-tok > span{font-size:14px !important;filter:blur(4px);-webkit-filter:blur(4px);user-select:none}',
+      '@media (max-width:600px){#topbar-token-pill > span, .hm-mbar-tok > span{display:none !important}}',
+      /* onglets du profil (Tip Menu, Private show) : bandeau sous le titre, à gauche */
+      '.hmcn-tab{align-items:flex-start !important}',
+      /* bouton Model space / Espace modèle */
+      '#hmcn-model-space{flex:0 0 auto;display:inline-flex !important;align-items:center;gap:6px;width:auto !important;min-height:36px;padding:0 13px !important;border-radius:999px !important;border:1px solid rgba(214,169,78,.55) !important;background:rgba(214,169,78,.08) !important;color:#ecd39a !important;font:600 13px Inter,system-ui,sans-serif !important;white-space:nowrap;cursor:pointer}',
+      '#hmcn-model-space .hmcn-s{display:none}',
+      '@media (max-width:600px){#hmcn-model-space{padding:0 10px !important}#hmcn-model-space .hmcn-l{display:none}#hmcn-model-space .hmcn-s{display:inline}}',
+      /* pastille de bienvenue : photo + 2e ligne */
+      '#hm-welcome-pill .hmcn-join{display:block;font-size:.82em;font-weight:500;color:#D6A94E;margin-top:2px}',
+      '#hm-welcome-pill .hmcn-av{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}',
+      '#hm-welcome-pill .hm-welcome-ico.hmcn-has{padding:0 !important;overflow:hidden;box-shadow:0 0 0 2px #D6A94E}',
+      /* profil du membre : rond « Add photo » en pointillés */
+      '#member-avatar-preview.hmcn-addph{width:104px !important;height:104px !important;min-width:104px;border-radius:50% !important;border:2px dashed #D6A94E !important;background:rgba(214,169,78,.06) !important;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:0}',
+      '#member-avatar-preview.hmcn-addph b{font:600 12px Inter,system-ui,sans-serif;color:#ecd39a}',
       /* fenêtre au clic */
       '#hmcn-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(7,3,14,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}',
       '#hmcn-pop.on{opacity:1}',
@@ -144,8 +169,9 @@
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
       el.setAttribute('data-hmcn', '1');
-      if (it.kind === 'btn') {
+      if (it.kind === 'btn' || it.kind === 'tab') {
         el.classList.add('hmcn-btn');
+        if (it.kind === 'tab') el.classList.add('hmcn-tab');
         if (it.blur) {
           var sp = document.createElement('span'); sp.className = 'hmcn-blur';
           while (el.firstChild) sp.appendChild(el.firstChild);
@@ -185,6 +211,19 @@
       }
     }
 
+    // Profil de la créatrice : « Exclusive content » flouté + bandeau
+    if (on('galeriePayante')) {
+      document.querySelectorAll('.exclusive-grid').forEach(function (g) {
+        var blk = g.closest('.room-section-block') || g.parentElement;
+        if (!blk || blk.classList.contains('hmcn-zone')) return;
+        blk.classList.add('hmcn-zone');
+        var ov = document.createElement('div'); ov.className = 'hmcn-ov'; ov.appendChild(badge(false));
+        blk.appendChild(ov);
+      });
+    }
+
+    extras();
+
     // Membre : « Payment history » (le reste de l'onglet Achats ne change pas)
     if (on('paiementsMembre')) {
       var tb = document.getElementById('member-tab-body');
@@ -205,6 +244,82 @@
     }
   }
 
+  /* ---------- Ajouts du nouveau modèle (pas des blocages) ---------- */
+  function fr() { try { return typeof LANG === 'undefined' || LANG === 'fr'; } catch (e) { return true; } }
+  var CAM = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D6A94E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  var photoUid = null, photoUrl = '', photoUnsub = null;
+  function memberUid() { try { var u = memberAuth && memberAuth.currentUser; return (u && !u.isAnonymous) ? u.uid : null; } catch (e) { return null; } }
+  function watchPhoto() {
+    var uid = memberUid();
+    if (uid === photoUid) return;
+    if (photoUnsub) { try { photoUnsub(); } catch (e) {} photoUnsub = null; }
+    photoUid = uid; photoUrl = '';
+    if (!uid) return;
+    try {
+      photoUnsub = memberDb.collection('members').doc(uid).onSnapshot(function (d) {
+        photoUrl = (d.exists && d.data().photoURL) || ''; schedule();
+      }, function () {});
+    } catch (e) {}
+  }
+  function extras() {
+    // 1. Bouton « Model space » / « Espace modèle » à côté de Log out → profil du membre
+    var out = document.getElementById('member-home-logout');
+    var ms = document.getElementById('hmcn-model-space');
+    if (out && memberUid()) {
+      if (!ms) {
+        ms = document.createElement('button'); ms.type = 'button'; ms.id = 'hmcn-model-space';
+        ms.onclick = function () {
+          var tab = document.getElementById('member-tab-profile');
+          if (tab) tab.click(); else if (typeof openMemberModal === 'function') openMemberModal('profile');
+        };
+      }
+      var lg = fr() ? 'fr' : 'en';
+      if (ms.getAttribute('data-lang') !== lg) {
+        ms.setAttribute('data-lang', lg);
+        ms.innerHTML = '<span aria-hidden="true">✦</span><span class="hmcn-l">' + (fr() ? 'Espace modèle' : 'Model space') + '</span><span class="hmcn-s">' + (fr() ? 'Modèle' : 'Model') + '</span>';
+      }
+      if (out.nextElementSibling !== ms) out.insertAdjacentElement('afterend', ms);
+    } else if (ms && !out) { ms.remove(); }
+
+    // 2. Pastille de bienvenue : photo du membre + « Join your space here »
+    watchPhoto();
+    var inner = document.querySelector('#hm-welcome-pill .hm-welcome-inner.is-member');
+    if (inner) {
+      var spans = inner.querySelectorAll(':scope > span');
+      var txt = null;
+      for (var i = 0; i < spans.length; i++) { if (!spans[i].classList.contains('hm-welcome-ico') && spans[i].querySelector('b')) { txt = spans[i]; break; } }
+      if (txt) {
+        var j = txt.querySelector('.hmcn-join');
+        var jt = fr() ? 'Rejoins ton espace ici' : 'Join your space here';
+        if (!j) { j = document.createElement('span'); j.className = 'hmcn-join'; txt.appendChild(j); }
+        if (j.textContent !== jt) j.textContent = jt;
+      }
+      var ico = inner.querySelector('.hm-welcome-ico');
+      if (ico) {
+        var cur = ico.querySelector('img.hmcn-av');
+        if (photoUrl) {
+          if (!cur || cur.getAttribute('src') !== photoUrl) {
+            ico.innerHTML = ''; var im = document.createElement('img'); im.className = 'hmcn-av'; im.alt = ''; im.src = photoUrl;
+            ico.appendChild(im); ico.classList.add('hmcn-has'); ico.setAttribute('data-hm-noblur', '');
+          }
+        }
+      }
+    }
+
+    // 3. Profil du membre : rond en pointillés « Add photo » tant qu'il n'y a pas de photo
+    var pv = document.getElementById('member-avatar-preview');
+    if (pv) {
+      var hasImg = !!pv.querySelector('img');
+      var busy = (pv.textContent || '').trim() === '…';
+      if (hasImg || busy) { pv.classList.remove('hmcn-addph'); }
+      else if (!pv.classList.contains('hmcn-addph') || !pv.querySelector('b') || pv.querySelector('b').textContent !== (fr() ? 'Ajouter une photo' : 'Add photo')) {
+        pv.classList.add('hmcn-addph');
+        pv.innerHTML = CAM + '<b>' + (fr() ? 'Ajouter une photo' : 'Add photo') + '</b>';
+        pv.onclick = function () { var inp = document.getElementById('member-avatar-input'); if (inp) inp.click(); };
+      }
+    }
+  }
+
   var queued = false;
   function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; try { decorate(); } catch (e) { console.error('chantier decorate', e); } }); }
 
@@ -212,6 +327,9 @@
   document.addEventListener('click', function (e) {
     var t0 = e.target && e.target.closest ? e.target : null;
     if (!t0) return;
+    if (on('paiementsMembre') && t0.closest('#topbar-token-pill, .hm-mbar-tok')) {
+      e.preventDefault(); e.stopImmediatePropagation(); pop(false); return;
+    }
     if (on('abonnement') && t0.closest('#my-subscription-btn')) {
       e.preventDefault(); e.stopImmediatePropagation();
       window.open(PREMIUM_URL, '_blank', 'noopener');

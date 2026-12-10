@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v24 — 10/12/2026 : My complaints + Amicable (membre et créatrice) —
+   boutons séparés, chaque bouton ouvre sa page en plein écran. Clé :
+   plaintesListe.
    v23 — 10/12/2026 : « Members sharing their profile » s'affiche tout de
    suite (plus d'écran « Loading » de 2 s ; dernière liste affichée pendant
    la mise à jour).
@@ -120,6 +123,7 @@
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
     membresCreatrice:{ bloque: true, nom: 'Espace créatrice : « Members sharing their profile » en liste + fiche plein écran (v22)' },
+    plaintesListe: { bloque: true, nom: 'My complaints + Amicable (membre et créatrice) : boutons séparés + pages plein écran (v24)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -493,6 +497,45 @@
       '#my-tab-panel-members.hmx-mem.hm-luxe-busy > *,#my-tab-panel-members.hmx-mem .hm-luxe-busy > *{visibility:visible !important}',
       '#my-tab-panel-members.hmx-mem .hm-zone-loading{opacity:1 !important;pointer-events:auto !important}',
       '#my-tab-panel-members.hmx-mem .hm-zone-in{animation:none !important}',
+      /* v24 — My complaints + Amicable : liste de boutons séparés + pages plein écran (clé plaintesListe) */
+      '.hm-tk.hmx-tkx > .tk-actions,.hm-tk.hmx-tkx > details.hmcn-tk-menu,.hm-tk.hmx-tkx > details.tk-drawer,.hm-tk.hmx-tkx > .tk-form-slot,.hm-tk.hmx-tkx > #hm-am-filters,.hm-tk.hmx-tkx > #hm-am-list{display:none !important}',
+      '.hm-tk.hmx-tkx .hmx-tkl{display:flex;flex-direction:column;gap:10px;margin:18px 0 0}',
+      '.hm-tk.hmx-tkx .hmx-tkl button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);color:#f6efe6;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;filter:none !important;transition:background-color .15s ease,border-color .15s ease}',
+      '.hm-tk.hmx-tkx .hmx-tkl button:active{transform:none !important;filter:none !important;background-color:rgba(255,255,255,.06)}',
+      '.hm-tk.hmx-tkx .hmx-tkl .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(217,183,101,.15);border:1px solid rgba(217,183,101,.38);color:#f1d48c}',
+      '.hm-tk.hmx-tkx .hmx-tkl .ic.blue{background:rgba(106,166,255,.12);border-color:rgba(106,166,255,.35);color:#9cc3ff}',
+      '.hm-tk.hmx-tkx .hmx-tkl .ic.grey{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#bdb5ad}',
+      '.hm-tk.hmx-tkx .hmx-tkl .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}',
+      '.hm-tk.hmx-tkx .hmx-tkl .tx b{font:600 15.5px Inter,system-ui,sans-serif;color:#f6efe6}',
+      '.hm-tk.hmx-tkx .hmx-tkl .tx small{font:500 12.5px Inter,system-ui,sans-serif;color:rgba(246,239,230,.5)}',
+      '.hm-tk.hmx-tkx .hmx-tkl .ct{min-width:28px;height:26px;padding:0 9px;border-radius:999px;display:grid;place-items:center;flex:none;background:rgba(217,183,101,.16);border:1px solid rgba(217,183,101,.4);color:#f1d48c;font:700 12.5px Inter,system-ui,sans-serif}',
+      '.hm-tk.hmx-tkx .hmx-tkl .ct.zero{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(246,239,230,.45)}',
+      '.hm-tk.hmx-tkx .hmx-tkl .go{color:rgba(246,239,230,.35);font-size:22px;flex:none}',
+      '.hm-tk.hmx-tkx .hmx-tkl .sep{height:6px}',
+      '#hmx-tkp{position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 60% at 50% 0%,#3a2740 0%,#1d1422 55%,#140e18 100%);overflow-y:auto;-webkit-overflow-scrolling:touch;color:#f6efe6;font-family:Inter,system-ui,sans-serif}',
+      '#hmx-tkp .hmx-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:14px 16px;background:rgba(20,14,24,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}',
+      '#hmx-tkp .hmx-back{height:36px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#f1d48c;font:600 14px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important}',
+      '#hmx-tkp .hmx-bar b{text-align:center;font:600 15px Inter,system-ui,sans-serif;color:rgba(246,239,230,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}',
+      '#hmx-tkp .hmx-bar i{width:70px}',
+      '#hmx-tkp .hmx-in{max-width:600px;margin:0 auto;padding:26px 18px 40px}',
+      '#hmx-tkp .hmx-h1{font:600 28px/1.15 Fraunces,Georgia,serif;margin:0 0 6px;color:#f6efe6}',
+      '#hmx-tkp .hmx-sub{color:rgba(246,239,230,.55);font-size:14px;line-height:1.5;margin:0 0 20px}',
+      '#hmx-tkp .hm-tk > h2,#hmx-tkp .hm-tk > .tk-sub,#hmx-tkp .hm-tk > .hmx-tkl,#hmx-tkp .hm-tk > .tk-actions,#hmx-tkp .hm-tk > details.hmcn-tk-menu,#hmx-tkp .hm-tk > #hm-am-filters{display:none !important}',
+      '#hmx-tkp .hm-tk > details.tk-drawer,#hmx-tkp .hm-tk > .tk-form-slot{display:none !important}',
+      '#hmx-tkp[data-show=form] .hm-tk > .tk-form-slot{display:block !important}',
+      '#hmx-tkp[data-show=open] .hm-tk > details[data-drawer=open],#hmx-tkp[data-show=tech] .hm-tk > details[data-drawer=tech],#hmx-tkp[data-show=closed] .hm-tk > details[data-drawer=closed]{display:block !important;border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important}',
+      '#hmx-tkp .hm-tk > details.tk-drawer > summary{display:none !important}',
+      '#hmx-tkp .hm-tk > #hm-am-list{display:block !important}',
+      '#hmx-tkp .hm-tk{padding:0 !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important}',
+      '#hmx-tkp .tk-form{border-radius:20px !important;background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.09) !important;padding:18px !important}',
+      '#hmx-tkp .tk-form > div:first-child{display:none !important}',
+      '#hmx-tkp .tk-form label{display:block;margin:14px 0 6px !important;color:#d9b765 !important;font:700 11px Inter,system-ui,sans-serif !important;letter-spacing:.1em;text-transform:uppercase}',
+      '#hmx-tkp .tk-form select,#hmx-tkp .tk-form input,#hmx-tkp .tk-form textarea{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px !important;border-radius:14px !important;background:rgba(0,0,0,.28) !important;border:1px solid rgba(255,255,255,.1) !important;color:#f6efe6 !important;font:400 15px Inter,system-ui,sans-serif !important}',
+      '#hmx-tkp .tk-form textarea{min-height:140px}',
+      '#hmx-tkp .tk-form .tk-actions{display:grid !important;grid-template-columns:1fr 1fr;gap:10px}',
+      '#hmx-tkp .tk-form .tk-btn{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px !important;font:600 15px Inter,system-ui,sans-serif !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.14) !important;color:#f6efe6 !important;transform:none !important;filter:none !important}',
+      '#hmx-tkp .tk-form .tk-btn.primary{background:linear-gradient(180deg,#f3dc9c,#c9a052) !important;color:#2a1a08 !important;border-color:rgba(255,255,255,.35) !important;box-shadow:0 8px 20px rgba(201,160,82,.3) !important}',
+      '#hmx-tkp .hm-am-chip,#hmx-tkp .tk-chip,#hmx-tkp .tk-status{white-space:nowrap;flex:none}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -686,7 +729,7 @@
     /* v14 — My complaints : « New complaint » et « Technical issue » rangés
        dans un menu « Open a request » (fermé, le membre l'ouvre).
        RÈGLE D'OR : on déplace les boutons d'origine (mêmes actions) ; rien supprimé. */
-    if (on('espaceMembre')) {
+    if (on('espaceMembre') && !on('plaintesListe')) {
       tb.querySelectorAll('.hm-tk > .tk-actions').forEach(function (a) {
         var fr = LANG_FR(), bs = a.querySelectorAll('.tk-btn[data-new]');
         if (!bs.length) return;
@@ -1005,6 +1048,130 @@
     window.renderMyMembers = w;
   }
 
+  /* v24 — My complaints + Amicable (membre ET créatrice) : boutons séparés,
+     chaque bouton ouvre sa page en plein écran. RÈGLE D'OR : on déplace la
+     zone d'origine dans la page plein écran puis on la remet à sa place
+     (mêmes formulaires, mêmes conversations, mêmes envois). Débloquer :
+     SW.plaintesListe.bloque = false. */
+  var TK_ZONES = ['member-tickets-zone', 'my-tickets-zone'], AM_ZONES = ['member-amicable-zone', 'my-amicable-zone'];
+  var IC = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    wr: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+    arch: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    warn: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+    ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+    list: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+  };
+  function ic(k) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IC[k] + '</svg>'; }
+  function tkRow(key, icon, cls, title, sub, count) {
+    return '<button type="button" data-hmx="' + key + '"><span class="ic ' + cls + '">' + ic(icon) + '</span><span class="tx"><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span>' +
+      (count === undefined ? '' : '<span class="ct">0</span>') + '<span class="go">›</span></button>';
+  }
+  function setCount(row, n) { var c = row && row.querySelector('.ct'); if (!c) return; var t = String(n); if (c.textContent !== t) c.textContent = t; c.classList.toggle('zero', !n); }
+  function fullClose() {
+    var o = document.getElementById('hmx-tkp'); if (!o) return;
+    var z = o._zone, ph = o._ph;
+    if (z && ph && ph.parentNode) ph.parentNode.replaceChild(z, ph);
+    if (o._am && z) { var all = z.querySelector('#hm-am-filters .tk-filter[data-f="all"]'); if (all) all.click(); }
+    o.remove();
+  }
+  function fullOpen(zone, show, title, sub, am) {
+    fullClose();
+    var o = document.createElement('div'); o.id = 'hmx-tkp'; o.setAttribute('data-show', show); o.setAttribute('data-hm-noblur', '');
+    o.innerHTML = '<div class="hmx-bar"><button type="button" class="hmx-back">‹ ' + (LANG_FR() ? 'Retour' : 'Back') + '</button><b>' + esc(title) + '</b><i></i></div>' +
+      '<div class="hmx-in"><h1 class="hmx-h1">' + esc(title) + '</h1>' + (sub ? '<p class="hmx-sub">' + esc(sub) + '</p>' : '') + '</div>';
+    var ph = document.createComment('hmx-zone'); zone.parentNode.replaceChild(ph, zone);
+    o._zone = zone; o._ph = ph; o._am = !!am;
+    o.querySelector('.hmx-in').appendChild(zone);
+    o.querySelector('.hmx-back').addEventListener('click', fullClose);
+    document.body.appendChild(o);
+    var d = zone.querySelector('.hm-tk > details[data-drawer="' + show + '"]'); if (d) d.open = true;
+  }
+  window.addEventListener('popstate', fullClose);
+  function complaintsDesign() {
+    var onP = on('plaintesListe'), fr = LANG_FR();
+    TK_ZONES.forEach(function (zid) {
+      var z = document.getElementById(zid); if (!z) return;
+      var root = z.querySelector(':scope > .hm-tk'); if (!root || !root.querySelector('[data-drawer]')) return;
+      root.classList.toggle('hmx-tkx', onP);
+      if (!onP) return;
+      var list = root.querySelector(':scope > .hmx-tkl');
+      if (!list) {
+        list = document.createElement('div'); list.className = 'hmx-tkl';
+        list.innerHTML =
+          tkRow('new', 'plus', '', fr ? 'Nouvelle plainte' : 'New complaint', fr ? 'À propos d\'une créatrice, d\'un achat ou d\'un membre' : 'About a creator, a purchase or a member') +
+          tkRow('technical', 'wr', 'blue', fr ? 'Problème technique' : 'Technical issue', fr ? 'Un bug, une page qui ne charge pas, un souci de paiement' : 'A bug, a page that won\'t load, a payment error') +
+          '<div class="sep"></div>' +
+          tkRow('open', 'inbox', '', fr ? 'Plaintes en cours' : 'Open complaints', fr ? 'Suivez les réponses de notre équipe' : 'Follow the replies from our team', 1) +
+          tkRow('tech', 'wr', 'blue', fr ? 'Problèmes techniques' : 'Technical issues', fr ? 'Vos signalements à la maintenance' : 'Your reports to maintenance', 1) +
+          tkRow('closed', 'arch', 'grey', fr ? 'Plaintes clôturées' : 'Closed complaints', fr ? 'Les décisions finales' : 'Final decisions', 1);
+        var slot = root.querySelector(':scope > .tk-form-slot');
+        root.insertBefore(list, slot || null);
+        list.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('button[data-hmx]'); if (!b) return;
+          var k = b.getAttribute('data-hmx'), t = b.querySelector('.tx b').textContent;
+          if (k === 'new' || k === 'technical') {
+            var src = root.querySelector('[data-new="' + (k === 'new' ? 'complaint' : 'technical') + '"]'); if (!src) return;
+            src.click();
+            fullOpen(z, 'form', t, k === 'new'
+              ? (fr ? 'Dites-nous ce qui s\'est passé. Notre équipe vous répond dans cette conversation et vous suivez ici la décision finale.' : 'Tell us what happened. Our team replies to you in this conversation, and you follow the final decision here.')
+              : (fr ? 'Décrivez le problème : où, quand et ce qui s\'affiche. Nous le corrigeons au plus vite.' : 'Describe the problem: where, when and what you see. We fix it as fast as possible.'));
+          } else {
+            fullOpen(z, k, t, k === 'open' ? (fr ? 'Chaque plainte a sa propre conversation avec l\'équipe HoneymoonCherry.' : 'Each complaint has its own conversation with the HoneymoonCherry team.')
+              : k === 'tech' ? (fr ? 'Vos signalements à la maintenance et nos réponses.' : 'Your reports to maintenance and our replies.')
+              : (fr ? 'Les décisions finales sur vos plaintes.' : 'Final decisions on your complaints.'));
+          }
+        });
+      }
+      ['open', 'tech', 'closed'].forEach(function (g) {
+        var c = root.querySelector('[data-drawer="' + g + '"] .tk-count');
+        var n = c ? parseInt((c.textContent.match(/\d+/) || ['0'])[0], 10) : 0;
+        setCount(list.querySelector('[data-hmx="' + g + '"]'), n);
+      });
+      var o = document.getElementById('hmx-tkp');
+      if (o && o._zone === z && o.getAttribute('data-show') === 'form') {
+        var sl = root.querySelector(':scope > .tk-form-slot');
+        if (sl && !sl.innerHTML.trim()) fullClose();
+      }
+    });
+    AM_ZONES.forEach(function (zid) {
+      var z = document.getElementById(zid); if (!z) return;
+      var root = z.querySelector(':scope > .hm-tk'); if (!root) return;
+      var filt = root.querySelector(':scope > #hm-am-filters'); if (!filt) return;
+      root.classList.toggle('hmx-tkx', onP);
+      if (!onP) return;
+      var list = root.querySelector(':scope > .hmx-tkl');
+      if (!list) {
+        var subs = { open: fr ? 'En attente de réponse' : 'Waiting for a reply', escalated: fr ? 'Examinés par notre équipe' : 'Being reviewed by our team', resolved: fr ? 'Réglés à l\'amiable' : 'Resolved amicably', archived: fr ? 'Rangés, rien n\'est effacé' : 'Put away, nothing is deleted', all: fr ? 'Toutes les conversations' : 'Every conversation' };
+        var icons = { open: ['clock', ''], escalated: ['warn', 'blue'], resolved: ['ok', 'grey'], archived: ['arch', 'grey'], all: ['list', 'grey'] };
+        list = document.createElement('div'); list.className = 'hmx-tkl';
+        list.innerHTML = Array.prototype.map.call(filt.querySelectorAll('.tk-filter[data-f]'), function (b) {
+          var f = b.getAttribute('data-f'), i = icons[f] || ['list', 'grey'];
+          return tkRow(f, i[0], i[1], b.textContent.trim(), subs[f] || '', 1);
+        }).join('');
+        filt.parentNode.insertBefore(list, filt);
+        list.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('button[data-hmx]'); if (!b) return;
+          var f = b.getAttribute('data-hmx'), fb = filt.querySelector('.tk-filter[data-f="' + f + '"]'); if (fb) fb.click();
+          fullOpen(z, 'am', b.querySelector('.tx b').textContent, f === 'open' ? (fr ? 'Répondez vite : la plupart des cas se règlent en quelques minutes.' : 'Reply quickly — most cases are settled in a few minutes.') : '', true);
+        });
+        var all = filt.querySelector('.tk-filter[data-f="all"]'); if (all && !all.classList.contains('active')) all.click();
+      }
+      /* compteurs : lus sur la liste « Tous » (affichée en arrière-plan) */
+      var act = filt.querySelector('.tk-filter.active');
+      if (act && act.getAttribute('data-f') === 'all' && typeof HM_AM_STATUS !== 'undefined') {
+        var cnt = { open: 0, escalated: 0, resolved: 0, archived: 0, all: 0 };
+        var lab = {}; Object.keys(HM_AM_STATUS).forEach(function (k) { lab[HM_AM_STATUS[k].fr] = k; lab[HM_AM_STATUS[k].en] = k; });
+        root.querySelectorAll('#hm-am-list .hm-am-row').forEach(function (r) {
+          cnt.all++; var ch = r.querySelector('.hm-am-chip'); var k = ch && lab[ch.textContent.trim()]; if (k && cnt[k] !== undefined) cnt[k]++;
+        });
+        Object.keys(cnt).forEach(function (k) { setCount(list.querySelector('[data-hmx="' + k + '"]'), cnt[k]); });
+      }
+    });
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1013,6 +1180,7 @@
     try { editDesign(); } catch (e) { console.error('chantier edit', e); }
     try { membersDesign(); } catch (e) { console.error('chantier membres', e); }
     try { fastMembers(); } catch (e) {}
+    try { complaintsDesign(); } catch (e) { console.error('chantier plaintes', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

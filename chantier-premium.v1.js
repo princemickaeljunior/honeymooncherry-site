@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v19 — 10/12/2026 : espace créatrice — calendrier et notes en design
+   Apple premium (ordi + mobile). Clé : outilsCreatrice.
    v18 — 10/12/2026 : commentaires — choix Anonymous / I'm a visitor en
    feuille premium ; Follow / Like / Followers sur une seule ligne (mobile).
    v17 — 10/12/2026 : sortie de la fiche modèle fluide (accueil remis en
@@ -103,6 +105,7 @@
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
+    outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -362,6 +365,36 @@
       'html.hmcn-pm #vitrine-room .hmcn-sel-btn.hmcn-pill{width:auto;min-width:200px;min-height:44px;gap:12px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#f1d48c;font-weight:600;font-size:14px}',
       'html.hmcn-pm #vitrine-room .hmcn-sel-btn.hmcn-pill span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d9b765;box-shadow:0 0 8px rgba(217,183,101,.8);margin-right:10px;vertical-align:middle}',
       '@media (max-width:560px){html.hmcn-pm #vitrine-room .room-support-block{display:flex !important;flex-wrap:nowrap;gap:8px !important}html.hmcn-pm #vitrine-room .follow-btn.room-support-btn,html.hmcn-pm #vitrine-room .room-follower-count{flex:1 1 0;min-width:0 !important;padding:0 8px !important;font-size:13px !important;gap:6px;white-space:nowrap}}',
+      /* v19 — espace créatrice : calendrier + notes (clé outilsCreatrice) */
+      '#my-tools-zone.hmx-tools #tool-panel-calendar,#my-tools-zone.hmx-tools #tool-panel-notes{max-width:440px;margin:0 auto}',
+      '#my-tools-zone.hmx-tools .hmx-cal-card{padding:18px 16px 14px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}',
+      '#my-tools-zone.hmx-tools .cal-nav{gap:10px;margin-bottom:14px}',
+      '#my-tools-zone.hmx-tools .cal-nav-label{text-align:left;font:700 20px/1.1 Fraunces,serif;color:#f6efe6;order:-1;flex:1}',
+      '#my-tools-zone.hmx-tools .cal-nav-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f1d48c}',
+      '#my-tools-zone.hmx-tools .cal-year-select{appearance:none;-webkit-appearance:none;border-radius:999px;padding:7px 14px;background:rgba(217,183,101,.14);border:1px solid rgba(217,183,101,.4);color:#f1d48c;font:600 13px Inter,sans-serif}',
+      '#my-tools-zone.hmx-tools .hmx-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:6px}',
+      '#my-tools-zone.hmx-tools .hmx-wd span{text-align:center;font:600 11px Inter,sans-serif;letter-spacing:.06em;color:rgba(246,239,230,.45);text-transform:uppercase}',
+      '#my-tools-zone.hmx-tools .cal-grid{gap:4px;grid-template-columns:repeat(7,minmax(0,1fr))}',
+      '#my-tools-zone.hmx-tools .cal-cell{aspect-ratio:1/1;height:auto;border-radius:50%;background:transparent;border:0;color:#f6efe6;font:500 15px Inter,sans-serif;width:100%;max-width:44px;min-width:0;padding:0;margin:0 auto}',
+      '#my-tools-zone.hmx-tools .cal-cell:hover{background:rgba(255,255,255,.07)}',
+      '#my-tools-zone.hmx-tools .cal-cell.today{color:#f1d48c;box-shadow:inset 0 0 0 1.5px rgba(217,183,101,.85);font-weight:700}',
+      '#my-tools-zone.hmx-tools .cal-cell.hmx-on{background:linear-gradient(180deg,#f3dc9c,#c9a052);color:#2a1a08;font-weight:700;box-shadow:0 6px 16px rgba(201,160,82,.4)}',
+      '#my-tools-zone.hmx-tools .cal-cell.has-note::after{bottom:5px;width:5px;height:5px;background:#d9b765}',
+      '#my-tools-zone.hmx-tools .cal-cell.hmx-on.has-note::after{background:#2a1a08}',
+      '#my-tools-zone.hmx-tools #cal-note-editor,#my-tools-zone.hmx-tools .note-form{margin-top:14px;padding:16px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}',
+      '#my-tools-zone.hmx-tools #cal-note-date-label{font:700 12px Inter,sans-serif!important;color:#f1d48c!important;letter-spacing:.08em!important}',
+      '#my-tools-zone.hmx-tools #cal-note-text,#my-tools-zone.hmx-tools #note-input{width:100%;min-height:150px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);color:#f6efe6;font:400 15px/1.5 Inter,sans-serif;padding:14px;resize:vertical;box-sizing:border-box}',
+      '#my-tools-zone.hmx-tools .hmx-acts{display:flex;gap:10px;margin-top:12px}',
+      '#my-tools-zone.hmx-tools .hmx-acts button{flex:1;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px Inter,sans-serif;cursor:pointer}',
+      '#my-tools-zone.hmx-tools .hmx-acts .hmx-save,#my-tools-zone.hmx-tools #note-add-btn{background:linear-gradient(180deg,#f3dc9c,#c9a052)!important;color:#2a1a08!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px rgba(201,160,82,.3)!important}',
+      '#my-tools-zone.hmx-tools .hmx-acts .hmx-del{background:rgba(255,255,255,.06)!important;color:#ff9b9b!important;border:1px solid rgba(255,120,120,.35)!important}',
+      '#my-tools-zone.hmx-tools #note-add-btn{height:46px;border-radius:14px;font:600 14px Inter,sans-serif;margin-top:12px;width:100%}',
+      '#my-tools-zone.hmx-tools .note-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}',
+      '#my-tools-zone.hmx-tools .note-card{padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}',
+      '#my-tools-zone.hmx-tools .note-card-text{color:#f6efe6;font:400 14.5px/1.5 Inter,sans-serif;margin:8px 0 0}',
+      '#my-tools-zone.hmx-tools .note-card-date{color:#f1d48c;font-size:11px}',
+      '#my-tools-zone.hmx-tools .note-card-actions .icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f1d48c;display:inline-grid;place-items:center}',
+      '#my-tools-zone.hmx-tools .note-card-actions .note-delete{color:#ff9b9b}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -715,10 +748,43 @@
     if (on('pageModele') && roomOpen() && !/^#vitrine\//.test(location.hash)) homeTopNow();
   });
 
+  /* v19 — espace créatrice : calendrier + notes en design Apple premium.
+     RÈGLE D'OR : apparence seulement ; enregistrer / modifier / supprimer
+     fonctionnent comme avant. Débloquer : SW.outilsCreatrice.bloque = false. */
+  function toolsDesign() {
+    var z = document.getElementById('my-tools-zone');
+    if (!z) return;
+    var onT = on('outilsCreatrice');
+    z.classList.toggle('hmx-tools', onT);
+    if (!onT) return;
+    var p = document.getElementById('tool-panel-calendar');
+    if (p && !p.querySelector('.hmx-cal-card')) {
+      var nav = p.querySelector('.cal-nav'), grid = p.querySelector('.cal-grid'), ed = p.querySelector('#cal-note-editor');
+      if (nav && grid) {
+        var card = document.createElement('div'); card.className = 'hmx-cal-card';
+        p.insertBefore(card, nav); card.appendChild(nav);
+        var wd = document.createElement('div'); wd.className = 'hmx-wd';
+        var days = LANG_FR() ? ['D', 'L', 'M', 'M', 'J', 'V', 'S'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        wd.innerHTML = days.map(function (d) { return '<span>' + d + '</span>'; }).join('');
+        card.appendChild(wd); card.appendChild(grid);
+      }
+      if (ed) {
+        var sv = ed.querySelector('#cal-note-save'), dl = ed.querySelector('#cal-note-delete');
+        if (sv && sv.parentElement) { sv.parentElement.className = 'hmx-acts'; sv.parentElement.removeAttribute('style'); sv.className = 'hmx-save'; }
+        if (dl) { dl.className = 'hmx-del'; var tn = dl.lastChild; if (tn && tn.nodeType === 3) tn.textContent = LANG_FR() ? 'Supprimer' : 'Delete'; }
+      }
+      p.addEventListener('click', function (e) {
+        var c = e.target.closest && e.target.closest('.cal-cell[data-date]'); if (!c) return;
+        p.querySelectorAll('.cal-cell.hmx-on').forEach(function (x) { x.classList.remove('hmx-on'); });
+        c.classList.add('hmx-on');
+      });
+    }
+  }
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
     try { modelPage(); } catch (e) { console.error('chantier page modele', e); }
+    try { toolsDesign(); } catch (e) { console.error('chantier outils', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -1037,7 +1103,7 @@
     css();
     unlockSignup();
     decorate();
-    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -29,6 +29,12 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v22 — 10/12/2026 : espace créatrice — « Members sharing their profile » :
+   liste simple des membres, fiche en plein écran au clic (ordi + mobile).
+   Clé : membresCreatrice.
+   v21 — 10/12/2026 : mobile — boutons des Outils (Calendar / Notes /
+   Calculator / Finance), Cover photo / Mini video et autres boutons
+   retravaillés : ne tremblent plus au toucher.
    v20 — 10/12/2026 : espace créatrice — « Edit my information » en design
    Apple premium (colonne 640 px sur ordi, cadres, curseurs dorés + − / +).
    Clé : editProfil.
@@ -110,6 +116,7 @@
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
+    membresCreatrice:{ bloque: true, nom: 'Espace créatrice : « Members sharing their profile » en liste + fiche plein écran (v22)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -425,6 +432,59 @@
       '#edit-modal.hmx-edit input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#c9a052 0,#f3dc9c var(--p,0%),rgba(255,255,255,.12) var(--p,0%));outline:none}',
       '#edit-modal.hmx-edit input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 4px rgba(217,183,101,.25);cursor:pointer}',
       '#edit-modal.hmx-edit input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}',
+      /* v21 — mobile : boutons « solides » (plus de tremblement au toucher) : pas de zoom,
+         pas de flash, même épaisseur de texte actif / inactif, seule la couleur change. */
+      '@media (hover:none),(max-width:700px){#my-tools-zone.hmx-tools button,#edit-modal.hmx-edit button,#member-modal-body.hmcn-ms .hmcn-tk-menu .tk-btn,html.hmcn-pm #vitrine-room .follow-btn,html.hmcn-pm #vitrine-room .room-fav-btn,html.hmcn-pm #vitrine-room .room-subscribe-btn,html.hmcn-pm #vitrine-shell .social-feed-card .card-fav-btn,html.hmcn-pm #vitrine-shell .social-feed-card .card-report-btn,.hmcn-sel-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;filter:none !important;transition:background-color .15s ease,color .15s ease,border-color .15s ease !important;will-change:auto}#my-tools-zone.hmx-tools button:active,#edit-modal.hmx-edit button:active,#member-modal-body.hmcn-ms .hmcn-tk-menu .tk-btn:active,html.hmcn-pm #vitrine-room .follow-btn:active,html.hmcn-pm #vitrine-room .room-fav-btn:active,html.hmcn-pm #vitrine-room .room-subscribe-btn:active,html.hmcn-pm #vitrine-shell .social-feed-card .card-fav-btn:active,html.hmcn-pm #vitrine-shell .social-feed-card .card-report-btn:active,.hmcn-sel-btn:active{transform:none !important;filter:none !important;opacity:1 !important}#my-tools-zone.hmx-tools .room-tab-btn,#my-tools-zone.hmx-tools .room-tab-btn.active{font-weight:600 !important}#my-tools-zone.hmx-tools .room-tab-btn:not(.active):active,#edit-modal.hmx-edit .cover-type-btn:not(.active):active{box-shadow:none !important;background-color:rgba(255,255,255,.08) !important}}',
+      /* v22 — Members sharing their profile (clé membresCreatrice) */
+      '#my-tab-panel-members.hmx-mem{max-width:620px;margin:0 auto}',
+      '#my-tab-panel-members.hmx-mem .hm-luxe-ld{display:none!important}',
+      '#my-tab-panel-members.hmx-mem .hmx-eyebrow{font:700 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d9b765;display:flex;align-items:center;gap:10px;margin-bottom:10px}',
+      '#my-tab-panel-members.hmx-mem .hmx-eyebrow:before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#d9b765)}',
+      '#my-tab-panel-members.hmx-mem > h2{font:600 30px/1.1 Fraunces,serif!important;color:#f6efe6;margin:0}',
+      '#my-tab-panel-members.hmx-mem > h2 em{font-style:italic;background:linear-gradient(90deg,#f3dc9c,#c9a052);-webkit-background-clip:text;background-clip:text;color:transparent}',
+      '#my-tab-panel-members.hmx-mem > p{max-width:none!important;color:rgba(246,239,230,.55)!important;font-size:14px!important;line-height:1.55!important;margin-top:10px!important}',
+      '#my-tab-panel-members.hmx-mem .my-members-filter-row{max-width:320px;gap:12px;margin:22px 0 18px}',
+      '#my-tab-panel-members.hmx-mem .my-members-filter-btn{flex:1;height:40px;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;color:rgba(246,239,230,.75)!important;font:600 13.5px Inter,sans-serif!important;box-shadow:none!important}',
+      '#my-tab-panel-members.hmx-mem .my-members-filter-btn.active{background:linear-gradient(180deg,#fff,#efe7db)!important;color:#1d1420!important;border-color:transparent!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}',
+      '#my-tab-panel-members.hmx-mem #my-members-zone{max-width:none!important;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}',
+      '#my-tab-panel-members.hmx-mem .member-view-card{margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}',
+      '#my-tab-panel-members.hmx-mem .member-view-card + .member-view-card{border-top:1px solid rgba(255,255,255,.07)!important}',
+      '#my-tab-panel-members.hmx-mem .member-view-details{display:none!important}',
+      '#my-tab-panel-members.hmx-mem .member-view-toggle{gap:14px!important;padding:12px 16px!important;min-height:66px}',
+      '#my-tab-panel-members.hmx-mem .member-view-avatar,#hmx-mp .hmx-av{border-radius:50%!important;object-fit:cover;padding:2px;background:linear-gradient(135deg,#f3dc9c,#9c7430)}',
+      '#my-tab-panel-members.hmx-mem .member-view-avatar{width:44px!important;height:44px!important;flex:none}',
+      '#my-tab-panel-members.hmx-mem .member-view-name{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;flex:1;color:#f6efe6!important;font:600 16px Inter,sans-serif!important}',
+      '#my-tab-panel-members.hmx-mem .member-view-name small{font:500 12.5px Inter,sans-serif;color:rgba(246,239,230,.5)}',
+      '#my-tab-panel-members.hmx-mem .member-view-name .follower-badge{display:none}',
+      '#my-tab-panel-members.hmx-mem .member-view-chevron{color:rgba(246,239,230,.35)!important;font-size:22px;transform:none!important}',
+      '#hmx-mp .hmx-cap,#my-tab-panel-members.hmx-mem .hmx-cap{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(217,183,101,.14);border:1px solid rgba(217,183,101,.4);color:#f1d48c;font:600 11px Inter,sans-serif}',
+      '#hmx-mp{position:fixed;inset:0;z-index:135;background:radial-gradient(120% 60% at 50% 0%,#3a2740 0%,#1d1422 55%,#140e18 100%);overflow-y:auto;color:#f6efe6;font-family:Inter,sans-serif}',
+      '#hmx-mp .hmx-bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(20,14,24,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);z-index:2}',
+      '#hmx-mp .hmx-back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#f1d48c;font:600 14px Inter,sans-serif}',
+      '#hmx-mp .hmx-bar b{font:600 15px Inter,sans-serif;color:rgba(246,239,230,.85)}',
+      '#hmx-mp .hmx-in{max-width:560px;margin:0 auto;padding:28px 18px 40px}',
+      '#hmx-mp .hmx-hero{text-align:center}',
+      '#hmx-mp .hmx-av{width:104px;height:104px;padding:3px;box-shadow:0 0 0 6px rgba(217,183,101,.12),0 20px 40px rgba(0,0,0,.5)}',
+      '#hmx-mp h1{font:600 32px/1.1 Fraunces,serif;margin:16px 0 6px}',
+      '#hmx-mp .hmx-loc{color:rgba(246,239,230,.55);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center}',
+      '#hmx-mp .hmx-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}',
+      '#hmx-mp .hmx-stats div{padding:14px 6px;text-align:center}',
+      '#hmx-mp .hmx-stats div+div{border-left:1px solid rgba(255,255,255,.07)}',
+      '#hmx-mp .hmx-stats b{display:block;font:700 20px Inter,sans-serif}',
+      '#hmx-mp .hmx-stats span{font:600 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,239,230,.5)}',
+      '#hmx-mp .member-view-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+      '#hmx-mp .follow-btn{height:48px;border-radius:14px!important;font:600 15px Inter,sans-serif!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f6efe6!important}',
+      '#hmx-mp .follow-btn.following{background:linear-gradient(180deg,#f3dc9c,#c9a052)!important;color:#2a1a08!important;border-color:rgba(255,255,255,.35)!important;box-shadow:0 8px 20px rgba(201,160,82,.3)!important}',
+      '#hmx-mp .is-favorite{border-color:rgba(217,183,101,.55)!important;color:#f1d48c!important}',
+      '#hmx-mp .member-card-section{margin-top:22px;padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}',
+      '#hmx-mp .member-card-section-title{color:#d9b765!important;font:700 10.5px Inter,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}',
+      '#hmx-mp .member-card-section-title svg{width:14px;height:14px}',
+      '#hmx-mp .member-card-bio-text{font:400 15.5px/1.6 Inter,sans-serif;margin:0;color:rgba(246,239,230,.9)}',
+      '#hmx-mp .member-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:14px;overflow:hidden}',
+      '#hmx-mp .member-view-photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}',
+      '#hmx-mp .member-view-loc{display:none}',
+      '#hmx-mp .hmx-back{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '@media (hover:none),(max-width:700px){#hmx-mp button,#my-tab-panel-members.hmx-mem button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;filter:none !important;transition:background-color .15s ease,color .15s ease,border-color .15s ease !important}#hmx-mp button:active,#my-tab-panel-members.hmx-mem button:active{transform:none !important;filter:none !important;opacity:1 !important}#my-tab-panel-members.hmx-mem .member-view-toggle:active{background:rgba(255,255,255,.05) !important;box-shadow:none !important}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -839,12 +899,81 @@
       mi.onclick = function () { step(-1); }; pl.onclick = function () { step(1); };
     });
   }
+  /* v22 — espace créatrice : « Members sharing their profile ».
+     Liste simple des membres ; un clic ouvre la fiche en plein écran.
+     RÈGLE D'OR : les boutons Following / Favori d'origine sont déplacés dans
+     la fiche puis remis à leur place à la fermeture (mêmes actions). Le
+     chargement imposé de 2 s est masqué. Débloquer : SW.membresCreatrice.bloque = false. */
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function membersDesign() {
+    var P = document.getElementById('my-tab-panel-members');
+    if (!P) return;
+    var onM = on('membresCreatrice');
+    P.classList.toggle('hmx-mem', onM);
+    if (!onM) return;
+    var h = P.querySelector(':scope > h2');
+    if (h && !P.querySelector(':scope > .hmx-eyebrow')) {
+      var eb = document.createElement('div'); eb.className = 'hmx-eyebrow'; eb.textContent = LANG_FR() ? 'Votre communauté' : 'Your community';
+      P.insertBefore(eb, h);
+      h.innerHTML = LANG_FR() ? 'Les membres qui <em>partagent leur profil</em>' : 'Members sharing <em>their profile</em>';
+    }
+    P.querySelectorAll('.member-view-card:not([data-hmx])').forEach(function (c) {
+      var nm = c.querySelector('.member-view-name'); if (!nm) return;
+      c.setAttribute('data-hmx', '1');
+      var loc = c.querySelector('.member-view-loc');
+      var raw = nm.childNodes[0] ? nm.childNodes[0].textContent : nm.textContent;
+      var txt = raw.replace(/[♥💬]/g, '').trim(), fav = /♥/.test(nm.textContent);
+      var fb = nm.querySelector('.follower-badge');
+      c.setAttribute('data-fc', fb ? fb.textContent.trim() : '0'); c.setAttribute('data-fav', fav ? '1' : '0');
+      c.setAttribute('data-loc', loc ? loc.textContent : ''); c.setAttribute('data-nm', txt);
+      nm.innerHTML = '<span>' + esc(txt) + '</span><small>' + esc(loc ? loc.textContent : '') + (fav ? ' · ♥ Fan' : '') + '</small>';
+      if (fb) nm.appendChild(fb);
+      var ch = c.querySelector('.member-view-chevron'); if (ch) ch.textContent = '›';
+    });
+  }
+  function closeMember() {
+    var o = document.getElementById('hmx-mp'); if (!o) return;
+    var c = o._card, d = c && c.querySelector('.member-view-details');
+    if (d && document.body.contains(c)) {
+      var act = o.querySelector('.member-view-actions'); var secs = o.querySelectorAll('.member-card-section');
+      Array.prototype.forEach.call(secs, function (sx) { d.appendChild(sx); });
+      if (act) d.appendChild(act);
+    }
+    o.remove();
+  }
+  function openMember(c) {
+    closeMember();
+    var d = c.querySelector('.member-view-details'), av = c.querySelector('.member-view-avatar');
+    var ph = d ? d.querySelectorAll('.member-view-photo').length : 0, fav = c.getAttribute('data-fav') === '1';
+    var o = document.createElement('div'); o.id = 'hmx-mp'; o._card = c; o.setAttribute('data-hm-noblur', '');
+    o.innerHTML = '<div class="hmx-bar"><button type="button" class="hmx-back">‹ ' + (LANG_FR() ? 'Membres' : 'Members') + '</button><b>' + (LANG_FR() ? 'Profil' : 'Profile') + '</b><span style="width:90px"></span></div><div class="hmx-in"><div class="hmx-hero"></div></div>';
+    var hero = o.querySelector('.hmx-hero');
+    if (av) { var a = av.cloneNode(true); a.className = (a.className || '').replace('member-view-avatar', '') + ' hmx-av'; hero.appendChild(a); }
+    hero.insertAdjacentHTML('beforeend', '<h1>' + esc(c.getAttribute('data-nm')) + '</h1><div class="hmx-loc">' + esc(c.getAttribute('data-loc')) + (fav ? ' <span class="hmx-cap">♥ Fan</span>' : '') + '</div>' +
+      '<div class="hmx-stats"><div><b>' + esc(c.getAttribute('data-fc')) + '</b><span>Followers</span></div><div><b>' + ph + '</b><span>Photos</span></div><div><b>' + (fav ? '♥' : '—') + '</b><span>Fan</span></div></div>');
+    var inn = o.querySelector('.hmx-in');
+    if (d) {
+      var act = d.querySelector('.member-view-actions'); if (act) inn.appendChild(act);
+      Array.prototype.forEach.call(d.querySelectorAll('.member-card-section'), function (sx) { inn.appendChild(sx); });
+    }
+    o.querySelector('.hmx-back').addEventListener('click', closeMember);
+    document.body.appendChild(o);
+  }
+  window.addEventListener('click', function (e) {
+    if (!on('membresCreatrice') || !e.target || !e.target.closest) return;
+    var tg = e.target.closest('#my-tab-panel-members .member-view-toggle'); if (!tg) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    openMember(tg.closest('.member-view-card'));
+  }, true);
+  window.addEventListener('popstate', closeMember);
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
     try { modelPage(); } catch (e) { console.error('chantier page modele', e); }
     try { toolsDesign(); } catch (e) { console.error('chantier outils', e); }
     try { editDesign(); } catch (e) { console.error('chantier edit', e); }
+    try { membersDesign(); } catch (e) { console.error('chantier membres', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -1163,7 +1292,7 @@
     css();
     unlockSignup();
     decorate();
-    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

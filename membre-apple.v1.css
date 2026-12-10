@@ -1,0 +1,92 @@
+/* ============================================================
+   ESPACE MEMBRE — design « Apple » (maquettes apple-*.png validées 10/12/2026)
+   RÈGLE D'OR : changer uniquement ce qui est demandé, sans toucher à
+   aucun autre élément. Ici : seulement le style des PAGES de l'espace
+   membre (#member-modal-body). Le menu membre (.member-tabs / menu
+   tiroir) garde ses couleurs et son design d'origine : rien n'y est
+   touché. Aucun code d'origine n'est modifié : ce fichier ne fait que
+   s'ajouter (supprimer la ligne <link> dans index.html = retour arrière).
+   ============================================================ */
+
+/* ---------- En-tête de l'espace (titre, phrase, sécurité, chiffres) ---------- */
+#member-modal-body > div > h3{font-family:Inter,system-ui,sans-serif !important;font-weight:700 !important;font-size:30px !important;letter-spacing:-.02em;margin:14px 0 6px !important}
+#member-modal-body .member-welcome-line{font-size:15px;line-height:1.5;opacity:.85}
+#member-modal-body .security-reminder-note{display:block;text-align:left;max-width:760px;margin:18px auto 0 !important;padding:14px 16px 14px 60px !important;border:0 !important;border-radius:12px !important;background:rgba(255,255,255,.08) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:relative;font-size:14px;line-height:1.5}
+#member-modal-body .security-reminder-note::before{content:"🔒";position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:7px;background:#0a84ff;display:flex;align-items:center;justify-content:center;font-size:14px}
+#member-modal-body .security-reminder-note b{color:#fff !important}
+
+/* chiffres Following / Followers / UXD → liste groupée */
+#member-modal-body .popularity-hero{display:block !important;max-width:760px;margin:18px auto 0 !important;padding:0 !important;border-radius:12px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden}
+#member-modal-body .popularity-hero .tiktok-stat{display:flex !important;flex-direction:row !important;align-items:center;gap:14px;min-height:50px;padding:0 16px;position:relative}
+#member-modal-body .popularity-hero .tiktok-stat + .tiktok-stat::after{content:"";position:absolute;left:60px;right:0;top:0;height:1px;background:rgba(255,255,255,.12)}
+#member-modal-body .popularity-hero .tiktok-stat::before{width:30px;height:30px;flex:0 0 30px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;order:1}
+#member-modal-body .popularity-hero .tiktok-stat:nth-child(1)::before{content:"♥";background:#ff375f}
+#member-modal-body .popularity-hero .tiktok-stat:nth-child(2)::before{content:"★";background:#ff9f0a}
+#member-modal-body .popularity-hero .tiktok-stat:nth-child(3)::before{content:"✓";background:#30d158}
+#member-modal-body .popularity-hero .tiktok-stat-label{order:2;flex:1;text-align:left;font-size:17px !important;text-transform:none !important;letter-spacing:0 !important;color:#fff !important;opacity:1 !important}
+#member-modal-body .popularity-hero .tiktok-stat > :not(.tiktok-stat-label){order:3;font-size:17px !important;font-weight:500 !important;opacity:.75}
+
+/* ---------- La page ouverte ---------- */
+#member-modal-body #member-tab-body:not(:empty){background:transparent !important;border:0 !important;padding:0 !important;max-width:760px;margin:22px auto 0 !important}
+#member-modal-body #member-tab-body{text-align:left}
+#member-modal-body #member-tab-body h3,#member-modal-body #member-tab-body h4{font-family:Inter,system-ui,sans-serif !important;font-weight:700 !important;letter-spacing:-.01em;text-align:left}
+#member-modal-body #member-tab-body h3{font-size:24px !important}
+
+/* titres de section → petit titre gris en majuscules (style Réglages) */
+#member-modal-body .member-section-title,#member-modal-body .member-card-section-title{font:500 13px Inter,system-ui,sans-serif !important;letter-spacing:.02em !important;text-transform:uppercase !important;color:rgba(255,255,255,.6) !important;margin:24px 16px 8px !important;text-align:left !important}
+
+/* blocs → cartes en verre arrondies */
+#member-modal-body .member-card-section,
+#member-modal-body .member-view-card,
+#member-modal-body .member-favorites-list,
+#member-modal-body .seducer-question-card,
+#member-modal-body .seducer-progress-wrap,
+#member-modal-body .seducer-scores-table,
+#member-modal-body .uxd-hero-block,
+#member-modal-body .level-bar-wrap,
+#member-modal-body .hm-tk .tk-panel,
+#member-modal-body .hm-tk details,
+#member-modal-body .hm-am-list,
+#member-modal-body .hm-am-box{background:rgba(255,255,255,.08) !important;border:0 !important;border-radius:12px !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:none !important}
+#member-modal-body .seducer-question-card,#member-modal-body .seducer-progress-wrap,#member-modal-body .uxd-hero-block,#member-modal-body .member-card-section{padding:16px !important}
+#member-modal-body .member-favorites-list,#member-modal-body .seducer-scores-table{padding:0 !important;overflow:hidden}
+
+/* lignes de liste → style Réglages (séparateur fin, hauteur 50) */
+#member-modal-body .member-fav-row,
+#member-modal-body .conv-list-row,
+#member-modal-body .seducer-theme-row,
+#member-modal-body .member-purchase-row,
+#member-modal-body .hm-tk .tk-item,
+#member-modal-body .hm-am-row{background:transparent !important;border:0 !important;border-radius:0 !important;min-height:50px;padding:10px 16px !important;margin:0 !important;position:relative;box-shadow:none !important}
+#member-modal-body .member-fav-row + .member-fav-row::before,
+#member-modal-body .conv-list-row + .conv-list-row::before,
+#member-modal-body .seducer-theme-row + .seducer-theme-row::before,
+#member-modal-body .member-purchase-row + .member-purchase-row::before,
+#member-modal-body .hm-tk .tk-item + .tk-item::before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:rgba(255,255,255,.12)}
+#member-modal-body .conv-list-row,#member-modal-body .member-fav-row{background:rgba(255,255,255,.08) !important;border-radius:12px !important;margin-bottom:8px !important}
+#member-modal-body .member-fav-photo,#member-modal-body .conv-list-avatar{border-radius:50% !important}
+
+/* boutons */
+#member-modal-body #member-tab-body .btn,#member-modal-body .hm-tk .tk-btn,#member-modal-body .hm-am-btn{border-radius:12px !important;font-weight:600 !important}
+/* sous-onglets (My info / My photos / Password) → contrôle segmenté */
+#member-modal-body .member-subtabs{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px !important;padding:4px !important;border-radius:12px !important;background:rgba(255,255,255,.08) !important;border:0 !important}
+#member-modal-body .member-subtab{border-radius:9px !important;border:0 !important;background:transparent !important;font-weight:600 !important;min-height:38px}
+#member-modal-body .member-subtab.active{background:#0a84ff !important;color:#fff !important}
+
+/* champs */
+#member-modal-body #member-tab-body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
+#member-modal-body #member-tab-body textarea,
+#member-modal-body #member-tab-body select{border-radius:12px !important;border:0 !important;background:rgba(255,255,255,.08) !important;min-height:46px;font-size:16px !important;box-shadow:none !important}
+#member-modal-body #member-tab-body textarea{min-height:90px}
+
+/* fils de messages (plaintes, à l'amiable) → bulles arrondies */
+#member-modal-body .hm-tk .tk-msg,#member-modal-body .hm-am-msg{border-radius:18px !important;border:0 !important;background:rgba(255,255,255,.12) !important}
+#member-modal-body .hm-tk .tk-msg.user{background:#0a84ff !important;color:#fff !important}
+
+/* étiquettes (statut, %…) → pastilles discrètes */
+#member-modal-body .hm-tk .tk-chip,#member-modal-body .member-purchase-status{border-radius:6px !important}
+
+@media (max-width:600px){
+  #member-modal-body > div > h3{font-size:26px !important}
+  #member-modal-body .security-reminder-note,#member-modal-body .popularity-hero,#member-modal-body #member-tab-body:not(:empty){max-width:none}
+}

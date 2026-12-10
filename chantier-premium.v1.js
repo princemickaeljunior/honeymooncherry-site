@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v26 — 10/12/2026 : conversation Amicable en plein écran sur ordinateur.
+   Clé : amPleinEcran.
    v25 — 10/12/2026 : « Profile » au lieu de « Live & profile » ; haut de
    page fixe + cartes séparées dans Members, My complaints, Amicable. Clé :
    navUnifiee.
@@ -128,6 +130,7 @@
     membresCreatrice:{ bloque: true, nom: 'Espace créatrice : « Members sharing their profile » en liste + fiche plein écran (v22)' },
     plaintesListe: { bloque: true, nom: 'My complaints + Amicable (membre et créatrice) : boutons séparés + pages plein écran (v24)' },
     navUnifiee:    { bloque: true, nom: '« Profile » au lieu de « Live & profile » + haut fixe et cartes séparées (Members, My complaints, Amicable) (v25)' },
+    amPleinEcran:  { bloque: true, nom: 'Conversation Amicable en plein écran sur ordinateur (v26)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -550,6 +553,8 @@
       'html.hmx-nav #my-tab-panel-members.hmx-mem #my-members-zone{display:flex;flex-direction:column;gap:10px;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important;margin-top:16px !important}',
       'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card,html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card + .member-view-card{border-radius:18px !important;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.11) !important;box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;overflow:hidden}',
       'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-toggle{min-height:68px;padding:12px 16px !important}',
+      /* v26 — conversation Amicable plein écran (ordinateur) — clé amPleinEcran */
+      '@media (min-width:701px){html.hmx-amf #hm-am-ov{padding:0!important;background:radial-gradient(120% 60% at 50% 0%,#3a2740 0%,#1d1422 55%,#140e18 100%)!important;align-items:stretch!important}html.hmx-amf #hm-am-ov .hm-am-box{max-width:none!important;max-height:none!important;height:100%;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}html.hmx-amf #hm-am-ov .hm-am-head{position:relative;display:grid!important;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px max(16px,calc(50% - 320px))!important;background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)!important}html.hmx-amf #hm-am-ov .hm-am-head .am-ico{display:none}html.hmx-amf #hm-am-ov .hm-am-x{order:-1;width:auto!important;height:36px!important;padding:0 14px 0 10px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f1d48c!important;font:600 14px Inter,sans-serif!important;display:inline-flex!important;align-items:center;gap:4px}html.hmx-amf #hm-am-ov .hm-am-x > *{display:none!important}html.hmx-amf #hm-am-ov .hm-am-x::before{content:var(--hmx-back,"‹ Back")}html.hmx-amf #hm-am-ov .am-title{text-align:center}html.hmx-amf #hm-am-ov .am-title b{font:600 17px Inter,sans-serif;color:#f6efe6}html.hmx-amf #hm-am-ov .am-title span{color:rgba(246,239,230,.55);font-size:12.5px}html.hmx-amf #hm-am-ov .hm-am-chip{white-space:nowrap}html.hmx-amf #hm-am-ov .hm-am-msgs,html.hmx-amf #hm-am-ov .hm-am-foot{padding-left:max(16px,calc(50% - 320px))!important;padding-right:max(16px,calc(50% - 320px))!important}html.hmx-amf #hm-am-ov .hm-am-note{margin:16px auto 0!important;max-width:640px;box-sizing:border-box;padding:12px 16px!important;border-radius:16px!important;background:rgba(217,183,101,.08)!important;border:1px solid rgba(217,183,101,.25)!important}html.hmx-amf #hm-am-ov .hm-am-msgs{flex:1;background:none!important}html.hmx-amf #hm-am-ov .hm-am-foot{background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06)!important;padding-top:12px!important;padding-bottom:14px!important}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1219,6 +1224,16 @@
     if (P && P.classList.contains('hmx-mem')) head(P, [P.querySelector(':scope > .hmx-eyebrow'), P.querySelector(':scope > h2'), P.querySelector(':scope > p'), P.querySelector(':scope > .my-members-filter-row')]);
   }
 
+  /* v26 — sur ordinateur, une conversation Amicable s'ouvre en plein écran
+     (comme les plaintes). RÈGLE D'OR : affichage seulement ; messages, envoi
+     et boutons inchangés. Débloquer : SW.amPleinEcran.bloque = false. */
+  function amFull() {
+    var onA = on('amPleinEcran'), de = document.documentElement;
+    de.classList.toggle('hmx-amf', onA);
+    var v = LANG_FR() ? '"‹ Retour"' : '"‹ Back"';
+    if (onA && de.style.getPropertyValue('--hmx-back') !== v) de.style.setProperty('--hmx-back', v);
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1229,6 +1244,7 @@
     try { fastMembers(); } catch (e) {}
     try { complaintsDesign(); } catch (e) { console.error('chantier plaintes', e); }
     try { navDesign(); } catch (e) { console.error('chantier nav', e); }
+    try { amFull(); } catch (e) {}
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

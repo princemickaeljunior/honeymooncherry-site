@@ -29,6 +29,10 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v16 — 10/12/2026 : My complaints — deux boutons séparés, même taille,
+   côte à côte et compacts sur ordi, contour doré sur le choisi ; texte de
+   l'offre abonné (FR/EN) ; page modèle et bouton abonnement sans saccade
+   (/premium s'ouvre directement dans la même page).
    v15 — 10/12/2026 : vignette accueil (tient entière à l'écran, sans
    Cam & Content, boutons Apple premium) ; page modèle (boutons Apple
    premium, Subscribe → « Access the subscription page » /premium, menus
@@ -345,6 +349,11 @@
       'html.hmcn-pm #vitrine-room .room-fav-btn{width:38px !important;min-width:38px;padding:0 !important}',
       'html.hmcn-pm #vitrine-room .room-follower-count .follower-badge{margin:0}',
       'html.hmcn-pm #vitrine-room .room-subscribe-btn{height:48px;border-radius:14px !important;background:linear-gradient(180deg,#f3dc9c,#c9a052) !important;color:#2a1a08 !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px rgba(201,160,82,.35) !important;font:700 15px/1 Inter,system-ui,sans-serif !important}',
+      /* v16 — My complaints : deux boutons séparés, même taille, compacts sur ordi */
+      '#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .hmcn-tk-rows{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:10px;padding:4px 12px 14px}',
+      '@media (min-width:700px){#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .hmcn-tk-rows{grid-template-columns:1fr 1fr;max-width:560px;margin:0 auto}}',
+      '#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.tk-btn,#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.primary.primary{height:100%;min-height:76px;border-radius:14px !important;border:1px solid rgba(255,255,255,.14) !important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)) !important;color:#f6efe6 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important}',
+      '#member-modal-body.hmcn-ms .hm-tk .hmcn-tk-menu .tk-btn.hmcn-sel{border-color:rgba(217,183,101,.8) !important;box-shadow:0 0 0 1px rgba(217,183,101,.5),inset 0 1px 0 rgba(255,255,255,.12) !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -559,6 +568,18 @@
         a.replaceWith(d);
       });
     }
+    /* v16 — bouton choisi = contour doré ; retiré quand le formulaire se ferme */
+    tb.querySelectorAll('.hmcn-tk-menu').forEach(function (m) {
+      var root = m.closest('.hm-tk'), slot = root && root.querySelector('.tk-form-slot');
+      if (!m.getAttribute('data-hmcn-sel')) {
+        m.setAttribute('data-hmcn-sel', '1');
+        m.addEventListener('click', function (e) {
+          var b = e.target.closest('.tk-btn[data-new]'); if (!b) return;
+          m.querySelectorAll('.tk-btn').forEach(function (x) { x.classList.toggle('hmcn-sel', x === b); });
+        });
+      }
+      if (slot && !slot.innerHTML.trim()) m.querySelectorAll('.tk-btn.hmcn-sel').forEach(function (x) { x.classList.remove('hmcn-sel'); });
+    });
     /* My complaints / Amicable : tiroirs fermés à l'arrivée sur la page */
     if (closeUntil && Date.now() < closeUntil) {
       tb.querySelectorAll('details:not([data-hmcn-init])').forEach(function (d) { d.setAttribute('data-hmcn-init', '1'); if (d.open) d.open = false; });
@@ -631,10 +652,13 @@
     if (sb) {
       var lbl = LANG_FR() ? 'Accéder à la page d\'abonnement' : 'Access the subscription page';
       if (sb.textContent !== lbl) sb.textContent = lbl;
-      if (!sb.getAttribute('data-hmcn-pm')) {
-        sb.setAttribute('data-hmcn-pm', '1');
-        sb.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); window.open(PREMIUM_URL, '_blank', 'noopener'); }, true);
-      }
+    }
+    /* v16 — texte de l'offre abonné (FR / EN) */
+    var sd = room.querySelector('.room-subscribe-desc');
+    if (sd) {
+      var tx = LANG_FR() ? 'Photos, vidéos et bien d\'autres surprises vous attendent. Cliquez sur le bouton ci-dessous pour découvrir mes niveaux d\'abonnement.'
+                         : 'Photos, videos and plenty of other surprises are waiting for you. Click the button below to discover my subscription levels.';
+      if (sd.textContent !== tx) sd.textContent = tx;
     }
     /* menus : accessibles en haut, « en construction » en bas */
     var tabs = room.querySelectorAll('.my-tab-btn');
@@ -648,6 +672,15 @@
         .forEach(function (c) { par.appendChild(c); });
     }
   }
+  /* v16 — « Access the subscription page » : ouverture directe et fluide de /premium,
+     sans que le site ne lance d'abord son propre traitement. */
+  window.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#room-subscribe-btn') : null;
+    if (!t || !on('pageModele')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    window.location.href = PREMIUM_URL;
+  }, true);
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -970,7 +1003,7 @@
     css();
     unlockSignup();
     decorate();
-    if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

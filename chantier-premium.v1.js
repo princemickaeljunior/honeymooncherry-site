@@ -29,6 +29,10 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v12 — 10/12/2026 : toutes les pages de l'espace membre s'ouvrent tout
+   en haut (photo), sans exception. Collection reste bloquée.
+   v11 — 10/12/2026 : My complaints et Amicable (membre) s'ouvrent avec
+   tous les tiroirs FERMÉS ; c'est le membre qui les ouvre lui-même.
    v10 — 10/12/2026 : chaque page membre s'ouvre en haut (« Welcome,
    … ») ; menu membre : « A new feature is on the way » + cadenas sous
    Collection.
@@ -454,7 +458,15 @@
 
 
   /* ---------- v8 : espace membre ---------- */
-  var lastMemberTab = null;
+  var lastMemberTab = null, closeUntil = 0;
+  /* v12 : chaque page membre s'ouvre tout en haut (au niveau de la photo) */
+  function toTop(mb) {
+    for (var el = mb; el && el !== document.documentElement; el = el.parentElement) {
+      var cs = getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight) el.scrollTop = 0;
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
   function memberSpace() {
     var mb = document.getElementById('member-modal-body'); if (!mb) return;
     var act = document.querySelector('.member-tab.active');
@@ -466,7 +478,8 @@
     /* nouvelle page ouverte → on remonte au « Welcome, … » */
     if (id && id !== lastMemberTab) {
       var first = lastMemberTab === null; lastMemberTab = id;
-      if (!first) { var wh = mb.querySelector(':scope > div > h3') || mb; try { wh.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { wh.scrollIntoView(); } }
+      closeUntil = (id === 'member-tab-tickets' || id === 'member-tab-amicable') ? Date.now() + 4000 : 0;
+      toTop(mb); setTimeout(function () { toTop(mb); }, 350);
     }
     /* menu : badge cadenas sous Collection */
     if (on('collectionPage')) {
@@ -476,6 +489,10 @@
         bg.innerHTML = '<img src="' + PADLOCK_IMG + '" alt="">A new feature is on the way';
         var lbl = ct.querySelector('.hm-tab-lbl'); (lbl || ct).appendChild(bg);
       }
+    }
+    /* My complaints / Amicable : tiroirs fermés à l'arrivée sur la page */
+    if (closeUntil && Date.now() < closeUntil) {
+      tb.querySelectorAll('details:not([data-hmcn-init])').forEach(function (d) { d.setAttribute('data-hmcn-init', '1'); if (d.open) d.open = false; });
     }
     var lockCol = on('collectionPage') && id === 'member-tab-purchases';
     tb.classList.toggle('hmcn-coach-lock', lockCol);

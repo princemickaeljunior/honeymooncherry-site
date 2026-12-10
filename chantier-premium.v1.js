@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v27 — 10/12/2026 : haut de page dans un cadre fixe (plus de grand cadre
+   derrière) ; héros fixe dans les pages plein écran ; conversation Amicable
+   ouverte dans la page comme les plaintes. Clé : cadresFixes.
    v26 — 10/12/2026 : conversation Amicable en plein écran sur ordinateur.
    Clé : amPleinEcran.
    v25 — 10/12/2026 : « Profile » au lieu de « Live & profile » ; haut de
@@ -131,6 +134,7 @@
     plaintesListe: { bloque: true, nom: 'My complaints + Amicable (membre et créatrice) : boutons séparés + pages plein écran (v24)' },
     navUnifiee:    { bloque: true, nom: '« Profile » au lieu de « Live & profile » + haut fixe et cartes séparées (Members, My complaints, Amicable) (v25)' },
     amPleinEcran:  { bloque: true, nom: 'Conversation Amicable en plein écran sur ordinateur (v26)' },
+    cadresFixes:   { bloque: true, nom: 'Haut de page dans un cadre fixe, sans grand cadre derrière ; héros fixe dans les pages plein écran ; conversation Amicable ouverte dans la page (v27)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -554,7 +558,19 @@
       'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card,html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-card + .member-view-card{border-radius:18px !important;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) !important;border:1px solid rgba(255,255,255,.11) !important;box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;overflow:hidden}',
       'html.hmx-nav #my-tab-panel-members.hmx-mem .member-view-toggle{min-height:68px;padding:12px 16px !important}',
       /* v26 — conversation Amicable plein écran (ordinateur) — clé amPleinEcran */
-      '@media (min-width:701px){html.hmx-amf #hm-am-ov{padding:0!important;background:radial-gradient(120% 60% at 50% 0%,#3a2740 0%,#1d1422 55%,#140e18 100%)!important;align-items:stretch!important}html.hmx-amf #hm-am-ov .hm-am-box{max-width:none!important;max-height:none!important;height:100%;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}html.hmx-amf #hm-am-ov .hm-am-head{position:relative;display:grid!important;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px max(16px,calc(50% - 320px))!important;background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)!important}html.hmx-amf #hm-am-ov .hm-am-head .am-ico{display:none}html.hmx-amf #hm-am-ov .hm-am-x{order:-1;width:auto!important;height:36px!important;padding:0 14px 0 10px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f1d48c!important;font:600 14px Inter,sans-serif!important;display:inline-flex!important;align-items:center;gap:4px}html.hmx-amf #hm-am-ov .hm-am-x > *{display:none!important}html.hmx-amf #hm-am-ov .hm-am-x::before{content:var(--hmx-back,"‹ Back")}html.hmx-amf #hm-am-ov .am-title{text-align:center}html.hmx-amf #hm-am-ov .am-title b{font:600 17px Inter,sans-serif;color:#f6efe6}html.hmx-amf #hm-am-ov .am-title span{color:rgba(246,239,230,.55);font-size:12.5px}html.hmx-amf #hm-am-ov .hm-am-chip{white-space:nowrap}html.hmx-amf #hm-am-ov .hm-am-msgs,html.hmx-amf #hm-am-ov .hm-am-foot{padding-left:max(16px,calc(50% - 320px))!important;padding-right:max(16px,calc(50% - 320px))!important}html.hmx-amf #hm-am-ov .hm-am-note{margin:16px auto 0!important;max-width:640px;box-sizing:border-box;padding:12px 16px!important;border-radius:16px!important;background:rgba(217,183,101,.08)!important;border:1px solid rgba(217,183,101,.25)!important}html.hmx-amf #hm-am-ov .hm-am-msgs{flex:1;background:none!important}html.hmx-amf #hm-am-ov .hm-am-foot{background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06)!important;padding-top:12px!important;padding-bottom:14px!important}}',
+      '@media (min-width:701px){html.hmx-amf #hm-am-ov:not(.hmx-am-inline){padding:0!important;background:radial-gradient(120% 60% at 50% 0%,#3a2740 0%,#1d1422 55%,#140e18 100%)!important;align-items:stretch!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-box{max-width:none!important;max-height:none!important;height:100%;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-head{position:relative;display:grid!important;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px max(16px,calc(50% - 320px))!important;background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-head .am-ico{display:none}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-x{order:-1;width:auto!important;height:36px!important;padding:0 14px 0 10px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f1d48c!important;font:600 14px Inter,sans-serif!important;display:inline-flex!important;align-items:center;gap:4px}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-x > *{display:none!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-x::before{content:var(--hmx-back,"‹ Back")}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .am-title{text-align:center}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .am-title b{font:600 17px Inter,sans-serif;color:#f6efe6}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .am-title span{color:rgba(246,239,230,.55);font-size:12.5px}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-chip{white-space:nowrap}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-msgs,html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-foot{padding-left:max(16px,calc(50% - 320px))!important;padding-right:max(16px,calc(50% - 320px))!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-note{margin:16px auto 0!important;max-width:640px;box-sizing:border-box;padding:12px 16px!important;border-radius:16px!important;background:rgba(217,183,101,.08)!important;border:1px solid rgba(217,183,101,.25)!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-msgs{flex:1;background:none!important}html.hmx-amf #hm-am-ov:not(.hmx-am-inline) .hm-am-foot{background:rgba(20,14,24,.6)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06)!important;padding-top:12px!important;padding-bottom:14px!important}}',
+      /* v27 — cadre fixe en haut, plus de grand cadre derrière, conversation Amicable dans la page (clé cadresFixes) */
+      'html.hmx-cf #member-tab-body:has(.hm-tk.hmx-tkx),html.hmx-cf .my-tab-panel.active:has(.hm-tk.hmx-tkx),html.hmx-cf #my-tab-panel-members.hmx-mem.active{background:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}',
+      'html.hmx-cf .hmx-head{padding:18px 20px !important;margin:0 0 14px !important;border-radius:20px;background:#241a2a !important;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.4) !important;clip-path:none !important}',
+      'html.hmx-cf .hmx-head .tk-sub,html.hmx-cf .hmx-head > p{margin-bottom:0 !important}',
+      'html.hmx-cf .hm-tk.hmx-tkx .hmx-tkl{margin-top:0 !important}',
+      'html.hmx-cf #hmx-tkp .hmx-in{padding-top:16px !important}',
+      'html.hmx-cf #hmx-tkp .hmx-hero{position:sticky;top:65px;z-index:3;padding:18px 20px;margin:0 0 16px;border-radius:20px;background:#241a2a;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.45)}',
+      'html.hmx-cf #hmx-tkp .hmx-hero .hmx-sub{margin:0 !important}',
+      '#hm-am-ov.hmx-am-inline{position:static !important;inset:auto !important;height:auto !important;padding:0 !important;margin:0 0 12px !important;background:none !important;display:block !important;z-index:auto !important}',
+      '#hm-am-ov.hmx-am-inline .hm-am-box{max-width:none !important;max-height:none !important;height:auto !important;border-radius:18px !important;border:1px solid rgba(217,183,101,.35) !important;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) !important;box-shadow:0 12px 28px rgba(0,0,0,.3) !important}',
+      '#hm-am-ov.hmx-am-inline .hm-am-msgs{max-height:55vh;overflow-y:auto}',
+      '#hmx-tkp .hm-am-row.hmx-am-hide{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1100,7 +1116,7 @@
     fullClose();
     var o = document.createElement('div'); o.id = 'hmx-tkp'; o.setAttribute('data-show', show); o.setAttribute('data-hm-noblur', '');
     o.innerHTML = '<div class="hmx-bar"><button type="button" class="hmx-back">‹ ' + (LANG_FR() ? 'Retour' : 'Back') + '</button><b>' + esc(title) + '</b><i></i></div>' +
-      '<div class="hmx-in"><h1 class="hmx-h1">' + esc(title) + '</h1>' + (sub ? '<p class="hmx-sub">' + esc(sub) + '</p>' : '') + '</div>';
+      '<div class="hmx-in"><div class="hmx-hero"><h1 class="hmx-h1">' + esc(title) + '</h1>' + (sub ? '<p class="hmx-sub">' + esc(sub) + '</p>' : '') + '</div></div>';
     var ph = document.createComment('hmx-zone'); zone.parentNode.replaceChild(ph, zone);
     o._zone = zone; o._ph = ph; o._am = !!am;
     o.querySelector('.hmx-in').appendChild(zone);
@@ -1234,6 +1250,32 @@
     if (onA && de.style.getPropertyValue('--hmx-back') !== v) de.style.setProperty('--hmx-back', v);
   }
 
+  /* v27 — haut de page dans un cadre fixe (sans grand cadre derrière),
+     héros fixe dans les pages plein écran, et conversation Amicable ouverte
+     DANS la page (comme les plaintes) au lieu d'une fenêtre à part.
+     RÈGLE D'OR : la conversation est la même (messages, envoi, boutons) ; on
+     la place seulement dans la page. Débloquer : SW.cadresFixes.bloque = false. */
+  var amRow = null;
+  window.addEventListener('click', function (e) {
+    var r = e.target && e.target.closest && e.target.closest('#hmx-tkp .hm-am-row');
+    if (r && !e.target.closest('.hm-am-arch')) amRow = r.getAttribute('data-id');
+  }, true);
+  function framesDesign() {
+    var onC = on('cadresFixes');
+    document.documentElement.classList.toggle('hmx-cf', onC);
+    var page = document.getElementById('hmx-tkp'), ov = document.getElementById('hm-am-ov');
+    if (!onC) return;
+    if (ov && page && page._am && !ov.classList.contains('hmx-am-inline')) {
+      var row = amRow && page.querySelector('.hm-am-row[data-id="' + amRow.replace(/"/g, '') + '"]');
+      var list = page.querySelector('#hm-am-list');
+      if (row) { row.classList.add('hmx-am-hide'); row.parentNode.insertBefore(ov, row.nextSibling); }
+      else if (list) list.insertBefore(ov, list.firstChild);
+      ov.classList.add('hmx-am-inline');
+    }
+    if (page && !ov) page.querySelectorAll('.hm-am-row.hmx-am-hide').forEach(function (r) { r.classList.remove('hmx-am-hide'); });
+    if (ov && ov.classList.contains('hmx-am-inline') && !page) ov.remove();
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1245,6 +1287,7 @@
     try { complaintsDesign(); } catch (e) { console.error('chantier plaintes', e); }
     try { navDesign(); } catch (e) { console.error('chantier nav', e); }
     try { amFull(); } catch (e) {}
+    try { framesDesign(); } catch (e) { console.error('chantier cadres', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -1563,7 +1606,7 @@
     css();
     unlockSignup();
     decorate();
-    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

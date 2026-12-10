@@ -29,6 +29,11 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v8 — 10/12/2026 : textes de loi en préparation (06 et 07) → casque de
+   chantier + titre flouté ; espace membre : « A quick word on security »
+   retiré, chiffres Following/Followers/UXD seulement sur Popularity ;
+   Coach membre : page floutée + carte « A new feature is on the way »
+   avec le cadenas argent et rouge.
    v7 — 10/12/2026 : pages du MEMBRE débloquées (Collection, Coach,
    Legal framework, historique des paiements + jetons). Côté créatrice,
    rien ne change. Pour rebloquer : remettre bloque: true.
@@ -60,6 +65,8 @@
     paiementsMembre:{ bloque: false, nom: 'Payment history + tokens du membre (casque dans la pastille)' },
     collection:    { bloque: false, nom: 'Collection (menu membre)' },
     coachMembre:   { bloque: false, nom: 'Coach HoneymoonCherry — menu MEMBRE (débloqué 10/12/2026)' },
+    coachMembrePage:{ bloque: true, nom: 'Coach membre : page floutée + « A new feature is on the way » (cadenas)' },
+    espaceMembre:  { bloque: true, nom: 'Espace membre : sans message sécurité, chiffres seulement sur Popularity' },
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
@@ -264,6 +271,20 @@
       "#hmcn-pop.hmcn-pop-lock .hmcn-en{font:500 14.5px/1.5 Inter,system-ui,sans-serif;color:#f5e9e4;margin:0}",
       "#hmcn-pop.hmcn-pop-lock .hmcn-fr{font:italic 500 13px/1.5 Inter,system-ui,sans-serif;color:#d9a8a0;margin:8px 0 0}",
       "#hmcn-pop.hmcn-pop-lock .hmcn-ok{display:block;width:100%;margin-top:18px;height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffffff,#e4e5ea);color:#1d1d1f;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}",
+      '/* v8 : lois → casque, titre flouté */',
+      'details.hmcn-lock > summary > span:not(.lg-num):not(.lg-zero):not(.hmcn-badge):not(.hmcn-break){filter:blur(4px);opacity:.75}',
+      '.hmcn-badge.hmcn-legal img{width:26px;height:auto}',
+      '/* v8 : espace membre */',
+      '#member-modal-body.hmcn-ms .security-reminder-note{display:none !important}',
+      '#member-modal-body.hmcn-ms:not(.hmcn-ms-pop) .popularity-hero{display:none !important}',
+      '#member-tab-body.hmcn-coach-lock{position:relative;min-height:520px}',
+      '#member-tab-body.hmcn-coach-lock > :not(.hmcn-coach-card){filter:blur(7px);opacity:.55;pointer-events:none;user-select:none}',
+      '.hmcn-coach-card{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px}',
+      '.hmcn-coach-card .hmcn-cc{max-width:360px;text-align:center;padding:24px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(42,8,16,.94),rgba(18,6,20,.94));border:1px solid rgba(232,190,150,.35);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(214,40,60,.25)}',
+      '.hmcn-coach-card img{width:130px;height:auto;margin:0 auto 8px;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}',
+      '.hmcn-coach-card .hmcn-cc-t{margin:4px 0 8px;font:600 22px/1.25 Fraunces,Georgia,serif;color:#f1d48c}',
+      '.hmcn-coach-card .hmcn-cc-en{margin:0;font:500 14px/1.5 Inter,system-ui,sans-serif;color:#f3ecf5}',
+      '.hmcn-coach-card .hmcn-cc-fr{margin:8px 0 0;font:italic 500 13px/1.5 Inter,system-ui,sans-serif;color:#d9b8c8}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
     ].join('\n');
     document.head.appendChild(s);
@@ -274,7 +295,7 @@
     b.className = 'hmcn-badge' + (legal ? ' hmcn-legal' : '');
     b.setAttribute('data-hm-noblur', '');
     b.innerHTML = legal
-      ? LOCK + '<span class="hmcn-tx"><b>Legal update in progress</b></span>'
+      ? '<img src="' + HELMET + '" alt=""><span class="hmcn-tx"><b>Legal update in progress</b></span>'
       : '<img src="' + HELMET + '" alt=""><span class="hmcn-tx"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span>';
     return b;
   }
@@ -285,7 +306,7 @@
     var w = document.createElement('div');
     w.id = 'hmcn-pop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('data-hm-noblur', '');
     w.innerHTML = '<div class="hmcn-card"><button type="button" class="hmcn-x" aria-label="Close">&times;</button>' +
-      (legal ? '<div class="hmcn-lk">' + LOCK.replace('width="13" height="13"', 'width="20" height="20"') + '</div><p class="hmcn-t">Legal update in progress</p>'
+      (legal ? '<img src="' + HELMET + '" alt=""><p class="hmcn-t">Legal update in progress</p>'
              : '<img src="' + HELMET + '" alt=""><p class="hmcn-t">Crafted for our first members</p><p class="hmcn-s">HoneymoonCherry team</p>') + '</div>';
     function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 250); document.removeEventListener('keydown', key, true); }
     function key(e) { if (e.key === 'Escape') close(); }
@@ -398,9 +419,34 @@
     if (row && av && row.parentNode !== av) av.appendChild(row);
   }
 
+
+  /* ---------- v8 : espace membre ---------- */
+  function memberSpace() {
+    var mb = document.getElementById('member-modal-body'); if (!mb) return;
+    var act = document.querySelector('.member-tab.active');
+    var id = act ? act.id : '';
+    mb.classList.toggle('hmcn-ms', on('espaceMembre'));
+    mb.classList.toggle('hmcn-ms-pop', id === 'member-tab-popularity');
+    var tb = document.getElementById('member-tab-body');
+    if (!tb) return;
+    var lockCoach = on('coachMembrePage') && id === 'member-tab-tools';
+    tb.classList.toggle('hmcn-coach-lock', lockCoach);
+    var card = tb.querySelector(':scope > .hmcn-coach-card');
+    if (lockCoach && !card) {
+      card = document.createElement('div');
+      card.className = 'hmcn-coach-card'; card.setAttribute('data-hm-noblur', '');
+      card.innerHTML = '<div class="hmcn-cc"><img src="' + PADLOCK_IMG + '" alt="">' +
+        '<p class="hmcn-cc-t">A new feature is on the way</p>' +
+        '<p class="hmcn-cc-en">We\'re crafting your personal coach with care. Stay close — it\'s coming soon.</p>' +
+        '<p class="hmcn-cc-fr">Une nouvelle fonctionnalité arrive. On la prépare avec soin pour vous, restez connectés !</p></div>';
+      tb.appendChild(card);
+    } else if (!lockCoach && card) card.remove();
+  }
+
   /* ---------- Pose les bandeaux (relancé à chaque changement de page) ---------- */
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
+    try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

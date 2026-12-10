@@ -110,3 +110,21 @@
 #member-modal-body .member-fav-arrow{color:rgba(233,200,138,.8) !important}
 #member-modal-body .level-bar-wrap{padding:12px 8px !important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:16px !important}
 #member-modal-body .member-section-title{color:rgba(233,200,138,.85) !important;font-weight:600 !important;letter-spacing:.06em !important}
+
+/* ============================================================
+   v3 — 10/12/2026 (maquettes m10 validées) : une seule colonne
+   étroite et harmonieuse (ordi), même largeur pour tous les blocs,
+   un seul cadre par ligne (plus d'effet « cadre doublé »).
+   RÈGLE D'OR : seulement l'espace membre, menu membre inchangé.
+   ============================================================ */
+#member-modal-body .popularity-hero,
+#member-modal-body #member-tab-body:not(:empty){max-width:640px !important;margin-left:auto !important;margin-right:auto !important}
+#member-modal-body #member-tab-body .uxd-hero-block,
+#member-modal-body #member-tab-body .level-bar-wrap,
+#member-modal-body #member-tab-body .member-favorites-list,
+#member-modal-body #member-tab-body .seducer-scores-table{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box}
+/* conteneur de liste transparent → une seule carte par ligne */
+#member-modal-body .member-favorites-list{background:transparent !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;padding:0 !important;overflow:visible !important}
+#member-modal-body .member-fav-row,#member-modal-body .conv-list-row{margin:0 0 10px !important}
+#member-modal-body .member-fav-row + .member-fav-row::before,#member-modal-body .conv-list-row + .conv-list-row::before{display:none !important}
+#member-modal-body .uxd-hero-block,#member-modal-body .level-bar-wrap{margin-top:14px !important}

@@ -29,6 +29,10 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v30 — 10/12/2026 : espace créatrice — menus Coach HoneymoonCherry, Rules
+   et Legal framework débloqués (chapitres paiement / nudité toujours
+   verrouillés). RÈGLE D'OR : seuls les verrous des menus changent. Clés :
+   coachCreatrice, reglesMenuCreatrice.
    v29 — 10/12/2026 : Plaintes — New complaint + Technical issue dans un
    menu, catégories qui se déroulent ; Amicable par catégorie ; messages en
    plein écran. Clé : menuDeroulant.
@@ -143,6 +147,8 @@
     cadresFixes:   { bloque: true, nom: 'Haut de page dans un cadre fixe, sans grand cadre derrière ; héros fixe dans les pages plein écran ; conversation Amicable ouverte dans la page (v27)' },
     chatPlein:     { bloque: true, nom: 'Plaintes + Amicable : sans cadre du haut ; conversations ouvertes en plein écran comme un chat, tout de suite (v28)' },
     menuDeroulant: { bloque: true, nom: 'Plaintes : New complaint + Technical issue dans un menu ; catégories qui se déroulent ; Amicable par catégorie ; messages en plein écran (v29)' },
+    coachCreatrice:{ bloque: false, nom: 'Coach HoneymoonCherry — menu CRÉATRICE (débloqué 10/12/2026, v30)' },
+    reglesMenuCreatrice:{ bloque: false, nom: 'Rules + Legal framework — menus CRÉATRICE (débloqués 10/12/2026, v30 ; chapitres paiement/nudité toujours verrouillés via « regles »)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -161,10 +167,10 @@
     { id: 'my-tab-btn-games',        k: 'jeux',      kind: 'row' },
     { id: 'my-tab-btn-privateshow',  k: 'showPrive', kind: 'row' },
     { id: 'my-tab-btn-ca',           k: 'revenus',   kind: 'row' },
-    { id: 'my-tab-btn-coach',        k: 'coach',     kind: 'row' },
+    { id: 'my-tab-btn-coach',        k: 'coachCreatrice', kind: 'row' },
     { id: 'member-tab-tools',        k: 'coachMembre',     kind: 'row' },
-    { id: 'my-tab-btn-rules',        k: 'regles',    kind: 'row', legal: true },
-    { id: 'my-tab-btn-legal',        k: 'regles',    kind: 'row', legal: true },
+    { id: 'my-tab-btn-rules',        k: 'reglesMenuCreatrice', kind: 'row', legal: true },
+    { id: 'my-tab-btn-legal',        k: 'reglesMenuCreatrice', kind: 'row', legal: true },
     { id: 'member-tab-legal',        k: 'legalMembre',    kind: 'row', legal: true },
     { id: 'member-tab-purchases',    k: 'collection',kind: 'row' },
     // Profil de la créatrice vu par les membres / visiteurs : titre flouté + bandeau

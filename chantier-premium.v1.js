@@ -15,6 +15,9 @@
    v2 — 10/12/2026 : profil (Tip Menu, Private show, Exclusive content),
    tokens avec casque, Collection, bouton « Model space », pastille de
    bienvenue (photo + « Join your space here »), rond « Add photo ».
+   v3 — 10/12/2026 : menu créatrice — les fonctionnalités en préparation
+   sont rangées dans un tiroir, numérotées sous leur catégorie d'origine ;
+   bouton « Model space » retiré.
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -95,7 +98,7 @@
       'html body .hmcn-row, html body .hm-smenu .my-tab-btn.hmcn-row, html body .hm-smenu .member-tab.hmcn-row{flex-wrap:wrap !important;align-content:flex-start !important;row-gap:2px !important;padding-bottom:10px !important}',
       'html body .hmcn-row .hmcn-break{flex:0 0 100%;height:0;order:9}',
       'html body .hmcn-row > .hmcn-badge{order:10;margin-left:48px;max-width:calc(100% - 48px)}',
-      'html body .hmcn-off{color:#9a93a2 !important}',
+      'html body .hmcn-off, html body .hm-smenu .my-tab-btn.hmcn-off, html body .hm-smenu .member-tab.hmcn-off{color:#9a93a2 !important}',
       'html body .hmcn-off .my-tab-icon, html body .hmcn-off .hm-tab-ico{opacity:.45}',
       'html body .hmcn-off::after{opacity:.35 !important}',
       /* zones floutées (montants, galerie payante, historique des paiements) */
@@ -112,10 +115,23 @@
       '@media (max-width:600px){#topbar-token-pill > span, .hm-mbar-tok > span{display:none !important}}',
       /* onglets du profil (Tip Menu, Private show) : bandeau sous le titre, à gauche */
       '.hmcn-tab{align-items:flex-start !important}',
-      /* bouton Model space / Espace modèle */
-      '#hmcn-model-space{flex:0 0 auto;display:inline-flex !important;align-items:center;gap:6px;width:auto !important;min-height:36px;padding:0 13px !important;border-radius:999px !important;border:1px solid rgba(214,169,78,.55) !important;background:rgba(214,169,78,.08) !important;color:#ecd39a !important;font:600 13px Inter,system-ui,sans-serif !important;white-space:nowrap;cursor:pointer}',
-      '#hmcn-model-space .hmcn-s{display:none}',
-      '@media (max-width:600px){#hmcn-model-space{padding:0 10px !important}#hmcn-model-space .hmcn-l{display:none}#hmcn-model-space .hmcn-s{display:inline}}',
+      /* tiroir « en préparation » du menu créatrice */
+      '.hmcn-drawer{border:1px solid rgba(214,169,78,.4);border-radius:18px;background:rgba(7,3,14,.6);overflow:hidden;margin-top:6px}',
+      '.hmcn-dh{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;cursor:pointer;text-align:left;color:inherit}',
+      '.hmcn-dh img{flex:0 0 auto;width:26px;height:auto}',
+      '.hmcn-dh .hmcn-dt{flex:1;min-width:0;display:flex;flex-direction:column}',
+      '.hmcn-dh .hmcn-dt b{font:600 15px/1.25 Inter,system-ui,sans-serif;color:#ecd39a}',
+      '.hmcn-dh .hmcn-dt i{font:italic 500 12px/1.2 Fraunces,Georgia,serif;color:#b9a27a}',
+      '.hmcn-cnt{flex:0 0 auto;font:700 12px Inter,system-ui,sans-serif;color:#1a1208;background:#D6A94E;border-radius:999px;padding:3px 9px}',
+      '.hmcn-chev{flex:0 0 auto;width:9px;height:9px;border-right:1.6px solid #b9a27a;border-bottom:1.6px solid #b9a27a;transform:rotate(45deg);margin:0 6px 4px 2px;transition:transform .2s}',
+      '.hmcn-drawer.open .hmcn-chev{transform:rotate(-135deg);margin-bottom:-4px}',
+      '.hmcn-db{display:none;border-top:1px solid rgba(214,169,78,.2);padding:4px 6px 10px}',
+      '.hmcn-drawer.open .hmcn-db{display:block}',
+      '.hmcn-sub{font:600 10.5px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;color:#8c8494;margin:12px 8px 4px;text-transform:uppercase}',
+      'html body .hmcn-drawer .my-tab-btn .my-tab-icon, html body .hmcn-drawer .hmcn-break, html body .hmcn-drawer .my-tab-btn > .hmcn-badge:not(.hmcn-legal){display:none !important}',
+      'html body .hm-smenu .hmcn-drawer .my-tab-btn.hmcn-row > .hmcn-badge.hmcn-legal{margin-left:38px;max-width:calc(100% - 38px)}',
+      '.hmcn-num{flex:0 0 24px;height:24px;border-radius:50%;border:1px solid rgba(214,169,78,.5);color:#D6A94E;font:700 11.5px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}',
+      '.hmcn-cat-empty{display:none !important}',
       /* pastille de bienvenue : photo + 2e ligne */
       '#hm-welcome-pill .hmcn-join{display:block;font-size:.82em;font-weight:500;color:#D6A94E;margin-top:2px}',
       '#hm-welcome-pill .hmcn-av{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}',
@@ -186,6 +202,8 @@
       }
     });
 
+    drawer();
+
     // Montants de la créatrice (€, tokens, Segpay) : floutés + bandeau
     if (on('tips')) {
       var ca = document.getElementById('my-ca-month-stat');
@@ -244,6 +262,56 @@
     }
   }
 
+  /* ---------- Menu créatrice : tiroir des fonctionnalités en préparation ----------
+     Ordre et numéros fixes (1 à 7). Une partie débloquée (false) n'entre pas
+     dans le tiroir : elle reste à sa place d'origine dans sa catégorie. */
+  var DRAWER = ['my-tab-btn-tipmenu', 'my-tab-btn-games', 'my-tab-btn-privateshow', 'my-tab-btn-ca', 'my-tab-btn-coach', 'my-tab-btn-rules', 'my-tab-btn-legal'];
+  function drawer() {
+    document.querySelectorAll('.my-tabs.hm-cat-wrap').forEach(function (wrap) {
+      var list = [];
+      DRAWER.forEach(function (id, i) {
+        var it = null; for (var k = 0; k < ITEMS.length; k++) if (ITEMS[k].id === id) it = ITEMS[k];
+        var b = wrap.querySelector('#' + id);
+        if (b && it && on(it.k)) list.push({ b: b, n: i + 1 });
+      });
+      var dr = wrap.querySelector(':scope > .hmcn-drawer');
+      var todo = list.filter(function (x) { return !x.b.closest('.hmcn-drawer'); });
+      if (!todo.length && dr) return;
+      if (!list.length) return;
+      if (!dr) {
+        dr = document.createElement('div'); dr.className = 'hmcn-drawer';
+        dr.innerHTML = '<div class="hmcn-dh" role="button" tabindex="0"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt"></span><span class="hmcn-chev"></span></div><div class="hmcn-db"></div>';
+        var head = dr.querySelector('.hmcn-dh');
+        var tog = function () { dr.classList.toggle('open'); };
+        head.addEventListener('click', tog);
+        head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+        wrap.appendChild(dr);
+      } else if (dr !== wrap.lastElementChild) { wrap.appendChild(dr); }
+      var body = dr.querySelector('.hmcn-db');
+      todo.forEach(function (x) {
+        var cat = x.b.closest('.hm-cat');
+        var title = cat && cat.querySelector('.hm-cat-title');
+        var em = title && title.querySelector('span'); x.b.setAttribute('data-hmcn-cat', title ? ((em ? em.textContent + ' ' : '') + (title.textContent || '').replace(em ? em.textContent : '', '')).trim() : '');
+        if (!x.b.querySelector('.hmcn-num')) { var nm = document.createElement('span'); nm.className = 'hmcn-num'; nm.textContent = x.n; x.b.insertBefore(nm, x.b.firstChild); }
+        x.b.setAttribute('data-hmcn-n', x.n);
+      });
+      // Reconstruit le tiroir dans l'ordre 1 → 7, groupé par catégorie d'origine
+      var all = list.slice().sort(function (a, c) { return a.n - c.n; });
+      body.innerHTML = '';
+      var last = null;
+      all.forEach(function (x) {
+        var c = x.b.getAttribute('data-hmcn-cat') || '';
+        if (c !== last) { var h = document.createElement('div'); h.className = 'hmcn-sub'; h.textContent = c; body.appendChild(h); last = c; }
+        body.appendChild(x.b);
+      });
+      dr.querySelector('.hmcn-cnt').textContent = String(all.length);
+      // Catégorie vidée par le tiroir : cachée (elle revient si une partie est débloquée)
+      wrap.querySelectorAll(':scope > .hm-cat').forEach(function (cat) {
+        cat.classList.toggle('hmcn-cat-empty', !cat.querySelector('.hm-cat-grid > *'));
+      });
+    });
+  }
+
   /* ---------- Ajouts du nouveau modèle (pas des blocages) ---------- */
   function fr() { try { return typeof LANG === 'undefined' || LANG === 'fr'; } catch (e) { return true; } }
   var CAM = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D6A94E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -262,25 +330,6 @@
     } catch (e) {}
   }
   function extras() {
-    // 1. Bouton « Model space » / « Espace modèle » à côté de Log out → profil du membre
-    var out = document.getElementById('member-home-logout');
-    var ms = document.getElementById('hmcn-model-space');
-    if (out && memberUid()) {
-      if (!ms) {
-        ms = document.createElement('button'); ms.type = 'button'; ms.id = 'hmcn-model-space';
-        ms.onclick = function () {
-          var tab = document.getElementById('member-tab-profile');
-          if (tab) tab.click(); else if (typeof openMemberModal === 'function') openMemberModal('profile');
-        };
-      }
-      var lg = fr() ? 'fr' : 'en';
-      if (ms.getAttribute('data-lang') !== lg) {
-        ms.setAttribute('data-lang', lg);
-        ms.innerHTML = '<span aria-hidden="true">✦</span><span class="hmcn-l">' + (fr() ? 'Espace modèle' : 'Model space') + '</span><span class="hmcn-s">' + (fr() ? 'Modèle' : 'Model') + '</span>';
-      }
-      if (out.nextElementSibling !== ms) out.insertAdjacentElement('afterend', ms);
-    } else if (ms && !out) { ms.remove(); }
-
     // 2. Pastille de bienvenue : photo du membre + « Join your space here »
     watchPhoto();
     var inner = document.querySelector('#hm-welcome-pill .hm-welcome-inner.is-member');

@@ -29,6 +29,14 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v10 — 10/12/2026 : chaque page membre s'ouvre en haut (« Welcome,
+   … ») ; menu membre : « A new feature is on the way » + cadenas sous
+   Collection.
+   v9 — 10/12/2026 : Coach membre → seul le sujet « HoneymoonCherry &
+   creators » est verrouillé (cadenas + « A new feature is on the way »),
+   « Flirt, dating & relationship » reste ouvert ; Collection membre
+   floutée + carte cadenas ; listes déroulantes de l'espace membre →
+   fenêtre au style du site.
    v8 — 10/12/2026 : textes de loi en préparation (06 et 07) → casque de
    chantier + titre flouté ; espace membre : « A quick word on security »
    retiré, chiffres Following/Followers/UXD seulement sur Popularity ;
@@ -65,7 +73,8 @@
     paiementsMembre:{ bloque: false, nom: 'Payment history + tokens du membre (casque dans la pastille)' },
     collection:    { bloque: false, nom: 'Collection (menu membre)' },
     coachMembre:   { bloque: false, nom: 'Coach HoneymoonCherry — menu MEMBRE (débloqué 10/12/2026)' },
-    coachMembrePage:{ bloque: true, nom: 'Coach membre : page floutée + « A new feature is on the way » (cadenas)' },
+    coachMembrePage:{ bloque: true, nom: 'Coach : sujet « HoneymoonCherry & creators » verrouillé (cadenas)' },
+    collectionPage:{ bloque: true, nom: 'Collection membre : page floutée + « A new feature is on the way »' },
     espaceMembre:  { bloque: true, nom: 'Espace membre : sans message sécurité, chiffres seulement sur Popularity' },
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
@@ -285,6 +294,30 @@
       '.hmcn-coach-card .hmcn-cc-t{margin:4px 0 8px;font:600 22px/1.25 Fraunces,Georgia,serif;color:#f1d48c}',
       '.hmcn-coach-card .hmcn-cc-en{margin:0;font:500 14px/1.5 Inter,system-ui,sans-serif;color:#f3ecf5}',
       '.hmcn-coach-card .hmcn-cc-fr{margin:8px 0 0;font:italic 500 13px/1.5 Inter,system-ui,sans-serif;color:#d9b8c8}',
+      '/* v9 : Coach — sujet verrouillé (même taille que l autre) */',
+      '.coach-theme-btn.hmcn-theme-lock{position:relative;overflow:hidden}',
+      '.coach-theme-btn.hmcn-theme-lock > :not(.hmcn-theme-over){filter:blur(4px);opacity:.35}',
+      '.hmcn-theme-over{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:0 16px;text-align:left;background:linear-gradient(160deg,rgba(42,8,16,.9),rgba(28,10,26,.9));border:1px solid rgba(232,190,150,.35);border-radius:inherit}',
+      '.hmcn-theme-over img{width:46px;height:46px;object-fit:contain;flex:0 0 46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}',
+      '.hmcn-theme-over b{display:block;font:600 16px/1.25 Fraunces,Georgia,serif;color:#f1d48c}',
+      '.hmcn-theme-over i{display:block;font:400 13px Inter,system-ui,sans-serif;font-style:normal;color:#c9bccf;margin-top:2px}',
+      '/* v9 : listes déroulantes → fenêtre du site */',
+      'select.hmcn-sel{display:none !important}',
+      '.hmcn-sel-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 16px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);color:#fff;font:500 15.5px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;margin:6px 0}',
+      '.hmcn-sel-btn i{font-style:normal;color:rgba(233,200,138,.8);font-size:18px}',
+      '#hmcn-sheet{position:fixed;inset:0;z-index:2147483001;background:rgba(10,6,14,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}',
+      '#hmcn-sheet.on{opacity:1}',
+      '#hmcn-sheet .hmcn-sh-in{width:100%;max-width:480px;padding:10px 12px 18px;transform:translateY(20px);transition:transform .22s}',
+      '#hmcn-sheet.on .hmcn-sh-in{transform:none}',
+      '#hmcn-sheet .hmcn-sh-list,#hmcn-sheet .hmcn-sh-x{border-radius:16px;background:rgba(42,30,52,.97);border:1px solid rgba(233,200,138,.25);overflow:hidden}',
+      '#hmcn-sheet .hmcn-sh-t{text-align:center;padding:12px;font:400 13px Inter,system-ui,sans-serif;color:#c9bccf;border-bottom:1px solid rgba(255,255,255,.08)}',
+      '#hmcn-sheet .hmcn-sh-list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0 18px;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:#f5eef7;font:500 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}',
+      '#hmcn-sheet .hmcn-sh-list button:first-of-type{border-top:0}',
+      '#hmcn-sheet .hmcn-sh-list b{color:#f0d59c}',
+      '#hmcn-sheet .hmcn-sh-x{display:block;width:100%;margin-top:8px;height:56px;color:#f0d59c;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}',
+      '/* v10 : badge Collection dans le menu membre */',
+      '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
+      '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
     ].join('\n');
     document.head.appendChild(s);
@@ -421,6 +454,7 @@
 
 
   /* ---------- v8 : espace membre ---------- */
+  var lastMemberTab = null;
   function memberSpace() {
     var mb = document.getElementById('member-modal-body'); if (!mb) return;
     var act = document.querySelector('.member-tab.active');
@@ -429,19 +463,73 @@
     mb.classList.toggle('hmcn-ms-pop', id === 'member-tab-popularity');
     var tb = document.getElementById('member-tab-body');
     if (!tb) return;
-    var lockCoach = on('coachMembrePage') && id === 'member-tab-tools';
-    tb.classList.toggle('hmcn-coach-lock', lockCoach);
+    /* nouvelle page ouverte → on remonte au « Welcome, … » */
+    if (id && id !== lastMemberTab) {
+      var first = lastMemberTab === null; lastMemberTab = id;
+      if (!first) { var wh = mb.querySelector(':scope > div > h3') || mb; try { wh.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { wh.scrollIntoView(); } }
+    }
+    /* menu : badge cadenas sous Collection */
+    if (on('collectionPage')) {
+      var ct = document.getElementById('member-tab-purchases');
+      if (ct && !ct.querySelector('.hmcn-col-badge')) {
+        var bg = document.createElement('span'); bg.className = 'hmcn-col-badge'; bg.setAttribute('data-hm-noblur', '');
+        bg.innerHTML = '<img src="' + PADLOCK_IMG + '" alt="">A new feature is on the way';
+        var lbl = ct.querySelector('.hm-tab-lbl'); (lbl || ct).appendChild(bg);
+      }
+    }
+    var lockCol = on('collectionPage') && id === 'member-tab-purchases';
+    tb.classList.toggle('hmcn-coach-lock', lockCol);
     var card = tb.querySelector(':scope > .hmcn-coach-card');
-    if (lockCoach && !card) {
+    if (lockCol && !card) {
       card = document.createElement('div');
       card.className = 'hmcn-coach-card'; card.setAttribute('data-hm-noblur', '');
       card.innerHTML = '<div class="hmcn-cc"><img src="' + PADLOCK_IMG + '" alt="">' +
         '<p class="hmcn-cc-t">A new feature is on the way</p>' +
-        '<p class="hmcn-cc-en">We\'re crafting your personal coach with care. Stay close — it\'s coming soon.</p>' +
+        '<p class="hmcn-cc-en">We\'re crafting it with care for you. Stay close — it\'s coming soon.</p>' +
         '<p class="hmcn-cc-fr">Une nouvelle fonctionnalité arrive. On la prépare avec soin pour vous, restez connectés !</p></div>';
       tb.appendChild(card);
-    } else if (!lockCoach && card) card.remove();
+    } else if (!lockCol && card) card.remove();
+    /* Coach : seul le sujet « creator » est verrouillé */
+    if (on('coachMembrePage')) {
+      document.querySelectorAll('.coach-theme-btn[data-theme="creator"]:not(.hmcn-theme-lock)').forEach(function (b) {
+        b.classList.add('hmcn-theme-lock');
+        var o = document.createElement('span'); o.className = 'hmcn-theme-over'; o.setAttribute('data-hm-noblur', '');
+        o.innerHTML = '<img src="' + PADLOCK_IMG + '" alt=""><span><b>A new feature is on the way</b><i>We\'re crafting it for you</i></span>';
+        b.appendChild(o);
+      });
+    }
+    selects();
   }
+  /* Listes déroulantes de l'espace membre → fenêtre au style du site */
+  function selects() {
+    document.querySelectorAll('#member-tab-body select:not(.hmcn-sel)').forEach(function (sel) {
+      sel.classList.add('hmcn-sel');
+      var tr = document.createElement('button'); tr.type = 'button'; tr.className = 'hmcn-sel-btn';
+      var lab = function () { var o = sel.options[sel.selectedIndex]; tr.innerHTML = '<span>' + (o ? o.text.replace(/</g, '&lt;') : '') + '</span><i>⌄</i>'; };
+      lab(); sel.addEventListener('change', lab);
+      sel.parentNode.insertBefore(tr, sel.nextSibling);
+      tr.addEventListener('click', function () { sheet(sel, lab); });
+    });
+  }
+  function sheet(sel, lab) {
+    css();
+    var w = document.createElement('div'); w.id = 'hmcn-sheet'; w.setAttribute('data-hm-noblur', '');
+    var h = '<div class="hmcn-sh-in"><div class="hmcn-sh-list"><div class="hmcn-sh-t">' + (LANG_FR() ? 'Choisis une catégorie' : 'Choose a category') + '</div>';
+    Array.prototype.forEach.call(sel.options, function (o, i) {
+      h += '<button type="button" data-i="' + i + '"><span>' + o.text.replace(/</g, '&lt;') + '</span>' + (i === sel.selectedIndex ? '<b>✓</b>' : '') + '</button>';
+    });
+    h += '</div><button type="button" class="hmcn-sh-x">' + (LANG_FR() ? 'Annuler' : 'Cancel') + '</button></div>';
+    w.innerHTML = h;
+    function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 220); }
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (b) { sel.selectedIndex = +b.getAttribute('data-i'); sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); lab(); close(); return; }
+      if (e.target === w || e.target.classList.contains('hmcn-sh-x')) close();
+    });
+    document.body.appendChild(w);
+    requestAnimationFrame(function () { w.classList.add('on'); });
+  }
+  function LANG_FR() { try { return typeof LANG !== 'undefined' && LANG === 'fr'; } catch (e) { return false; } }
 
   /* ---------- Pose les bandeaux (relancé à chaque changement de page) ---------- */
   function decorate() {
@@ -692,6 +780,9 @@
   document.addEventListener('click', function (e) {
     var t0 = e.target && e.target.closest ? e.target : null;
     if (!t0) return;
+    if (on('coachMembrePage') && t0.closest('.coach-theme-btn.hmcn-theme-lock')) {
+      e.preventDefault(); e.stopImmediatePropagation(); popLock(); return;
+    }
     if (on('chatBoutons') && t0.closest('#chat-mod-btn, #chat-tip-btn, #chat-modal .chat-tab-btn[data-tab="commandes"], #chat-modal .chat-tab-btn[data-tab="abonnement"]')) {
       e.preventDefault(); e.stopImmediatePropagation(); popLock(); return;
     }

@@ -90,3 +90,23 @@
   #member-modal-body > div > h3{font-size:26px !important}
   #member-modal-body .security-reminder-note,#member-modal-body .popularity-hero,#member-modal-body #member-tab-body:not(:empty){max-width:none}
 }
+
+/* ============================================================
+   v2 — 10/12/2026 (maquettes m9 validées) : boutons, filtres et
+   lignes en « Apple premium » aux couleurs du site (prune + or).
+   RÈGLE D'OR : seulement l'espace membre, menu membre inchangé.
+   ============================================================ */
+/* Filtres À l'amiable (Open / Disputed / Settled / All) → sélecteur segmenté */
+#member-modal-body .tk-filters{display:grid !important;grid-template-columns:repeat(4,1fr);gap:4px !important;padding:4px !important;border-radius:14px !important;background:rgba(0,0,0,.3) !important;border:1px solid rgba(255,255,255,.08) !important}
+#member-modal-body .tk-filters .tk-filter{height:38px;border-radius:10px !important;border:0 !important;background:transparent !important;color:#d9cfe0 !important;font-weight:600 !important;font-size:14.5px !important;padding:0 6px !important;white-space:nowrap}
+#member-modal-body .tk-filters .tk-filter.active{background:linear-gradient(180deg,#f0d59c,#c49a55) !important;color:#2a1a08 !important;box-shadow:0 4px 12px rgba(214,176,110,.35),inset 0 1px 0 rgba(255,255,255,.5) !important}
+/* Boutons plaintes : principal or, secondaire verre */
+#member-modal-body .hm-tk .tk-btn{min-height:52px;border-radius:14px !important;font-weight:600 !important;font-size:16px !important;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14) !important;color:#f5eef7 !important;backdrop-filter:blur(10px)}
+#member-modal-body .hm-tk .tk-btn.primary{background:linear-gradient(180deg,#f0d59c,#c49a55) !important;color:#2a1a08 !important;border:0 !important;box-shadow:0 8px 20px rgba(214,176,110,.3),inset 0 1px 0 rgba(255,255,255,.55) !important}
+/* Lignes Messages / Favoris / Popularité → cartes en verre, photo cerclée d'or */
+#member-modal-body .conv-list-row,#member-modal-body .member-fav-row{min-height:66px !important;border-radius:16px !important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)) !important;border:1px solid rgba(255,255,255,.08) !important;box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08) !important}
+#member-modal-body .conv-list-avatar,#member-modal-body .member-fav-photo{box-shadow:0 0 0 2px #d6b06e,0 0 0 4px rgba(214,176,110,.15) !important;border:0 !important}
+#member-modal-body .conv-unread-badge{background:linear-gradient(180deg,#e9c88a,#b38b4a) !important;color:#2a1a08 !important;font-weight:800 !important}
+#member-modal-body .member-fav-arrow{color:rgba(233,200,138,.8) !important}
+#member-modal-body .level-bar-wrap{padding:12px 8px !important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05)) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:16px !important}
+#member-modal-body .member-section-title{color:rgba(233,200,138,.85) !important;font-weight:600 !important;letter-spacing:.06em !important}

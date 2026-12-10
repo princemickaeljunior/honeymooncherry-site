@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v20 — 10/12/2026 : espace créatrice — « Edit my information » en design
+   Apple premium (colonne 640 px sur ordi, cadres, curseurs dorés + − / +).
+   Clé : editProfil.
    v19 — 10/12/2026 : espace créatrice — calendrier et notes en design
    Apple premium (ordi + mobile). Clé : outilsCreatrice.
    v18 — 10/12/2026 : commentaires — choix Anonymous / I'm a visitor en
@@ -106,6 +109,7 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -395,6 +399,32 @@
       '#my-tools-zone.hmx-tools .note-card-date{color:#f1d48c;font-size:11px}',
       '#my-tools-zone.hmx-tools .note-card-actions .icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f1d48c;display:inline-grid;place-items:center}',
       '#my-tools-zone.hmx-tools .note-card-actions .note-delete{color:#ff9b9b}',
+      /* v20 — « Edit my information » (clé editProfil) */
+      '#edit-modal.hmx-edit{background:linear-gradient(180deg,#2a1d2e,#1a1320)!important}',
+      '#edit-modal.hmx-edit #t-modal-title,#edit-modal.hmx-edit #edit-body{max-width:640px;margin-left:auto!important;margin-right:auto!important}',
+      '#edit-modal.hmx-edit #t-modal-title{font:700 24px/1.2 Fraunces,serif;color:#f6efe6;margin:0 0 18px}',
+      '#edit-modal.hmx-edit #edit-modal-close{width:36px;height:36px;border-radius:50%!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f1d48c!important;font-size:20px!important;line-height:1!important;top:14px!important;right:16px!important}',
+      '@media (min-width:700px){#edit-modal.hmx-edit #edit-modal-close{right:60px!important}}',
+      '#edit-modal.hmx-edit .hmx-sec{padding:18px 16px;margin:0 0 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}',
+      '#edit-modal.hmx-edit #edit-body > div[style*="border-top"]{margin-top:0!important;border-top:0!important}',
+      '#edit-modal.hmx-edit label{font:700 11px Inter,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#d9b765!important;margin:14px 0 6px!important;display:block}',
+      '#edit-modal.hmx-edit .member-note,#edit-modal.hmx-edit .hmx-sec > p{color:rgba(246,239,230,.6)!important;font-size:13px!important;line-height:1.5}',
+      '#edit-modal.hmx-edit input:not([type=range]):not([type=file]),#edit-modal.hmx-edit textarea,#edit-modal.hmx-edit select{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:14px!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.1)!important;color:#f6efe6!important;font:400 15px Inter,sans-serif}',
+      '#edit-modal.hmx-edit input:focus,#edit-modal.hmx-edit textarea:focus{outline:none;border-color:rgba(217,183,101,.7)!important;box-shadow:0 0 0 3px rgba(217,183,101,.15)}',
+      '#edit-modal.hmx-edit .cover-type-toggle{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);margin:6px 0 10px}',
+      '#edit-modal.hmx-edit .cover-type-btn{flex:1;height:40px;border-radius:11px!important;background:transparent!important;border:0!important;color:rgba(246,239,230,.75)!important;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:none!important}',
+      '#edit-modal.hmx-edit .cover-type-btn.active{background:linear-gradient(180deg,#f3dc9c,#c9a052)!important;color:#2a1a08!important;box-shadow:0 4px 12px rgba(201,160,82,.35)!important}',
+      '#edit-modal.hmx-edit .upload-drop{border-radius:16px!important;border:1.5px dashed rgba(217,183,101,.45)!important;background:rgba(217,183,101,.06)!important;padding:18px!important;color:#f1d48c!important;font:600 14px Inter,sans-serif;text-align:center}',
+      '#edit-modal.hmx-edit .tipmenu-help-text{margin-top:10px!important;padding:10px 12px!important;border-radius:12px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;color:rgba(246,239,230,.6)!important;font-size:12px!important;line-height:1.5}',
+      '#edit-modal.hmx-edit h3{font:700 18px Fraunces,serif!important;color:#f6efe6!important}',
+      '#edit-modal.hmx-edit .desire-pct-row{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);margin-bottom:10px!important}',
+      '#edit-modal.hmx-edit .desire-pct-row label{margin:0 0 10px!important;color:#f6efe6!important;font:600 14px Inter,sans-serif!important;letter-spacing:0;text-transform:none}',
+      '#edit-modal.hmx-edit .desire-pct-row label span[id$="-val"]{min-width:52px;text-align:center;padding:4px 10px;border-radius:999px;background:rgba(217,183,101,.16);border:1px solid rgba(217,183,101,.45);color:#f1d48c!important;font:700 13px Inter,sans-serif}',
+      '#edit-modal.hmx-edit .hmx-pct{display:flex;align-items:center;gap:10px}',
+      '#edit-modal.hmx-edit .hmx-pct button{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f1d48c;font:600 18px/1 Inter,sans-serif;cursor:pointer}',
+      '#edit-modal.hmx-edit input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#c9a052 0,#f3dc9c var(--p,0%),rgba(255,255,255,.12) var(--p,0%));outline:none}',
+      '#edit-modal.hmx-edit input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 4px rgba(217,183,101,.25);cursor:pointer}',
+      '#edit-modal.hmx-edit input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -780,11 +810,41 @@
       });
     }
   }
+  /* v20 — « Edit my information » (créatrice) en design Apple premium.
+     RÈGLE D'OR : apparence seulement ; l'enregistrement est inchangé.
+     Les boutons − / + règlent le pourcentage de 5 en 5. Débloquer :
+     SW.editProfil.bloque = false. */
+  function editDesign() {
+    var md = document.getElementById('edit-modal'), b = document.getElementById('edit-body');
+    if (!md || !b) return;
+    var mine = on('editProfil') && !!b.querySelector('#ed-name');
+    md.classList.toggle('hmx-edit', mine);
+    if (!mine || b.querySelector(':scope > .hmx-sec')) return;
+    var kids = Array.prototype.slice.call(b.children), sec = document.createElement('div');
+    sec.className = 'hmx-sec'; b.insertBefore(sec, kids[0]);
+    kids.forEach(function (k) {
+      if (k.tagName === 'DIV' && /border-top/.test(k.getAttribute('style') || '')) { k.classList.add('hmx-sec'); sec = null; return; }
+      if (!sec) { sec = document.createElement('div'); sec.className = 'hmx-sec'; b.insertBefore(sec, k); }
+      sec.appendChild(k);
+    });
+    b.querySelectorAll('input[type=range]').forEach(function (r) {
+      if (r.parentNode.classList.contains('hmx-pct')) return;
+      var w = document.createElement('div'); w.className = 'hmx-pct'; r.parentNode.insertBefore(w, r);
+      var mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−';
+      var pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+';
+      w.appendChild(mi); w.appendChild(r); w.appendChild(pl);
+      function paint() { r.style.setProperty('--p', r.value + '%'); }
+      paint(); r.addEventListener('input', paint);
+      function step(d) { r.value = Math.max(+r.min || 0, Math.min(+r.max || 100, +r.value + d * (+r.step || 5))); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); }
+      mi.onclick = function () { step(-1); }; pl.onclick = function () { step(1); };
+    });
+  }
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
     try { modelPage(); } catch (e) { console.error('chantier page modele', e); }
     try { toolsDesign(); } catch (e) { console.error('chantier outils', e); }
+    try { editDesign(); } catch (e) { console.error('chantier edit', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -1103,7 +1163,7 @@
     css();
     unlockSignup();
     decorate();
-    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

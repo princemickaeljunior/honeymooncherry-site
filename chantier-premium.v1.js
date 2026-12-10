@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v7 — 10/12/2026 : pages du MEMBRE débloquées (Collection, Coach,
+   Legal framework, historique des paiements + jetons). Côté créatrice,
+   rien ne change. Pour rebloquer : remettre bloque: true.
    Chargé APRÈS app.v89.js (et les autres modules). Aucun code
    d'origine n'est modifié ni supprimé : ce fichier pose un bandeau
    « Crafted for our first members » (casque de chantier doré) sur
@@ -54,8 +57,10 @@
     galeriePayante:{ bloque: true, nom: 'Paid gallery (Content)' },
     revenus:       { bloque: true, nom: 'Revenue & Sales' },
     coach:         { bloque: true, nom: 'Coach HoneymoonCherry (créatrice + membre)' },
-    paiementsMembre:{ bloque: true, nom: 'Payment history + tokens du membre (casque dans la pastille)' },
-    collection:    { bloque: true, nom: 'Collection (menu membre)' },
+    paiementsMembre:{ bloque: false, nom: 'Payment history + tokens du membre (casque dans la pastille)' },
+    collection:    { bloque: false, nom: 'Collection (menu membre)' },
+    coachMembre:   { bloque: false, nom: 'Coach HoneymoonCherry — menu MEMBRE (débloqué 10/12/2026)' },
+    legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
@@ -80,10 +85,10 @@
     { id: 'my-tab-btn-privateshow',  k: 'showPrive', kind: 'row' },
     { id: 'my-tab-btn-ca',           k: 'revenus',   kind: 'row' },
     { id: 'my-tab-btn-coach',        k: 'coach',     kind: 'row' },
-    { id: 'member-tab-tools',        k: 'coach',     kind: 'row' },
+    { id: 'member-tab-tools',        k: 'coachMembre',     kind: 'row' },
     { id: 'my-tab-btn-rules',        k: 'regles',    kind: 'row', legal: true },
     { id: 'my-tab-btn-legal',        k: 'regles',    kind: 'row', legal: true },
-    { id: 'member-tab-legal',        k: 'regles',    kind: 'row', legal: true },
+    { id: 'member-tab-legal',        k: 'legalMembre',    kind: 'row', legal: true },
     { id: 'member-tab-purchases',    k: 'collection',kind: 'row' },
     // Profil de la créatrice vu par les membres / visiteurs : titre flouté + bandeau
     { id: 'room-tab-btn-tipmenu',    k: 'tipMenu',   kind: 'tab',  blur: true },

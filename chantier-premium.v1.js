@@ -29,6 +29,9 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v33 — 11/12/2026 : Plaintes en liste comme les messages (clic → chat en un
+   seul écran) ; corbeille sur les plaintes finies / résolues (masquées de la
+   liste de l'utilisateur, l'équipe garde le dossier). Clé : motifsSimplifies.
    v32 — 11/12/2026 : Plaintes — messages affichés dès l'ouverture ; motifs
    cam / live / paiement floutés + nouveaux motifs du site simplifié. Clé :
    motifsSimplifies.
@@ -156,7 +159,7 @@
     coachCreatrice:{ bloque: false, nom: 'Coach HoneymoonCherry — menu CRÉATRICE (débloqué 10/12/2026, v30)' },
     reglesMenuCreatrice:{ bloque: false, nom: 'Rules + Legal framework — menus CRÉATRICE (débloqués 10/12/2026, v30 ; chapitres paiement/nudité toujours verrouillés via « regles »)' },
     verrousCreatrice:{ bloque: true, nom: 'Créatrice : texte des Rules + charte Live & Private show (casque « Legal update in progress ») ; Coach « Tips & growing your page » (cadenas) (v31)' },
-    motifsSimplifies:{ bloque: true, nom: 'Plaintes : messages affichés dès l\'ouverture ; motifs cam / live / paiement floutés + nouveaux motifs du site simplifié (v32)' },
+    motifsSimplifies:{ bloque: true, nom: 'Plaintes : liste comme les messages + corbeille ; motifs cam / live / paiement floutés + nouveaux motifs du site simplifié (v32)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -653,6 +656,32 @@
       '#hmcn-sheet .hmx-shlock img{width:26px;height:26px;object-fit:contain;flex:none;margin-left:auto}',
       '.hm-tk .tk-form select.tk-f-cat.hmcn-sel{display:none !important}',
       '.hm-tk .tk-form .hmcn-sel-btn.hmx-catbtn{width:100%;min-height:48px;border-radius:14px;justify-content:space-between}',
+      /* v33 — plaintes en liste comme les messages + corbeille */
+      '.hmx-tkl details.tk-item.hmx-tkhid{display:none !important}',
+      '.hmx-tkl details.tk-item > summary .hmx-tkdel{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ff8a8a;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '#hmx-tkp details.tk-item[open] > summary .hmx-tkdel{display:none}',
+      '@media (max-width:600px){html.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary{flex-wrap:wrap !important;row-gap:6px}html.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .tk-subj{order:9;flex:1 1 100%;white-space:normal;overflow:visible}html.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary:has(.hmx-tkdel){position:relative;padding-right:62px !important}html.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .hmx-tkdel{position:absolute;right:14px;top:50%;margin-top:-18px}}',
+      /* v33 — une seule liste (sans tiroirs) : titre = Plainte / Problème technique + numéro */
+      'html.hmx-tkflat.hmx-md .hm-tk.hmx-tkx .hmx-tkl > button[data-hmx=open],html.hmx-tkflat.hmx-md .hm-tk.hmx-tkx .hmx-tkl > button[data-hmx=tech],html.hmx-tkflat.hmx-md .hm-tk.hmx-tkx .hmx-tkl > button[data-hmx=closed]{display:none !important}',
+      'html.hmx-tkflat.hmx-md body .hm-tk.hmx-tkx .hmx-tkl > details.tk-drawer[data-drawer]{display:block !important;margin:0 !important;padding:0 !important;border:0 !important;background:none !important;box-shadow:none !important}',
+      'html.hmx-tkflat.hmx-md .hm-tk.hmx-tkx .hmx-tkl > details.tk-drawer > summary{display:none !important}',
+      'html.hmx-tkflat.hmx-md .hm-tk.hmx-tkx .hmx-tkl > details.tk-drawer > .tk-drawer-body{padding:0 !important;margin:0 !important;background:none !important;border:0 !important}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item{margin:0 0 10px !important;border-left-width:1px !important}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary{flex-wrap:wrap !important;row-gap:4px;padding:14px 16px !important}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd{display:inline-flex;align-items:center;gap:10px;flex:1;min-width:0}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd i{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#e9c88a;background:rgba(233,200,138,.12);border:1px solid rgba(233,200,138,.3)}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd.t i{color:#8fb0ff;background:rgba(120,150,255,.12);border-color:rgba(120,150,255,.3)}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd b{font-weight:800;white-space:nowrap}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd .tk-num{opacity:.6;font-size:12px}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .tk-subj{order:9;flex:1 1 100%;white-space:normal !important;overflow:visible !important;padding-left:48px;font-weight:500 !important;opacity:.85}',
+      'html.hmx-tkflat.hmx-md .hmx-tkl > details[data-drawer=closed] details.tk-item{opacity:.72}',
+      'html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .hmx-tkhd i,html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .tk-subj{display:none}',
+      '@media (max-width:600px){html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary{column-gap:8px}html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .tk-unread{position:absolute;left:6px;top:20px}html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary{position:relative}html.hmx-tkflat.hmx-md .hmx-tkl details.tk-item > summary .hmx-tkhd{flex:1 1 calc(100% - 50px)}html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .tk-subj{order:5;padding-left:48px}html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .tk-chip{order:7;margin-left:48px}html.hmx-tkflat.hmx-md .hmx-tkl > details.tk-drawer details.tk-item > summary .tk-date{order:8}html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .tk-num,html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .tk-date{display:none}}',
+      'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item{border-radius:18px !important;margin:0 0 10px !important;border:1px solid rgba(255,255,255,.1) !important;background:rgba(255,255,255,.05) !important}',
+      'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item::before,html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item::after{display:none !important}',
+      'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item > summary:has(.hmx-tkdel){position:relative;padding-right:64px !important}',
+      'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item > summary .hmx-tkdel{position:absolute;right:14px;top:16px;margin:0}',
+      'html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .tk-unread{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1456,7 +1485,7 @@
     }
     /* un message de plainte : ouverture directe en plein écran */
     var sm = e.target.closest('.hmx-tkl details.tk-item > summary');
-    if (sm && !sm.parentNode.open && !document.getElementById('hmx-tkp')) {
+    if (sm && !sm.parentNode.open && !document.getElementById('hmx-tkp') && !e.target.closest('.hmx-tkdel')) {
       var zone = sm.closest('#' + TK_ZONES.join(',#'));
       if (zone) { fullOpen(zone, 'chat', '', ''); tkWasOpen = { d: sm.parentNode, open: false }; }
     }
@@ -1532,6 +1561,34 @@
     ['techChat', 'techMedia'].forEach(function (k) { HM_TK_CATS[k] = TK_NEW[k]; });
     Object.keys(old).forEach(function (k) { if (old[k].type !== 'complaint') HM_TK_CATS[k] = old[k]; });
   }
+  function tkUid() { try { var w = (typeof hmTkWho === 'function') && hmTkWho(); return (w && w.uid) || 'x'; } catch (e) { return 'x'; } }
+  function tkHidden() { try { return JSON.parse(localStorage.getItem('hmx_tk_hid_' + tkUid()) || '[]'); } catch (e) { return []; } }
+  function tkItemId(it) { var n = it.querySelector(':scope > summary .tk-num'); return n ? n.textContent.trim() : ''; }
+  function tkCounts(list) {
+    list.querySelectorAll(':scope > details[data-drawer]').forEach(function (dr) {
+      var n = dr.querySelectorAll('details.tk-item:not(.hmx-tkhid)').length;
+      setCount(list.querySelector(':scope > button[data-hmx="' + dr.getAttribute('data-drawer') + '"]'), n);
+      var c = dr.querySelector('.tk-count'); if (c && c.textContent !== String(n)) c.textContent = n;
+    });
+  }
+  window.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.hmx-tkdel'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var it = b.closest('details.tk-item'); if (!it) return;
+    var fr = LANG_FR();
+    var w = document.createElement('div'); w.id = 'hmcn-sheet'; w.setAttribute('data-hm-noblur', '');
+    w.innerHTML = '<div class="hmcn-sh-in"><div class="hmcn-sh-list"><div class="hmcn-sh-t">' + (fr ? 'Effacer cette plainte de ta liste ? L\'équipe garde le dossier.' : 'Remove this complaint from your list? Our team keeps the record.') + '</div><button type="button" class="hmx-delok" style="color:#ff6b6b;justify-content:center"><span>' + (fr ? 'Effacer' : 'Delete') + '</span></button></div><button type="button" class="hmcn-sh-x">' + (fr ? 'Annuler' : 'Cancel') + '</button></div>';
+    function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 220); }
+    w.addEventListener('click', function (ev) {
+      if (ev.target.closest('.hmx-delok')) {
+        var h = tkHidden(), id = tkItemId(it); if (id && h.indexOf(id) < 0) h.push(id);
+        try { localStorage.setItem('hmx_tk_hid_' + tkUid(), JSON.stringify(h)); } catch (x) {}
+        it.classList.add('hmx-tkhid'); var l = it.closest('.hmx-tkl'); if (l) tkCounts(l); close(); return;
+      }
+      if (ev.target === w || ev.target.classList.contains('hmcn-sh-x')) close();
+    });
+    document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
+  }, true);
   function reasonsDesign() {
     if (!on('motifsSimplifies')) return;
     tkCats();
@@ -1556,9 +1613,32 @@
         ['open', 'tech'].forEach(function (g) { var r = list.querySelector(':scope > button[data-hmx="' + g + '"]'); if (r) r.classList.add('hmx-exp'); });
       }
       list.querySelectorAll(':scope > details[data-drawer]').forEach(function (d) { d.setAttribute('data-hmcn-init', '1'); d.open = true; });
-      list.querySelectorAll(':scope > details[data-drawer="open"] details.tk-item:not([data-hmx-auto]), :scope > details[data-drawer="tech"] details.tk-item:not([data-hmx-auto])').forEach(function (it) {
-        it.setAttribute('data-hmx-auto', '1'); it.setAttribute('data-hmcn-init', '1'); it.open = true;
+      /* v33 — liste comme les messages : on clique la plainte, le chat s'ouvre en un seul écran.
+         Corbeille sur les plaintes finies ou résolues (masquées de SA liste ; l'équipe garde le dossier). */
+      document.documentElement.classList.add('hmx-tkflat');
+      var fr0 = LANG_FR();
+      list.querySelectorAll(':scope > details[data-drawer] details.tk-item').forEach(function (it) {
+        ['margin:0 0 10px', 'border-radius:18px', 'overflow:hidden'].forEach(function (p) { var k = p.split(':'); if (it.style.getPropertyValue(k[0]) !== k[1]) it.style.setProperty(k[0], k[1], 'important'); });
+        var sm = it.querySelector(':scope > summary'); if (!sm || sm.querySelector('.hmx-tkhd')) return;
+        var tech = it.closest('details[data-drawer]').getAttribute('data-drawer') === 'tech' || /^(Bug|Live|Login|Payment blocked|Other technical|Chat or|Photos or|Connexion|Paiement bloqué|Autre problème|Chat ou|Photos ou)/.test(((sm.querySelector('.tk-subj') || {}).textContent || ''));
+        var h = document.createElement('span'); h.className = 'hmx-tkhd' + (tech ? ' t' : '');
+        h.innerHTML = '<i>' + (tech ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>') + '</i><b>' + (tech ? (fr0 ? 'Problème technique' : 'Technical issue') : (fr0 ? 'Plainte' : 'Complaint')) + '</b>';
+        var n = sm.querySelector('.tk-num'); sm.insertBefore(h, n || sm.firstChild);
+        if (n) h.appendChild(n);
       });
+      var hid = tkHidden();
+      list.querySelectorAll(':scope > details[data-drawer] details.tk-item').forEach(function (it) {
+        var id = tkItemId(it);
+        if (id && hid.indexOf(id) > -1) { it.classList.add('hmx-tkhid'); return; }
+        var dr = it.closest('details[data-drawer]');
+        if (dr && dr.getAttribute('data-drawer') === 'closed' && !it.querySelector(':scope > summary .hmx-tkdel')) {
+          var b = document.createElement('span'); b.className = 'hmx-tkdel'; b.setAttribute('role', 'button');
+          b.title = LANG_FR() ? 'Effacer' : 'Delete';
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
+          it.querySelector(':scope > summary').appendChild(b);
+        }
+      });
+      tkCounts(list);
     });
   }
 

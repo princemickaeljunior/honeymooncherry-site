@@ -29,6 +29,11 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v40 — 11/12/2026 : Members — plus de clignotement à l'entrée (style posé
+   avant l'affichage, photos sans fondu). Clé : membresInsta.
+   v39 — 11/12/2026 : Members (créatrice) style Instagram : liste simple avec
+   onglets, fiche avec boutons Apple premium, photos sans attente, page qui
+   glisse, Échap/Retour. Clé : membresInsta.
    v38 — 11/12/2026 : Amicable bloqué (cadenas) : menus membre + créatrice et
    bouton « À l'amiable » du chat ; rien supprimé. Clé : amicableBloc.
    v37 — 11/12/2026 : Amicable — la carte s'ouvre complète d'un coup (titre,
@@ -172,6 +177,7 @@
     motifsSimplifies:{ bloque: true, nom: 'Plaintes : liste comme les messages + corbeille ; motifs cam / live / paiement floutés + nouveaux motifs du site simplifié (v32)' },
     amListe:       { bloque: true, nom: 'Amicable : même page que les plaintes (une liste, chat au clic, corbeille) (v35)' },
     amicableBloc:  { bloque: true, nom: 'Amicable bloqué (pas de paiement sur le site simplifié) : menus membre + créatrice et bouton « À l\'amiable » du chat (v38)' },
+    membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -716,6 +722,56 @@
       'html.hmx-amflat.hmx-chatp #hm-am-ov:not(.hmx-ready) .hm-am-box{visibility:hidden !important}',
       "html body #chat-modal.hmcn-am-lock #chat-amicable-btn{display:none !important}",
       'html body .hmcn-am-lbl{display:flex;flex-direction:column;align-items:flex-start;min-width:0}',
+      /* v39 — Members style Instagram / Apple (clé membresInsta) */
+      'html body #hmx-mp.hmx-ig{animation:hmxIn .18s ease-out}',
+      '@keyframes hmxIn{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}',
+      'html body #hmx-mp.hmx-ig .hmx-in{max-width:620px;padding:22px 16px 40px}',
+      'html body #hmx-mp.hmx-ig .hmx-hero{text-align:left}',
+      'html body #hmx-mp.hmx-ig .hmx-igtop{display:flex;align-items:center;gap:26px}',
+      'html body #hmx-mp.hmx-ig .hmx-ring{flex:none;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#f3dc9c,#e0566b,#b23a8a,#f3dc9c)}',
+      'html body #hmx-mp.hmx-ig .hmx-ring .hmx-av{width:88px;height:88px;padding:3px!important;background:#1d1422!important;box-shadow:none!important;display:block}',
+      'html body #hmx-mp.hmx-ig .hmx-igst{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}',
+      'html body #hmx-mp.hmx-ig .hmx-igst b{display:block;font:700 19px Inter,sans-serif;color:#f6efe6}',
+      'html body #hmx-mp.hmx-ig .hmx-igst b.on{color:#e0566b}',
+      'html body #hmx-mp.hmx-ig .hmx-igst span{font:500 13px Inter,sans-serif;color:rgba(246,239,230,.6)}',
+      'html body #hmx-mp.hmx-ig .hmx-igid{display:flex;align-items:center;gap:10px;margin-top:16px}',
+      'html body #hmx-mp.hmx-ig .hmx-igid h1{font:700 18px Inter,sans-serif;margin:0}',
+      'html body #hmx-mp.hmx-ig .hmx-loc{justify-content:flex-start;margin-top:3px;font-size:14px}',
+      'html body #hmx-mp.hmx-ig .hmx-igbio{margin:10px 0 0;font:400 15px/1.5 Inter,sans-serif;color:rgba(246,239,230,.92)}',
+      'html body #hmx-mp.hmx-ig .hmx-igbiosec{display:none}',
+      'html body #hmx-mp.hmx-ig .hmx-iggrid{margin:22px -16px 0!important;padding:0!important;background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.1)!important;border-radius:0!important}',
+      'html body #hmx-mp.hmx-ig .hmx-iggrid .member-card-section-title{justify-content:center;padding:12px 0!important;color:#f6efe6!important;border-top:1px solid #f6efe6;width:110px;margin:-1px auto 0!important}',
+      'html body #hmx-mp.hmx-ig .hmx-iggrid .member-media-grid{gap:2px!important;border-radius:0!important}',
+      'html body #hmx-mp.hmx-ig .hmx-iggrid .member-view-photo{background:rgba(255,255,255,.06)}',
+      '@media (min-width:701px){html body #hmx-mp.hmx-ig .hmx-in{max-width:760px;padding-top:36px}html body #hmx-mp.hmx-ig .hmx-ring .hmx-av{width:150px;height:150px}html body #hmx-mp.hmx-ig .hmx-igtop{gap:60px}html body #hmx-mp.hmx-ig .hmx-igst b{font-size:22px}html body #hmx-mp.hmx-ig .hmx-iggrid{margin:28px 0 0!important}html body #hmx-mp.hmx-ig .hmx-iggrid .member-media-grid{gap:4px!important}}',
+      /* v39 — Members : photos affichées tout de suite (sans les 3 points d'attente imposés d'1 s) */
+      'html.hmx-igon #hmx-mp img.hm-md-wait,html.hmx-igon #my-tab-panel-members img.hm-md-wait{opacity:1!important}',
+      'html.hmx-igon #hmx-mp img.hm-md-in,html.hmx-igon #my-tab-panel-members img.hm-md-in{animation:none!important}',
+      'html.hmx-igon #hmx-mp .hm-md-dots,html.hmx-igon #my-tab-panel-members .hm-md-dots{display:none!important}',
+      /* v39b — boutons Apple premium + liste style Instagram */
+      'html body #hmx-mp.hmx-ig .hmx-igact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}',
+      'html body #hmx-mp.hmx-ig .hmx-igact .follow-btn{position:relative;overflow:hidden;height:46px!important;border-radius:999px!important;font:600 15px Inter,system-ui,sans-serif!important;transform:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#1d1d1f!important;background:linear-gradient(180deg,#ffffff 0%,#f4f4f7 50%,#e4e5ea 100%)!important;border:1px solid #fff!important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.08)!important}',
+      'html body #hmx-mp.hmx-ig .hmx-igact .follow-btn:before{content:"";position:absolute;left:10%;right:10%;top:0;height:46%;border-radius:0 0 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}',
+      'html body #hmx-mp.hmx-ig .hmx-igact .my-member-follow-btn.following{color:#f5f5f7!important;background:linear-gradient(180deg,#4a4a50 0%,#2c2c31 55%,#1c1c20 100%)!important;border:1px solid rgba(255,255,255,.18)!important}',
+      'html body #hmx-mp.hmx-ig .hmx-igact .my-member-follow-btn.following:before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}',
+      'html body #hmx-mp.hmx-ig .hmx-igact .my-member-favorite-btn.is-favorite{color:#2a1a08!important;background:linear-gradient(180deg,#fbeec4 0%,#e9c77c 55%,#c9a052 100%)!important;border:1px solid #fbeec4!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .hmx-head{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 0 0!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .hmx-head .hmx-eyebrow{display:none!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .hmx-head > h2{font:700 22px Inter,sans-serif!important;letter-spacing:0!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .hmx-head > h2 em{font-style:normal!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .hmx-head > p{font-size:13.5px!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .my-members-filter-row{display:grid!important;grid-template-columns:1fr 1fr;max-width:none!important;gap:0!important;margin:14px 0 0!important;padding:0!important;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0!important;background:none!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .my-members-filter-btn{height:44px!important;border:0!important;border-bottom:1.5px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:rgba(246,239,230,.5)!important;font:600 14px Inter,sans-serif!important;margin-bottom:-1px}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .my-members-filter-btn.active{color:#f6efe6!important;border-bottom-color:#f6efe6!important;background:transparent!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl #my-members-zone{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin-top:6px}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-card,html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-card + .member-view-card{border:0!important;background:none!important;border-radius:0!important}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-toggle{padding:10px 2px!important;min-height:0;background:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-avatar{width:56px!important;height:56px!important;padding:3px!important;background:conic-gradient(from 210deg,#f3dc9c,#e0566b,#b23a8a,#f3dc9c)!important;box-shadow:inset 0 0 0 2px #1d1422}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-name span{font:600 15px Inter,sans-serif}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl .member-view-name small{font-size:13px}',
+      'html.hmx-mpo,html.hmx-mpo body{overflow:hidden!important}',
+      'html body #hmx-mp.hmx-ig{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}',
+      'html body #my-tab-panel-members.hmx-mem.hmx-igl,html body #my-tab-panel-members.hmx-mem.hmx-igl.active{animation:none!important;transition:none!important;opacity:1!important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1147,6 +1203,16 @@
     var onM = on('membresCreatrice');
     P.classList.toggle('hmx-mem', onM);
     if (!onM) return;
+    /* v40 — sans clignotement à l'entrée : le style Instagram est posé AVANT
+       le premier affichage (et non une image plus tard), et les photos de la
+       liste s'affichent dès qu'elles sont prêtes, sans fondu ni points. */
+    if (on('membresInsta')) {
+      P.classList.add('hmx-igl'); document.documentElement.classList.add('hmx-igon');
+      P.querySelectorAll('#my-members-zone img').forEach(function (im) {
+        if (im.getAttribute('data-hmx-ig')) return; im.setAttribute('data-hmx-ig', '1');
+        im.loading = 'eager'; im.decoding = 'sync';
+      });
+    }
     var h = P.querySelector(':scope > h2');
     if (h && !P.querySelector(':scope > .hmx-eyebrow')) {
       var eb = document.createElement('div'); eb.className = 'hmx-eyebrow'; eb.textContent = LANG_FR() ? 'Votre communauté' : 'Your community';
@@ -1176,6 +1242,7 @@
       if (act) d.appendChild(act);
     }
     o.remove();
+    document.documentElement.classList.remove('hmx-mpo');
   }
   function openMember(c) {
     closeMember();
@@ -1187,13 +1254,49 @@
     if (av) { var a = av.cloneNode(true); a.className = (a.className || '').replace('member-view-avatar', '') + ' hmx-av'; hero.appendChild(a); }
     hero.insertAdjacentHTML('beforeend', '<h1>' + esc(c.getAttribute('data-nm')) + '</h1><div class="hmx-loc">' + esc(c.getAttribute('data-loc')) + (fav ? ' <span class="hmx-cap">♥ Fan</span>' : '') + '</div>' +
       '<div class="hmx-stats"><div><b>' + esc(c.getAttribute('data-fc')) + '</b><span>Followers</span></div><div><b>' + ph + '</b><span>Photos</span></div><div><b>' + (fav ? '♥' : '—') + '</b><span>Fan</span></div></div>');
+    if (on('membresInsta')) {
+      /* v39 — fiche style Instagram : photo + chiffres sur une ligne, nom, lieu,
+         bio, deux boutons bien distincts, grille de photos.
+         RÈGLE D'OR : mêmes boutons d'origine (mêmes actions), même contenu. */
+      o.classList.add('hmx-ig');
+      var fc = esc(c.getAttribute('data-fc')), fr = LANG_FR();
+      var bioEl = d && d.querySelector('.member-card-bio-text');
+      hero.innerHTML = '';
+      var top = document.createElement('div'); top.className = 'hmx-igtop';
+      if (av) { var a2 = av.cloneNode(true); a2.className = (a2.className || '').replace('member-view-avatar', '') + ' hmx-av'; a2.removeAttribute('loading'); var ring = document.createElement('span'); ring.className = 'hmx-ring'; ring.appendChild(a2); top.appendChild(ring); }
+      top.insertAdjacentHTML('beforeend', '<div class="hmx-igst"><div><b>' + ph + '</b><span>photos</span></div><div><b>' + fc + '</b><span>' + (fr ? 'abonnés' : 'followers') + '</span></div><div><b class="' + (fav ? 'on' : '') + '">' + (fav ? '♥' : '♡') + '</b><span>fan</span></div></div>');
+      hero.appendChild(top);
+      hero.insertAdjacentHTML('beforeend', '<div class="hmx-igid"><h1>' + esc(c.getAttribute('data-nm')) + '</h1>' + (fav ? '<span class="hmx-cap">♥ ' + (fr ? 'Fan de vous' : 'Your fan') + '</span>' : '') + '</div><div class="hmx-loc">' + esc(c.getAttribute('data-loc')) + '</div>' + (bioEl ? '<p class="hmx-igbio">' + bioEl.innerHTML + '</p>' : ''));
+      o.querySelector('.hmx-bar b').textContent = c.getAttribute('data-nm') || '';
+    }
     var inn = o.querySelector('.hmx-in');
     if (d) {
       var act = d.querySelector('.member-view-actions'); if (act) inn.appendChild(act);
       Array.prototype.forEach.call(d.querySelectorAll('.member-card-section'), function (sx) { inn.appendChild(sx); });
     }
+    if (on('membresInsta')) {
+      inn.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; im.decoding = 'sync'; });
+      inn.querySelectorAll('.member-card-section').forEach(function (sx) { if (sx.querySelector('.member-card-bio-text')) sx.classList.add('hmx-igbiosec'); if (sx.querySelector('.member-media-grid')) sx.classList.add('hmx-iggrid'); });
+      var act2 = inn.querySelector('.member-view-actions'); if (act2) act2.classList.add('hmx-igact');
+    }
     o.querySelector('.hmx-back').addEventListener('click', closeMember);
     document.body.appendChild(o);
+    if (on('membresInsta')) { document.documentElement.classList.add('hmx-mpo'); o.scrollTop = 0; }
+  }
+  /* v39 — photos des membres chargées en avance (dès que la liste s'affiche) :
+     la fiche s'ouvre avec ses photos déjà prêtes. */
+  var memPre = {};
+  function membersPreload() {
+    document.documentElement.classList.toggle('hmx-igon', on('membresInsta'));
+    if (!on('membresInsta')) return;
+    var P = document.getElementById('my-tab-panel-members'); if (!P) return;
+    P.classList.add('hmx-igl');
+    P.querySelectorAll('.member-view-card img').forEach(function (im) {
+      var u = im.getAttribute('src'); if (!u) return;
+      if (im.loading === 'lazy') im.loading = 'eager';
+      if (memPre[u]) return;
+      memPre[u] = new Image(); memPre[u].src = u;
+    });
   }
   window.addEventListener('click', function (e) {
     if (!on('membresCreatrice') || !e.target || !e.target.closest) return;
@@ -1202,6 +1305,8 @@
     openMember(tg.closest('.member-view-card'));
   }, true);
   window.addEventListener('popstate', closeMember);
+  /* v39 — touche Échap = retour à la liste (comme une app) */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && on('membresInsta') && document.getElementById('hmx-mp')) closeMember(); });
 
   /* v23 — liste des membres instantanée : la dernière liste connue (mémorisée
      sur l'appareil, par créatrice et par filtre) s'affiche tout de suite, puis
@@ -1895,6 +2000,7 @@
     try { reasonsDesign(); } catch (e) { console.error('chantier motifs', e); }
     try { amListDesign(); } catch (e) { console.error('chantier amicable liste', e); }
     try { amicableLock(); } catch (e) { console.error('chantier amicable bloc', e); }
+    try { membersPreload(); } catch (e) { console.error('chantier membres photos', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;

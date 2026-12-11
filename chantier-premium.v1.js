@@ -32,6 +32,7 @@
    v43 — 11/12/2026 : Chat — sujets pour faire connaissance (FR/EN) + hôtesse
    qui présente la question dans une bulle blanche. Clé : chatHotesse.
    v44 : accueil dans la barre du haut, hôtesse fixe en haut à droite (part seulement avec ×), bulles verre Apple (modèle rose-rouge, membre blanc), bulles et cœurs stables. Clé : chatV44.
+   v45 : menu modèle — Occasion phrases retiré, Subscription offer sous cadenas ; bouton lien du site à côté de l'ambiance. Clé : chatLienSite.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
    brillant, styles blanc et noir.
@@ -193,6 +194,7 @@
     membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatThemes:    { bloque: true, nom: 'Chat privé : 2 styles au choix — A blanc satin / B noir velours (bouton lune), ordi + mobile (v40)' },
     chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
+    chatLienSite:  { bloque: true, nom: 'Chat (modèle) v45 : Occasion phrases retiré du menu, Subscription offer sous cadenas, bouton lien du site (à côté de l\'ambiance) qui explique à la modèle d\'envoyer le lien à ses clients' },
     chatMenuModele:{ bloque: false, nom: 'Chat (modèle) : Occasion phrases + Subscription offer retirés du menu — NON retenu, menu comme avant (v41)' },
     chatReessai:   { bloque: true, nom: 'Chat : erreur « Missing or insufficient permissions » → jeton rafraîchi et chat rechargé tout seul (v41)' },
     chatV44:       { bloque: true, nom: 'Chat v44 : accueil dans la barre du haut, hôtesse en haut à droite (fixe jusqu\'à ×), bulles verre Apple (modèle rose-rouge, membre blanc), bulles et cœurs qui ne tremblent plus' },
@@ -926,6 +928,18 @@
       'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.52)) !important;color:#2a1220 !important;border:1px solid rgba(255,255,255,.9) !important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(160,40,90,.14) !important;text-shadow:none}',
       'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.16)) !important;color:#fff !important;border:1px solid rgba(255,255,255,.38) !important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.3) !important;text-shadow:none}',
       'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.mine .dm-bubble:before{display:none !important}',
+      /* v45 — menu modèle : Occasion phrases retiré, Subscription offer sous cadenas, bouton lien du site */
+      'html body.hmx-v45 #chat-modal.hmcn-v-creator #chat-occasion-btn,html body.hmx-v45 #chat-modal.hmcn-v-creator #chat-subpack-btn{display:none !important}',
+      'html body #chat-modal #hmx-chat-link{display:none}',
+      'html body #chat-modal.hmcn-chat.hmcn-v-creator.hmx-th-a #hmx-chat-link,html body #chat-modal.hmcn-chat.hmcn-v-creator.hmx-th-b #hmx-chat-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;margin-right:8px;border-radius:50%;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transform:none !important;transition:none !important}',
+      'html body #chat-modal.hmcn-chat #hmx-chat-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+      'html body #chat-modal.hmcn-chat.hmx-th-a #hmx-chat-link{color:#e0287a;background:linear-gradient(180deg,#fff,#f1f1f4 55%,#e3e4e9);border:1px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.12),inset 0 -2px 5px rgba(0,0,0,.06)}',
+      'html body #chat-modal.hmcn-chat.hmx-th-b #hmx-chat-link{color:#ff6b7c;background:linear-gradient(180deg,#3a2226,#1d0e11);border:1px solid rgba(227,38,63,.45);box-shadow:0 0 16px rgba(227,38,63,.25)}',
+      '#hmcn-pop.hmx-linkpop .hmx-lp-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ff5c96,#c8103a);color:#fff;box-shadow:0 8px 22px rgba(214,24,74,.35)}',
+      '#hmcn-pop.hmx-linkpop .hmx-lp-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmcn-pop.hmx-linkpop .hmx-lp-tx{font:400 14px/1.5 Inter,sans-serif;color:#e9e1d4;margin:10px 0 14px}',
+      '#hmcn-pop.hmx-linkpop .hmx-lp-url{font:600 14px/1.3 Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 12px;margin:0 0 14px;word-break:break-all;user-select:all}',
+      '#hmcn-pop.hmx-linkpop .hmx-lp-copy{display:block;width:100%;min-height:48px;border:0;border-radius:999px;cursor:pointer;font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(180deg,#ff5c8a,#d61a48 60%,#a80f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(214,26,72,.35);transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -973,12 +987,42 @@
   var PADLOCK_IMG = 'cadenas-argent-rouge.png';
   var CHAT_SOON = [
     { cat: 'Chat',       id: 'chat-mod-btn',  fb: 'Tips & rules' },
+    { cat: 'Chat',       id: 'chat-subpack-btn', fb: 'Subscription offer', k: 'chatLienSite' },   /* v45 : sous cadenas pour le moment */
     { cat: 'Spoil her',  id: 'chat-tip-btn',  fb: 'Tip' },
     { cat: 'Your space', tab: 'commandes',    fb: 'Orders',       lbl: 't-chat-tab-orders' },
     { cat: 'Your space', tab: 'abonnement',   fb: 'Subscription', lbl: 't-chat-tab-abonnement' },
     { cat: 'Your space', id: 'chat-amicable-btn', fb: 'Amicable', k: 'amicableBloc' }
   ];
   function chatTxt(el, fb) { var s = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; return s || fb; }
+  /* v45 — fenêtre du lien du site pour la modèle */
+  var SITE_LINK = 'https://honeymooncherry.com/premium';
+  function linkPop() {
+    css();
+    var old = document.getElementById('hmcn-pop'); if (old) old.remove();
+    var fr = LANG_FR();
+    var w = document.createElement('div');
+    w.id = 'hmcn-pop'; w.className = 'hmx-linkpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('data-hm-noblur', '');
+    w.innerHTML = '<div class="hmcn-card"><button type="button" class="hmcn-x" aria-label="Close">&times;</button>' +
+      '<div class="hmx-lp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></div>' +
+      '<p class="hmcn-t">' + (fr ? 'Ton lien à partager' : 'Your link to share') + '</p>' +
+      '<p class="hmx-lp-tx">' + (fr ? 'Envoie ce lien à tes clients : ils découvrent le site et peuvent s\'abonner à tes contenus privés. Plus tu le partages, plus tu gagnes ✨' : 'Send this link to your clients: they discover the site and can subscribe to your private content. The more you share it, the more you earn ✨') + '</p>' +
+      '<div class="hmx-lp-url">' + SITE_LINK.replace('https://', '') + '</div>' +
+      '<button type="button" class="hmcn-ok hmx-lp-copy">' + (fr ? 'Copier le lien' : 'Copy the link') + '</button></div>';
+    function close() { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 250); document.removeEventListener('keydown', key, true); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    w.addEventListener('click', function (e) {
+      var c = e.target.classList;
+      if (c.contains('hmx-lp-copy')) {
+        var done = function () { e.target.textContent = fr ? 'Lien copié ✓' : 'Link copied ✓'; };
+        try { navigator.clipboard.writeText(SITE_LINK).then(done, done); } catch (er) { done(); }
+        return;
+      }
+      if (e.target === w || c.contains('hmcn-x')) close();
+    });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(w);
+    requestAnimationFrame(function () { w.classList.add('on'); });
+  }
   function popLock() {
     css();
     var old = document.getElementById('hmcn-pop'); if (old) old.remove();
@@ -2158,19 +2202,31 @@
       var ref = hd.querySelector('#chat-cart-help-btn'); hd.insertBefore(bt, ref || null);
       bt.addEventListener('click', function () { try { localStorage.setItem('hmx_chat_theme', chatTheme() === 'a' ? 'b' : 'a'); } catch (e) {} chatThemes(); });
     }
+    /* v45 — bouton « lien du site » à côté de l'ambiance (modèle seulement) :
+       explique à la modèle d'envoyer ce lien à ses clients pour visiter le site
+       et s'abonner à ses contenus privés. Débloquer : SW.chatLienSite.bloque = false. */
+    var lk = document.getElementById('hmx-chat-link');
+    if (hd && bt && !lk && on('chatLienSite')) {
+      lk = document.createElement('button'); lk.type = 'button'; lk.id = 'hmx-chat-link'; lk.setAttribute('data-hm-noblur', '');
+      lk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+      hd.insertBefore(lk, bt);
+      lk.addEventListener('click', linkPop);
+    }
+    if (lk) lk.title = LANG_FR() ? 'Ton lien à envoyer' : 'Your link to share';
     if (bt) { var ic = th === 'a' ? MOON : SUN; if (bt.getAttribute('data-ic') !== th) { bt.innerHTML = ic; bt.setAttribute('data-ic', th); bt.title = th === 'a' ? (LANG_FR() ? 'Style noir' : 'Dark style') : (LANG_FR() ? 'Style blanc' : 'White style'); } }
     if (!document.getElementById('hmx-chat-deco')) { var dc = document.createElement('div'); dc.id = 'hmx-chat-deco'; dc.setAttribute('aria-hidden', 'true'); m.appendChild(dc); }
     var wrap = m.querySelector('.chat-body-wrap');
     var w = document.getElementById('hmx-chat-welcome');
     var fr = LANG_FR(), wt = '<b>' + (fr ? 'Bienvenue sur HoneyMoonCherry !' : 'Welcome to HoneyMoonCherry!') + '</b><i>' + (fr ? 'Un espace de discussion agréable, pour adultes uniquement.' : 'A pleasant place to chat, for adults only.') + ' ♡</i>';
     if (wrap && !w) { w = document.createElement('div'); w.id = 'hmx-chat-welcome'; w.innerHTML = '<span class="hx">♡</span>' + wt; wrap.parentNode.insertBefore(w, wrap); }
+    else if (w && w.getAttribute('data-l') !== (fr ? 'fr' : 'en')) { w.innerHTML = '<span class="hx">♡</span>' + wt; }
+    if (w) w.setAttribute('data-l', fr ? 'fr' : 'en');
     /* v44 — l'accueil « Welcome to HoneyMoonCherry » va dans la barre du haut
        (plus dans le chat). Débloquer : SW.chatV44.bloque = false. */
     if (w && on('chatV44') && hd && w.parentNode !== hd) { hd.insertBefore(w, hd.querySelector('#hmx-chat-th') || null); }
     else if (w && !on('chatV44') && wrap && w.parentNode !== wrap.parentNode) { wrap.parentNode.insertBefore(w, wrap); }
     if (m) m.classList.toggle('hmx-v44', on('chatV44'));
-    else if (w && w.getAttribute('data-l') !== (fr ? 'fr' : 'en')) { w.innerHTML = '<span class="hx">♡</span>' + wt; }
-    if (w) w.setAttribute('data-l', fr ? 'fr' : 'en');
+    document.body.classList.toggle('hmx-v45', on('chatLienSite'));
   }
 
   /* v41 — Chat : sujets plus clairs et phrases plus flirt (FR / EN), flèches

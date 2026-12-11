@@ -33,6 +33,8 @@
    qui présente la question dans une bulle blanche. Clé : chatHotesse.
    v44 : accueil dans la barre du haut, hôtesse fixe en haut à droite (part seulement avec ×), bulles verre Apple (modèle rose-rouge, membre blanc), bulles et cœurs stables. Clé : chatV44.
    v45 : menu modèle — Occasion phrases retiré, Subscription offer sous cadenas ; bouton lien du site à côté de l'ambiance. Clé : chatLienSite.
+   v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
+   v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
    brillant, styles blanc et noir.
@@ -194,6 +196,7 @@
     membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatThemes:    { bloque: true, nom: 'Chat privé : 2 styles au choix — A blanc satin / B noir velours (bouton lune), ordi + mobile (v40)' },
     chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
+    chatNoSelfReport: { bloque: true, nom: 'Chat v47 : sur ses propres messages, plus de « Signaler » (on ne se signale pas soi-même) ; « Supprimer » reste' },
     chatLienSite:  { bloque: true, nom: 'Chat (modèle) v45 : Occasion phrases retiré du menu, Subscription offer sous cadenas, bouton lien du site (à côté de l\'ambiance) qui explique à la modèle d\'envoyer le lien à ses clients' },
     chatMenuModele:{ bloque: false, nom: 'Chat (modèle) : Occasion phrases + Subscription offer retirés du menu — NON retenu, menu comme avant (v41)' },
     chatReessai:   { bloque: true, nom: 'Chat : erreur « Missing or insufficient permissions » → jeton rafraîchi et chat rechargé tout seul (v41)' },
@@ -994,6 +997,32 @@
     { cat: 'Your space', id: 'chat-amicable-btn', fb: 'Amicable', k: 'amicableBloc' }
   ];
   function chatTxt(el, fb) { var s = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; return s || fb; }
+  /* v46 — le lien du site (honeymooncherry.com) peut être envoyé dans le chat privé.
+     Le filtre bloquait TOUS les liens ; maintenant seuls les liens vers notre
+     propre site passent, les liens externes restent bloqués comme avant.
+     Débloquer : SW.chatLienSite.bloque = false. */
+  var OWN_LINK_RE = /(?:https?:\/\/)?(?:www\.)?honeymooncherry\.com(?![\w.-])(?:\/[^\s]*)?/gi;
+  function guardWrap() {
+    var g = window.hmGuardCheck;
+    if (typeof g !== 'function' || g.hmxOwn) return;
+    var w2 = function (text, opt) {
+      var cm = document.getElementById('chat-modal');
+      if (on('chatLienSite') && cm && cm.classList.contains('open') && typeof text === 'string') text = text.replace(OWN_LINK_RE, ' ');
+      return g.call(this, text, opt);
+    };
+    w2.hmxOwn = true; window.hmGuardCheck = w2;
+  }
+  /* v47 — on ne peut pas se signaler soi-même : sur ses propres messages
+     (modèle comme membre), le menu ⋮ garde « Supprimer » mais plus « Signaler ».
+     Débloquer : SW.chatNoSelfReport.bloque = false. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('.dm-menu-btn');
+    if (!b || !on('chatNoSelfReport') || b.getAttribute('data-mine') !== '1') return;
+    var pops = document.querySelectorAll('.dm-menu-popover');
+    var pop = pops[pops.length - 1]; if (!pop) return;
+    var r = pop.querySelector('#dm-menu-report'); if (r) r.style.display = 'none';
+    if (!pop.querySelector('button:not([style*="none"])')) pop.remove();
+  }, false);
   /* v45 — fenêtre du lien du site pour la modèle */
   var SITE_LINK = 'https://honeymooncherry.com/premium';
   function linkPop() {
@@ -2383,6 +2412,7 @@
     try { chatTopicsDesign(); } catch (e) { console.error('chantier chat sujets', e); }
     try { chatPermFix(); } catch (e) { console.error('chantier chat reessai', e); }
     try { hostSync(); } catch (e) {}
+    try { guardWrap(); } catch (e) {}
     try {
       var cm0 = document.getElementById('chat-modal'); if (cm0) cm0.classList.toggle('hmx-nomodmenu', on('chatMenuModele'));
       var av0 = document.getElementById('hmcn-cm-avail'), gp0 = av0 && av0.previousElementSibling;

@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v38 — 11/12/2026 : Amicable bloqué (cadenas) : menus membre + créatrice et
+   bouton « À l'amiable » du chat ; rien supprimé. Clé : amicableBloc.
    v37 — 11/12/2026 : Amicable — la carte s'ouvre complète d'un coup (titre,
    consigne, messages, boutons déjà en mémoire). Clé : amListe.
    v36 — 11/12/2026 : Amicable — messages gardés en direct pour chaque chat de
@@ -169,6 +171,7 @@
     verrousCreatrice:{ bloque: true, nom: 'Créatrice : texte des Rules + charte Live & Private show (casque « Legal update in progress ») ; Coach « Tips & growing your page » (cadenas) (v31)' },
     motifsSimplifies:{ bloque: true, nom: 'Plaintes : liste comme les messages + corbeille ; motifs cam / live / paiement floutés + nouveaux motifs du site simplifié (v32)' },
     amListe:       { bloque: true, nom: 'Amicable : même page que les plaintes (une liste, chat au clic, corbeille) (v35)' },
+    amicableBloc:  { bloque: true, nom: 'Amicable bloqué (pas de paiement sur le site simplifié) : menus membre + créatrice et bouton « À l\'amiable » du chat (v38)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -711,6 +714,8 @@
       'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdel{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ff8a8a;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
       'html.hmx-amflat #hm-am-ov #hm-am-note:empty{display:none !important}',
       'html.hmx-amflat.hmx-chatp #hm-am-ov:not(.hmx-ready) .hm-am-box{visibility:hidden !important}',
+      "html body #chat-modal.hmcn-am-lock #chat-amicable-btn{display:none !important}",
+      'html body .hmcn-am-lbl{display:flex;flex-direction:column;align-items:flex-start;min-width:0}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -760,7 +765,8 @@
     { cat: 'Chat',       id: 'chat-mod-btn',  fb: 'Tips & rules' },
     { cat: 'Spoil her',  id: 'chat-tip-btn',  fb: 'Tip' },
     { cat: 'Your space', tab: 'commandes',    fb: 'Orders',       lbl: 't-chat-tab-orders' },
-    { cat: 'Your space', tab: 'abonnement',   fb: 'Subscription', lbl: 't-chat-tab-abonnement' }
+    { cat: 'Your space', tab: 'abonnement',   fb: 'Subscription', lbl: 't-chat-tab-abonnement' },
+    { cat: 'Your space', id: 'chat-amicable-btn', fb: 'Amicable', k: 'amicableBloc' }
   ];
   function chatTxt(el, fb) { var s = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; return s || fb; }
   function popLock() {
@@ -789,10 +795,11 @@
   function chatSoonList() {
     var box = document.getElementById('hmcn-cm-soon'); if (!box) return;
     var html = '', n = 0, last = '';
-    if (on('chatBoutons')) {
+    {
       CHAT_SOON.forEach(function (s) {
+        if (!on(s.k || 'chatBoutons')) return;
         var orig = s.id ? document.getElementById(s.id) : document.querySelector('#chat-modal .chat-tab-btn[data-tab="' + s.tab + '"]');
-        if (!orig) return;
+        if (!orig || orig.style.display === 'none') return;
         var label = s.lbl ? chatTxt(document.getElementById(s.lbl), s.fb) : chatTxt(orig, s.fb);
         if (s.cat !== last) { html += '<div class="hmcn-cm-cat">' + s.cat + '</div>'; last = s.cat; }
         n++;
@@ -808,6 +815,7 @@
     m.classList.add('hmcn-chat');
     try { if (typeof chatCtx !== 'undefined' && chatCtx) m.classList.toggle('hmcn-v-creator', chatCtx.viewerType === 'creator'); } catch (e) {}
     m.classList.toggle('hmcn-chat-lock', on('chatBoutons'));
+    m.classList.toggle('hmcn-am-lock', on('amicableBloc'));
     var hd = m.querySelector('.chat-header');
     if (hd && !document.getElementById('hmcn-cm-btn')) {
       var b = document.createElement('button');
@@ -1849,6 +1857,26 @@
     amFill();
   }
 
+  /* v38 — Amicable bloqué (cadenas, comme Collection) : menus membre + créatrice.
+     Au clic → « A new feature is on the way ». Rien supprimé.
+     Débloquer : SW.amicableBloc.bloque = false. */
+  function amicableLock() {
+    if (!on('amicableBloc')) return;
+    ['member-tab-amicable', 'my-tab-btn-amicable'].forEach(function (id) {
+      var t = document.getElementById(id); if (!t || t.querySelector('.hmcn-col-badge')) return;
+      t.classList.add('hmcn-am-off');
+      var bg = document.createElement('span'); bg.className = 'hmcn-col-badge'; bg.setAttribute('data-hm-noblur', '');
+      bg.innerHTML = '<img src="' + PADLOCK_IMG + '" alt="">A new feature is on the way';
+      var lbl = t.querySelector('.hm-tab-lbl');
+      if (!lbl) { lbl = document.createElement('span'); lbl.className = 'hm-tab-lbl hmcn-am-lbl'; Array.prototype.slice.call(t.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.textContent.trim()) lbl.appendChild(n); }); var ic = t.querySelector('.my-tab-icon'); t.insertBefore(lbl, ic ? ic.nextSibling : t.firstChild); }
+      lbl.appendChild(bg);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!on('amicableBloc') || !e.target.closest) return;
+    if (e.target.closest('#member-tab-amicable, #my-tab-btn-amicable')) { e.preventDefault(); e.stopImmediatePropagation(); popLock(); }
+  }, true);
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1866,6 +1894,7 @@
     try { creatorLocks(); } catch (e) { console.error('chantier verrous', e); }
     try { reasonsDesign(); } catch (e) { console.error('chantier motifs', e); }
     try { amListDesign(); } catch (e) { console.error('chantier amicable liste', e); }
+    try { amicableLock(); } catch (e) { console.error('chantier amicable bloc', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -2112,6 +2141,9 @@
     var t0 = e.target && e.target.closest ? e.target : null;
     if (!t0) return;
     if (on('coachMembrePage') && t0.closest('.coach-theme-btn.hmcn-theme-lock')) {
+      e.preventDefault(); e.stopImmediatePropagation(); popLock(); return;
+    }
+    if (on('amicableBloc') && t0.closest('#chat-amicable-btn, .hm-am-buy-btn')) {
       e.preventDefault(); e.stopImmediatePropagation(); popLock(); return;
     }
     if (on('chatBoutons') && t0.closest('#chat-mod-btn, #chat-tip-btn, #chat-modal .chat-tab-btn[data-tab="commandes"], #chat-modal .chat-tab-btn[data-tab="abonnement"]')) {

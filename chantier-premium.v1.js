@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v36 — 11/12/2026 : Amicable — messages gardés en direct pour chaque chat de
+   la liste : le texte s'affiche tout de suite à l'ouverture. Clé : amListe.
    v35 — 11/12/2026 : Amicable = même page que les plaintes (liste, chat au
    clic déjà rempli, corbeille sur les chats réglés). Clé : amListe.
    v34 — 11/12/2026 : Plaintes — messages chargés en avance, la conversation
@@ -1721,16 +1723,27 @@
      tiroirs. Débloquer : SW.amListe.bloque = false. */
   var amPre = {};
   function amHidden() { try { return JSON.parse(localStorage.getItem('hmx_am_hid_' + tkUid()) || '[]'); } catch (e) { return []; } }
-  function amCache(id) { try { return localStorage.getItem('hmx_amc_' + id) || ''; } catch (e) { return ''; } }
+  function amCache(id) { if (typeof amHtml !== 'undefined' && amHtml[id]) return amHtml[id]; try { return localStorage.getItem('hmx_amc_' + id) || ''; } catch (e) { return ''; } }
+  /* v36 — messages Amicable gardés « en direct » pour chaque chat de la liste :
+     à l'ouverture, Firebase les donne tout de suite (aucun temps de chargement). */
+  var amLive = {}, amHtml = {};
   function amPrefetch(id, role) {
-    if (amPre[id] && Date.now() - amPre[id] < 60000) return; amPre[id] = Date.now();
+    if (!id || amLive[id]) return;
     try {
       var who = typeof hmAmWho === 'function' && hmAmWho(role); if (!who || typeof hmAmMsgHtml !== 'function') return;
-      who.dbInst.collection('amicable').doc(id).collection('messages').orderBy('createdAt', 'asc').get().then(function (q) {
+      amLive[id] = who.dbInst.collection('amicable').doc(id).collection('messages').orderBy('createdAt', 'asc').onSnapshot(function (q) {
+        if (!q.docs.length && q.metadata && q.metadata.fromCache) return;
         var html = q.docs.map(function (m) { return hmAmMsgHtml(m.data(), role); }).join('');
-        if (html) try { localStorage.setItem('hmx_amc_' + id, html); } catch (e) {}
-      }).catch(function () {});
+        if (!html) return;
+        amHtml[id] = html;
+        try { localStorage.setItem('hmx_amc_' + id, html); } catch (e) {}
+      }, function () { amLive[id] = null; });
     } catch (e) {}
+  }
+  function amLiveClean(ids) {
+    Object.keys(amLive).forEach(function (id) {
+      if (ids.indexOf(id) < 0 && amLive[id] && amOpenId !== id) { try { amLive[id](); } catch (e) {} delete amLive[id]; }
+    });
   }
   var amOpenId = null;
   window.addEventListener('click', function (e) {
@@ -1761,10 +1774,11 @@
   function amFill() {
     if (!on('amListe') || !amOpenId) return;
     var ov = document.getElementById('hm-am-ov'); if (!ov) { amOpenId = null; return; }
+    var mb = ov.querySelector('#hm-am-msgs'), c = amCache(amOpenId);
+    /* le contenu reste affiché : un « Chargement… » / message vide ne le remplace pas */
+    if (mb && c && mb.querySelector(':scope > .hm-am-empty')) { mb.innerHTML = c; mb.scrollTop = mb.scrollHeight; }
     if (ov.getAttribute('data-hmx-fill') === amOpenId) return;
     ov.setAttribute('data-hmx-fill', amOpenId);
-    var mb = ov.querySelector('#hm-am-msgs'), c = amCache(amOpenId);
-    if (mb && c && mb.querySelector('.hm-am-empty')) { mb.innerHTML = c; mb.scrollTop = mb.scrollHeight; }
     var row = document.querySelector('.hm-am-row[data-id="' + amOpenId.replace(/"/g, '') + '"]');
     if (row) {
       var t = ov.querySelector('#hm-am-title'), rb = row.querySelector('.r-main b'), ch = ov.querySelector('#hm-am-chip'), rc = row.querySelector('.hm-am-chip');
@@ -1777,7 +1791,7 @@
     var onL = on('amListe');
     document.documentElement.classList.toggle('hmx-amflat', onL);
     if (!onL) return;
-    var fr = LANG_FR(), hid = amHidden();
+    var fr = LANG_FR(), hid = amHidden(), seen = [];
     var lab = {}; if (typeof HM_AM_STATUS !== 'undefined') Object.keys(HM_AM_STATUS).forEach(function (k) { lab[HM_AM_STATUS[k].fr] = k; lab[HM_AM_STATUS[k].en] = k; });
     AM_ZONES.forEach(function (zid) {
       var z = document.getElementById(zid); if (!z) return;
@@ -1789,7 +1803,7 @@
       if (am.parentNode !== list && !document.getElementById('hmx-tkp')) list.appendChild(am);
       var role = zid === 'member-amicable-zone' ? 'member' : 'creator';
       am.querySelectorAll('.hm-am-row').forEach(function (r) {
-        var id = r.getAttribute('data-id') || '';
+        var id = r.getAttribute('data-id') || ''; seen.push(id);
         if (hid.indexOf(id) > -1) { r.classList.add('hmx-tkhid'); return; }
         var ch = r.querySelector('.hm-am-chip'), k = ch && lab[ch.textContent.trim()];
         r.classList.toggle('hmx-amdone', k === 'resolved');
@@ -1804,6 +1818,7 @@
         if (k === 'resolved') { var d = document.createElement('span'); d.className = 'hmx-tkdel hmx-amdel'; d.setAttribute('role', 'button'); d.title = fr ? 'Effacer' : 'Delete'; d.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>'; r.appendChild(d); }
       });
     });
+    if (document.querySelector('#hm-am-list')) amLiveClean(seen);
     amFill();
   }
 

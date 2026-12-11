@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v37 — 11/12/2026 : Amicable — la carte s'ouvre complète d'un coup (titre,
+   consigne, messages, boutons déjà en mémoire). Clé : amListe.
    v36 — 11/12/2026 : Amicable — messages gardés en direct pour chaque chat de
    la liste : le texte s'affiche tout de suite à l'ouverture. Clé : amListe.
    v35 — 11/12/2026 : Amicable = même page que les plaintes (liste, chat au
@@ -708,6 +710,7 @@
       '@media (max-width:600px){html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd{flex:1 1 calc(100% - 50px)}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .r-main{order:5}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hm-am-chip{order:7;margin-left:48px}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdate{order:8}}',
       'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdel{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ff8a8a;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
       'html.hmx-amflat #hm-am-ov #hm-am-note:empty{display:none !important}',
+      'html.hmx-amflat.hmx-chatp #hm-am-ov:not(.hmx-ready) .hm-am-box{visibility:hidden !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1726,11 +1729,12 @@
   function amCache(id) { if (typeof amHtml !== 'undefined' && amHtml[id]) return amHtml[id]; try { return localStorage.getItem('hmx_amc_' + id) || ''; } catch (e) { return ''; } }
   /* v36 — messages Amicable gardés « en direct » pour chaque chat de la liste :
      à l'ouverture, Firebase les donne tout de suite (aucun temps de chargement). */
-  var amLive = {}, amHtml = {};
+  var amLive = {}, amHtml = {}, amDoc = {}, amDocU = {}, amOpenRole = 'member';
   function amPrefetch(id, role) {
     if (!id || amLive[id]) return;
     try {
       var who = typeof hmAmWho === 'function' && hmAmWho(role); if (!who || typeof hmAmMsgHtml !== 'function') return;
+      if (!amDocU[id]) amDocU[id] = who.dbInst.collection('amicable').doc(id).onSnapshot(function (d) { if (d.exists) amDoc[id] = d.data(); }, function () { amDocU[id] = null; });
       amLive[id] = who.dbInst.collection('amicable').doc(id).collection('messages').orderBy('createdAt', 'asc').onSnapshot(function (q) {
         if (!q.docs.length && q.metadata && q.metadata.fromCache) return;
         var html = q.docs.map(function (m) { return hmAmMsgHtml(m.data(), role); }).join('');
@@ -1742,7 +1746,7 @@
   }
   function amLiveClean(ids) {
     Object.keys(amLive).forEach(function (id) {
-      if (ids.indexOf(id) < 0 && amLive[id] && amOpenId !== id) { try { amLive[id](); } catch (e) {} delete amLive[id]; }
+      if (ids.indexOf(id) < 0 && amLive[id] && amOpenId !== id) { try { amLive[id](); } catch (e) {} delete amLive[id]; try { amDocU[id] && amDocU[id](); } catch (e) {} delete amDocU[id]; }
     });
   }
   var amOpenId = null;
@@ -1768,24 +1772,47 @@
       return;
     }
     var r = e.target.closest('.hm-tk.hmx-amlist .hm-am-row');
-    if (r) amOpenId = r.getAttribute('data-id');
+    if (r) { amOpenId = r.getAttribute('data-id'); amOpenRole = r.closest('#my-amicable-zone') ? 'creator' : 'member'; }
   }, true);
   /* chat ouvert : messages déjà là (copie), titre et statut tout de suite */
+  /* v37 — la carte Amicable s'ouvre COMPLÈTE d'un coup (titre, consigne,
+     messages, boutons) : tout est déjà en mémoire. Si rien n'est encore
+     prêt, la carte attend d'être complète au lieu d'afficher « Chargement… »
+     puis le texte. RÈGLE D'OR : messages, envoi et boutons d'origine
+     inchangés (les vrais boutons remplacent la copie dès qu'ils arrivent). */
+  function amStore(k, v) { try { if (v && localStorage.getItem(k) !== v) localStorage.setItem(k, v); } catch (e) {} }
+  function amGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function amFill() {
-    if (!on('amListe') || !amOpenId) return;
-    var ov = document.getElementById('hm-am-ov'); if (!ov) { amOpenId = null; return; }
-    var mb = ov.querySelector('#hm-am-msgs'), c = amCache(amOpenId);
-    /* le contenu reste affiché : un « Chargement… » / message vide ne le remplace pas */
+    if (!on('amListe')) return;
+    var ov = document.getElementById('hm-am-ov');
+    if (!ov) { amOpenId = null; return; }
+    if (!amOpenId) { ov.classList.add('hmx-ready'); return; }
+    var id = amOpenId, role = amOpenRole, d = amDoc[id];
+    var mb = ov.querySelector('#hm-am-msgs'), c = amCache(id);
     if (mb && c && mb.querySelector(':scope > .hm-am-empty')) { mb.innerHTML = c; mb.scrollTop = mb.scrollHeight; }
-    if (ov.getAttribute('data-hmx-fill') === amOpenId) return;
-    ov.setAttribute('data-hmx-fill', amOpenId);
-    var row = document.querySelector('.hm-am-row[data-id="' + amOpenId.replace(/"/g, '') + '"]');
-    if (row) {
-      var t = ov.querySelector('#hm-am-title'), rb = row.querySelector('.r-main b'), ch = ov.querySelector('#hm-am-chip'), rc = row.querySelector('.hm-am-chip');
-      if (t && rb && t.textContent === '…') t.textContent = rb.textContent;
-      if (ch && rc && ch.textContent === '…') { ch.textContent = rc.textContent; ch.style.background = rc.style.background; }
+    var st = d && typeof HM_AM_STATUS !== 'undefined' ? (HM_AM_STATUS[d.status] || HM_AM_STATUS.open) : null;
+    var t = ov.querySelector('#hm-am-title'), sub = ov.querySelector('#hm-am-sub'), ch = ov.querySelector('#hm-am-chip');
+    var row = document.querySelector('.hm-am-row[data-id="' + id.replace(/"/g, '') + '"]');
+    if (t && t.textContent === '…') { var tt = d ? ((d.subject && d.subject.title) || '') : ''; if (!tt && row && row.querySelector('.r-main b')) tt = row.querySelector('.r-main b').textContent; if (tt) t.textContent = tt; }
+    if (sub && !sub.textContent && d) sub.textContent = (d.memberName || '—') + ' ↔ ' + (d.creatorName || '—') + (d.subject && d.subject.price ? ' · ' + d.subject.price + ' €' : '');
+    if (ch && ch.textContent === '…') {
+      if (st) { ch.textContent = LANG_FR() ? st.fr : st.en; ch.style.background = st.color; }
+      else if (row && row.querySelector('.hm-am-chip')) { var rc = row.querySelector('.hm-am-chip'); ch.textContent = rc.textContent; ch.style.background = rc.style.background; }
     }
-    var box = ov.querySelector('.hm-am-box'); if (box) box.style.visibility = '';
+    var note = ov.querySelector('#hm-am-note'), foot = ov.querySelector('#hm-am-foot');
+    var nk = 'hmx_amn_' + role + '_' + (LANG_FR() ? 'fr' : 'en'), fk = 'hmx_amf_' + role + '_' + (LANG_FR() ? 'fr' : 'en') + '_' + (d ? d.status : '');
+    if (note) { if (!note.innerHTML.trim()) { var nc = amGet(nk); if (nc) { note.innerHTML = nc; note.setAttribute('data-hmx-copy', '1'); } } else if (!note.getAttribute('data-hmx-copy')) amStore(nk, note.innerHTML); }
+    if (foot) {
+      if (!foot.innerHTML.trim()) { var fc = d && amGet(fk); if (fc) { foot.innerHTML = fc; foot.setAttribute('data-hmx-copy', '1'); } }
+      else if (foot.getAttribute('data-hmx-copy') && foot.querySelector('#hm-am-send') && !foot.querySelector('#hm-am-send').onclick && foot._hmxReal) {}
+    }
+    /* copie des vrais boutons (pour la prochaine fois) : seulement ceux d'origine */
+    if (foot && foot.innerHTML.trim() && !foot.getAttribute('data-hmx-copy') && d) { var inp = foot.querySelector('#hm-am-input'); var html = foot.innerHTML; if (!inp || !inp.value) amStore(fk, html); }
+    var ready = !!(mb && !mb.querySelector(':scope > .hm-am-empty') && mb.innerHTML.trim()) || (mb && /hm-am-empty/.test(mb.innerHTML) && !/Chargement|Loading/.test(mb.textContent));
+    if (ready && foot && !foot.innerHTML.trim()) ready = false;
+    if (ready && !ov.classList.contains('hmx-ready')) { ov.classList.add('hmx-ready'); if (mb) mb.scrollTop = mb.scrollHeight; }
+    if (!ov._hmxT) ov._hmxT = setTimeout(function () { ov.classList.add('hmx-ready'); }, 2500);
+    var box = ov.querySelector('.hm-am-box'); if (box && box.style.visibility) box.style.visibility = '';
   }
   function amListDesign() {
     var onL = on('amListe');

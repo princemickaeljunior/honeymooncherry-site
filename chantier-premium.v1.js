@@ -35,6 +35,7 @@
    v45 : menu modèle — Occasion phrases retiré, Subscription offer sous cadenas ; bouton lien du site à côté de l'ambiance. Clé : chatLienSite.
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
+   v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
    brillant, styles blanc et noir.
@@ -196,6 +197,7 @@
     membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatThemes:    { bloque: true, nom: 'Chat privé : 2 styles au choix — A blanc satin / B noir velours (bouton lune), ordi + mobile (v40)' },
     chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
+    menuAccueil:   { bloque: true, nom: 'Mon espace (modèle) v48 : 1re rubrique « Accueil et profil » (au lieu du titre vide) avec une icône maison au lieu de la caméra' },
     chatNoSelfReport: { bloque: true, nom: 'Chat v47 : sur ses propres messages, plus de « Signaler » (on ne se signale pas soi-même) ; « Supprimer » reste' },
     chatLienSite:  { bloque: true, nom: 'Chat (modèle) v45 : Occasion phrases retiré du menu, Subscription offer sous cadenas, bouton lien du site (à côté de l\'ambiance) qui explique à la modèle d\'envoyer le lien à ses clients' },
     chatMenuModele:{ bloque: false, nom: 'Chat (modèle) : Occasion phrases + Subscription offer retirés du menu — NON retenu, menu comme avant (v41)' },
@@ -1698,9 +1700,17 @@
     var onN = on('navUnifiee');
     document.documentElement.classList.toggle('hmx-nav', onN);
     if (!onN) return;
-    var want = LANG_FR() ? 'Profil' : 'Profile';
+    var want = on('menuAccueil') ? (LANG_FR() ? 'Accueil et profil' : 'Home & profile') : (LANG_FR() ? 'Profil' : 'Profile');   /* v48 */
     document.querySelectorAll('.hm-home-lbl').forEach(function (l) {
       if (l.getAttribute('data-hmx-lbl') !== want) { l.setAttribute('data-hmx-lbl', want); l.style.setProperty('--hmx-lbl-fs', getComputedStyle(l).fontSize); }
+      /* v48 — le titre ne doit jamais être vide (la taille relue pouvait valoir 0) */
+      if (on('menuAccueil') && l.style.getPropertyValue('--hmx-lbl-fs') !== '15px') l.style.setProperty('--hmx-lbl-fs', '15px');
+      /* v48 — icône maison au lieu de la caméra */
+      var hb = l.closest('#my-tab-btn-home'), sv = hb && hb.querySelector('svg');
+      if (on('menuAccueil') && sv && !sv.hasAttribute('data-hmx-home')) {
+        sv.setAttribute('data-hmx-home', '1'); sv.setAttribute('viewBox', '0 0 24 24');
+        sv.innerHTML = '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>';
+      }
     });
     /* hauteur de la barre du haut (fixe) pour que le bandeau se place juste dessous */
     var tb = document.getElementById('topbar'), top = 0;

@@ -29,6 +29,14 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v43 — 11/12/2026 : Chat — sujets pour faire connaissance (FR/EN) + hôtesse
+   qui présente la question dans une bulle blanche. Clé : chatHotesse.
+   Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
+   v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
+   brillant, styles blanc et noir.
+   v41 — 11/12/2026 : Chat — sujets clairs + phrases flirt (FR/EN), flèches
+   sur ordi, cœur du bandeau sans chevauchement, menu modèle inchangé, erreur de permission rechargée toute seule.
+   Clés : chatSujets, chatMenuModele, chatReessai.
    v40 — 11/12/2026 : Chat privé — 2 styles au choix (A blanc satin / B noir
    velours) avec bouton lune. Clé : chatThemes. Images : hmx-chat-a-bg.jpg,
    hmx-chat-a-deco.jpg, hmx-chat-b-bg.jpg (menu noir), hmx-chat-n-bg.jpg,
@@ -183,6 +191,10 @@
     amicableBloc:  { bloque: true, nom: 'Amicable bloqué (pas de paiement sur le site simplifié) : menus membre + créatrice et bouton « À l\'amiable » du chat (v38)' },
     membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatThemes:    { bloque: true, nom: 'Chat privé : 2 styles au choix — A blanc satin / B noir velours (bouton lune), ordi + mobile (v40)' },
+    chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
+    chatMenuModele:{ bloque: false, nom: 'Chat (modèle) : Occasion phrases + Subscription offer retirés du menu — NON retenu, menu comme avant (v41)' },
+    chatReessai:   { bloque: true, nom: 'Chat : erreur « Missing or insufficient permissions » → jeton rafraîchi et chat rechargé tout seul (v41)' },
+    chatHotesse:   { bloque: true, nom: 'Chat : sujets pour faire connaissance + hôtesse HoneyMoonCherry qui présente la question dans une bulle blanche (v43)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -858,6 +870,45 @@
       'html body #chat-modal.hmcn-chat.hmx-th-b .dm-bubble-row.theirs .dm-bubble,html body #chat-modal.hmcn-chat.hmx-th-b.hmcn-v-creator .dm-bubble-row.mine .dm-bubble{background:linear-gradient(180deg,#ffffff 0%,#f6f3f4 55%,#e9e4e6 100%) !important;color:#1d1d1f !important;border:1.5px solid rgba(227,38,63,.35) !important;box-shadow:0 6px 20px rgba(0,0,0,.45) !important}',
       'html body #chat-modal.hmcn-chat.hmx-th-b .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(180deg,#ff4d5e 0%,#d91e34 55%,#a30f22 100%) !important;color:#fff !important;border:1.5px solid rgba(255,120,130,.6) !important;box-shadow:0 0 22px rgba(227,38,63,.35) !important}',
       'html body #chat-modal.hmcn-chat.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble:before{opacity:.55}',
+      /* v41 — sujets du chat, cœur du bandeau, menu modèle */
+      'html body #chat-modal .hmx-tpw{display:flex;align-items:center;gap:0;flex:none;min-width:0}',
+      'html body #chat-modal .hmx-tpw > #chat-topics-row{flex:1 1 auto;min-width:0}',
+      'html body #chat-modal .hmx-tpw > .hmx-tpa{display:none}',
+      '@media (hover:hover) and (min-width:701px){html body #chat-modal .hmx-tpw{gap:10px;padding:0 12px}html body #chat-modal .hmx-tpw > .hmx-tpa{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;cursor:pointer;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}html body #chat-modal .hmx-tpw > .hmx-tpa:hover{transform:scale(1.06)}html body #chat-modal .hmx-tpw > .hmx-tpa.off{opacity:.35;pointer-events:none}}',
+      'html body #chat-modal.hmcn-chat.hmx-th-a .hmx-tpw > .hmx-tpa,html body #chat-modal.hmcn-chat:not(.hmx-th-a):not(.hmx-th-b) .hmx-tpw > .hmx-tpa{color:#d4246f;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,236,245,.9));border:1.5px solid rgba(224,40,122,.35);box-shadow:0 4px 14px rgba(224,40,122,.18),inset 0 1px 0 #fff}',
+      'html body #chat-modal.hmcn-chat.hmx-th-b .hmx-tpw > .hmx-tpa{color:#fff;background:linear-gradient(180deg,rgba(60,22,28,.9),rgba(24,8,11,.95));border:1.5px solid rgba(227,38,63,.55);box-shadow:0 0 14px rgba(227,38,63,.3),inset 0 1px 0 rgba(255,255,255,.12)}',
+      'html body #chat-modal.hmcn-chat.hmx-th-a .chat-topics-row button.chat-topic-chip{font-weight:600 !important;color:#2a1220 !important;background:#fff !important;border:1.5px solid rgba(224,40,122,.45) !important;box-shadow:0 3px 10px rgba(224,40,122,.12) !important;opacity:1 !important}',
+      'html body #chat-modal.hmcn-chat.hmx-th-b .chat-topics-row button.chat-topic-chip{font-weight:600 !important;color:#fff !important;background:rgba(30,10,13,.9) !important;border:1.5px solid rgba(227,38,63,.6) !important;opacity:1 !important}',
+      'html body #chat-modal.hmcn-chat.hmx-th-a #hmx-chat-welcome .hx,html body #chat-modal.hmcn-chat.hmx-th-b #hmx-chat-welcome .hx{position:static !important;transform:none !important;display:block;margin:0 0 2px;font-size:18px}',
+      'html body #chat-modal.hmx-nomodmenu #chat-occasion-btn,html body #chat-modal.hmx-nomodmenu #chat-subpack-btn,html body #chat-modal.hmx-nomodmenu.hmcn-v-creator #chat-subscribe-member-btn{display:none !important}',
+      /* v42 — photo du profil (haut du chat) sans contour brillant */
+      'html body #chat-modal.hmcn-chat.hmx-th-a .chat-header-avatar,html body #chat-modal.hmcn-chat.hmx-th-b .chat-header-avatar{border:0 !important;box-shadow:none !important;outline:0 !important}',
+      /* v43 — hôtesse + bulle blanche de la question */
+      '@keyframes hmxHostIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
+      '@keyframes hmxHostIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}',
+      'html body #chat-modal #hmx-host{display:none}',
+      'html body #chat-modal.hmcn-chat #hmx-host.on{display:flex;position:absolute !important;z-index:8 !important;right:14px;align-items:flex-start;gap:12px;max-width:min(460px,calc(100% - 28px));pointer-events:none;animation:hmxHostIn .3s ease-out}',
+      '@keyframes hmxHostIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}',
+      'html body #chat-modal #hmx-host img{order:2;flex:none;width:110px;height:110px;border-radius:50%;object-fit:cover;padding:3px;box-sizing:border-box;opacity:1 !important}',
+      'html body #chat-modal #hmx-host .hm-md-dots{display:none !important}',
+      'html body #chat-modal #hmx-host .hb{position:relative;flex:1;min-width:0;pointer-events:auto;background:linear-gradient(180deg,#fff,#fbf6f8);color:#1d1d1f;border-radius:22px;border-top-right-radius:8px;padding:12px 38px 14px 18px;box-shadow:0 12px 34px rgba(0,0,0,.28);border:1.5px solid rgba(227,38,63,.25)}',
+      'html body #chat-modal #hmx-host .hb:after{content:"";position:absolute;top:22px;right:-8px;width:16px;height:16px;background:#fdfafb;transform:rotate(45deg);border-top:1.5px solid rgba(227,38,63,.25);border-right:1.5px solid rgba(227,38,63,.25)}',
+      'html body #chat-modal #hmx-host .hb b{display:block;font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d4246f}',
+      'html body #chat-modal #hmx-host .hb i{display:block;font:italic 500 11.5px Inter,sans-serif;color:rgba(29,29,31,.55);margin:2px 0 6px}',
+      'html body #chat-modal #hmx-host .hb p{margin:0;font:500 15px/1.45 Inter,sans-serif}',
+      'html body #chat-modal #hmx-host .hx{position:absolute;top:8px;right:10px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(42,18,32,.08);color:#2a1220;font-size:16px;line-height:1;cursor:pointer}',
+      'html body #chat-modal.hmx-th-a #hmx-host img,html body #chat-modal:not(.hmx-th-b) #hmx-host img{background:linear-gradient(135deg,#fff,#f7b7d4 60%,#e0287a);box-shadow:0 10px 26px rgba(224,40,122,.3)}',
+      'html body #chat-modal.hmx-th-b #hmx-host img{background:linear-gradient(135deg,#ff4d5e,#a30f22 55%,#140507);box-shadow:0 0 26px rgba(227,38,63,.45)}',
+      '@media (max-width:700px){html body #chat-modal.hmcn-chat #hmx-host.on{right:10px;left:10px;max-width:none}html body #chat-modal #hmx-host img{width:60px;height:60px;padding:2px}html body #chat-modal #hmx-host .hb p{font-size:14px}html body #chat-modal #hmx-host .hb:after{top:16px}}',
+      /* v43 — l'opératrice (casque micro) en haut à droite, sans fauteuil, version claire / sombre */
+      'html body #chat-modal #hmx-host .hmx-hbk{display:none !important}',
+      'html body #chat-modal.hmx-th-b #hmx-host .hmx-hbk{display:block !important}',
+      'html body #chat-modal.hmx-th-b #hmx-host .hmx-ha{display:none !important}',
+      'html body #chat-modal #hmx-host img{width:190px !important;height:auto !important;border-radius:0 !important;padding:0 !important;background:none !important;object-fit:contain !important;box-shadow:none !important;filter:drop-shadow(0 0 16px rgba(255,255,255,.85))}',
+      'html body #chat-modal.hmx-th-b #hmx-host img{filter:drop-shadow(0 0 18px rgba(190,20,60,.28)) !important}',
+      'html body #chat-modal.hmcn-chat #hmx-host.on{align-items:flex-start;max-width:min(560px,calc(100% - 28px))}',
+      'html body #chat-modal #hmx-host .hb{margin-top:26px}',
+      '@media (max-width:700px){html body #chat-modal #hmx-host img{width:112px !important}html body #chat-modal #hmx-host .hb{margin-top:14px}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -2100,6 +2151,136 @@
     if (w) w.setAttribute('data-l', fr ? 'fr' : 'en');
   }
 
+  /* v41 — Chat : sujets plus clairs et phrases plus flirt (FR / EN), flèches
+     ‹ › pour faire défiler les sujets sur ordinateur. RÈGLE D'OR : mêmes
+     boutons de sujets ; seuls leur texte et la phrase proposée changent.
+     Débloquer : SW.chatSujets.bloque = false. */
+  var TOPICS = {
+    day:          ['Ta journée', 'Your day', 'Salut toi 😊 Raconte-moi un peu ta journée, j\'ai envie de mieux te connaître…', 'Hey you 😊 Tell me a bit about your day, I\'d love to get to know you…'],
+    travel:       ['Voyages', 'Travel', 'Si tu pouvais partir demain, tu choisirais quelle destination ? ✈️', 'If you could leave tomorrow, where would you go? ✈️'],
+    music:        ['Musique', 'Music', 'Dis-moi ce que tu écoutes… et je te dirai qui tu es 😉🎵', 'Tell me what you listen to… and I\'ll tell you who you are 😉🎵'],
+    movies:       ['Films & séries', 'Movies & shows', 'Quel film ou quelle série tu pourrais regarder encore et encore ? 🍿', 'Which movie or show could you watch again and again? 🍿'],
+    desires:      ['Tes passions', 'Your passions', 'Qu\'est-ce qui te passionne vraiment dans la vie ? 🔥', 'What are you really passionate about? 🔥'],
+    compliments:  ['Premier regard', 'First look', 'Qu\'est-ce qui t\'a donné envie de m\'écrire ? 😊', 'What made you want to message me? 😊'],
+    teasing:      ['Petit jeu', 'Little game', 'Petit jeu pour faire connaissance : 2 vérités, 1 mensonge… à toi de commencer 😏', 'A little game to get to know each other: 2 truths, 1 lie… you start 😏'],
+    secrets:      ['Anecdote', 'Fun fact', 'Raconte-moi une anecdote sur toi que peu de gens connaissent 🤫', 'Tell me a fun fact about you that few people know 🤫'],
+    style:        ['Ton style', 'Your style', 'Plutôt chic, décontracté ou sportif ? Décris-moi ton style 👗', 'Classy, casual or sporty? Describe your style 👗'],
+    dreams:       ['Tes rêves', 'Your dreams', 'C\'est quoi le rêve que tu aimerais réaliser un jour ? ✨', 'What\'s a dream you\'d love to make come true one day? ✨'],
+    humor:        ['Humour', 'Humor', 'Qu\'est-ce qui te fait rire à coup sûr ? 😄', 'What always makes you laugh? 😄'],
+    food:         ['Gourmandise', 'Sweet tooth', 'Sucré ou salé ? Et c\'est quoi ton péché mignon ? 🍓', 'Sweet or savory? And what\'s your guilty pleasure? 🍓'],
+    perfectNight: ['Soirée idéale', 'Perfect evening', 'Pour toi, c\'est quoi une soirée parfaite ? 🌙', 'What does a perfect evening look like for you? 🌙'],
+    memories:     ['Beau souvenir', 'Best memory', 'Quel est ton plus beau souvenir de vacances ? 💭', 'What\'s your best holiday memory? 💭'],
+    wellness:     ['Détente', 'Relaxing', 'Comment tu te détends après une longue journée ? 🛁', 'How do you relax after a long day? 🛁'],
+    nowPlaying:   ['En ce moment', 'Right now', 'Qu\'est-ce que tu écoutes ou regardes en ce moment ? 🎧', 'What are you listening to or watching right now? 🎧'],
+    common:       ['Points communs', 'What we share', 'On cherche nos points communs ? Je commence… à toi après 💞', 'Shall we find what we have in common? I\'ll start… then you 💞'],
+    weekend:      ['Ton week-end', 'Your weekend', 'Tu fais quoi de beau ce week-end ? 🥂', 'Any nice plans for the weekend? 🥂'],
+    littleSecret: ['Petit secret', 'Little secret', 'Un petit secret sur toi contre un petit secret sur moi ? 🔑', 'A little secret about you for a little secret about me? 🔑'],
+    reunion:      ['1er rendez-vous', 'First date', 'Ton premier rendez-vous idéal, il ressemblerait à quoi ? 💌', 'What would your ideal first date look like? 💌']
+  };
+  function chatTopicsDesign() {
+    if (!on('chatSujets')) return;
+    var row = document.getElementById('chat-topics-row'); if (!row) return;
+    var fr = LANG_FR();
+    row.querySelectorAll('.chat-topic-chip[data-key]').forEach(function (ch) {
+      var tp = TOPICS[ch.getAttribute('data-key')]; if (!tp) return;
+      var lbl = fr ? tp[0] : tp[1];
+      if (ch.getAttribute('data-hmx-l') === lbl) return;
+      var em = (ch.textContent.trim().match(/^\S+/) || [''])[0];
+      ch.textContent = em + ' ' + lbl; ch.setAttribute('data-hmx-l', lbl);
+    });
+    /* flèches de part et d'autre de la ligne (jamais par-dessus les sujets) */
+    var wrap = row.parentNode && row.parentNode.classList && row.parentNode.classList.contains('hmx-tpw') ? row.parentNode : null;
+    if (!wrap) {
+      wrap = document.createElement('div'); wrap.className = 'hmx-tpw';
+      row.parentNode.insertBefore(wrap, row);
+      var mk = function (dir) { var b = document.createElement('button'); b.type = 'button'; b.className = 'hmx-tpa ' + dir; b.setAttribute('aria-label', dir === 'l' ? 'Previous' : 'Next'); b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + (dir === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; return b; };
+      wrap.appendChild(mk('l')); wrap.appendChild(row); wrap.appendChild(mk('r'));
+      row.addEventListener('scroll', function () { tpArrows(row); }, { passive: true });
+    }
+    wrap.style.display = row.style.display === 'none' ? 'none' : '';
+    tpArrows(row);
+  }
+  function tpArrows(row) {
+    var w = row.parentNode; if (!w || !w.classList.contains('hmx-tpw')) return;
+    var l = w.querySelector(':scope > .hmx-tpa.l'), r = w.querySelector(':scope > .hmx-tpa.r'); if (!l || !r) return;
+    l.classList.toggle('off', row.scrollLeft < 4);
+    r.classList.toggle('off', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+  }
+  window.addEventListener('click', function (e) {
+    if (!on('chatSujets') || !e.target.closest) return;
+    var a = e.target.closest('.hmx-tpw > .hmx-tpa');
+    if (a) { e.preventDefault(); e.stopPropagation(); var row = a.parentNode.querySelector('#chat-topics-row'); row.scrollBy({ left: (a.classList.contains('l') ? -1 : 1) * Math.round(row.clientWidth * 0.7), behavior: 'smooth' }); return; }
+    var ch = e.target.closest('#chat-topics-row .chat-topic-chip[data-key]');
+    if (!ch) return;
+    var tp = TOPICS[ch.getAttribute('data-key')]; if (!tp) return;
+    var input = document.getElementById('chat-input'); if (!input) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    input.value = LANG_FR() ? tp[2] : tp[3];
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    try { hostShow(LANG_FR() ? tp[2] : tp[3]); } catch (x) {}
+    try { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight + 2, 132) + 'px'; } catch (x) {}
+    input.focus(); var len = input.value.length; try { input.setSelectionRange(len, len); } catch (x) {}
+  }, true);
+
+  /* v41 — Chat : « Missing or insufficient permissions » arrive parfois quand
+     le jeton de connexion est trop ancien (session ouverte longtemps). On
+     rafraîchit le jeton et on recharge la conversation tout seul (2 essais),
+     en affichant « Chargement… » au lieu de l'erreur. RÈGLE D'OR : même
+     conversation, mêmes règles Firebase. Débloquer : SW.chatReessai.bloque = false. */
+  var chatRetry = { key: '', n: 0, busy: false };
+  function chatPermFix() {
+    if (!on('chatReessai')) return;
+    var box = document.getElementById('chat-messages'); if (!box) return;
+    var note = box.querySelector(':scope > .chat-empty-note');
+    if (!note || !/permission/i.test(note.textContent)) return;
+    var ctx = null; try { ctx = typeof chatCtx !== 'undefined' ? chatCtx : null; } catch (e) {}
+    if (!ctx || typeof openChat !== 'function') return;
+    var key = (ctx.profileId || '') + '|' + (ctx.memberUid || '') + '|' + (ctx.viewerType || '');
+    if (chatRetry.key !== key) { chatRetry.key = key; chatRetry.n = 0; }
+    if (chatRetry.busy || chatRetry.n >= 2) return;
+    chatRetry.busy = true; chatRetry.n++;
+    note.textContent = LANG_FR() ? 'Chargement…' : 'Loading…';
+    var au = null; try { au = ctx.viewerType === 'member' ? memberAuth : auth; } catch (e) {}
+    var p = (au && au.currentUser) ? au.currentUser.getIdToken(true) : Promise.resolve();
+    Promise.resolve(p).catch(function () {}).then(function () {
+      setTimeout(function () { chatRetry.busy = false; try { var c2 = chatCtx; if (c2 && c2 === ctx) openChat(ctx); } catch (e) {} }, 250);
+    });
+  }
+
+  /* v43 — Hôtesse HoneyMoonCherry : quand on choisit un sujet, elle apparaît
+     (à droite sur ordinateur, en petit au-dessus des sujets sur mobile) et
+     présente la question dans une bulle blanche, en haut à droite comme un conseil
+     (visage rond + bulle blanche), visible seulement par celui qui clique ;
+     rien n'est envoyé ni enregistré. Part à l'envoi ou avec ×. La question est aussi mise
+     dans la zone d'écriture, comme avant. Débloquer : SW.chatHotesse.bloque = false. */
+  function hostShow(txt) {
+    if (!on('chatHotesse')) return;
+    var m = document.getElementById('chat-modal'); if (!m) return;
+    var h = document.getElementById('hmx-host'), fr = LANG_FR();
+    if (!h) {
+      h = document.createElement('div'); h.id = 'hmx-host'; h.setAttribute('data-hm-noblur', '');
+      h.innerHTML = '<div class="hb"><button type="button" class="hx" aria-label="Close">×</button><b>HoneyMoonCherry</b><i></i><p></p></div><img class="hmx-ha" src="hmx-hostess-a.webp?v=7" alt=""><img class="hmx-hbk" src="hmx-hostess-b.webp?v=6" alt="">';
+      m.appendChild(h);
+      h.querySelector('.hx').addEventListener('click', function () { h.classList.remove('on'); });
+    }
+    h.querySelector('i').textContent = fr ? 'Conseil · visible seulement par toi' : 'Tip · only you can see this';
+    h.querySelector('p').textContent = txt;
+    hostPlace();
+    h.classList.remove('on'); void h.offsetWidth; h.classList.add('on');
+  }
+  function hostPlace() {
+    var m = document.getElementById('chat-modal'), h = document.getElementById('hmx-host'); if (!m || !h) return;
+    var hd = document.getElementById('hmx-chat-welcome'); if (!hd || !hd.offsetHeight) hd = m.querySelector('.chat-header'); if (!hd) return;
+    var t = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - m.getBoundingClientRect().top + 14));
+    if (h.style.top !== t + 'px') h.style.top = t + 'px';
+  }
+  function hostSync() {
+    var h = document.getElementById('hmx-host'); if (!h || !h.classList.contains('on')) return;
+    var m = document.getElementById('chat-modal'), inp = document.getElementById('chat-input');
+    if (!m || !m.classList.contains('open') || (inp && !inp.value.trim())) { h.classList.remove('on'); return; }
+    hostPlace();
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -2120,6 +2301,17 @@
     try { amicableLock(); } catch (e) { console.error('chantier amicable bloc', e); }
     try { membersPreload(); } catch (e) { console.error('chantier membres photos', e); }
     try { chatThemes(); } catch (e) { console.error('chantier chat styles', e); }
+    try { chatTopicsDesign(); } catch (e) { console.error('chantier chat sujets', e); }
+    try { chatPermFix(); } catch (e) { console.error('chantier chat reessai', e); }
+    try { hostSync(); } catch (e) {}
+    try {
+      var cm0 = document.getElementById('chat-modal'); if (cm0) cm0.classList.toggle('hmx-nomodmenu', on('chatMenuModele'));
+      var av0 = document.getElementById('hmcn-cm-avail'), gp0 = av0 && av0.previousElementSibling;
+      if (av0 && gp0 && gp0.classList.contains('hmcn-cm-grp')) {
+        var vis0 = Array.prototype.some.call(av0.querySelectorAll('button'), function (b) { return b.offsetParent !== null || getComputedStyle(b).display !== 'none' && b.style.display !== 'none' && !(cm0.classList.contains('hmx-nomodmenu') && /chat-occasion-btn|chat-subpack-btn/.test(b.id)); });
+        gp0.style.display = vis0 ? '' : 'none';
+      }
+    } catch (e) {}
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -2442,7 +2634,7 @@
     unlockSignup();
     decorate();
     try { tkWrapSummary(); } catch (e) {}
-    if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

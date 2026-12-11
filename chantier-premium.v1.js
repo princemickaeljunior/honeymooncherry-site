@@ -31,6 +31,7 @@
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
    v43 — 11/12/2026 : Chat — sujets pour faire connaissance (FR/EN) + hôtesse
    qui présente la question dans une bulle blanche. Clé : chatHotesse.
+   v44 : accueil dans la barre du haut, hôtesse fixe en haut à droite (part seulement avec ×), bulles verre Apple (modèle rose-rouge, membre blanc), bulles et cœurs stables. Clé : chatV44.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
    brillant, styles blanc et noir.
@@ -194,6 +195,7 @@
     chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
     chatMenuModele:{ bloque: false, nom: 'Chat (modèle) : Occasion phrases + Subscription offer retirés du menu — NON retenu, menu comme avant (v41)' },
     chatReessai:   { bloque: true, nom: 'Chat : erreur « Missing or insufficient permissions » → jeton rafraîchi et chat rechargé tout seul (v41)' },
+    chatV44:       { bloque: true, nom: 'Chat v44 : accueil dans la barre du haut, hôtesse en haut à droite (fixe jusqu\'à ×), bulles verre Apple (modèle rose-rouge, membre blanc), bulles et cœurs qui ne tremblent plus' },
     chatHotesse:   { bloque: true, nom: 'Chat : sujets pour faire connaissance + hôtesse HoneyMoonCherry qui présente la question dans une bulle blanche (v43)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
@@ -909,6 +911,21 @@
       'html body #chat-modal.hmcn-chat #hmx-host.on{align-items:flex-start;max-width:min(560px,calc(100% - 28px))}',
       'html body #chat-modal #hmx-host .hb{margin-top:26px}',
       '@media (max-width:700px){html body #chat-modal #hmx-host img{width:112px !important}html body #chat-modal #hmx-host .hb{margin-top:14px}}',
+      /* v44 — accueil dans la barre du haut, bulles verre Apple, rien ne tremble. RÈGLE D'OR : seul ce qui est demandé change. */
+      'html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome{position:absolute !important;left:50%;top:50%;transform:translate(-50%,-50%);width:auto !important;max-width:46%;margin:0 !important;padding:6px 18px !important;border-radius:999px !important;flex-direction:column;gap:0 !important;text-align:center;pointer-events:none;box-shadow:none !important}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome .hx{display:none !important}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome b{font-size:14px !important;white-space:nowrap}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome i{font-size:11.5px !important;white-space:nowrap}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .chat-header{position:relative}',
+      '@media (max-width:900px){html body #chat-modal.hmcn-chat.hmx-v44 .chat-header{flex-wrap:wrap !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome{position:static !important;transform:none !important;order:99;flex:0 0 100%;max-width:none;margin:6px 0 0 !important;padding:4px 10px !important;background:none !important;border:0 !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome b{font-size:13px !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome i{font-size:11px !important}}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .dm-bubble-row{animation:none !important}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .dm-like-btn{display:inline-block;min-width:34px;text-align:left;transform:none !important;transition:color .15s !important;animation:none !important;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .dm-like-btn:active,html body #chat-modal.hmcn-chat.hmx-v44 .dm-bubble:active{transform:none !important}',
+      'html body #chat-modal.hmcn-chat.hmx-v44 .dm-bubble{transition:none !important}',
+      'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.theirs .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.theirs .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.mine .dm-bubble{background:linear-gradient(160deg,rgba(255,92,150,.62) 0%,rgba(236,40,92,.55) 55%,rgba(200,16,52,.52) 100%) !important;color:#fff !important;border:1px solid rgba(255,255,255,.45) !important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(214,24,74,.22) !important;text-shadow:0 1px 1px rgba(120,0,30,.25)}',
+      'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.52)) !important;color:#2a1220 !important;border:1px solid rgba(255,255,255,.9) !important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(160,40,90,.14) !important;text-shadow:none}',
+      'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.mine .dm-bubble,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.16)) !important;color:#fff !important;border:1px solid rgba(255,255,255,.38) !important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.3) !important;text-shadow:none}',
+      'html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-a.hmcn-v-creator .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.theirs .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b .dm-bubble-row.mine .dm-bubble:before,html body #chat-modal.hmcn-chat.hmx-v44.hmx-th-b.hmcn-v-creator .dm-bubble-row.mine .dm-bubble:before{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -2147,6 +2164,11 @@
     var w = document.getElementById('hmx-chat-welcome');
     var fr = LANG_FR(), wt = '<b>' + (fr ? 'Bienvenue sur HoneyMoonCherry !' : 'Welcome to HoneyMoonCherry!') + '</b><i>' + (fr ? 'Un espace de discussion agréable, pour adultes uniquement.' : 'A pleasant place to chat, for adults only.') + ' ♡</i>';
     if (wrap && !w) { w = document.createElement('div'); w.id = 'hmx-chat-welcome'; w.innerHTML = '<span class="hx">♡</span>' + wt; wrap.parentNode.insertBefore(w, wrap); }
+    /* v44 — l'accueil « Welcome to HoneyMoonCherry » va dans la barre du haut
+       (plus dans le chat). Débloquer : SW.chatV44.bloque = false. */
+    if (w && on('chatV44') && hd && w.parentNode !== hd) { hd.insertBefore(w, hd.querySelector('#hmx-chat-th') || null); }
+    else if (w && !on('chatV44') && wrap && w.parentNode !== wrap.parentNode) { wrap.parentNode.insertBefore(w, wrap); }
+    if (m) m.classList.toggle('hmx-v44', on('chatV44'));
     else if (w && w.getAttribute('data-l') !== (fr ? 'fr' : 'en')) { w.innerHTML = '<span class="hx">♡</span>' + wt; }
     if (w) w.setAttribute('data-l', fr ? 'fr' : 'en');
   }
@@ -2266,18 +2288,19 @@
     h.querySelector('i').textContent = fr ? 'Conseil · visible seulement par toi' : 'Tip · only you can see this';
     h.querySelector('p').textContent = txt;
     hostPlace();
+    if (on('chatV44') && h.classList.contains('on')) return;   /* v44 : déjà là → seul le texte change, pas de saccade */
     h.classList.remove('on'); void h.offsetWidth; h.classList.add('on');
   }
   function hostPlace() {
     var m = document.getElementById('chat-modal'), h = document.getElementById('hmx-host'); if (!m || !h) return;
-    var hd = document.getElementById('hmx-chat-welcome'); if (!hd || !hd.offsetHeight) hd = m.querySelector('.chat-header'); if (!hd) return;
-    var t = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - m.getBoundingClientRect().top + 14));
+    var hd = on('chatV44') ? null : document.getElementById('hmx-chat-welcome'); if (!hd || !hd.offsetHeight) hd = m.querySelector('.chat-header'); if (!hd) return;   /* v44 : juste sous la barre du haut */
+    var t = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - m.getBoundingClientRect().top + (on('chatV44') ? 10 : 14)));
     if (h.style.top !== t + 'px') h.style.top = t + 'px';
   }
   function hostSync() {
     var h = document.getElementById('hmx-host'); if (!h || !h.classList.contains('on')) return;
     var m = document.getElementById('chat-modal'), inp = document.getElementById('chat-input');
-    if (!m || !m.classList.contains('open') || (inp && !inp.value.trim())) { h.classList.remove('on'); return; }
+    if (!m || !m.classList.contains('open') || (!on('chatV44') && inp && !inp.value.trim())) { h.classList.remove('on'); return; }   /* v44 : ne part qu'avec × */
     hostPlace();
   }
 

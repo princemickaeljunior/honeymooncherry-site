@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v34 — 11/12/2026 : Plaintes — messages chargés en avance, la conversation
+   s'ouvre déjà remplie (plus d'attente). Clé : motifsSimplifies.
    v33 — 11/12/2026 : Plaintes en liste comme les messages (clic → chat en un
    seul écran) ; corbeille sur les plaintes finies / résolues (masquées de la
    liste de l'utilisateur, l'équipe garde le dossier). Clé : motifsSimplifies.
@@ -1589,9 +1591,54 @@
     });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
   }, true);
+  /* v34 — messages des plaintes visibles tout de suite à l'ouverture (ordi + mobile).
+     On charge les messages en avance (dès que la liste s'affiche) et on garde
+     une copie ; au clic le chat s'ouvre déjà rempli, sans attente.
+     RÈGLE D'OR : seul l'affichage est accéléré ; tickets.v4.js n'est pas modifié. */
+  var tkPre = {};
+  function tkWrapSummary() {
+    if (typeof hmTkSummaryHtml !== 'function' || hmTkSummaryHtml._hmx) return;
+    var orig = hmTkSummaryHtml;
+    var w = function (id, t, viewer) { var h = orig.apply(this, arguments); return viewer === 'user' ? h.replace('<summary>', '<summary data-hmx-id="' + String(id).replace(/"/g, '') + '">') : h; };
+    w._hmx = true; hmTkSummaryHtml = w;
+  }
+  function tkCacheGet(id) {
+    try { if (typeof hmTkThreadCache !== 'undefined' && hmTkThreadCache[id]) return hmTkThreadCache[id]; } catch (e) {}
+    try { return localStorage.getItem('hmx_tkc_' + id) || ''; } catch (e) { return ''; }
+  }
+  function tkPrefetch(it, role) {
+    var sm = it.querySelector(':scope > summary[data-hmx-id]'); if (!sm) return;
+    var id = sm.getAttribute('data-hmx-id'), th = it.querySelector('.tk-thread');
+    var c = tkCacheGet(id);
+    if (c && th && !th.innerHTML.trim()) th.innerHTML = c;
+    if (tkPre[id] && Date.now() - tkPre[id] < 60000) return;
+    tkPre[id] = Date.now();
+    try {
+      var who = typeof hmTkWho === 'function' && hmTkWho(role); if (!who || typeof hmTkThreadHtml !== 'function') return;
+      who.dbInst.collection('tickets').doc(id).collection('messages').orderBy('createdAt', 'asc').get().then(function (q) {
+        var html = hmTkThreadHtml(q.docs.map(function (m) { return m.data(); }), 'user');
+        try { if (typeof hmTkThreadCache !== 'undefined') hmTkThreadCache[id] = html; } catch (e) {}
+        try { localStorage.setItem('hmx_tkc_' + id, html); } catch (e) {}
+        var t2 = it.isConnected && it.querySelector('.tk-thread');
+        if (t2 && t2.innerHTML !== html && !it.open) t2.innerHTML = html;
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  /* au clic : si les messages sont déjà là, la conversation s'ouvre tout de suite */
+  window.addEventListener('click', function (e) {
+    if (!on('motifsSimplifies')) return;
+    var sm = e.target.closest && e.target.closest('details.tk-item > summary[data-hmx-id]');
+    if (!sm || e.target.closest('.hmx-tkdel')) return;
+    var d = sm.parentNode; if (d.open) return;
+    var th = d.querySelector('.tk-thread'), c = tkCacheGet(sm.getAttribute('data-hmx-id'));
+    if (th && c && !th.innerHTML.trim()) th.innerHTML = c;
+    if (th && th.innerHTML.trim() && !/tk-empty/.test(th.innerHTML.slice(0, 40))) {
+      setTimeout(function () { if (!d.open) d.open = true; th.scrollTop = th.scrollHeight; }, 0);
+    }
+  }, true);
   function reasonsDesign() {
     if (!on('motifsSimplifies')) return;
-    tkCats();
+    tkCats(); tkWrapSummary();
     document.querySelectorAll('.hm-tk .tk-form select.tk-f-cat:not(.hmcn-sel)').forEach(function (cs) {
       Array.prototype.forEach.call(cs.options, function (o) { if (TK_LOCKED.indexOf(o.value) > -1) { o.disabled = true; o.setAttribute('data-hmx-lock', '1'); } });
       if (cs.options[cs.selectedIndex] && cs.options[cs.selectedIndex].disabled) {
@@ -1626,6 +1673,8 @@
         var n = sm.querySelector('.tk-num'); sm.insertBefore(h, n || sm.firstChild);
         if (n) h.appendChild(n);
       });
+      var role = zid === 'member-tickets-zone' ? 'member' : 'creator';
+      list.querySelectorAll(':scope > details[data-drawer] details.tk-item').forEach(function (it) { tkPrefetch(it, role); });
       var hid = tkHidden();
       list.querySelectorAll(':scope > details[data-drawer] details.tk-item').forEach(function (it) {
         var id = tkItemId(it);
@@ -1976,6 +2025,7 @@
     css();
     unlockSignup();
     decorate();
+    try { tkWrapSummary(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }

@@ -29,6 +29,8 @@
    dans un menu tiroir (bouton « Menu ») ; Tips & rules, Tip, Orders et
    Subscription rangés dans « Crafted for our first members » avec
    cadenas (cadenas-argent-rouge.png) ; Subscription offer → /premium.
+   v35 — 11/12/2026 : Amicable = même page que les plaintes (liste, chat au
+   clic déjà rempli, corbeille sur les chats réglés). Clé : amListe.
    v34 — 11/12/2026 : Plaintes — messages chargés en avance, la conversation
    s'ouvre déjà remplie (plus d'attente). Clé : motifsSimplifies.
    v33 — 11/12/2026 : Plaintes en liste comme les messages (clic → chat en un
@@ -162,6 +164,7 @@
     reglesMenuCreatrice:{ bloque: false, nom: 'Rules + Legal framework — menus CRÉATRICE (débloqués 10/12/2026, v30 ; chapitres paiement/nudité toujours verrouillés via « regles »)' },
     verrousCreatrice:{ bloque: true, nom: 'Créatrice : texte des Rules + charte Live & Private show (casque « Legal update in progress ») ; Coach « Tips & growing your page » (cadenas) (v31)' },
     motifsSimplifies:{ bloque: true, nom: 'Plaintes : liste comme les messages + corbeille ; motifs cam / live / paiement floutés + nouveaux motifs du site simplifié (v32)' },
+    amListe:       { bloque: true, nom: 'Amicable : même page que les plaintes (une liste, chat au clic, corbeille) (v35)' },
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -684,6 +687,25 @@
       'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item > summary:has(.hmx-tkdel){position:relative;padding-right:64px !important}',
       'html.hmx-tkflat.hmx-md body .hmx-tkl > details.tk-drawer details.tk-item > summary .hmx-tkdel{position:absolute;right:14px;top:16px;margin:0}',
       'html.hmx-tkflat.hmx-md #hmx-tkp details.tk-item[open] > summary .tk-unread{display:none !important}',
+      /* v35 — Amicable en liste comme les plaintes (clé amListe) */
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist .hmx-tkl > button[data-hmx]{display:none !important}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist .hmx-tkl > #hm-am-list{display:flex !important;flex-direction:column;gap:10px;margin:0 !important;padding:0 !important;background:none !important;border:0 !important}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row{position:relative;display:flex !important;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px;width:100%;margin:0 !important;padding:14px 16px !important;border-radius:18px !important;border:1px solid rgba(255,255,255,.1) !important;background:rgba(255,255,255,.05) !important;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row.hmx-amdone{order:2;opacity:.72;padding-right:64px !important}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row.hmx-tkhid{display:none !important}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd{display:inline-flex;align-items:center;gap:10px;flex:1;min-width:0}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd i{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#e9c88a;background:rgba(233,200,138,.12);border:1px solid rgba(233,200,138,.3)}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd b{font-weight:800;white-space:nowrap}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd em{font-style:normal;opacity:.6;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .r-main{order:9;flex:1 1 100%;padding-left:48px}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .r-main b{white-space:normal !important;font-weight:500 !important;opacity:.85;font-size:15px !important}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .r-main > span{display:none}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdate{font-size:12.5px;opacity:.6;white-space:nowrap}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hm-am-dot{position:absolute;left:6px;top:22px}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdel{position:absolute;right:14px;top:16px;margin:0}',
+      '@media (max-width:600px){html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-tkhd{flex:1 1 calc(100% - 50px)}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .r-main{order:5}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hm-am-chip{order:7;margin-left:48px}html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdate{order:8}}',
+      'html.hmx-amflat.hmx-md body .hm-tk.hmx-amlist #hm-am-list .hm-am-row .hmx-amdel{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ff8a8a;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      'html.hmx-amflat #hm-am-ov #hm-am-note:empty{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1691,6 +1713,100 @@
     });
   }
 
+  /* v35 — Amicable : exactement la même page que les plaintes (ordi + mobile,
+     membre + créatrice) : une seule liste sans tiroirs, titre « Amicable » +
+     nom, clic → chat plein écran déjà rempli, corbeille sur les chats réglés
+     (masqués de SA liste ; l'équipe garde tout).
+     RÈGLE D'OR : amicable.v1.js n'est pas modifié ; on masque seulement les
+     tiroirs. Débloquer : SW.amListe.bloque = false. */
+  var amPre = {};
+  function amHidden() { try { return JSON.parse(localStorage.getItem('hmx_am_hid_' + tkUid()) || '[]'); } catch (e) { return []; } }
+  function amCache(id) { try { return localStorage.getItem('hmx_amc_' + id) || ''; } catch (e) { return ''; } }
+  function amPrefetch(id, role) {
+    if (amPre[id] && Date.now() - amPre[id] < 60000) return; amPre[id] = Date.now();
+    try {
+      var who = typeof hmAmWho === 'function' && hmAmWho(role); if (!who || typeof hmAmMsgHtml !== 'function') return;
+      who.dbInst.collection('amicable').doc(id).collection('messages').orderBy('createdAt', 'asc').get().then(function (q) {
+        var html = q.docs.map(function (m) { return hmAmMsgHtml(m.data(), role); }).join('');
+        if (html) try { localStorage.setItem('hmx_amc_' + id, html); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  var amOpenId = null;
+  window.addEventListener('click', function (e) {
+    if (!on('amListe') || !e.target.closest) return;
+    var del = e.target.closest('.hmx-amdel');
+    if (del) {
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      var row = del.closest('.hm-am-row'); if (!row) return;
+      var fr = LANG_FR();
+      var w = document.createElement('div'); w.id = 'hmcn-sheet'; w.setAttribute('data-hm-noblur', '');
+      w.innerHTML = '<div class="hmcn-sh-in"><div class="hmcn-sh-list"><div class="hmcn-sh-t">' + (fr ? 'Effacer ce chat de ta liste ? L\'équipe garde le dossier.' : 'Remove this chat from your list? Our team keeps the record.') + '</div><button type="button" class="hmx-delok" style="color:#ff6b6b;justify-content:center"><span>' + (fr ? 'Effacer' : 'Delete') + '</span></button></div><button type="button" class="hmcn-sh-x">' + (fr ? 'Annuler' : 'Cancel') + '</button></div>';
+      var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 220); };
+      w.addEventListener('click', function (ev) {
+        if (ev.target.closest('.hmx-delok')) {
+          var h = amHidden(), id = row.getAttribute('data-id'); if (id && h.indexOf(id) < 0) h.push(id);
+          try { localStorage.setItem('hmx_am_hid_' + tkUid(), JSON.stringify(h)); } catch (x) {}
+          row.classList.add('hmx-tkhid'); close(); return;
+        }
+        if (ev.target === w || ev.target.classList.contains('hmcn-sh-x')) close();
+      });
+      document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
+      return;
+    }
+    var r = e.target.closest('.hm-tk.hmx-amlist .hm-am-row');
+    if (r) amOpenId = r.getAttribute('data-id');
+  }, true);
+  /* chat ouvert : messages déjà là (copie), titre et statut tout de suite */
+  function amFill() {
+    if (!on('amListe') || !amOpenId) return;
+    var ov = document.getElementById('hm-am-ov'); if (!ov) { amOpenId = null; return; }
+    if (ov.getAttribute('data-hmx-fill') === amOpenId) return;
+    ov.setAttribute('data-hmx-fill', amOpenId);
+    var mb = ov.querySelector('#hm-am-msgs'), c = amCache(amOpenId);
+    if (mb && c && mb.querySelector('.hm-am-empty')) { mb.innerHTML = c; mb.scrollTop = mb.scrollHeight; }
+    var row = document.querySelector('.hm-am-row[data-id="' + amOpenId.replace(/"/g, '') + '"]');
+    if (row) {
+      var t = ov.querySelector('#hm-am-title'), rb = row.querySelector('.r-main b'), ch = ov.querySelector('#hm-am-chip'), rc = row.querySelector('.hm-am-chip');
+      if (t && rb && t.textContent === '…') t.textContent = rb.textContent;
+      if (ch && rc && ch.textContent === '…') { ch.textContent = rc.textContent; ch.style.background = rc.style.background; }
+    }
+    var box = ov.querySelector('.hm-am-box'); if (box) box.style.visibility = '';
+  }
+  function amListDesign() {
+    var onL = on('amListe');
+    document.documentElement.classList.toggle('hmx-amflat', onL);
+    if (!onL) return;
+    var fr = LANG_FR(), hid = amHidden();
+    var lab = {}; if (typeof HM_AM_STATUS !== 'undefined') Object.keys(HM_AM_STATUS).forEach(function (k) { lab[HM_AM_STATUS[k].fr] = k; lab[HM_AM_STATUS[k].en] = k; });
+    AM_ZONES.forEach(function (zid) {
+      var z = document.getElementById(zid); if (!z) return;
+      var root = z.querySelector(':scope > .hm-tk.hmx-tkx'); if (!root) return;
+      var list = root.querySelector(':scope > .hmx-tkl'), am = z.querySelector('#hm-am-list'); if (!list || !am) return;
+      root.classList.add('hmx-amlist');
+      var filt = root.querySelector('#hm-am-filters'), all = filt && filt.querySelector('.tk-filter[data-f="all"]');
+      if (all && !all.classList.contains('active')) all.click();
+      if (am.parentNode !== list && !document.getElementById('hmx-tkp')) list.appendChild(am);
+      var role = zid === 'member-amicable-zone' ? 'member' : 'creator';
+      am.querySelectorAll('.hm-am-row').forEach(function (r) {
+        var id = r.getAttribute('data-id') || '';
+        if (hid.indexOf(id) > -1) { r.classList.add('hmx-tkhid'); return; }
+        var ch = r.querySelector('.hm-am-chip'), k = ch && lab[ch.textContent.trim()];
+        r.classList.toggle('hmx-amdone', k === 'resolved');
+        amPrefetch(id, role);
+        if (r.querySelector('.hmx-tkhd')) return;
+        var sp = r.querySelector('.r-main > span'), parts = sp ? sp.textContent.split(' · ') : [];
+        var h = document.createElement('span'); h.className = 'hmx-tkhd a';
+        h.innerHTML = '<i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1 1 0 1 0 3-3"/><path d="M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg></i><b>Amicable</b><em>' + esc(parts[0] || '') + '</em>';
+        r.insertBefore(h, r.firstChild);
+        var dt = document.createElement('span'); dt.className = 'hmx-amdate'; dt.textContent = parts.slice(1).join(' · ');
+        r.appendChild(dt);
+        if (k === 'resolved') { var d = document.createElement('span'); d.className = 'hmx-tkdel hmx-amdel'; d.setAttribute('role', 'button'); d.title = fr ? 'Effacer' : 'Delete'; d.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>'; r.appendChild(d); }
+      });
+    });
+    amFill();
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -1707,6 +1823,7 @@
     try { menuDesign(); } catch (e) { console.error('chantier menu', e); }
     try { creatorLocks(); } catch (e) { console.error('chantier verrous', e); }
     try { reasonsDesign(); } catch (e) { console.error('chantier motifs', e); }
+    try { amListDesign(); } catch (e) { console.error('chantier amicable liste', e); }
     ITEMS.forEach(function (it) {
       var el = document.getElementById(it.id);
       if (!el || el.getAttribute('data-hmcn') === '1' || !on(it.k)) return;
@@ -2026,7 +2143,7 @@
     unlockSignup();
     decorate();
     try { tkWrapSummary(); } catch (e) {}
-    if (window.MutationObserver) new MutationObserver(function () { try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

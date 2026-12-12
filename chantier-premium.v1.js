@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v49 : inscription renforcée (pseudo, e-mail, mot de passe). Clé : inscriptionRenforcee.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
    brillant, styles blanc et noir.
@@ -197,6 +198,7 @@
     membresInsta:  { bloque: true, nom: 'Espace créatrice — Members : liste comme Complaints + fiche style Instagram/Apple, boutons distincts, photos sans attente (v39)' },
     chatThemes:    { bloque: true, nom: 'Chat privé : 2 styles au choix — A blanc satin / B noir velours (bouton lune), ordi + mobile (v40)' },
     chatSujets:    { bloque: true, nom: 'Chat : sujets plus clairs + phrases flirt, flèches sur ordi, cœur du bandeau sans chevauchement (v41)' },
+    inscriptionRenforcee: { bloque: true, nom: 'Inscription v49 (ordi + mobile) : pseudo, e-mail (reconnu : format, adresses jetables, fautes de frappe) et mot de passe renforcés — pseudo unique entre membres ET modèles, e-mail vérifié, jauge de force + pas de pseudo/e-mail ni de suite simple dans le mot de passe' },
     menuAccueil:   { bloque: true, nom: 'Mon espace (modèle) v48 : 1re rubrique « Accueil et profil » (au lieu du titre vide) avec une icône maison au lieu de la caméra' },
     chatNoSelfReport: { bloque: true, nom: 'Chat v47 : sur ses propres messages, plus de « Signaler » (on ne se signale pas soi-même) ; « Supprimer » reste' },
     chatLienSite:  { bloque: true, nom: 'Chat (modèle) v45 : Occasion phrases retiré du menu, Subscription offer sous cadenas, bouton lien du site (à côté de l\'ambiance) qui explique à la modèle d\'envoyer le lien à ses clients' },
@@ -945,6 +947,26 @@
       '#hmcn-pop.hmx-linkpop .hmx-lp-tx{font:400 14px/1.5 Inter,sans-serif;color:#e9e1d4;margin:10px 0 14px}',
       '#hmcn-pop.hmx-linkpop .hmx-lp-url{font:600 14px/1.3 Inter,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 12px;margin:0 0 14px;word-break:break-all;user-select:all}',
       '#hmcn-pop.hmx-linkpop .hmx-lp-copy{display:block;width:100%;min-height:48px;border:0;border-radius:999px;cursor:pointer;font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(180deg,#ff5c8a,#d61a48 60%,#a80f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(214,26,72,.35);transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
+      /* v49 — inscription renforcée */
+      '.hmx-su-line{font:500 12.5px/1.4 Inter,system-ui,sans-serif;margin:6px 2px 4px;display:flex;gap:7px;align-items:flex-start}',
+      '.hmx-su-line:empty{display:none}',
+      '.hmx-su-line i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:1px;background-position:center;background-repeat:no-repeat;background-size:10px}',
+      '.hmx-su-line[data-k=ok]{color:#7ee2a8}.hmx-su-line[data-k=ok] i{background-color:rgba(46,204,113,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M2 6.5l2.5 2.5L10 3.5%27 fill=%27none%27 stroke=%27%237ee2a8%27 stroke-width=%272%27/%3E%3C/svg%3E")}',
+      '.hmx-su-line[data-k=bad]{color:#ff8f9c}.hmx-su-line[data-k=bad] i{background-color:rgba(255,90,110,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M3 3l6 6M9 3l-6 6%27 stroke=%27%23ff8f9c%27 stroke-width=%272%27/%3E%3C/svg%3E")}',
+      '.hmx-su-line[data-k=warn]{color:#e9c46a}.hmx-su-line[data-k=warn] i{background:rgba(233,196,106,.22)}',
+      '.hmx-su-meter{margin:8px 2px 10px}',
+      '.hmx-su-meter .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}',
+      '.hmx-su-meter .bar b{height:6px;border-radius:6px;background:rgba(255,255,255,.12)}',
+      '.hmx-su-meter[data-s="1"] .bar b:nth-child(-n+1),.hmx-su-meter[data-s="2"] .bar b:nth-child(-n+2){background:#ff5a6e}',
+      '.hmx-su-meter[data-s="3"] .bar b:nth-child(-n+3){background:#e9b949}',
+      '.hmx-su-meter[data-s="4"] .bar b:nth-child(-n+4){background:#4fd18b}',
+      '.hmx-su-meter[data-s="5"] .bar b{background:linear-gradient(90deg,#4fd18b,#2ecc71)}',
+      '.hmx-su-meter .lv{display:block;font:600 12px Inter,system-ui,sans-serif;color:#cfc6d6;margin:6px 0 2px;min-height:15px}',
+      '.hmx-su-meter ul{list-style:none;margin:2px 0 0;padding:0}',
+      '.hmx-su-meter li{font:500 12.5px/1.6 Inter,system-ui,sans-serif;color:#a79fb0;padding-left:18px;position:relative}',
+      '.hmx-su-meter li:before{content:"•";position:absolute;left:4px}',
+      '.hmx-su-meter li.ok{color:#7ee2a8}.hmx-su-meter li.ok:before{content:"✓";left:2px}',
+      '.hmx-su-meter li.bad{color:#ff8f9c}.hmx-su-meter li.bad:before{content:"×";left:3px}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1025,6 +1047,117 @@
     var r = pop.querySelector('#dm-menu-report'); if (r) r.style.display = 'none';
     if (!pop.querySelector('button:not([style*="none"])')) pop.remove();
   }, false);
+  /* v49 — INSCRIPTION RENFORCÉE (membre + modèle, ordi + mobile).
+     RÈGLE D'OR : on AJOUTE des contrôles et des messages ; les formulaires,
+     les règles existantes (12 caractères, minuscule, majuscule, chiffre,
+     symbole) et la création du compte ne changent pas.
+     Débloquer : SW.inscriptionRenforcee.bloque = false. */
+  var SU_WEAK = ['password', 'motdepasse', 'azerty', 'qwerty', '123456', '12345', '1234', 'abcdef', 'honey', 'cherry', 'iloveyou', 'soleil', 'bonjour', '000000', '111111'];
+  function suNorm(v) { return String(v || '').toLowerCase().replace(/[\s._-]+/g, ''); }
+  var SU_TRASH = ['yopmail.com', 'yopmail.fr', 'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'sharklasers.com', '10minutemail.com', 'temp-mail.org', 'tempmail.com', 'tempmail.net', 'trashmail.com', 'getnada.com', 'maildrop.cc', 'dispostable.com', 'throwawaymail.com', 'fakeinbox.com', 'mohmal.com', 'emailondeck.com', 'mailnesia.com', 'jetable.org', 'mintemail.com', 'spamgourmet.com', 'tempail.com', 'moakt.com', 'burnermail.io', 'mail.tm', 'tmail.com'];
+  var SU_TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.fr': 'gmail.com', 'gmail.con': 'gmail.com', 'gnail.com': 'gmail.com', 'hotmal.com': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmai.fr': 'hotmail.fr', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'iclod.com': 'icloud.com', 'icloud.con': 'icloud.com', 'orange.fe': 'orange.fr', 'wanado.fr': 'wanadoo.fr' };
+  function suEmailCheck(v) {
+    v = String(v || '').trim().toLowerCase();
+    if (!/^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9_+-])?@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24}$/.test(v) || v.indexOf('..') >= 0) return 'format';
+    var d = v.split('@')[1];
+    if (SU_TRASH.some(function (t) { return d === t || d.slice(-(t.length + 1)) === '.' + t; })) return 'jetable';
+    if (SU_TYPO[d]) return 'typo:' + v.split('@')[0] + '@' + SU_TYPO[d];
+    return 'ok';
+  }
+  function suModelTaken(name) {
+    var n = suNorm(name); if (n.length < 3) return false;
+    try { if (typeof roster !== 'undefined' && roster && roster.some) return roster.some(function (c) { return c && (suNorm(c.name) === n || suNorm(c.username) === n); }); } catch (e) {}
+    return false;
+  }
+  function suPassProblems(pass, pseudo, email) {
+    var p = String(pass || '').toLowerCase(), out = [];
+    var ps = suNorm(pseudo), em = String(email || '').toLowerCase().split('@')[0].replace(/[._+-]/g, '');
+    var pn = p.replace(/[._-]/g, '');
+    if ((ps.length >= 3 && pn.indexOf(ps) >= 0) || (em.length >= 3 && pn.indexOf(em) >= 0)) out.push('mine');
+    if (SU_WEAK.some(function (w) { return p.indexOf(w) >= 0; }) || /(.)\1\1/.test(p)) out.push('simple');
+    return out;
+  }
+  function suScore(pass, probs) {
+    var p = String(pass || ''); if (!p) return 0;
+    var n = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(function (r) { return r.test(p); }).length;
+    var sc = p.length >= 12 ? n : Math.min(n, 2);
+    if (p.length >= 16 && n === 4) sc = 5;
+    if (probs.length) sc = Math.min(sc, 1);
+    return sc;   /* 0..5 */
+  }
+  function suLine(id, after) {
+    var el = document.getElementById(id);
+    if (!el && after) { el = document.createElement('div'); el.id = id; el.className = 'hmx-su-line'; after.insertAdjacentElement('afterend', el); }
+    return el;
+  }
+  function suSet(el, kind, txt) { if (!el) return; if (el.getAttribute('data-k') !== kind || el.textContent !== txt) { el.setAttribute('data-k', kind); el.innerHTML = txt ? '<i></i>' + esc(txt) : ''; } }
+  function suRefresh(form) {
+    var fr = LANG_FR();
+    var u = document.getElementById(form + '-su-username'), e = document.getElementById(form + '-su-email'), pw = document.getElementById(form + '-su-pass');
+    if (!pw) return;
+    /* pseudo */
+    if (u) {
+      var uv = u.value.trim(), ul = suLine('hmx-su-u-' + form, u);
+      if (!uv) suSet(ul, '', '');
+      else if (!/^[a-zA-Z0-9._-]{3,20}$/.test(uv)) suSet(ul, 'warn', fr ? '3 à 20 caractères : lettres, chiffres, point, tiret' : '3 to 20 characters: letters, numbers, dot, dash');
+      else if (suModelTaken(uv)) suSet(ul, 'bad', fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.');
+      else suSet(ul, 'ok', fr ? 'Pseudo valide — on vérifie qu’il est libre à la création' : 'Valid username — we check it’s free when you sign up');
+    }
+    /* e-mail : message d'erreur affiché juste sous la case */
+    if (e) {
+      var el2 = suLine('hmx-su-e-' + form, e), ev2 = e.value.trim().toLowerCase();
+      if (e.getAttribute('data-hmx-taken') !== ev2 || !ev2) {
+        var chk = suEmailCheck(ev2);   /* v49 — le robot reconnaît si c'est bien une adresse e-mail */
+        if (!ev2) suSet(el2, '', '');
+        else if (chk === 'format') suSet(el2, 'bad', fr ? 'Ce n’est pas une adresse e-mail valide (ex. : prenom@gmail.com)' : 'This is not a valid e-mail address (e.g. name@gmail.com)');
+        else if (chk === 'jetable') suSet(el2, 'bad', fr ? 'Les adresses e-mail jetables ne sont pas acceptées.' : 'Disposable e-mail addresses are not accepted.');
+        else if (chk.indexOf('typo:') === 0) suSet(el2, 'warn', (fr ? 'Tu voulais dire ' : 'Did you mean ') + chk.slice(5) + ' ?');
+        else suSet(el2, 'ok', fr ? 'Adresse e-mail valide' : 'Valid e-mail address');
+      }
+    }
+    /* mot de passe : jauge + 2 règles en plus */
+    var rules = document.getElementById(form + '-su-pass-rules') || pw.closest('.member-pass-wrap') || pw;
+    var box = document.getElementById('hmx-su-meter-' + form);
+    if (!box) { box = document.createElement('div'); box.id = 'hmx-su-meter-' + form; box.className = 'hmx-su-meter'; box.innerHTML = '<div class="bar"><b></b><b></b><b></b><b></b><b></b></div><span class="lv"></span><ul><li data-r="mine"></li><li data-r="simple"></li></ul>'; rules.insertAdjacentElement('afterend', box); }
+    var probs = suPassProblems(pw.value, u ? u.value : '', e ? e.value : '');
+    var sc = suScore(pw.value, probs);
+    box.setAttribute('data-s', String(sc));
+    var LV = fr ? ['', 'Faible', 'Faible', 'Moyen', 'Fort', 'Très fort'] : ['', 'Weak', 'Weak', 'Medium', 'Strong', 'Very strong'];
+    box.querySelector('.lv').textContent = pw.value ? ((fr ? 'Force : ' : 'Strength: ') + LV[sc]) : '';
+    var li = box.querySelectorAll('li');
+    li[0].className = !pw.value ? '' : (probs.indexOf('mine') >= 0 ? 'bad' : 'ok');
+    li[0].textContent = fr ? 'ne contient pas ton pseudo ni ton e-mail' : 'doesn’t contain your username or e-mail';
+    li[1].className = !pw.value ? '' : (probs.indexOf('simple') >= 0 ? 'bad' : 'ok');
+    li[1].textContent = fr ? 'pas de suite trop simple (1234, azerty, password…)' : 'no easy pattern (1234, qwerty, password…)';
+  }
+  /* blocage avant création du compte */
+  document.addEventListener('click', function (ev) {
+    if (!on('inscriptionRenforcee')) return;
+    var b = ev.target && ev.target.closest && ev.target.closest('#member-su-submit,#creator-su-submit');
+    if (!b) return;
+    var form = b.id.indexOf('member') === 0 ? 'member' : 'creator', fr = LANG_FR();
+    var u = document.getElementById(form + '-su-username'), e = document.getElementById(form + '-su-email'), pw = document.getElementById(form + '-su-pass');
+    var err = document.getElementById(form + '-su-err'), msg = '';
+    var ec = e ? suEmailCheck(e.value) : 'ok';
+    if (ec === 'format') msg = fr ? 'Ce n’est pas une adresse e-mail valide.' : 'This is not a valid e-mail address.';
+    else if (ec === 'jetable') msg = fr ? 'Les adresses e-mail jetables ne sont pas acceptées.' : 'Disposable e-mail addresses are not accepted.';
+    else if (u && suModelTaken(u.value.trim())) msg = fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.';
+    else if (pw && suPassProblems(pw.value, u ? u.value : '', e ? e.value : '').length) msg = fr ? 'Mot de passe trop facile à deviner : évite ton pseudo, ton e-mail et les suites simples.' : 'Password too easy to guess: avoid your username, your e-mail and easy patterns.';
+    if (msg) { ev.preventDefault(); ev.stopImmediatePropagation(); if (err) err.textContent = msg; }
+  }, true);
+  /* l'erreur « e-mail déjà utilisé » s'affiche aussi sous la case e-mail */
+  function suEmailWatch(form) {
+    var err = document.getElementById(form + '-su-err'), e = document.getElementById(form + '-su-email');
+    if (!err || !e) return;
+    var t = (err.textContent || '').toLowerCase();
+    var used = /already|déjà|deja/.test(t) && /mail|adresse|address/.test(t);
+    if (used) { e.setAttribute('data-hmx-taken', e.value.trim().toLowerCase()); suSet(suLine('hmx-su-e-' + form, e), 'bad', LANG_FR() ? 'Cette adresse e-mail a déjà un compte (membre ou modèle). Connecte-toi ou utilise une autre adresse.' : 'This e-mail already has an account (member or model). Log in or use another address.'); }
+  }
+  function suTick() {
+    if (!on('inscriptionRenforcee')) return;
+    ['member', 'creator'].forEach(function (f) { if (document.getElementById(f + '-su-pass')) { try { suRefresh(f); suEmailWatch(f); } catch (e) {} } });
+  }
+  document.addEventListener('input', function (ev) { if (ev.target && /-su-(username|email|pass)$/.test(ev.target.id || '')) suTick(); }, true);
   /* v45 — fenêtre du lien du site pour la modèle */
   var SITE_LINK = 'https://honeymooncherry.com/premium';
   function linkPop() {
@@ -2423,6 +2556,7 @@
     try { chatPermFix(); } catch (e) { console.error('chantier chat reessai', e); }
     try { hostSync(); } catch (e) {}
     try { guardWrap(); } catch (e) {}
+    try { suTick(); } catch (e) {}
     try {
       var cm0 = document.getElementById('chat-modal'); if (cm0) cm0.classList.toggle('hmx-nomodmenu', on('chatMenuModele'));
       var av0 = document.getElementById('hmcn-cm-avail'), gp0 = av0 && av0.previousElementSibling;

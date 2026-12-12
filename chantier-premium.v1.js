@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v59 : profil — « Galerie » devient « Fil d'actualité » : reels (15 max) en haut, onglets Teasers (15 max) / Photos (illimité) comme Instagram (clé filActu).
    v58 : profil — photo à taille homogène + « Photo à venir » (clé profilPhoto).
    v57 : vignette sans photo = vraie carte gardée (nom, favoris, ⋮, bouton) + « Photo à venir ».
    v56 : bouton « Retirer » photo/vidéo (couverture + présentation) et vignette premium « Photo à venir » (clé retirerPhoto).
@@ -184,6 +185,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    filActu:       { bloque: true, nom: 'Fil d\'actualité v59 (ordi + mobile) : sur le profil, Galerie → Fil d\'actualité ; reels 15 max, teasers 15 max, photos illimitées' },
     profilPhoto:   { bloque: true, nom: 'Profil v58 (ordi + mobile) : photo du profil réduite à une taille homogène ; sans photo : présentation premium « Photo à venir » comme la vignette' },
     retirerPhoto:  { bloque: true, nom: 'Espace créatrice v56 : bouton « Retirer » pour la photo/vidéo de couverture (vignette) et la photo/vidéo de présentation du profil ; vignette sans photo en version premium « Photo à venir »' },
     teaserAccueil: { bloque: true, nom: 'Accueil v54 (étape 1) : bande Cherry Teasers toujours visible au-dessus des vignettes — un seul teaser principal par créatrice, son nom au-dessus, bouton « Suivre mon actualité » ; sans teaser : case « Teaser à venir » ; les bulles de stories ne sont plus sur l\'accueil (elles iront dans son fil d\'actualité)' },
@@ -1041,6 +1043,26 @@
       'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty::after{display:none}',
       'html.hmx-pf body #vitrine-room .vitrine-cover .vitrine-status-badge{z-index:3}',
       '@media (min-width:900px){html.hmx-pf body #vitrine-room .vitrine-cover{height:min(48vh,480px) !important}}',
+      /* v59 — Fil d'actualité (profil) */
+      '#room-tab-panel-gallery.hmx-fv-on > :not(.hmx-fv){display:none !important}',
+      '.hmx-fv{padding:6px 0 26px}',
+      '.hmx-fv-sec{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text,#eee);opacity:.85;margin:6px 0 12px}',
+      '.hmx-fv-reels{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+      '.hmx-fv-reels::-webkit-scrollbar{display:none}',
+      '.hmx-fv-reel{flex:0 0 auto;width:70px;text-align:center;font:500 11px/1.2 Inter,system-ui,sans-serif;color:var(--text-muted,#cbb);background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '.hmx-fv-reel i{display:block;position:relative;overflow:hidden;width:64px;height:64px;border-radius:50%;margin:5px auto 7px;background:#2a1a22;box-shadow:0 0 0 3px var(--bg,#141014),0 0 0 5.5px #ff5c8a}',
+      '.hmx-fv-reel i video,.hmx-fv-reel i img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.hmx-fv-tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.12);margin:14px 0 4px}',
+      '.hmx-fv-tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:13px 0;color:var(--text-muted,#8f8089);font:700 13px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-fv-tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-fv-tabs button.on{color:var(--text,#fff);border-top-color:var(--text,#fff)}',
+      '.hmx-fv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}',
+      '.hmx-fv-cell{position:relative;overflow:hidden;background:#2a1a22;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '.hmx-fv-grid.t .hmx-fv-cell{aspect-ratio:9/16}.hmx-fv-grid.p .hmx-fv-cell{aspect-ratio:1}',
+      '.hmx-fv-cell video,.hmx-fv-cell img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.hmx-fv-cell .pl{position:absolute;right:8px;top:7px;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}',
+      '.hmx-fv-empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--text-muted,#a99);font:500 13px/1.5 Inter,system-ui,sans-serif}',
+      '@media(min-width:900px){.hmx-fv-grid{gap:6px}.hmx-fv-cell{border-radius:6px}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1234,6 +1256,50 @@
       return o.apply(this, arguments);
     };
     w.__hmx = true; window.vitrineCardHtml = w;
+  }
+  /* v59 — Fil d'actualité sur le profil (Galerie → Fil d'actualité).
+     RÈGLE D'OR : changer uniquement ce qui est demandé, ne rien supprimer.
+     L'ancienne galerie reste dans la page (masquée), rien n'est effacé.
+     Débloquer : SW.filActu.bloque = false. */
+  var FV_MAX_REELS = 15, FV_MAX_TEASERS = 15, fvTab = 't';
+  var FV_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-2px;margin-right:6px"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>';
+  function fvMedia(u, vid) { u = esc(u || ''); return vid ? '<video src="' + u + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + u + '" loading="lazy" decoding="async" alt="">'; }
+  function fvIsVid(u) { return /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u || ''); }
+  function filActu() {
+    var btn = document.getElementById('room-tab-btn-gallery');
+    var pan = document.getElementById('room-tab-panel-gallery');
+    if (!btn || !pan) return;
+    if (!on('filActu')) { pan.classList.remove('hmx-fv-on'); return; }
+    var fr = LANG_FR(), lbl = fr ? 'Fil d’actualité' : 'News feed';
+    if (btn.getAttribute('data-hmx-fv') !== lbl) { btn.innerHTML = FV_ICO + lbl; btn.setAttribute('data-hmx-fv', lbl); }
+    var fav = document.querySelector('#vitrine-room-body .room-fav-btn');
+    var id = fav && fav.getAttribute('data-id'); if (!id || typeof roster === 'undefined' || !roster) return;
+    var m = roster.find(function (x) { return x && x.id === id; }); if (!m) return;
+    var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
+    var reels = st.slice(-FV_MAX_REELS);
+    var tz = (Array.isArray(m.galleryVideos) ? m.galleryVideos : []).filter(function (x) { return x && x.url; }).slice(-FV_MAX_TEASERS).reverse();
+    var ph = (Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []).filter(function (x) { return x && x.url; }).slice().reverse();
+    var key = [id, fr ? 'fr' : 'en', fvTab, reels.length, tz.length, ph.length].join('|');
+    var box = pan.querySelector(':scope > .hmx-fv');
+    if (box && box.getAttribute('data-k') === key) return;
+    if (!box) { box = document.createElement('div'); box.className = 'hmx-fv'; pan.insertBefore(box, pan.firstChild); }
+    box.setAttribute('data-k', key); pan.classList.add('hmx-fv-on');
+    var off = st.length - reels.length, h = '';
+    if (reels.length) {
+      h += '<div class="hmx-fv-sec">Reels</div><div class="hmx-fv-reels">' + reels.map(function (r, i) {
+        return '<button type="button" class="hmx-fv-reel" data-i="' + (off + i) + '"><i>' + fvMedia(r.url, fvIsVid(r.url) || !/\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(r.url)) + '</i>Reel ' + (i + 1) + '</button>';
+      }).join('') + '</div>';
+    }
+    var list = fvTab === 't' ? tz : ph, emp = fvTab === 't' ? (fr ? 'Ses teasers arrivent bientôt. Reste connecté ✨' : 'Her teasers are coming soon. Stay tuned ✨') : (fr ? 'Ses photos arrivent bientôt. Reste connecté ✨' : 'Her photos are coming soon. Stay tuned ✨');
+    h += '<div class="hmx-fv-tabs"><button type="button" data-t="t" class="' + (fvTab === 't' ? 'on' : '') + '"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>Teasers</button>' +
+      '<button type="button" data-t="p" class="' + (fvTab === 'p' ? 'on' : '') + '"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Photos</button></div>';
+    h += '<div class="hmx-fv-grid ' + fvTab + '">' + (list.length ? list.map(function (x) {
+      return '<button type="button" class="hmx-fv-cell" data-u="' + esc(x.url) + '" data-ty="' + (fvTab === 't' ? 'video' : 'image') + '">' + fvMedia(x.url, fvTab === 't') + (fvTab === 't' ? '<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>' : '') + '</button>';
+    }).join('') : '<p class="hmx-fv-empty">' + emp + '</p>') + '</div>';
+    box.innerHTML = h;
+    box.querySelectorAll('.hmx-fv-tabs button').forEach(function (b) { b.onclick = function () { fvTab = b.getAttribute('data-t'); box.removeAttribute('data-k'); filActu(); }; });
+    box.querySelectorAll('.hmx-fv-reel').forEach(function (b) { b.onclick = function () { try { openStoryViewer(id, +b.getAttribute('data-i')); } catch (e) {} }; });
+    box.querySelectorAll('.hmx-fv-cell').forEach(function (b) { b.onclick = function () { try { openLightbox(b.getAttribute('data-u'), b.getAttribute('data-ty')); } catch (e) {} }; });
   }
   /* v58 — profil : « Photo à venir » premium si pas de photo (même présentation que la vignette).
      Débloquer : SW.profilPhoto.bloque = false. */
@@ -2887,6 +2953,7 @@
     document.documentElement.classList.toggle('hmx-pf', on('profilPhoto'));
     try { if (on('retirerPhoto') && window.vitrineCardHtml && !window.__hmxVgDone && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled && !m.photo; })) { window.__hmxVgDone = 1; vgWrap(); try { renderVitrineGrid(); } catch (e) {} } } catch (e) {}
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
+    try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

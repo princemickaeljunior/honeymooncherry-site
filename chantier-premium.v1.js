@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v54 : étape 1 — teaser principal sur l'accueil (clé teaserAccueil).
    v53 : mobile — nom sous la flèche retour, en entier, en pastille (clé chatNomPastille).
    v52 : plus de fenêtre « 18 ans ou plus ? » à l'arrivée (clé sansAge18).
    v51 : plus de flou sur les photos et vidéos (clé sansFlou).
@@ -180,6 +181,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    teaserAccueil: { bloque: true, nom: 'Accueil v54 (étape 1) : bande Cherry Teasers toujours visible au-dessus des vignettes — un seul teaser principal par créatrice, son nom au-dessus, bouton « Suivre mon actualité » ; sans teaser : case « Teaser à venir » ; les bulles de stories ne sont plus sur l\'accueil (elles iront dans son fil d\'actualité)' },
     chatNomPastille: { bloque: true, nom: 'Chat v53 (mobile) : le nom passe sous les boutons, centré au-dessus de l\'accueil, dans le même style que « Welcome », dans une pastille plate et discrète, en entier (même 30 lettres) ; accueil légèrement descendu' },
     sansAge18:     { bloque: true, nom: 'v52 : plus de fenêtre « Age verification — Yes, I\'m 18 / No » à l\'arrivée : on entre directement sur le site et le free chat' },
     sansFlou:      { bloque: true, nom: 'v51 : photos et vidéos plus floutées pour les visiteurs (le bandeau 🔞 « Contenus floutés » disparaît). La mention +18 du live reste.' },
@@ -981,6 +983,20 @@
       /* v53 — mobile : nom sous la flèche retour, en entier, pastille Apple premium */
             'html body #chat-modal.hmcn-chat .hmx-who{display:contents}',
       '@media (max-width:700px){html body #chat-modal.hmcn-chat .chat-header{flex-wrap:wrap !important}html body #chat-modal.hmcn-chat .hmx-who{display:flex;order:50;flex:0 0 100%;justify-content:center;margin:12px 0 0;min-width:0}html body #chat-modal.hmcn-chat .hmx-who-name{flex:none !important;display:flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;min-width:0;padding:4px 12px;border-radius:999px;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-name{flex:0 1 auto !important;font-family:Inter,sans-serif !important;font-size:15px !important;line-height:22px !important;font-weight:700 !important;letter-spacing:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;min-width:0;max-width:100%}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status{flex:none;font-size:12px !important;line-height:1 !important;margin:0 !important;display:flex;align-items:center}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status:empty{display:none}html body #chat-modal.hmcn-chat.hmx-th-a .hmx-who-name{background:rgba(255,255,255,.5);border:1px solid rgba(224,40,122,.16);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name .chat-header-name{color:#fff !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome{margin-top:12px !important}}',
+      /* v54 — étape 1 : teaser principal sur l'accueil */
+      'html.hmx-tz #vitrine-teaser-section .teaser-strip-topbar{display:none !important}',
+      'html.hmx-tz #vitrine-teaser-section .teaser-strip-name{font-size:0 !important}',
+      'html.hmx-tz #vitrine-teaser-section .teaser-strip-caption{display:block;font:600 13px/1.35 Inter,system-ui,sans-serif !important;color:#fff}',
+      'html.hmx-tz .hmx-tz-name{display:flex;align-items:center;gap:8px;min-width:0;font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2;padding:0 2px}',
+      'html.hmx-tz .hmx-tz-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html.hmx-tz .hmx-tz-name i{flex:none;width:26px;height:26px;border-radius:50%;background:center/cover;border:2px solid #d9b765;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}',
+      'html.hmx-tz .hmx-tz-name i.e{border-style:dashed;background:rgba(255,255,255,.05)}',
+      'html.hmx-tz .teaser-strip-card.hmx-tz-empty{border:2px dashed rgba(217,183,101,.5) !important;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)) !important}',
+      'html.hmx-tz .hmx-tz-ph{position:absolute;inset:0 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px;color:#c9b8c3;font-family:Inter,system-ui,sans-serif}',
+      'html.hmx-tz .hmx-tz-ph i{font-style:normal;font-size:28px;margin-bottom:8px}',
+      'html.hmx-tz .hmx-tz-ph b{font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2}',
+      'html.hmx-tz .hmx-tz-ph small{font:500 11.5px/1.4 Inter,system-ui,sans-serif;margin-top:4px}',
+      'html.hmx-tz body #vitrine-teaser-section .teaser-strip-card .teaser-strip-viewprofile{white-space:nowrap !important;font-size:10px !important;letter-spacing:-.2px;left:6px !important;right:6px !important;width:auto !important;max-width:none !important;padding-left:4px !important;padding-right:4px !important;overflow:hidden;text-overflow:clip;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1098,6 +1114,54 @@
     } catch (e) {}
   }
   noAgeGate();
+  /* v54 — ÉTAPE 1 : TEASER PRINCIPAL SUR L'ACCUEIL (ordi + mobile).
+     On garde la fonction d'origine (vrais teasers) et on ajoute seulement :
+     - la case « Teaser à venir » pour chaque créatrice sans teaser ;
+     - son nom au-dessus de la vidéo, le bouton « Suivre mon actualité ».
+     Rien d'inventé : le nom affiché est celui de la créatrice (ou « Nom de la
+     future créatrice » s'il n'est pas encore rempli).
+     Débloquer : SW.teaserAccueil.bloque = false. */
+  function tzWrap() {
+    var orig = window.renderVitrineTeaserRow;
+    if (typeof orig !== 'function' || orig.__hmx) return;
+    var w = function () {
+      var r = orig.apply(this, arguments);
+      try { if (on('teaserAccueil')) tzDecorate(); } catch (e) {}
+      return r;
+    };
+    w.__hmx = true; window.renderVitrineTeaserRow = w;
+  }
+  function tzName(m) { var n = m && String(m.name || '').trim(); return n || (LANG_FR() ? 'Nom de la future créatrice' : 'Future creator’s name'); }
+  function tzDecorate() {
+    var sec = document.getElementById('vitrine-teaser-section'), row = document.getElementById('vitrine-teaser-row');
+    if (!sec || !row || typeof roster === 'undefined' || !roster) return;
+    var fr = LANG_FR(), LIMIT = 3;
+    var have = {}; row.querySelectorAll('.teaser-strip-card[data-id]').forEach(function (c) { have[c.getAttribute('data-id')] = 1; });
+    var n = Object.keys(have).length;
+    roster.filter(function (m) { return m && m.filled && !have[m.id]; }).forEach(function (m) {
+      if (n >= LIMIT) return; n++;
+      var it = document.createElement('div'); it.className = 'teaser-strip-item hmx-tz-empty-item';
+      it.innerHTML = '<div class="teaser-strip-card hmx-tz-empty" data-id="' + esc(m.id) + '"><div class="hmx-tz-ph"><i>🎬</i><b>' + (fr ? 'Teaser à venir' : 'Teaser coming soon') + '</b><small>' + (fr ? 'Sa première vidéo arrive bientôt' : 'Her first video is coming soon') + '</small></div><button type="button" class="teaser-strip-viewprofile" data-profile-id="' + esc(m.id) + '"></button></div>';
+      row.appendChild(it);
+    });
+    if (!row.children.length) return;
+    sec.style.display = 'block';
+    row.querySelectorAll('.teaser-strip-item').forEach(function (it) {
+      var card = it.querySelector('.teaser-strip-card'); if (!card) return;
+      var id = card.getAttribute('data-id'), m = roster.find(function (x) { return x && x.id === id; }) || {};
+      var hd = it.querySelector(':scope > .hmx-tz-name');
+      if (!hd) { hd = document.createElement('div'); hd.className = 'hmx-tz-name'; it.insertBefore(hd, it.firstChild); }
+      var av = (m.photo && m.photoType !== 'video') ? '<i style="background-image:url(\'' + esc(m.photo).replace(/'/g, '%27') + '\')"></i>' : '<i class="e">👤</i>';
+      var want = av + '<span>' + esc(tzName(m)) + '</span>';
+      if (hd.innerHTML !== want) hd.innerHTML = want;
+      var bt = card.querySelector('.teaser-strip-viewprofile');
+      if (bt) { var t = fr ? 'Suivre mon actualité ›' : 'Follow my news ›'; if (bt.textContent !== t) bt.textContent = t; }
+      if (card.classList.contains('hmx-tz-empty') && !card.__hmx) {
+        card.__hmx = true;
+        card.addEventListener('click', function () { window.location.hash = 'vitrine/' + id; try { openVitrineRoom(id); } catch (e) {} });
+      }
+    });
+  }
   /* v49 — INSCRIPTION RENFORCÉE (membre + modèle, ordi + mobile).
      RÈGLE D'OR : on AJOUTE des contrôles et des messages ; les formulaires,
      les règles existantes (12 caractères, minuscule, majuscule, chiffre,
@@ -2661,6 +2725,8 @@
     try { hostSync(); } catch (e) {}
     try { guardWrap(); } catch (e) {}
     try { suTick(); } catch (e) {}
+    document.documentElement.classList.toggle('hmx-tz', on('teaserAccueil'));
+    try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();
     try {

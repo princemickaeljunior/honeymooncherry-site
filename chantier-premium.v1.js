@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v63 : archives dans « Mon coffre privé » (photos + vidéos 50 max, Republier, sans boutons d'ajout) ; « Cherry Teaser » devient « Main reel / Reel principal » sans la partie Reels ; icônes SVG sur Filmer / Prendre une photo / Importer ; tailles unifiées (clés filActuDash, mainReel, uniTailles).
    v62 : dashboard créatrice — « Contenus » devient « Fil d'actualité » (reels 15, teasers 15, photos illimitées, archives 50 avec republier) ; accueil en rangée (Modifier mes infos, Mon abonnement Telegram, Plus + tiroir) ; lien Telegram de la créatrice relié au bouton « Son abonnement » du profil avec fenêtre 18+ (clés filActuDash, dashTiles, telegramSub).
    v61 : profil réorganisé — description sous Suivre/J'aime, 2 boutons dorés (Chat, Abonnement), menu en barre d'icônes + flèche « Plus » qui ouvre le tiroir des fonctions à venir (Show privé, Live cam, Photos et Vidéos payantes, Tip Menu). Rien n'est supprimé : les anciens boutons restent cachés dans la page (clé profilLayout).
    v59 : profil — « Galerie » devient « Fil d'actualité » : reels (15 max) en haut, onglets Teasers (15 max) / Photos (illimité) comme Instagram (clé filActu).
@@ -187,7 +188,9 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
-    filActuDash:   { bloque: true, nom: 'Dashboard v62 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées, archives 50)' },
+    filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    mainReel:      { bloque: true, nom: 'Dashboard v63 : Cherry Teaser → Main reel / Reel principal, partie Reels cachée' },
+    uniTailles:    { bloque: true, nom: 'Dashboard v63 : Reel principal, Fil d\'actualité et coffre privé à tailles unifiées (ordi + mobile)' },
     dashTiles:     { bloque: true, nom: 'Dashboard v62 : accueil en rangée (Modifier mes infos, Mon abonnement Telegram, Plus) + tiroir des fonctions à venir' },
     telegramSub:   { bloque: true, nom: 'Abonnement v62 : lien Telegram de la créatrice + fenêtre 18+ sur le profil' },
     profilLayout:  { bloque: true, nom: 'Profil v61 (ordi + mobile) : description sous les likes ; boutons Chat / Abonnement ; menu en barre d\'icônes + tiroir « Plus » des fonctions à venir' },
@@ -1049,6 +1052,26 @@
       'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty::after{display:none}',
       'html.hmx-pf body #vitrine-room .vitrine-cover .vitrine-status-badge{z-index:3}',
       '@media (min-width:900px){html.hmx-pf body #vitrine-room .vitrine-cover{height:min(48vh,480px) !important}}',
+      /* v63 — coffre privé, Main reel, icônes, tailles unifiées */
+      '#my-vault-zone.hmx-df-on > :not(.hmx-df){display:none !important}',
+      '.hmx-df-tabs.two{grid-template-columns:1fr 1fr}',
+      '.hmx-df-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 20px}',
+      '.hmx-df-btns label{gap:9px}',
+      'html.hmx-mr .hmx-mr-hide,html.hmx-mr body #my-tab-panel-teaser .hmx-mr-hide.hmx-mr-hide.hmx-mr-hide{display:none !important}',
+      'html.hmx-uni #my-tab-panel-teaser,html.hmx-uni #my-tab-panel-content{max-width:600px;margin-left:auto !important;margin-right:auto !important}',
+      'html.hmx-uni #my-tab-panel-teaser > h2,html.hmx-uni #my-tab-panel-content h2{font:700 20px/1.25 Inter,system-ui,sans-serif !important;margin:0 0 8px !important;display:flex !important;align-items:center;gap:10px}',
+      'html.hmx-uni #my-tab-panel-teaser h3,html.hmx-uni #my-tab-panel-content .hmx-df-sec{font:700 13px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.12em !important;text-transform:uppercase !important;margin:22px 0 10px !important}',
+      'html.hmx-uni #my-tab-panel-teaser p,html.hmx-uni #my-tab-panel-content p{font-size:13px !important;line-height:1.6 !important;max-width:none !important}',
+      'html.hmx-uni #my-tab-panel-teaser .btn,html.hmx-uni .hmx-df-btns label{width:100% !important;max-width:none !important;height:52px !important;min-height:52px !important;border-radius:16px !important;font:700 13.5px/1.2 Inter,system-ui,sans-serif !important;display:flex !important;align-items:center;justify-content:center;gap:8px;margin:0 !important;box-sizing:border-box;padding:0 10px !important;text-align:center;transform:none !important;transition:none !important}',
+      'html.hmx-uni #my-tab-panel-teaser div[style*="display:flex"]:not(.hmx-mr-hide):has(> .btn){display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;max-width:none !important}',
+      'html.hmx-uni #my-tab-panel-teaser div:has(> label > #my-teaser-file){grid-template-columns:1fr !important}',
+      'html.hmx-uni #my-teaser-preview{width:240px !important;max-width:240px !important;margin-left:auto !important;margin-right:auto !important}',
+      'html.hmx-uni #my-tab-panel-teaser textarea{max-width:none !important;width:100% !important;border-radius:16px !important;font-size:16px !important;box-sizing:border-box}',
+      'html.hmx-uni #my-tab-panel-teaser div[style*="justify-content:space-between"]{max-width:none !important;border-radius:16px !important}',
+      'html.hmx-uni #my-tab-panel-teaser div:has(> #my-teaser-slug-input){display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;max-width:none !important}',
+      'html.hmx-uni #my-tab-panel-teaser div:has(> #my-teaser-slug-input) > span{grid-column:1/-1}',
+      'html.hmx-uni #my-teaser-slug-input{min-width:0 !important;width:100% !important;height:52px;border-radius:16px !important;font-size:16px !important;box-sizing:border-box}',
+      'html.hmx-uni #my-tab-panel-teaser hr{margin:28px 0 6px !important}',
       /* v62 — dashboard : Fil d'actualité, rangée d'accueil, Telegram */
       '#my-gallery-zone.hmx-df-on > :not(.hmx-df){display:none !important}',
       '.hmx-df h2{font:700 21px/1.2 Inter,system-ui,sans-serif;color:var(--text,#fff);margin:0 0 6px;display:flex;align-items:center;gap:10px}',
@@ -1353,119 +1376,163 @@
     };
     w.__hmx = true; window.vitrineCardHtml = w;
   }
-  /* v62 — Dashboard créatrice : « Contenus » devient « Fil d'actualité ».
+  /* v63 — Dashboard créatrice : « Contenus » devient « Fil d'actualité » ; les archives vont dans « Mon coffre privé ».
      RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé, ne rien supprimer.
-     L'ancienne galerie reste dans la page (cachée). Reels = stories, Teasers = vidéos de la galerie,
-     Photos = photos de la galerie, Archives = champ feedArchive du profil (50 max, visibles par elle seule).
-     Débloquer : SW.filActuDash.bloque = false. */
-  var DF_MAX_R = 15, DF_MAX_T = 15, DF_MAX_A = 50, dfTab = 't', dfM = null, dfArch = null, dfArchFor = null, dfBusy = false;
+     L'ancienne galerie et l'ancien coffre restent dans la page (cachés). Reels = stories, Teasers = vidéos de la galerie,
+     Photos = photos de la galerie, Coffre privé = private_media (vidéos 50 max). Débloquer : SW.filActuDash.bloque = false. */
+  var DF_MAX_R = 15, DF_MAX_T = 15, DF_MAX_V = 50, dfTab = 't', dfM = null, dfBusy = false, dfMigFor = null, vFrom = {}, vFromFor = null;
   var DF_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>';
   var DF_PL = '<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  var DF_I = {
+    cam: '<svg viewBox="0 0 24 24" class="hmx-df-i"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg>',
+    film: '<svg viewBox="0 0 24 24" class="hmx-df-i"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/><circle cx="7.5" cy="10" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    imp: '<svg viewBox="0 0 24 24" class="hmx-df-i"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9.5 13l2.5-2.5 2.5 2.5"/></svg>'
+  };
   function dfIsVid(u) { return !/\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(u || ''); }
   function dfMedia(u, vid) { u = esc(u || ''); return vid ? '<video src="' + u + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + u + '" loading="lazy" decoding="async" alt="">'; }
   function dfMyId() { var h = document.querySelector('[id^="popularity-hero-"]'); return h ? h.id.replace('popularity-hero-', '') : ''; }
   function dfFindM() { var id = dfMyId(); if (!id || typeof roster === 'undefined' || !roster) return null; return roster.find(function (x) { return x && x.id === id; }) || null; }
   function dfToast(fr, en) { try { toast(LANG_FR() ? fr : en); } catch (e) {} }
+  function dfNewId() { return 'st_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function dfWrap() {
-    if (!on('filActuDash') || typeof window.renderMyGallery !== 'function' || window.renderMyGallery.__hmx) return;
-    var o = window.renderMyGallery;
-    var w = function (m) { var r = o.apply(this, arguments); try { dfM = m; dfRender(); } catch (e) { console.error('chantier fil dash', e); } return r; };
-    w.__hmx = true; window.renderMyGallery = w;
-  }
-  function dfMenu() {
-    var b = document.getElementById('my-tab-btn-content'); if (!b) return;
     if (!on('filActuDash')) return;
-    var lbl = LANG_FR() ? 'Fil d’actualité' : 'News feed';
-    if (b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
-    var z = document.getElementById('my-gallery-zone');
-    if (z && (!z.querySelector(':scope > .hmx-df') || z.querySelector(':scope > .hmx-df').getAttribute('data-l') !== (LANG_FR() ? 'fr' : 'en'))) {
-      if (!dfM || dfM.id !== dfMyId()) dfM = dfFindM();
-      if (dfM) dfRender();
+    if (typeof window.renderMyGallery === 'function' && !window.renderMyGallery.__hmx) {
+      var o = window.renderMyGallery;
+      var w = function (m) { var r = o.apply(this, arguments); try { dfM = m; dfRender(); } catch (e) { console.error('chantier fil dash', e); } return r; };
+      w.__hmx = true; window.renderMyGallery = w;
+    }
+    if (typeof window.renderMyVault === 'function' && !window.renderMyVault.__hmx) {
+      var o2 = window.renderMyVault;
+      var w2 = function (m) { var r = o2.apply(this, arguments); try { dfM = m; vRender(); } catch (e) { console.error('chantier coffre', e); } return r; };
+      w2.__hmx = true; window.renderMyVault = w2;
     }
   }
-  function dfLoadArch(m) {
-    dfArchFor = m.id; dfArch = [];
-    db.collection('profiles').doc(m.id).get().then(function (d) {
-      var x = d && d.exists && d.data().feedArchive; dfArch = Array.isArray(x) ? x : []; dfRender();
+  function dfMenu() {
+    if (!on('filActuDash')) return;
+    var b = document.getElementById('my-tab-btn-content');
+    var lbl = LANG_FR() ? 'Fil d’actualité' : 'News feed', lk = LANG_FR() ? 'fr' : 'en';
+    if (b && b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
+    var z = document.getElementById('my-gallery-zone'), vz = document.getElementById('my-vault-zone');
+    var needF = z && (!z.querySelector(':scope > .hmx-df') || z.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
+    var needV = vz && (!vz.querySelector(':scope > .hmx-df') || vz.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
+    if (needF || needV) {
+      if (!dfM || dfM.id !== dfMyId()) dfM = dfFindM();
+      if (dfM) { if (needF) dfRender(); if (needV) vRender(); }
+    }
+  }
+  /* ancienne liste d'archives (v62, champ feedArchive) : déplacée une fois dans le coffre privé */
+  function dfMigrate(m) {
+    if (dfMigFor === m.id) return; dfMigFor = m.id;
+    var ref = db.collection('profiles').doc(m.id);
+    ref.get().then(async function (d) {
+      var a = d && d.exists && d.data().feedArchive;
+      if (!Array.isArray(a) || !a.length) return;
+      for (var i = 0; i < a.length; i++) {
+        if ((m.privateVideos || []).length >= DF_MAX_V) break;
+        var x = a[i]; if (!x || !x.url) continue;
+        var dr = await ref.collection('private_media').add({ kind: dfIsVid(x.url) ? 'video' : 'photo', url: x.url, from: x.kind === 'reel' ? 'reel' : 'teaser', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        vFrom[dr.id] = x.kind === 'reel' ? 'reel' : 'teaser';
+        if (dfIsVid(x.url)) m.privateVideos = (m.privateVideos || []).concat([{ docId: dr.id, url: x.url }]); else m.privatePhotos = (m.privatePhotos || []).concat([{ docId: dr.id, url: x.url }]);
+      }
+      await ref.set({ feedArchive: [] }, { merge: true });
+      vRender();
     }).catch(function () {});
   }
-  function dfSaveArch(m) { return db.collection('profiles').doc(m.id).set({ feedArchive: dfArch }, { merge: true }); }
-  function dfArchPush(item) {
-    if ((dfArch || []).length >= DF_MAX_A) { dfToast('Tes archives sont pleines (50) : supprimes-en une pour continuer.', 'Your archives are full (50): delete one to continue.'); return false; }
-    dfArch = (dfArch || []).concat([item]); return true;
+  function vLoadFrom(m) {
+    if (vFromFor === m.id) return; vFromFor = m.id;
+    db.collection('profiles').doc(m.id).collection('private_media').get().then(function (s) {
+      s.forEach(function (d) { var f = d.data() && d.data().from; if (f) vFrom[d.id] = f; });
+    }).catch(function () {});
+  }
+  async function vaultPush(m, url, from) {
+    if ((m.privateVideos || []).length >= DF_MAX_V) { dfToast('Ton coffre privé est plein (50 vidéos) : supprimes-en une pour continuer.', 'Your private vault is full (50 videos): delete one to continue.'); return false; }
+    var dr = await db.collection('profiles').doc(m.id).collection('private_media').add({ kind: 'video', url: url, from: from, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    vFrom[dr.id] = from;
+    m.privateVideos = (m.privateVideos || []).concat([{ docId: dr.id, url: url }]);
+    return true;
   }
   function dfRender() {
     var z = document.getElementById('my-gallery-zone'); if (!z) return;
     if (!on('filActuDash')) { z.classList.remove('hmx-df-on'); return; }
     var m = dfM; if (!m) return;
-    if (dfArchFor !== m.id) dfLoadArch(m);
+    dfMigrate(m);
+    if (dfTab !== 't' && dfTab !== 'p') dfTab = 't';
     var fr = LANG_FR();
     var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
-    var tz = Array.isArray(m.galleryVideos) ? m.galleryVideos : [], ph = Array.isArray(m.galleryPhotos) ? m.galleryPhotos : [], ar = dfArch || [];
+    var tz = Array.isArray(m.galleryVideos) ? m.galleryVideos : [], ph = Array.isArray(m.galleryPhotos) ? m.galleryPhotos : [];
     var box = z.querySelector(':scope > .hmx-df');
     if (!box) { box = document.createElement('div'); box.className = 'hmx-df'; z.insertBefore(box, z.firstChild); }
     box.setAttribute('data-l', fr ? 'fr' : 'en'); z.classList.add('hmx-df-on');
     var X = function (a) { return '<button type="button" class="hmx-df-x" ' + a + ' aria-label="' + (fr ? 'Supprimer' : 'Delete') + '">✕</button>'; };
-    var ED = function (a) { return '<button type="button" class="hmx-df-ed" ' + a + '>✎ ' + (fr ? 'Modifier' : 'Edit') + '</button>'; };
+    var EDL = function (acc, act, id) { return '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="' + acc + '" data-act="' + act + '" data-id="' + esc(id) + '" style="display:none"></label>'; };
+    var EMP = '<p class="hmx-df-empty">' + (fr ? 'Rien ici pour le moment.' : 'Nothing here yet.') + '</p>';
     var h = '<h2><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></i>' + (fr ? 'Fil d’actualité' : 'News feed') + '</h2>' +
       '<p>' + (fr ? 'Ici tu nourris ton profil : tes reels en haut, tes teasers et tes photos en dessous. Plus tu publies, plus tes fans reviennent.' : 'This is where you feed your profile: your reels on top, your teasers and photos below. The more you post, the more your fans come back.') + '</p>' +
       '<div class="hmx-df-sec">Reels <small>' + st.length + '/' + DF_MAX_R + '</small></div>' +
       '<div class="hmx-df-reels"><label class="hmx-df-r add"><i>+</i>' + (fr ? 'Ajouter' : 'Add') + '<input type="file" accept="video/*,image/*" data-act="addReel" style="display:none"></label>' +
       st.map(function (r, i) { return '<div class="hmx-df-r" data-open="' + esc(r.url) + '" data-ty="' + (dfIsVid(r.url) ? 'video' : 'image') + '"><i>' + dfMedia(r.url, dfIsVid(r.url)) + '</i>' + X('data-act="delReel" data-id="' + esc(r.id || '') + '"') + 'Reel ' + (i + 1) + '</div>'; }).join('') + '</div>' +
-      '<p class="hmx-df-hint">' + (fr ? '15 reels maximum. Au 16e, le plus ancien part dans tes archives.' : '15 reels max. When you add a 16th, the oldest moves to your archives.') + '</p>' +
-      '<div class="hmx-df-tabs"><button type="button" data-t="t" class="' + (dfTab === 't' ? 'on' : '') + '">Teasers<small>' + tz.length + '/' + DF_MAX_T + '</small></button>' +
-      '<button type="button" data-t="p" class="' + (dfTab === 'p' ? 'on' : '') + '">Photos<small>' + (fr ? 'illimité' : 'unlimited') + '</small></button>' +
-      '<button type="button" data-t="a" class="' + (dfTab === 'a' ? 'on' : '') + '">' + (fr ? 'Mes archives' : 'My archives') + '<small>' + ar.length + '/' + DF_MAX_A + '</small></button></div>';
-    var EMP = '<p class="hmx-df-empty">' + (fr ? 'Rien ici pour le moment.' : 'Nothing here yet.') + '</p>';
+      '<p class="hmx-df-hint">' + (fr ? '15 reels maximum. Au 16e, le plus ancien part dans ton coffre privé.' : '15 reels max. When you add a 16th, the oldest moves to your private vault.') + '</p>' +
+      '<div class="hmx-df-tabs two"><button type="button" data-t="t" class="' + (dfTab === 't' ? 'on' : '') + '">Teasers<small>' + tz.length + '/' + DF_MAX_T + '</small></button>' +
+      '<button type="button" data-t="p" class="' + (dfTab === 'p' ? 'on' : '') + '">Photos<small>' + (fr ? 'illimité' : 'unlimited') + '</small></button></div>';
     if (dfTab === 't') {
-      h += '<div class="hmx-df-grid t">' + (tz.length ? tz.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="video">' + dfMedia(x.url, true) + DF_PL + X('data-act="delTeaser" data-id="' + esc(x.docId) + '"') + '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="video/*" data-act="editTeaser" data-id="' + esc(x.docId) + '" style="display:none"></label></div>'; }).join('') : EMP) + '</div>' +
-        '<div class="hmx-df-btns"><label>📷 ' + (fr ? 'Filmer' : 'Film') + '<input type="file" accept="video/*" capture="user" data-act="addTeaser"></label><label>📁 ' + (fr ? 'Importer' : 'Import') + '<input type="file" accept="video/*" multiple data-act="addTeaser"></label></div>' +
-        '<p class="hmx-df-note">' + (fr ? '15 teasers maximum. Au 16e, le plus ancien part dans tes archives : tu ne perds rien.' : '15 teasers max. When you add a 16th, the oldest moves to your archives: you never lose anything.') + '</p>';
-    } else if (dfTab === 'p') {
-      h += '<div class="hmx-df-grid p">' + (ph.length ? ph.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="image">' + dfMedia(x.url, false) + X('data-act="delPhoto" data-id="' + esc(x.docId) + '"') + '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="image/*" data-act="editPhoto" data-id="' + esc(x.docId) + '" style="display:none"></label></div>'; }).join('') : EMP) + '</div>' +
-        '<div class="hmx-df-btns"><label>📷 ' + (fr ? 'Prendre une photo' : 'Take a photo') + '<input type="file" accept="image/*" capture="user" data-act="addPhoto"></label><label>📁 ' + (fr ? 'Importer' : 'Import') + '<input type="file" accept="image/*" multiple data-act="addPhoto"></label></div>' +
-        '<p class="hmx-df-note">' + (fr ? 'Photos illimitées : publie autant que tu veux.' : 'Unlimited photos: post as many as you like.') + '</p>';
+      h += '<div class="hmx-df-grid t">' + (tz.length ? tz.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="video">' + dfMedia(x.url, true) + DF_PL + X('data-act="delTeaser" data-id="' + esc(x.docId) + '"') + EDL('video/*', 'editTeaser', x.docId) + '</div>'; }).join('') : EMP) + '</div>' +
+        '<div class="hmx-df-btns"><label>' + DF_I.film + '<span>' + (fr ? 'Filmer' : 'Film') + '</span><input type="file" accept="video/*" capture="user" data-act="addTeaser"></label><label>' + DF_I.imp + '<span>' + (fr ? 'Importer' : 'Import') + '</span><input type="file" accept="video/*" multiple data-act="addTeaser"></label></div>' +
+        '<p class="hmx-df-note">' + (fr ? '15 teasers maximum. Au 16e, le plus ancien part dans ton coffre privé : tu ne perds rien.' : '15 teasers max. When you add a 16th, the oldest moves to your private vault: you never lose anything.') + '</p>';
     } else {
-      h += '<div class="hmx-df-grid a">' + (ar.length ? ar.slice().reverse().map(function (x) { var v = dfIsVid(x.url); return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="' + (v ? 'video' : 'image') + '">' + dfMedia(x.url, v) + (v ? DF_PL : '') + X('data-act="delArch" data-id="' + esc(x.id) + '"') + '<button type="button" class="hmx-df-rp" data-act="repost" data-id="' + esc(x.id) + '">↺ ' + (fr ? 'Republier' : 'Repost') + '</button></div>'; }).join('') : EMP) + '</div>' +
-        '<p class="hmx-df-note">' + (fr ? 'Visible par toi seule. 50 vidéos maximum : republie-les quand tu veux, ou supprime-les pour faire de la place.' : 'Only you can see this. 50 videos max: repost them anytime, or delete them to make room.') + '</p>';
+      h += '<div class="hmx-df-grid p">' + (ph.length ? ph.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="image">' + dfMedia(x.url, false) + X('data-act="delPhoto" data-id="' + esc(x.docId) + '"') + EDL('image/*', 'editPhoto', x.docId) + '</div>'; }).join('') : EMP) + '</div>' +
+        '<div class="hmx-df-btns"><label>' + DF_I.cam + '<span>' + (fr ? 'Prendre une photo' : 'Take a photo') + '</span><input type="file" accept="image/*" capture="user" data-act="addPhoto"></label><label>' + DF_I.imp + '<span>' + (fr ? 'Importer' : 'Import') + '</span><input type="file" accept="image/*" multiple data-act="addPhoto"></label></div>' +
+        '<p class="hmx-df-note">' + (fr ? 'Photos illimitées : publie autant que tu veux.' : 'Unlimited photos: post as many as you like.') + '</p>';
     }
     box.innerHTML = h;
     box.classList.toggle('busy', dfBusy);
     box.querySelectorAll('.hmx-df-tabs button').forEach(function (b) { b.onclick = function () { dfTab = b.getAttribute('data-t'); dfRender(); }; });
+    dfWire(box);
+  }
+  function dfWire(box) {
     box.querySelectorAll('[data-open]').forEach(function (el) { el.onclick = function (e) { if (e.target.closest('button,label,input')) return; try { openLightbox(el.getAttribute('data-open'), el.getAttribute('data-ty')); } catch (x) {} }; });
     box.querySelectorAll('button[data-act]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); dfAct(b.getAttribute('data-act'), b.getAttribute('data-id'), null); }; });
     box.querySelectorAll('input[data-act]').forEach(function (inp) { inp.onchange = function () { var f = Array.prototype.slice.call(inp.files || []); inp.value = ''; if (f.length) dfAct(inp.getAttribute('data-act'), inp.getAttribute('data-id'), f); }; });
   }
-  function dfNewId() { return 'st_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  /* Mon coffre privé : photos + vidéos archivées (50 max), Republier / supprimer, sans boutons d'ajout */
+  function vRender() {
+    var vz = document.getElementById('my-vault-zone'); if (!vz) return;
+    if (!on('filActuDash')) { vz.classList.remove('hmx-df-on'); return; }
+    var m = dfM; if (!m) return;
+    vLoadFrom(m);
+    var fr = LANG_FR(), ph = m.privatePhotos || [], vd = m.privateVideos || [];
+    var sec = vz.parentElement, p = sec && sec.querySelector(':scope > p');
+    if (p) { if (!p.hasAttribute('data-hmx-o')) p.setAttribute('data-hmx-o', p.textContent); p.textContent = fr ? 'Ton espace rien qu’à toi : tes reels et teasers archivés arrivent ici automatiquement, avec tes photos gardées. Personne d’autre ne le voit. Republie-les quand tu veux.' : 'Your space, just for you: your archived reels and teasers land here automatically, along with your saved photos. No one else can see it. Repost them anytime.'; }
+    var box = vz.querySelector(':scope > .hmx-df');
+    if (!box) { box = document.createElement('div'); box.className = 'hmx-df'; vz.appendChild(box); }
+    box.setAttribute('data-l', fr ? 'fr' : 'en'); vz.classList.add('hmx-df-on');
+    var X = function (a) { return '<button type="button" class="hmx-df-x" ' + a + ' aria-label="' + (fr ? 'Supprimer' : 'Delete') + '">✕</button>'; };
+    var RP = function (id, k) { return '<button type="button" class="hmx-df-rp" data-act="vRepost" data-id="' + esc(id) + '" data-k="' + k + '">↺ ' + (fr ? 'Republier' : 'Repost') + '</button>'; };
+    var EMP = '<p class="hmx-df-empty">' + (fr ? 'Rien ici pour le moment.' : 'Nothing here yet.') + '</p>';
+    box.innerHTML = '<div class="hmx-df-sec">Photos <small>' + ph.length + '</small></div><div class="hmx-df-grid p">' +
+      (ph.length ? ph.slice().reverse().map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="image">' + dfMedia(x.url, false) + X('data-act="vDel" data-id="' + esc(x.docId) + '" data-k="p"') + RP(x.docId, 'p') + '</div>'; }).join('') : EMP) + '</div>' +
+      '<p class="hmx-df-note">' + (fr ? 'Republier remet la photo dans ton fil d’actualité.' : 'Repost puts the photo back in your news feed.') + '</p>' +
+      '<div class="hmx-df-sec">' + (fr ? 'Vidéos' : 'Videos') + ' <small>' + vd.length + '/' + DF_MAX_V + '</small></div><div class="hmx-df-grid t">' +
+      (vd.length ? vd.slice().reverse().map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="video">' + dfMedia(x.url, true) + DF_PL + X('data-act="vDel" data-id="' + esc(x.docId) + '" data-k="v"') + RP(x.docId, 'v') + '</div>'; }).join('') : EMP) + '</div>' +
+      '<p class="hmx-df-note">' + (fr ? '50 vidéos maximum. Republier remet la vidéo dans tes reels ou tes teasers.' : '50 videos max. Repost puts the video back in your reels or teasers.') + '</p>';
+    box.classList.toggle('busy', dfBusy);
+    box.querySelectorAll('[data-open]').forEach(function (el) { el.onclick = function (e) { if (e.target.closest('button,label,input')) return; try { openLightbox(el.getAttribute('data-open'), el.getAttribute('data-ty')); } catch (x) {} }; });
+    box.querySelectorAll('button[data-act]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); dfAct(b.getAttribute('data-act'), b.getAttribute('data-id'), b.getAttribute('data-k')); }; });
+  }
   async function dfAct(act, id, files) {
     var m = dfM; if (!m || dfBusy) return;
-    dfBusy = true; dfRender();
+    dfBusy = true; dfRender(); vRender();
     var ref = db.collection('profiles').doc(m.id);
     try {
-      if (act === 'addReel' || act === 'repost') {
-        var src = null;
-        if (act === 'repost') { src = (dfArch || []).find(function (x) { return x.id === id; }); if (!src) throw 0; }
-        if (act === 'repost' && src.kind === 'teaser') {
-          var tz = m.galleryVideos || [];
-          if (tz.length >= DF_MAX_T) { var old = tz[0]; dfArch = dfArch.filter(function (x) { return x.id !== id; }); if (!dfArchPush({ id: dfNewId(), url: old.url, kind: 'teaser', at: Date.now() })) throw 1; await deleteMediaItem(m.id, old.docId); m.galleryVideos = tz.slice(1); }
-          else dfArch = dfArch.filter(function (x) { return x.id !== id; });
-          var dr = await ref.collection('media').add({ kind: 'video', url: src.url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-          m.galleryVideos = (m.galleryVideos || []).concat([{ docId: dr.id, url: src.url }]);
-          await dfSaveArch(m);
-        } else {
-          var list = act === 'repost' ? [null] : files;
-          for (var i = 0; i < list.length; i++) {
-            var st = (Array.isArray(m.stories) ? m.stories : []).slice();
-            if (act === 'repost') dfArch = dfArch.filter(function (x) { return x.id !== id; });
-            if (st.length >= DF_MAX_R) { var o = st.shift(); if (!dfArchPush({ id: dfNewId(), url: o.url, kind: 'reel', at: Date.now() })) { if (act === 'repost') dfArch.push(src); throw 1; } }
-            var url = act === 'repost' ? src.url : await uploadToR2(auth, list[i], 'teasers/' + m.id);
-            st.push({ id: dfNewId(), url: url, caption: '', createdAt: Date.now() });
-            await ref.set({ stories: st, feedArchive: dfArch || [] }, { merge: true });
-            m.stories = st;
-          }
-          try { loadMyTeaserSettings(m); } catch (e) {}
+      if (act === 'addReel') {
+        for (var i = 0; i < files.length; i++) {
+          var st = (Array.isArray(m.stories) ? m.stories : []).slice();
+          if (st.length >= DF_MAX_R) { var o = st[0]; if (!(await vaultPush(m, o.url, 'reel'))) throw 1; st.shift(); }
+          var url = await uploadToR2(auth, files[i], 'teasers/' + m.id);
+          st.push({ id: dfNewId(), url: url, caption: '', createdAt: Date.now() });
+          await ref.set({ stories: st }, { merge: true }); m.stories = st;
         }
-        dfToast(act === 'repost' ? 'Republié sur ton profil.' : 'Publié sur ton profil.', act === 'repost' ? 'Reposted on your profile.' : 'Posted on your profile.');
+        try { loadMyTeaserSettings(m); } catch (e) {}
+        dfToast('Publié sur ton profil.', 'Posted on your profile.');
       } else if (act === 'delReel') {
         var nx = (m.stories || []).filter(function (x) { return x.id !== id; });
         await ref.set({ stories: nx }, { merge: true }); m.stories = nx;
@@ -1474,7 +1541,7 @@
       } else if (act === 'addTeaser') {
         for (var j = 0; j < files.length; j++) {
           var v = m.galleryVideos || [];
-          if (v.length >= DF_MAX_T) { var ov = v[0]; if (!dfArchPush({ id: dfNewId(), url: ov.url, kind: 'teaser', at: Date.now() })) throw 1; await dfSaveArch(m); await deleteMediaItem(m.id, ov.docId); m.galleryVideos = v.slice(1); }
+          if (v.length >= DF_MAX_T) { var ov = v[0]; if (!(await vaultPush(m, ov.url, 'teaser'))) throw 1; await deleteMediaItem(m.id, ov.docId); m.galleryVideos = v.slice(1); }
           var it = await uploadMediaItem(m.id, files[j], 'video');
           m.galleryVideos = (m.galleryVideos || []).concat([it]);
         }
@@ -1493,15 +1560,59 @@
         try { await ref.collection('media').doc(id).update({ url: nu }); m[field] = (m[field] || []).map(function (x) { return x.docId === id ? { docId: x.docId, url: nu } : x; }); }
         catch (e) { var ni = await ref.collection('media').add({ kind: kind, url: nu, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); await deleteMediaItem(m.id, id); m[field] = (m[field] || []).filter(function (x) { return x.docId !== id; }).concat([{ docId: ni.id, url: nu }]); }
         dfToast('Modifié.', 'Updated.');
-      } else if (act === 'delArch') {
-        dfArch = (dfArch || []).filter(function (x) { return x.id !== id; }); await dfSaveArch(m);
+      } else if (act === 'vDel') {
+        await deleteMediaItem(m.id, id, 'private_media');
+        if (files === 'p') m.privatePhotos = (m.privatePhotos || []).filter(function (x) { return x.docId !== id; });
+        else m.privateVideos = (m.privateVideos || []).filter(function (x) { return x.docId !== id; });
         dfToast('Supprimé.', 'Deleted.');
+      } else if (act === 'vRepost') {
+        if (files === 'p') {
+          var pi = (m.privatePhotos || []).find(function (x) { return x.docId === id; }); if (!pi) throw 0;
+          var pr = await ref.collection('media').add({ kind: 'photo', url: pi.url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          m.galleryPhotos = (m.galleryPhotos || []).concat([{ docId: pr.id, url: pi.url }]);
+          await deleteMediaItem(m.id, id, 'private_media'); m.privatePhotos = (m.privatePhotos || []).filter(function (x) { return x.docId !== id; });
+        } else {
+          var vi = (m.privateVideos || []).find(function (x) { return x.docId === id; }); if (!vi) throw 0;
+          await deleteMediaItem(m.id, id, 'private_media'); m.privateVideos = (m.privateVideos || []).filter(function (x) { return x.docId !== id; });
+          if (vFrom[id] === 'reel') {
+            var s2 = (Array.isArray(m.stories) ? m.stories : []).slice();
+            if (s2.length >= DF_MAX_R) { var o2 = s2[0]; if (!(await vaultPush(m, o2.url, 'reel'))) throw 1; s2.shift(); }
+            s2.push({ id: dfNewId(), url: vi.url, caption: '', createdAt: Date.now() });
+            await ref.set({ stories: s2 }, { merge: true }); m.stories = s2;
+            try { loadMyTeaserSettings(m); } catch (e) {}
+          } else {
+            var tv = m.galleryVideos || [];
+            if (tv.length >= DF_MAX_T) { var o3 = tv[0]; if (!(await vaultPush(m, o3.url, 'teaser'))) throw 1; await deleteMediaItem(m.id, o3.docId); m.galleryVideos = tv.slice(1); }
+            var tr2 = await ref.collection('media').add({ kind: 'video', url: vi.url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+            m.galleryVideos = (m.galleryVideos || []).concat([{ docId: tr2.id, url: vi.url }]);
+          }
+        }
+        dfToast('Republié sur ton profil.', 'Reposted on your profile.');
       }
       try { renderRoster(); } catch (e) {}
     } catch (e) {
       if (e !== 1) { console.error('chantier fil dash action', e); dfToast('Une erreur est survenue, réessaie.', 'Something went wrong, please try again.'); }
     }
-    dfBusy = false; dfRender();
+    dfBusy = false; dfRender(); vRender();
+  }
+
+  /* v63 — « Cherry Teaser » devient « Main reel / Reel principal » ; la partie Reels de cet onglet est cachée
+     (les reels sont dans le Fil d'actualité). Rien n'est supprimé. Débloquer : SW.mainReel.bloque = false. */
+  var MR_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z" fill="currentColor"/></svg>';
+  function mainReel() {
+    var on1 = on('mainReel'); document.documentElement.classList.toggle('hmx-mr', on1);
+    if (!on1) return;
+    var lbl = LANG_FR() ? 'Reel principal' : 'Main reel';
+    var b = document.getElementById('my-tab-btn-teaser');
+    if (b && b.getAttribute('data-hmx-mr') !== lbl) { b.setAttribute('data-hmx-mr', lbl); b.innerHTML = '<span class="my-tab-icon">' + MR_ICO + '</span>' + lbl; }
+    var pn = document.getElementById('my-tab-panel-teaser'); if (!pn) return;
+    var h2 = pn.querySelector(':scope > h2');
+    if (h2 && h2.getAttribute('data-hmx-mr') !== lbl) { h2.setAttribute('data-hmx-mr', lbl); h2.innerHTML = MR_ICO.replace('width:20px;height:20px', 'width:22px;height:22px;color:#f1d48c;flex:0 0 22px') + lbl; }
+    var sl = document.getElementById('my-stories-list');
+    if (sl && !sl.classList.contains('hmx-mr-hide')) {
+      var p = sl.previousElementSibling, h3 = p && p.previousElementSibling, hr = h3 && h3.previousElementSibling, bt = sl.nextElementSibling;
+      [sl, p, h3, (hr && hr.tagName === 'HR') ? hr : null, bt].forEach(function (x) { if (x) x.classList.add('hmx-mr-hide'); });
+    }
   }
 
   /* v62 — Accueil du dashboard : rangée Modifier mes infos / Mon abonnement Telegram / Plus + tiroir.
@@ -3390,6 +3501,7 @@
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }
+    try { mainReel(); document.documentElement.classList.toggle('hmx-uni', on('uniTailles')); } catch (e) { console.error('chantier main reel', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

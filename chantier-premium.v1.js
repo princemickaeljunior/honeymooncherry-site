@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v62 : dashboard créatrice — « Contenus » devient « Fil d'actualité » (reels 15, teasers 15, photos illimitées, archives 50 avec republier) ; accueil en rangée (Modifier mes infos, Mon abonnement Telegram, Plus + tiroir) ; lien Telegram de la créatrice relié au bouton « Son abonnement » du profil avec fenêtre 18+ (clés filActuDash, dashTiles, telegramSub).
    v61 : profil réorganisé — description sous Suivre/J'aime, 2 boutons dorés (Chat, Abonnement), menu en barre d'icônes + flèche « Plus » qui ouvre le tiroir des fonctions à venir (Show privé, Live cam, Photos et Vidéos payantes, Tip Menu). Rien n'est supprimé : les anciens boutons restent cachés dans la page (clé profilLayout).
    v59 : profil — « Galerie » devient « Fil d'actualité » : reels (15 max) en haut, onglets Teasers (15 max) / Photos (illimité) comme Instagram (clé filActu).
    v58 : profil — photo à taille homogène + « Photo à venir » (clé profilPhoto).
@@ -186,6 +187,9 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    filActuDash:   { bloque: true, nom: 'Dashboard v62 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées, archives 50)' },
+    dashTiles:     { bloque: true, nom: 'Dashboard v62 : accueil en rangée (Modifier mes infos, Mon abonnement Telegram, Plus) + tiroir des fonctions à venir' },
+    telegramSub:   { bloque: true, nom: 'Abonnement v62 : lien Telegram de la créatrice + fenêtre 18+ sur le profil' },
     profilLayout:  { bloque: true, nom: 'Profil v61 (ordi + mobile) : description sous les likes ; boutons Chat / Abonnement ; menu en barre d\'icônes + tiroir « Plus » des fonctions à venir' },
     filActu:       { bloque: true, nom: 'Fil d\'actualité v59 (ordi + mobile) : sur le profil, Galerie → Fil d\'actualité ; reels 15 max, teasers 15 max, photos illimitées' },
     profilPhoto:   { bloque: true, nom: 'Profil v58 (ordi + mobile) : photo du profil réduite à une taille homogène ; sans photo : présentation premium « Photo à venir » comme la vignette' },
@@ -1045,6 +1049,63 @@
       'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty::after{display:none}',
       'html.hmx-pf body #vitrine-room .vitrine-cover .vitrine-status-badge{z-index:3}',
       '@media (min-width:900px){html.hmx-pf body #vitrine-room .vitrine-cover{height:min(48vh,480px) !important}}',
+      /* v62 — dashboard : Fil d'actualité, rangée d'accueil, Telegram */
+      '#my-gallery-zone.hmx-df-on > :not(.hmx-df){display:none !important}',
+      '.hmx-df h2{font:700 21px/1.2 Inter,system-ui,sans-serif;color:var(--text,#fff);margin:0 0 6px;display:flex;align-items:center;gap:10px}',
+      '.hmx-df h2 i{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ff5c8a,#a80f33);flex:0 0 34px}',
+      '.hmx-df h2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}',
+      '.hmx-df > p{font:400 13px/1.55 Inter,system-ui,sans-serif;color:var(--text-muted,#b9a9b4);margin:0 0 18px}',
+      '.hmx-df-sec{display:flex;align-items:center;justify-content:space-between;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--text,#d8c9d3);margin:4px 0 10px}',
+      '.hmx-df-sec small{font:600 12px Inter,system-ui,sans-serif;letter-spacing:0;color:#e9c46a;text-transform:none}',
+      '.hmx-df-reels{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 8px;scrollbar-width:none}.hmx-df-reels::-webkit-scrollbar{display:none}',
+      '.hmx-df-r{flex:0 0 68px;text-align:center;font:500 11px/1.2 Inter,system-ui,sans-serif;color:var(--text-muted,#d8c9d3);position:relative;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '.hmx-df-r i{display:block;position:relative;overflow:hidden;width:62px;height:62px;border-radius:50%;margin:3px auto 6px;background:#2a1a22;box-shadow:0 0 0 3px var(--bg,#141014),0 0 0 5px #ff5c8a}',
+      '.hmx-df-r i video,.hmx-df-r i img,.hmx-df-c video,.hmx-df-c img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.hmx-df-r.add i{background:rgba(255,255,255,.05);box-shadow:0 0 0 2px rgba(217,183,101,.6);display:flex;align-items:center;justify-content:center;color:#d9b765;font:400 26px/1 Inter,sans-serif;font-style:normal}',
+      '.hmx-df-x{position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:#1a1010;border:1px solid rgba(255,255,255,.22);color:#ff8fb3;font:700 12px/22px Inter,sans-serif;text-align:center;padding:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '.hmx-df-hint{font:500 12px/1.5 Inter,system-ui,sans-serif;color:var(--text-muted,#8f8089);margin:2px 0 14px}',
+      '.hmx-df-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.12);margin:6px 0 14px}',
+      '.hmx-df-tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:12px 0;color:var(--text-muted,#8f8089);font:700 12.5px/1.2 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-df-tabs button small{font:600 11px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}',
+      '.hmx-df-tabs button.on{color:var(--text,#fff);border-top-color:var(--text,#fff)}',
+      '.hmx-df-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}',
+      '.hmx-df-c{position:relative;border-radius:8px;overflow:hidden;background:#2a1a22;cursor:pointer}',
+      '.hmx-df-grid.t .hmx-df-c{aspect-ratio:9/16}.hmx-df-grid.p .hmx-df-c,.hmx-df-grid.a .hmx-df-c{aspect-ratio:1}',
+      '.hmx-df-c .hmx-df-x{top:6px;right:6px}',
+      '.hmx-df-c .pl{position:absolute;left:7px;top:6px;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}',
+      '.hmx-df-ed{position:absolute;left:6px;bottom:6px;font:600 10.5px/1 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.6);border:0;border-radius:10px;padding:5px 8px;cursor:pointer;z-index:2}',
+      '.hmx-df-rp{position:absolute;left:6px;right:6px;bottom:6px;font:700 10.5px/1 Inter,sans-serif;color:#2a1a0c;background:linear-gradient(180deg,#f3dca0,#c9a15a);border:0;border-radius:10px;padding:6px 0;text-align:center;cursor:pointer;z-index:2}',
+      '.hmx-df-empty{grid-column:1/-1;text-align:center;padding:24px 10px;color:var(--text-muted,#a99);font:500 13px/1.5 Inter,system-ui,sans-serif}',
+      '.hmx-df-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}',
+      '.hmx-df-btns label{min-height:58px;border-radius:14px;border:1px dashed rgba(217,183,101,.6);color:#e9c46a;font:600 13.5px/1.2 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center;padding:0 8px;-webkit-tap-highlight-color:transparent}',
+      '.hmx-df-btns input{display:none}',
+      '.hmx-df-note{font:500 12px/1.5 Inter,system-ui,sans-serif;color:var(--text-muted,#b9a9b4);margin:8px 2px 18px}',
+      '.hmx-df.busy{opacity:.6;pointer-events:none}',
+      '@media(min-width:900px){.hmx-df-grid{grid-template-columns:repeat(5,1fr)}}',
+      'html.hmx-dh #my-edit-btn,html.hmx-dh #my-subscription-btn,html.hmx-dh #my-start-live-btn,html.hmx-dh #my-tip-history-btn,html.hmx-dh .hm-token-stat,html.hmx-dh .tiktok-stat:has(#my-ca-month-stat),html.hmx-dh .hm-earn-note,html.hmx-dh .hm-earn-note + .hmcn-center{display:none !important}',
+      '.hmx-dh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px;margin:18px auto 14px}',
+      '.hmx-dh-t{position:relative;height:84px;border-radius:18px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 12.5px/1.2 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 22px -10px rgba(201,161,90,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 6px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important;animation:none !important}',
+      '.hmx-dh-t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}',
+      '.hmx-dh-t.more{background:rgba(255,255,255,.04);color:var(--text,#d8c9d3);border-color:rgba(241,212,140,.45);box-shadow:none}.hmx-dh-t.more.on{color:#f1d48c;border-color:#f1d48c}',
+      '.hmx-dh-ar{width:24px;height:24px;border-radius:50%;border:1.8px solid currentColor;display:flex;align-items:center;justify-content:center;box-sizing:border-box}',
+      '.hmx-dh-ar:after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}',
+      '.hmx-dh-t.on .hmx-dh-ar:after{transform:rotate(-135deg);margin-top:3px}',
+      '.hmx-dh-dr{display:none;max-width:560px;margin:0 auto 16px !important;text-align:left}.hmx-dh-dr.open{display:block}.hmx-dh-dr .hmcn-db{display:block !important}',
+      '@media(min-width:900px){.hmx-dh-t{height:68px;flex-direction:row;font-size:14.5px;gap:10px}}',
+      '.hmx-tg-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:2147483000;padding:18px}',
+      '.hmx-tg-pop{width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:22px;border:1px solid rgba(241,212,140,.4);background:linear-gradient(180deg,#22161c,#120c10);padding:22px 20px;color:#eee;font:400 13.5px/1.55 Inter,system-ui,sans-serif;text-align:left}',
+      '.hmx-tg-pop h3{font:700 19px/1.25 Inter,system-ui,sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:10px;color:#fff}',
+      '.hmx-tg-pop h3 i{width:36px;height:36px;border-radius:50%;background:#2aa1da;display:flex;align-items:center;justify-content:center;flex:0 0 36px}',
+      '.hmx-tg-pop h3 i svg{width:18px;height:18px;fill:#fff}',
+      '.hmx-tg-pop p{color:#b9a9b4;margin:0 0 14px}',
+      '.hmx-tg-pop label{display:block;font:700 12px Inter,system-ui,sans-serif;color:#d8c9d3;margin-bottom:6px}',
+      '.hmx-tg-pop input{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:13px 14px;color:#fff;font:400 16px Inter,system-ui,sans-serif;margin-bottom:8px;outline:none}',
+      '.hmx-tg-msg{font:600 12px/1.4 Inter,system-ui,sans-serif;margin-bottom:14px;min-height:16px}',
+      '.hmx-tg-pop ol{margin:0 0 16px;padding-left:18px;color:#b9a9b4}.hmx-tg-pop li{margin:3px 0}',
+      '.hmx-tg-row{display:flex;gap:10px}.hmx-tg-row.col{flex-direction:column-reverse}',
+      '.hmx-tg-row button{flex:1;min-height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;font:700 14px/1.25 Inter,system-ui,sans-serif;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-tg-pr{background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c}.hmx-tg-gh{background:none;border:1px solid rgba(255,255,255,.2) !important;color:#d8c9d3}',
+      '.hmx-tg-age{display:inline-block;font:800 11px Inter,system-ui,sans-serif;color:#ff8fb3;border:1px solid rgba(255,92,138,.5);border-radius:8px;padding:3px 8px;margin-bottom:12px}',
       /* v60 — profil réorganisé */
       'html.hmx-ly #vitrine-room-body .room-subscribe-block,html.hmx-ly #vitrine-room-body > .room-chat-cta,html.hmx-ly #vitrine-room-body > #room-watch-live-btn{display:none !important}',
       'html.hmx-ly #vitrine-room-body .room-intro-card{margin-top:16px !important}',
@@ -1292,6 +1353,259 @@
     };
     w.__hmx = true; window.vitrineCardHtml = w;
   }
+  /* v62 — Dashboard créatrice : « Contenus » devient « Fil d'actualité ».
+     RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé, ne rien supprimer.
+     L'ancienne galerie reste dans la page (cachée). Reels = stories, Teasers = vidéos de la galerie,
+     Photos = photos de la galerie, Archives = champ feedArchive du profil (50 max, visibles par elle seule).
+     Débloquer : SW.filActuDash.bloque = false. */
+  var DF_MAX_R = 15, DF_MAX_T = 15, DF_MAX_A = 50, dfTab = 't', dfM = null, dfArch = null, dfArchFor = null, dfBusy = false;
+  var DF_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>';
+  var DF_PL = '<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  function dfIsVid(u) { return !/\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(u || ''); }
+  function dfMedia(u, vid) { u = esc(u || ''); return vid ? '<video src="' + u + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + u + '" loading="lazy" decoding="async" alt="">'; }
+  function dfMyId() { var h = document.querySelector('[id^="popularity-hero-"]'); return h ? h.id.replace('popularity-hero-', '') : ''; }
+  function dfFindM() { var id = dfMyId(); if (!id || typeof roster === 'undefined' || !roster) return null; return roster.find(function (x) { return x && x.id === id; }) || null; }
+  function dfToast(fr, en) { try { toast(LANG_FR() ? fr : en); } catch (e) {} }
+  function dfWrap() {
+    if (!on('filActuDash') || typeof window.renderMyGallery !== 'function' || window.renderMyGallery.__hmx) return;
+    var o = window.renderMyGallery;
+    var w = function (m) { var r = o.apply(this, arguments); try { dfM = m; dfRender(); } catch (e) { console.error('chantier fil dash', e); } return r; };
+    w.__hmx = true; window.renderMyGallery = w;
+  }
+  function dfMenu() {
+    var b = document.getElementById('my-tab-btn-content'); if (!b) return;
+    if (!on('filActuDash')) return;
+    var lbl = LANG_FR() ? 'Fil d’actualité' : 'News feed';
+    if (b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
+    var z = document.getElementById('my-gallery-zone');
+    if (z && (!z.querySelector(':scope > .hmx-df') || z.querySelector(':scope > .hmx-df').getAttribute('data-l') !== (LANG_FR() ? 'fr' : 'en'))) {
+      if (!dfM || dfM.id !== dfMyId()) dfM = dfFindM();
+      if (dfM) dfRender();
+    }
+  }
+  function dfLoadArch(m) {
+    dfArchFor = m.id; dfArch = [];
+    db.collection('profiles').doc(m.id).get().then(function (d) {
+      var x = d && d.exists && d.data().feedArchive; dfArch = Array.isArray(x) ? x : []; dfRender();
+    }).catch(function () {});
+  }
+  function dfSaveArch(m) { return db.collection('profiles').doc(m.id).set({ feedArchive: dfArch }, { merge: true }); }
+  function dfArchPush(item) {
+    if ((dfArch || []).length >= DF_MAX_A) { dfToast('Tes archives sont pleines (50) : supprimes-en une pour continuer.', 'Your archives are full (50): delete one to continue.'); return false; }
+    dfArch = (dfArch || []).concat([item]); return true;
+  }
+  function dfRender() {
+    var z = document.getElementById('my-gallery-zone'); if (!z) return;
+    if (!on('filActuDash')) { z.classList.remove('hmx-df-on'); return; }
+    var m = dfM; if (!m) return;
+    if (dfArchFor !== m.id) dfLoadArch(m);
+    var fr = LANG_FR();
+    var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
+    var tz = Array.isArray(m.galleryVideos) ? m.galleryVideos : [], ph = Array.isArray(m.galleryPhotos) ? m.galleryPhotos : [], ar = dfArch || [];
+    var box = z.querySelector(':scope > .hmx-df');
+    if (!box) { box = document.createElement('div'); box.className = 'hmx-df'; z.insertBefore(box, z.firstChild); }
+    box.setAttribute('data-l', fr ? 'fr' : 'en'); z.classList.add('hmx-df-on');
+    var X = function (a) { return '<button type="button" class="hmx-df-x" ' + a + ' aria-label="' + (fr ? 'Supprimer' : 'Delete') + '">✕</button>'; };
+    var ED = function (a) { return '<button type="button" class="hmx-df-ed" ' + a + '>✎ ' + (fr ? 'Modifier' : 'Edit') + '</button>'; };
+    var h = '<h2><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></i>' + (fr ? 'Fil d’actualité' : 'News feed') + '</h2>' +
+      '<p>' + (fr ? 'Ici tu nourris ton profil : tes reels en haut, tes teasers et tes photos en dessous. Plus tu publies, plus tes fans reviennent.' : 'This is where you feed your profile: your reels on top, your teasers and photos below. The more you post, the more your fans come back.') + '</p>' +
+      '<div class="hmx-df-sec">Reels <small>' + st.length + '/' + DF_MAX_R + '</small></div>' +
+      '<div class="hmx-df-reels"><label class="hmx-df-r add"><i>+</i>' + (fr ? 'Ajouter' : 'Add') + '<input type="file" accept="video/*,image/*" data-act="addReel" style="display:none"></label>' +
+      st.map(function (r, i) { return '<div class="hmx-df-r" data-open="' + esc(r.url) + '" data-ty="' + (dfIsVid(r.url) ? 'video' : 'image') + '"><i>' + dfMedia(r.url, dfIsVid(r.url)) + '</i>' + X('data-act="delReel" data-id="' + esc(r.id || '') + '"') + 'Reel ' + (i + 1) + '</div>'; }).join('') + '</div>' +
+      '<p class="hmx-df-hint">' + (fr ? '15 reels maximum. Au 16e, le plus ancien part dans tes archives.' : '15 reels max. When you add a 16th, the oldest moves to your archives.') + '</p>' +
+      '<div class="hmx-df-tabs"><button type="button" data-t="t" class="' + (dfTab === 't' ? 'on' : '') + '">Teasers<small>' + tz.length + '/' + DF_MAX_T + '</small></button>' +
+      '<button type="button" data-t="p" class="' + (dfTab === 'p' ? 'on' : '') + '">Photos<small>' + (fr ? 'illimité' : 'unlimited') + '</small></button>' +
+      '<button type="button" data-t="a" class="' + (dfTab === 'a' ? 'on' : '') + '">' + (fr ? 'Mes archives' : 'My archives') + '<small>' + ar.length + '/' + DF_MAX_A + '</small></button></div>';
+    var EMP = '<p class="hmx-df-empty">' + (fr ? 'Rien ici pour le moment.' : 'Nothing here yet.') + '</p>';
+    if (dfTab === 't') {
+      h += '<div class="hmx-df-grid t">' + (tz.length ? tz.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="video">' + dfMedia(x.url, true) + DF_PL + X('data-act="delTeaser" data-id="' + esc(x.docId) + '"') + '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="video/*" data-act="editTeaser" data-id="' + esc(x.docId) + '" style="display:none"></label></div>'; }).join('') : EMP) + '</div>' +
+        '<div class="hmx-df-btns"><label>📷 ' + (fr ? 'Filmer' : 'Film') + '<input type="file" accept="video/*" capture="user" data-act="addTeaser"></label><label>📁 ' + (fr ? 'Importer' : 'Import') + '<input type="file" accept="video/*" multiple data-act="addTeaser"></label></div>' +
+        '<p class="hmx-df-note">' + (fr ? '15 teasers maximum. Au 16e, le plus ancien part dans tes archives : tu ne perds rien.' : '15 teasers max. When you add a 16th, the oldest moves to your archives: you never lose anything.') + '</p>';
+    } else if (dfTab === 'p') {
+      h += '<div class="hmx-df-grid p">' + (ph.length ? ph.map(function (x) { return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="image">' + dfMedia(x.url, false) + X('data-act="delPhoto" data-id="' + esc(x.docId) + '"') + '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="image/*" data-act="editPhoto" data-id="' + esc(x.docId) + '" style="display:none"></label></div>'; }).join('') : EMP) + '</div>' +
+        '<div class="hmx-df-btns"><label>📷 ' + (fr ? 'Prendre une photo' : 'Take a photo') + '<input type="file" accept="image/*" capture="user" data-act="addPhoto"></label><label>📁 ' + (fr ? 'Importer' : 'Import') + '<input type="file" accept="image/*" multiple data-act="addPhoto"></label></div>' +
+        '<p class="hmx-df-note">' + (fr ? 'Photos illimitées : publie autant que tu veux.' : 'Unlimited photos: post as many as you like.') + '</p>';
+    } else {
+      h += '<div class="hmx-df-grid a">' + (ar.length ? ar.slice().reverse().map(function (x) { var v = dfIsVid(x.url); return '<div class="hmx-df-c" data-open="' + esc(x.url) + '" data-ty="' + (v ? 'video' : 'image') + '">' + dfMedia(x.url, v) + (v ? DF_PL : '') + X('data-act="delArch" data-id="' + esc(x.id) + '"') + '<button type="button" class="hmx-df-rp" data-act="repost" data-id="' + esc(x.id) + '">↺ ' + (fr ? 'Republier' : 'Repost') + '</button></div>'; }).join('') : EMP) + '</div>' +
+        '<p class="hmx-df-note">' + (fr ? 'Visible par toi seule. 50 vidéos maximum : republie-les quand tu veux, ou supprime-les pour faire de la place.' : 'Only you can see this. 50 videos max: repost them anytime, or delete them to make room.') + '</p>';
+    }
+    box.innerHTML = h;
+    box.classList.toggle('busy', dfBusy);
+    box.querySelectorAll('.hmx-df-tabs button').forEach(function (b) { b.onclick = function () { dfTab = b.getAttribute('data-t'); dfRender(); }; });
+    box.querySelectorAll('[data-open]').forEach(function (el) { el.onclick = function (e) { if (e.target.closest('button,label,input')) return; try { openLightbox(el.getAttribute('data-open'), el.getAttribute('data-ty')); } catch (x) {} }; });
+    box.querySelectorAll('button[data-act]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); dfAct(b.getAttribute('data-act'), b.getAttribute('data-id'), null); }; });
+    box.querySelectorAll('input[data-act]').forEach(function (inp) { inp.onchange = function () { var f = Array.prototype.slice.call(inp.files || []); inp.value = ''; if (f.length) dfAct(inp.getAttribute('data-act'), inp.getAttribute('data-id'), f); }; });
+  }
+  function dfNewId() { return 'st_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  async function dfAct(act, id, files) {
+    var m = dfM; if (!m || dfBusy) return;
+    dfBusy = true; dfRender();
+    var ref = db.collection('profiles').doc(m.id);
+    try {
+      if (act === 'addReel' || act === 'repost') {
+        var src = null;
+        if (act === 'repost') { src = (dfArch || []).find(function (x) { return x.id === id; }); if (!src) throw 0; }
+        if (act === 'repost' && src.kind === 'teaser') {
+          var tz = m.galleryVideos || [];
+          if (tz.length >= DF_MAX_T) { var old = tz[0]; dfArch = dfArch.filter(function (x) { return x.id !== id; }); if (!dfArchPush({ id: dfNewId(), url: old.url, kind: 'teaser', at: Date.now() })) throw 1; await deleteMediaItem(m.id, old.docId); m.galleryVideos = tz.slice(1); }
+          else dfArch = dfArch.filter(function (x) { return x.id !== id; });
+          var dr = await ref.collection('media').add({ kind: 'video', url: src.url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          m.galleryVideos = (m.galleryVideos || []).concat([{ docId: dr.id, url: src.url }]);
+          await dfSaveArch(m);
+        } else {
+          var list = act === 'repost' ? [null] : files;
+          for (var i = 0; i < list.length; i++) {
+            var st = (Array.isArray(m.stories) ? m.stories : []).slice();
+            if (act === 'repost') dfArch = dfArch.filter(function (x) { return x.id !== id; });
+            if (st.length >= DF_MAX_R) { var o = st.shift(); if (!dfArchPush({ id: dfNewId(), url: o.url, kind: 'reel', at: Date.now() })) { if (act === 'repost') dfArch.push(src); throw 1; } }
+            var url = act === 'repost' ? src.url : await uploadToR2(auth, list[i], 'teasers/' + m.id);
+            st.push({ id: dfNewId(), url: url, caption: '', createdAt: Date.now() });
+            await ref.set({ stories: st, feedArchive: dfArch || [] }, { merge: true });
+            m.stories = st;
+          }
+          try { loadMyTeaserSettings(m); } catch (e) {}
+        }
+        dfToast(act === 'repost' ? 'Republié sur ton profil.' : 'Publié sur ton profil.', act === 'repost' ? 'Reposted on your profile.' : 'Posted on your profile.');
+      } else if (act === 'delReel') {
+        var nx = (m.stories || []).filter(function (x) { return x.id !== id; });
+        await ref.set({ stories: nx }, { merge: true }); m.stories = nx;
+        try { loadMyTeaserSettings(m); } catch (e) {}
+        dfToast('Supprimé.', 'Deleted.');
+      } else if (act === 'addTeaser') {
+        for (var j = 0; j < files.length; j++) {
+          var v = m.galleryVideos || [];
+          if (v.length >= DF_MAX_T) { var ov = v[0]; if (!dfArchPush({ id: dfNewId(), url: ov.url, kind: 'teaser', at: Date.now() })) throw 1; await dfSaveArch(m); await deleteMediaItem(m.id, ov.docId); m.galleryVideos = v.slice(1); }
+          var it = await uploadMediaItem(m.id, files[j], 'video');
+          m.galleryVideos = (m.galleryVideos || []).concat([it]);
+        }
+        dfToast('Publié sur ton profil.', 'Posted on your profile.');
+      } else if (act === 'addPhoto') {
+        for (var k = 0; k < files.length; k++) { var ip = await uploadMediaItem(m.id, files[k], 'photo'); m.galleryPhotos = (m.galleryPhotos || []).concat([ip]); }
+        dfToast('Publié sur ton profil.', 'Posted on your profile.');
+      } else if (act === 'delTeaser' || act === 'delPhoto') {
+        await deleteMediaItem(m.id, id);
+        if (act === 'delTeaser') m.galleryVideos = (m.galleryVideos || []).filter(function (x) { return x.docId !== id; });
+        else m.galleryPhotos = (m.galleryPhotos || []).filter(function (x) { return x.docId !== id; });
+        dfToast('Supprimé.', 'Deleted.');
+      } else if (act === 'editTeaser' || act === 'editPhoto') {
+        var kind = act === 'editTeaser' ? 'video' : 'photo', field = act === 'editTeaser' ? 'galleryVideos' : 'galleryPhotos';
+        var nu = await uploadToR2WithProgress(auth, files[0], kind + 's/' + m.id);
+        try { await ref.collection('media').doc(id).update({ url: nu }); m[field] = (m[field] || []).map(function (x) { return x.docId === id ? { docId: x.docId, url: nu } : x; }); }
+        catch (e) { var ni = await ref.collection('media').add({ kind: kind, url: nu, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); await deleteMediaItem(m.id, id); m[field] = (m[field] || []).filter(function (x) { return x.docId !== id; }).concat([{ docId: ni.id, url: nu }]); }
+        dfToast('Modifié.', 'Updated.');
+      } else if (act === 'delArch') {
+        dfArch = (dfArch || []).filter(function (x) { return x.id !== id; }); await dfSaveArch(m);
+        dfToast('Supprimé.', 'Deleted.');
+      }
+      try { renderRoster(); } catch (e) {}
+    } catch (e) {
+      if (e !== 1) { console.error('chantier fil dash action', e); dfToast('Une erreur est survenue, réessaie.', 'Something went wrong, please try again.'); }
+    }
+    dfBusy = false; dfRender();
+  }
+
+  /* v62 — Accueil du dashboard : rangée Modifier mes infos / Mon abonnement Telegram / Plus + tiroir.
+     Les anciens boutons restent dans la page (cachés) : les tuiles cliquent dessus.
+     Débloquer : SW.dashTiles.bloque = false. */
+  var DH_I = {
+    edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+    sub: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'
+  };
+  function dashTiles() {
+    var on1 = on('dashTiles'); document.documentElement.classList.toggle('hmx-dh', on1);
+    if (!on1) return;
+    var e = document.getElementById('my-edit-btn'); if (!e) return;
+    var fr = LANG_FR(), k = (fr ? 'fr' : 'en') + (on('telegramSub') ? 't' : '');
+    var row = e.parentElement.querySelector(':scope > .hmx-dh-row');
+    if (!row) { row = document.createElement('div'); row.className = 'hmx-dh-row'; e.before(row); }
+    var dr = e.parentElement.querySelector(':scope > .hmx-dh-dr');
+    if (row.getAttribute('data-k') !== k) {
+      var open = !!(dr && dr.classList.contains('open'));
+      row.setAttribute('data-k', k);
+      var subLbl = on('telegramSub') ? (fr ? 'Mon abonnement Telegram' : 'My Telegram subscription') : (fr ? 'Offre d’abonnement' : 'Subscription offer');
+      row.innerHTML = '<button type="button" class="hmx-dh-t" data-go="edit">' + DH_I.edit + '<span>' + (fr ? 'Modifier mes infos' : 'Edit my info') + '</span></button>' +
+        '<button type="button" class="hmx-dh-t" data-go="sub">' + DH_I.sub + '<span>' + subLbl + '</span></button>' +
+        '<button type="button" class="hmx-dh-t more' + (open ? ' on' : '') + '" data-go="more"><i class="hmx-dh-ar"></i><span>' + (fr ? 'Plus' : 'More') + '</span></button>';
+      row.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          var g = b.getAttribute('data-go');
+          if (g === 'edit') { var x = document.getElementById('my-edit-btn'); if (x) x.click(); }
+          else if (g === 'sub') { if (on('telegramSub')) tgDashOpen(); else { var y = document.getElementById('my-subscription-btn'); if (y) y.click(); } }
+          else { var d = e.parentElement.querySelector(':scope > .hmx-dh-dr'); if (!d) return; var o = !d.classList.contains('open'); d.classList.toggle('open', o); b.classList.toggle('on', o); }
+        };
+      });
+      if (!dr) { dr = document.createElement('div'); }
+      dr.className = 'hmcn-drawer hmx-dh-dr' + (open ? ' open' : '');
+      var SOON = '<span class="hmx-ly-soon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + (fr ? 'À venir' : 'In the making') + '</span>';
+      var IT = function (ic, t, d) { return '<div class="hmx-ly-it"><svg viewBox="0 0 24 24">' + ic + '</svg><div>' + t + '<small>' + d + '</small></div>' + SOON + '</div>'; };
+      dr.innerHTML = '<div class="hmcn-dh"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">4</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
+        IT('<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/>', fr ? 'Démarrer mon live' : 'Start my live', fr ? 'Passe en direct avec tes fans' : 'Go live with your fans') +
+        IT('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', fr ? 'Historique des tips' : 'Tip history', fr ? 'Tous les tips reçus' : 'All the tips you received') +
+        IT('<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2.5-5 2.5-5 5a2.5 2.5 0 0 0 5 0M12 6v2M12 16v2"/>', 'Tokens · lives', fr ? 'Tes gains des lives et shows privés' : 'Your earnings from lives and private shows') +
+        IT('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', fr ? 'Contenus · ce mois' : 'Content · this month', fr ? 'Tes gains des contenus payants' : 'Your earnings from paid content') + '</div>';
+      dr.querySelector('.hmcn-dh').onclick = function () { dr.classList.remove('open'); var mb = row.querySelector('.more'); if (mb) mb.classList.remove('on'); };
+    }
+    if (row.nextElementSibling !== dr) row.after(dr);
+  }
+
+  /* v62 — Abonnement Telegram : la créatrice colle son lien, le bouton « Son abonnement » du profil y mène (fenêtre 18+).
+     Sans lien : le bouton garde son ancien fonctionnement. Débloquer : SW.telegramSub.bloque = false. */
+  var TG_SVG = '<svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.3 13.4l9.6-6c.5-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg>';
+  var TG_RE = /^https:\/\/(t\.me|telegram\.me)\/\S+$/i, tgCache = {}, tgPass = false;
+  function tgClose() { var o = document.querySelector('.hmx-tg-ov'); if (o) o.remove(); }
+  function tgDashOpen() {
+    var id = dfMyId(); if (!id) return;
+    var fr = LANG_FR(); tgClose();
+    var o = document.createElement('div'); o.className = 'hmx-tg-ov';
+    o.innerHTML = '<div class="hmx-tg-pop"><h3><i>' + TG_SVG + '</i>' + (fr ? 'Mon abonnement Telegram' : 'My Telegram subscription') + '</h3>' +
+      '<p>' + (fr ? 'Ton contenu privé se vend sur ton canal Telegram : c’est Telegram qui encaisse et qui te paie. Colle ici ton lien : le bouton « Son abonnement » de ton profil y mènera directement.' : 'Your private content is sold on your Telegram channel: Telegram collects and pays you. Paste your link here: the “Her subscription” button on your profile will lead straight to it.') + '</p>' +
+      '<label for="hmx-tg-in">' + (fr ? 'Ton lien d’invitation Telegram' : 'Your Telegram invite link') + '</label><input id="hmx-tg-in" type="url" inputmode="url" autocomplete="off" placeholder="https://t.me/+…"><div class="hmx-tg-msg"></div>' +
+      '<ol><li>' + (fr ? 'Crée un canal privé sur Telegram.' : 'Create a private channel on Telegram.') + '</li><li>' + (fr ? 'Active l’abonnement payant (Telegram Stars).' : 'Turn on paid subscription (Telegram Stars).') + '</li><li>' + (fr ? 'Copie le lien d’invitation et colle-le ici.' : 'Copy the invite link and paste it here.') + '</li></ol>' +
+      '<div class="hmx-tg-row"><button type="button" class="hmx-tg-gh" data-x>' + (fr ? 'Fermer' : 'Close') + '</button><button type="button" class="hmx-tg-pr" data-s>' + (fr ? 'Enregistrer' : 'Save') + '</button></div></div>';
+    document.body.appendChild(o);
+    var inp = o.querySelector('input'), msg = o.querySelector('.hmx-tg-msg');
+    var okMsg = function () { msg.style.color = '#3ddc84'; msg.textContent = '✓ ' + (fr ? 'Lien connecté : ton bouton abonnement est actif.' : 'Link connected: your subscription button is live.'); };
+    o.onclick = function (ev) { if (ev.target === o) tgClose(); };
+    o.querySelector('[data-x]').onclick = tgClose;
+    db.collection('profiles').doc(id).get().then(function (d) { var l = d && d.exists && d.data().telegramLink; if (l && !inp.value) { inp.value = l; okMsg(); } }).catch(function () {});
+    o.querySelector('[data-s]').onclick = function () {
+      var v = (inp.value || '').trim();
+      if (v && !TG_RE.test(v)) { msg.style.color = '#ff8fb3'; msg.textContent = fr ? 'Ce lien ne ressemble pas à un lien Telegram (il doit commencer par https://t.me/).' : 'This doesn’t look like a Telegram link (it must start with https://t.me/).'; return; }
+      db.collection('profiles').doc(id).set({ telegramLink: v }, { merge: true }).then(function () {
+        tgCache[id] = v;
+        if (v) okMsg(); else { msg.style.color = '#b9a9b4'; msg.textContent = fr ? 'Lien retiré.' : 'Link removed.'; }
+      }).catch(function () { msg.style.color = '#ff8fb3'; msg.textContent = fr ? 'Une erreur est survenue, réessaie.' : 'Something went wrong, please try again.'; });
+    };
+  }
+  function tgFanOpen(id, link) {
+    var fr = LANG_FR(), m = (typeof roster !== 'undefined' && roster) ? roster.find(function (x) { return x && x.id === id; }) : null;
+    var nm = esc((m && m.name) || (fr ? 'la créatrice' : 'the creator'));
+    tgClose();
+    var o = document.createElement('div'); o.className = 'hmx-tg-ov';
+    o.innerHTML = '<div class="hmx-tg-pop"><h3><i>' + TG_SVG + '</i>' + (fr ? 'Son abonnement Telegram' : 'Her Telegram subscription') + '</h3><span class="hmx-tg-age">18+</span>' +
+      '<p>' + (fr ? 'Tu vas rejoindre le canal privé de ' + nm + ' sur Telegram. L’abonnement se fait directement avec elle sur Telegram.' : 'You’re about to join ' + nm + '’s private channel on Telegram. You subscribe directly with her on Telegram.') + '</p>' +
+      '<div class="hmx-tg-row col"><button type="button" class="hmx-tg-gh" data-x>' + (fr ? 'Annuler' : 'Cancel') + '</button><button type="button" class="hmx-tg-pr" data-go>' + (fr ? 'J’ai 18 ans · Ouvrir Telegram' : 'I’m 18+ · Open Telegram') + '</button></div></div>';
+    document.body.appendChild(o);
+    o.onclick = function (ev) { if (ev.target === o) tgClose(); };
+    o.querySelector('[data-x]').onclick = tgClose;
+    o.querySelector('[data-go]').onclick = function () { tgClose(); try { window.open(link, '_blank', 'noopener'); } catch (e) { location.href = link; } };
+  }
+  function tgWire() {
+    if (window.__hmxTgWired) return; window.__hmxTgWired = 1;
+    document.addEventListener('click', function (ev) {
+      if (tgPass || !on('telegramSub')) return;
+      var b = ev.target && ev.target.closest && ev.target.closest('.hmx-ly-act [data-go="sub"], #room-subscribe-btn');
+      if (!b) return;
+      var fav = document.querySelector('#vitrine-room-body .room-fav-btn'), id = fav && fav.getAttribute('data-id');
+      if (!id) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var fallback = function () { var o = document.getElementById('room-subscribe-btn'); if (!o) return; tgPass = true; try { o.click(); } finally { tgPass = false; } };
+      var go = function (l) { if (l && TG_RE.test(l)) tgFanOpen(id, l); else fallback(); };
+      if (id in tgCache) return go(tgCache[id]);
+      db.collection('profiles').doc(id).get().then(function (d) { var l = (d && d.exists && d.data().telegramLink) || ''; tgCache[id] = l; go(l); }).catch(fallback);
+    }, true);
+  }
+
   /* v60 — Profil réorganisé (ordi + mobile).
      RÈGLE D'OR : changer uniquement ce qui est demandé, ne rien supprimer.
      Les anciens boutons restent dans la page (cachés) : les nouveaux boutons cliquent dessus.
@@ -3075,6 +3389,7 @@
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
+    try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

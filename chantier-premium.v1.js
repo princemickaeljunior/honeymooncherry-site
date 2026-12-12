@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v52 : plus de fenêtre « 18 ans ou plus ? » à l'arrivée (clé sansAge18).
    v51 : plus de flou sur les photos et vidéos (clé sansFlou).
    v50 : e-mail vérifié seulement en quittant la case ; nom de scène de la modèle vérifié (déjà utilisé ou non) ; pseudo membre vérifié aussi chez les membres.
    v49 : inscription renforcée (pseudo, e-mail, mot de passe). Clé : inscriptionRenforcee.
@@ -178,6 +179,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    sansAge18:     { bloque: true, nom: 'v52 : plus de fenêtre « Age verification — Yes, I\'m 18 / No » à l\'arrivée : on entre directement sur le site et le free chat' },
     sansFlou:      { bloque: true, nom: 'v51 : photos et vidéos plus floutées pour les visiteurs (le bandeau 🔞 « Contenus floutés » disparaît). La mention +18 du live reste.' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
@@ -972,6 +974,8 @@
       '.hmx-su-meter li.bad{color:#ff8f9c}.hmx-su-meter li.bad:before{content:"×";left:3px}',
       /* v51 — plus de flou sur les photos et vidéos */
       'html.hmx-sansflou #hm-age-bar,html.hmx-sansflou #hm-age-modal{display:none !important}',
+      /* v52 — plus de fenêtre 18 ans à l'arrivée */
+      'html.hmx-sansage #age-gate{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1074,6 +1078,21 @@
   }
   noBlur();
   setInterval(noBlur, 20000);
+  /* v52 — PLUS DE FENÊTRE « 18 ans ou plus ? » à l'arrivée (ordi + mobile).
+     On ne supprime rien : la fenêtre du site est simplement validée toute seule
+     (même chemin que le bouton « Oui »), le visiteur entre directement.
+     Débloquer (remettre la fenêtre) : SW.sansAge18.bloque = false. */
+  function noAgeGate() {
+    try {
+      var root = document.documentElement;
+      root.classList.toggle('hmx-sansage', on('sansAge18'));
+      if (!on('sansAge18')) { if (sessionStorage.getItem('hmx_sansage')) { sessionStorage.removeItem('hm_age_ok'); sessionStorage.removeItem('hmx_sansage'); } return; }
+      sessionStorage.setItem('hm_age_ok', '1'); sessionStorage.setItem('hmx_sansage', '1');
+      var g = document.getElementById('age-gate'), y = document.getElementById('age-yes-btn');
+      if (g && y && g.style.display === 'flex') y.click();
+    } catch (e) {}
+  }
+  noAgeGate();
   /* v49 — INSCRIPTION RENFORCÉE (membre + modèle, ordi + mobile).
      RÈGLE D'OR : on AJOUTE des contrôles et des messages ; les formulaires,
      les règles existantes (12 caractères, minuscule, majuscule, chiffre,
@@ -2626,6 +2645,7 @@
     try { guardWrap(); } catch (e) {}
     try { suTick(); } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
+    if (on('sansAge18')) noAgeGate();
     try {
       var cm0 = document.getElementById('chat-modal'); if (cm0) cm0.classList.toggle('hmx-nomodmenu', on('chatMenuModele'));
       var av0 = document.getElementById('hmcn-cm-avail'), gp0 = av0 && av0.previousElementSibling;

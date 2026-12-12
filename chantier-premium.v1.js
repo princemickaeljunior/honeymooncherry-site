@@ -36,6 +36,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v58 : profil — photo à taille homogène + « Photo à venir » (clé profilPhoto).
+   v57 : vignette sans photo = vraie carte gardée (nom, favoris, ⋮, bouton) + « Photo à venir ».
    v56 : bouton « Retirer » photo/vidéo (couverture + présentation) et vignette premium « Photo à venir » (clé retirerPhoto).
    v54 : étape 1 — teaser principal sur l'accueil (clé teaserAccueil).
    v53 : mobile — nom sous la flèche retour, en entier, en pastille (clé chatNomPastille).
@@ -182,6 +184,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    profilPhoto:   { bloque: true, nom: 'Profil v58 (ordi + mobile) : photo du profil réduite à une taille homogène ; sans photo : présentation premium « Photo à venir » comme la vignette' },
     retirerPhoto:  { bloque: true, nom: 'Espace créatrice v56 : bouton « Retirer » pour la photo/vidéo de couverture (vignette) et la photo/vidéo de présentation du profil ; vignette sans photo en version premium « Photo à venir »' },
     teaserAccueil: { bloque: true, nom: 'Accueil v54 (étape 1) : bande Cherry Teasers toujours visible au-dessus des vignettes — un seul teaser principal par créatrice, son nom au-dessus, bouton « Suivre mon actualité » ; sans teaser : case « Teaser à venir » ; les bulles de stories ne sont plus sur l\'accueil (elles iront dans son fil d\'actualité)' },
     chatNomPastille: { bloque: true, nom: 'Chat v53 (mobile) : le nom passe sous les boutons, centré au-dessus de l\'accueil, dans le même style que « Welcome », dans une pastille plate et discrète, en entier (même 30 lettres) ; accueil légèrement descendu' },
@@ -1027,6 +1030,17 @@
       '.hmx-vg-ph .hmx-tz-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f3dc9c;box-shadow:0 0 10px 2px rgba(243,220,156,.6)}',
       '.hmx-vg-ph .hmx-tz-spark.s1{left:22px;top:30px}',
       '.hmx-vg-ph .hmx-tz-spark.s3{right:28px;bottom:30%;width:3px;height:3px;opacity:.8}',
+      /* v57 — vraie carte gardée sans photo */
+      'html body .model-photo.hmx-vg-keep .social-feed-scrim{display:none}',
+      'html body .model-photo.hmx-vg-keep .num-badge,html body .model-photo.hmx-vg-keep .status{z-index:2}',
+      /* v58 — profil : photo à taille homogène + « Photo à venir » */
+      'html.hmx-pf body #vitrine-room .vitrine-cover{height:min(44vh,440px) !important;aspect-ratio:auto !important}',
+      'html.hmx-pf body #vitrine-room .vitrine-cover > img,html.hmx-pf body #vitrine-room .vitrine-cover > video{height:100% !important;max-height:none !important;object-fit:cover}',
+      'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty{background:radial-gradient(120% 70% at 50% 22%,rgba(255,92,150,.38),rgba(120,16,52,.35) 45%,rgba(20,8,14,.95) 80%) !important}',
+      'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty > img,html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty > video{display:none !important}',
+      'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty::after{display:none}',
+      'html.hmx-pf body #vitrine-room .vitrine-cover .vitrine-status-badge{z-index:3}',
+      '@media (min-width:900px){html.hmx-pf body #vitrine-room .vitrine-cover{height:min(48vh,480px) !important}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1205,6 +1219,42 @@
     if (!document.getElementById('hmx-rm-cover') && !document.getElementById('hmx-rm-bio')) return;
     rmPending = (rmWant.cover || rmWant.bio) ? { id: rmEdit.id, m: rmEdit, cover: rmWant.cover, bio: rmWant.bio } : null;
   }, true);
+  /* v57 — vignette sans photo : on garde la VRAIE carte (nom, abonnés, cœur, ⋮,
+     bouton d'entrée) ; seule la zone photo affiche « Photo à venir ».
+     Débloquer : SW.retirerPhoto.bloque = false. */
+  var VG_NONE = 'about:blank#hmx-none';
+  function vgWrap() {
+    var o = window.vitrineCardHtml;
+    if (typeof o !== 'function' || o.__hmx) return;
+    var w = function (m) {
+      if (on('retirerPhoto') && m && m.filled && !m.photo) {
+        var h = o.call(this, Object.assign({}, m, { photo: VG_NONE, photoType: 'image' }));
+        return h.replace('<div class="model-photo">', '<div class="model-photo empty-slot-photo hmx-vg-keep">').replace(/<img src="about:blank#hmx-none"[^>]*>/, '');
+      }
+      return o.apply(this, arguments);
+    };
+    w.__hmx = true; window.vitrineCardHtml = w;
+  }
+  /* v58 — profil : « Photo à venir » premium si pas de photo (même présentation que la vignette).
+     Débloquer : SW.profilPhoto.bloque = false. */
+  function pfCover() {
+    if (!on('profilPhoto')) return;
+    var c = document.querySelector('#vitrine-room-body .vitrine-cover'); if (!c) return;
+    var md = c.querySelector(':scope > img, :scope > video');
+    var src = md ? (md.getAttribute('src') || '').trim() : '';
+    var empty = !src || src === 'undefined' || src === 'null' || src.indexOf('about:blank') === 0;
+    var fr = LANG_FR(), want = fr ? 'Photo à venir' : 'Photo coming soon';
+    var ph = c.querySelector(':scope > .hmx-vg-ph');
+    if (!empty) { c.classList.remove('hmx-pf-empty'); if (ph) ph.remove(); return; }
+    c.classList.add('hmx-pf-empty');
+    if (ph && ph.getAttribute('data-l') === want) return;
+    if (ph) ph.remove();
+    ph = document.createElement('div'); ph.className = 'hmx-vg-ph'; ph.setAttribute('data-l', want);
+    ph.innerHTML = '<span class="hmx-tz-deco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 14c6 10 4 22-4 34M60 14c10 4 22 12 26 30"/><circle cx="52" cy="72" r="20"/><circle cx="84" cy="62" r="17"/><path d="M60 14c-14-4-26 0-32 8 12 4 24 2 32-8z" class="lf"/></svg></span><span class="hmx-tz-spark s1"></span><span class="hmx-tz-spark s3"></span>' +
+      '<span class="hmx-tz-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>' +
+      '<em>' + (fr ? 'Bientôt en exclusivité' : 'Exclusive · coming soon') + '</em><b>' + want + '</b>';
+    c.appendChild(ph);
+  }
   /* vignette sans photo : version premium « Photo à venir » */
   function rmVignettes() {
     if (!on('retirerPhoto')) return;
@@ -2834,7 +2884,9 @@
     try { guardWrap(); } catch (e) {}
     try { suTick(); } catch (e) {}
     document.documentElement.classList.toggle('hmx-tz', on('teaserAccueil'));
-    try { rmWrap(); rmButtons(); rmVignettes(); } catch (e) {}
+    document.documentElement.classList.toggle('hmx-pf', on('profilPhoto'));
+    try { if (on('retirerPhoto') && window.vitrineCardHtml && !window.__hmxVgDone && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled && !m.photo; })) { window.__hmxVgDone = 1; vgWrap(); try { renderVitrineGrid(); } catch (e) {} } } catch (e) {}
+    try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

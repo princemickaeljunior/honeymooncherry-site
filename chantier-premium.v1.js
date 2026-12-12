@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v51 : plus de flou sur les photos et vidéos (clé sansFlou).
    v50 : e-mail vérifié seulement en quittant la case ; nom de scène de la modèle vérifié (déjà utilisé ou non) ; pseudo membre vérifié aussi chez les membres.
    v49 : inscription renforcée (pseudo, e-mail, mot de passe). Clé : inscriptionRenforcee.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
@@ -177,6 +178,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    sansFlou:      { bloque: true, nom: 'v51 : photos et vidéos plus floutées pour les visiteurs (le bandeau 🔞 « Contenus floutés » disparaît). La mention +18 du live reste.' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
     faq:           { bloque: true, nom: 'FAQ : questions sur le payant + bouton Close' },
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
@@ -968,6 +970,8 @@
       '.hmx-su-meter li:before{content:"•";position:absolute;left:4px}',
       '.hmx-su-meter li.ok{color:#7ee2a8}.hmx-su-meter li.ok:before{content:"✓";left:2px}',
       '.hmx-su-meter li.bad{color:#ff8f9c}.hmx-su-meter li.bad:before{content:"×";left:3px}',
+      /* v51 — plus de flou sur les photos et vidéos */
+      'html.hmx-sansflou #hm-age-bar,html.hmx-sansflou #hm-age-modal{display:none !important}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1048,6 +1052,28 @@
     var r = pop.querySelector('#dm-menu-report'); if (r) r.style.display = 'none';
     if (!pop.querySelector('button:not([style*="none"])')) pop.remove();
   }, false);
+  /* v51 — PLUS DE FLOU sur les photos et vidéos (ordi + mobile).
+     On ne supprime pas verif-age.v1.js : on lui indique seulement que la visite
+     est « débloquée » (même chemin que s'il répondait « majeur »), donc les
+     photos/vidéos s'affichent, les vidéos jouent et le bandeau 🔞 disparaît.
+     Débloquer (remettre le flou) : SW.sansFlou.bloque = false. */
+  var NF_KEY = 'hm_age_verified_at', NF_ACT = 'hm_age_last_activity', NF_MARK = 'hmx_sansflou';
+  function noBlur() {
+    try {
+      if (on('sansFlou')) {
+        var now = String(Date.now());
+        if (!sessionStorage.getItem(NF_KEY)) sessionStorage.setItem(NF_KEY, now);
+        sessionStorage.setItem(NF_ACT, now); sessionStorage.setItem(NF_MARK, '1');
+        document.documentElement.classList.remove('hm-age-locked'); document.documentElement.classList.add('hmx-sansflou');
+        var bar = document.getElementById('hm-age-bar'); if (bar) bar.remove();
+      } else if (sessionStorage.getItem(NF_MARK)) {
+        document.documentElement.classList.remove('hmx-sansflou');
+        sessionStorage.removeItem(NF_KEY); sessionStorage.removeItem(NF_ACT); sessionStorage.removeItem(NF_MARK);
+      }
+    } catch (e) {}
+  }
+  noBlur();
+  setInterval(noBlur, 20000);
   /* v49 — INSCRIPTION RENFORCÉE (membre + modèle, ordi + mobile).
      RÈGLE D'OR : on AJOUTE des contrôles et des messages ; les formulaires,
      les règles existantes (12 caractères, minuscule, majuscule, chiffre,
@@ -2599,6 +2625,7 @@
     try { hostSync(); } catch (e) {}
     try { guardWrap(); } catch (e) {}
     try { suTick(); } catch (e) {}
+    if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     try {
       var cm0 = document.getElementById('chat-modal'); if (cm0) cm0.classList.toggle('hmx-nomodmenu', on('chatMenuModele'));
       var av0 = document.getElementById('hmcn-cm-avail'), gp0 = av0 && av0.previousElementSibling;

@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v56 : bouton « Retirer » photo/vidéo (couverture + présentation) et vignette premium « Photo à venir » (clé retirerPhoto).
    v54 : étape 1 — teaser principal sur l'accueil (clé teaserAccueil).
    v53 : mobile — nom sous la flèche retour, en entier, en pastille (clé chatNomPastille).
    v52 : plus de fenêtre « 18 ans ou plus ? » à l'arrivée (clé sansAge18).
@@ -181,6 +182,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    retirerPhoto:  { bloque: true, nom: 'Espace créatrice v56 : bouton « Retirer » pour la photo/vidéo de couverture (vignette) et la photo/vidéo de présentation du profil ; vignette sans photo en version premium « Photo à venir »' },
     teaserAccueil: { bloque: true, nom: 'Accueil v54 (étape 1) : bande Cherry Teasers toujours visible au-dessus des vignettes — un seul teaser principal par créatrice, son nom au-dessus, bouton « Suivre mon actualité » ; sans teaser : case « Teaser à venir » ; les bulles de stories ne sont plus sur l\'accueil (elles iront dans son fil d\'actualité)' },
     chatNomPastille: { bloque: true, nom: 'Chat v53 (mobile) : le nom passe sous les boutons, centré au-dessus de l\'accueil, dans le même style que « Welcome », dans une pastille plate et discrète, en entier (même 30 lettres) ; accueil légèrement descendu' },
     sansAge18:     { bloque: true, nom: 'v52 : plus de fenêtre « Age verification — Yes, I\'m 18 / No » à l\'arrivée : on entre directement sur le site et le free chat' },
@@ -985,6 +987,7 @@
       '@media (max-width:700px){html body #chat-modal.hmcn-chat .chat-header{flex-wrap:wrap !important}html body #chat-modal.hmcn-chat .hmx-who{display:flex;order:50;flex:0 0 100%;justify-content:center;margin:12px 0 0;min-width:0}html body #chat-modal.hmcn-chat .hmx-who-name{flex:none !important;display:flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;min-width:0;padding:4px 12px;border-radius:999px;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-name{flex:0 1 auto !important;font-family:Inter,sans-serif !important;font-size:15px !important;line-height:22px !important;font-weight:700 !important;letter-spacing:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;min-width:0;max-width:100%}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status{flex:none;font-size:12px !important;line-height:1 !important;margin:0 !important;display:flex;align-items:center}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status:empty{display:none}html body #chat-modal.hmcn-chat.hmx-th-a .hmx-who-name{background:rgba(255,255,255,.5);border:1px solid rgba(224,40,122,.16);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name .chat-header-name{color:#fff !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome{margin-top:12px !important}}',
       /* v54 — étape 1 : teaser principal sur l'accueil */
       'html.hmx-tz #vitrine-teaser-section .teaser-strip-topbar{display:none !important}',
+      'html.hmx-tz #vitrine-teaser-section .teaser-strip-seeall{display:none !important}',   /* v56 : lien « See all / Tout voir » retiré (bloqué) */
       'html.hmx-tz #vitrine-teaser-section .teaser-strip-name{font-size:0 !important}',
       'html.hmx-tz #vitrine-teaser-section .teaser-strip-caption{display:block;font:600 13px/1.35 Inter,system-ui,sans-serif !important;color:#fff}',
       'html.hmx-tz .hmx-tz-name{display:flex;align-items:center;gap:8px;min-width:0;font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2;padding:0 2px}',
@@ -1007,6 +1010,23 @@
       'html.hmx-tz .hmx-tz-ph b{font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2}',
       'html.hmx-tz .hmx-tz-ph small{font:500 11.5px/1.4 Inter,system-ui,sans-serif;margin-top:4px}',
       'html.hmx-tz body #vitrine-teaser-section .teaser-strip-card .teaser-strip-viewprofile{background:linear-gradient(180deg,#fff,#f1f1f4 55%,#e3e4e9) !important;color:#1d1d1f !important;border:1px solid #fff !important;border-radius:999px !important;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 -2px 5px rgba(0,0,0,.06) !important;font-weight:700 !important;min-height:30px;white-space:nowrap !important;font-size:10px !important;letter-spacing:-.2px;left:6px !important;right:6px !important;width:auto !important;max-width:none !important;padding-left:4px !important;padding-right:4px !important;overflow:hidden;text-overflow:clip;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
+      /* v56 — retirer photo/vidéo + vignette premium */
+      '.hmx-rm-btn{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,90,110,.45);background:rgba(255,90,110,.08);color:#ff8f9c;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
+      '.hmx-rm-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-rm-note{margin:8px 2px 0;font:500 13px Inter,system-ui,sans-serif;color:#e9c46a}',
+      'html body .empty-slot-photo.hmx-vg-empty{background:radial-gradient(120% 70% at 50% 22%,rgba(255,92,150,.38),rgba(120,16,52,.35) 45%,rgba(20,8,14,.95) 80%) !important;position:relative;overflow:hidden}',
+      'html body .empty-slot-photo.hmx-vg-empty .empty-slot-logo{display:none !important}',
+      '.hmx-vg-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Inter,system-ui,sans-serif;color:#f5ecf2}',
+      '.hmx-vg-ph em{font:800 10px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#f3dc9c;margin-bottom:6px}',
+      '.hmx-vg-ph b{font:700 16px Inter,system-ui,sans-serif}',
+      '.hmx-vg-ph .hmx-tz-ico{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(214,26,72,.35)}',
+      '.hmx-vg-ph .hmx-tz-ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-vg-ph .hmx-tz-deco{position:absolute;right:-14px;top:-8px;width:150px;height:150px;opacity:.22;pointer-events:none}',
+      '.hmx-vg-ph .hmx-tz-deco svg{width:100%;height:100%;fill:none;stroke:#ff8fb3;stroke-width:2.2;stroke-linecap:round}',
+      '.hmx-vg-ph .hmx-tz-deco svg .lf{fill:rgba(243,220,156,.5);stroke:none}',
+      '.hmx-vg-ph .hmx-tz-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f3dc9c;box-shadow:0 0 10px 2px rgba(243,220,156,.6)}',
+      '.hmx-vg-ph .hmx-tz-spark.s1{left:22px;top:30px}',
+      '.hmx-vg-ph .hmx-tz-spark.s3{right:28px;bottom:30%;width:3px;height:3px;opacity:.8}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1124,6 +1144,84 @@
     } catch (e) {}
   }
   noAgeGate();
+  /* v56 — RETIRER LA PHOTO / VIDÉO (couverture de la vignette + présentation du profil).
+     RÈGLE D'OR : on ajoute un bouton « Retirer » ; l'envoi et l'enregistrement
+     d'origine ne changent pas. Le retrait est appliqué juste après « Enregistrer ».
+     Débloquer : SW.retirerPhoto.bloque = false. */
+  var rmEdit = null, rmWant = { cover: false, bio: false }, rmPending = null;
+  function rmWrap() {
+    var o = window.openMyProfileEdit;
+    if (typeof o === 'function' && !o.__hmx) {
+      var w = function (m) { rmEdit = m; rmWant = { cover: false, bio: false }; var r = o.apply(this, arguments); try { rmButtons(); } catch (e) {} return r; };
+      w.__hmx = true; window.openMyProfileEdit = w;
+    }
+    var rp = window.renderMyProfile;
+    if (typeof rp === 'function' && !rp.__hmxRm) {
+      var w2 = function (id) {
+        var p = rmPending, self = this, args = arguments;
+        if (p && p.id === id && on('retirerPhoto')) {
+          rmPending = null;
+          var up = {};
+          if (p.cover) { up.photo = ''; up.photoType = 'image'; if (p.m) { p.m.photo = ''; p.m.photoType = 'image'; } }
+          if (p.bio) { up.bioCoverPhoto = ''; up.bioCoverPhotoType = 'image'; if (p.m) { p.m.bioCoverPhoto = ''; p.m.bioCoverPhotoType = 'image'; } }
+          try { db.collection('profiles').doc(id).set(up, { merge: true }).catch(function (e) { console.error('retirer photo', e); }); } catch (e) {}
+        }
+        return rp.apply(self, args);
+      };
+      w2.__hmxRm = true; window.renderMyProfile = w2;
+    }
+  }
+  function rmLabel(kind) {
+    return LANG_FR() ? 'Retirer le contenu' : 'Remove content';   /* photo OU vidéo */
+  }
+  function rmButtons() {
+    if (!on('retirerPhoto') || !rmEdit) return;
+    [['cover', 'ed-drop', 'ed-drop-label', 'ed-file'], ['bio', 'ed-bio-cover-drop', 'ed-bio-cover-drop-label', 'ed-bio-cover-file']].forEach(function (k) {
+      var drop = document.getElementById(k[1]); if (!drop) return;
+      var b = document.getElementById('hmx-rm-' + k[0]);
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.id = 'hmx-rm-' + k[0]; b.className = 'hmx-rm-btn';
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span></span>';
+        drop.insertAdjacentElement('afterend', b);
+        b.addEventListener('click', function () {
+          rmWant[k[0]] = true;
+          drop.classList.remove('has-file');
+          var l = document.getElementById(k[2]); if (l) l.textContent = (typeof t === 'function') ? t('photoPrompt') : '';
+          var inp = document.getElementById(k[3]); if (inp) inp.value = '';
+          b.style.display = 'none';
+          var n = document.getElementById('hmx-rm-note-' + k[0]);
+          if (!n) { n = document.createElement('p'); n.id = 'hmx-rm-note-' + k[0]; n.className = 'hmx-rm-note'; b.insertAdjacentElement('afterend', n); }
+          n.textContent = LANG_FR() ? 'Contenu retiré : clique sur « Enregistrer » pour confirmer.' : 'Content removed: click “Save” to confirm.';
+        });
+        var inp0 = document.getElementById(k[3]);
+        if (inp0) inp0.addEventListener('change', function () { rmWant[k[0]] = false; var n = document.getElementById('hmx-rm-note-' + k[0]); if (n) n.remove(); });
+      }
+      var span = b.querySelector('span'), lt = rmLabel(k[0]); if (span.textContent !== lt) span.textContent = lt;
+      if (!rmWant[k[0]]) b.style.display = drop.classList.contains('has-file') ? '' : 'none';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!on('retirerPhoto') || !rmEdit || !e.target || !e.target.closest || !e.target.closest('#ed-save')) return;
+    if (!document.getElementById('hmx-rm-cover') && !document.getElementById('hmx-rm-bio')) return;
+    rmPending = (rmWant.cover || rmWant.bio) ? { id: rmEdit.id, m: rmEdit, cover: rmWant.cover, bio: rmWant.bio } : null;
+  }, true);
+  /* vignette sans photo : version premium « Photo à venir » */
+  function rmVignettes() {
+    if (!on('retirerPhoto')) return;
+    var fr = LANG_FR();
+    document.querySelectorAll('.empty-slot-photo').forEach(function (p) {
+      var ph = p.querySelector(':scope > .hmx-vg-ph');
+      var want = (fr ? 'Photo à venir' : 'Photo coming soon');
+      if (ph && ph.getAttribute('data-l') === want) return;
+      if (ph) ph.remove();
+      p.classList.add('hmx-vg-empty');
+      ph = document.createElement('div'); ph.className = 'hmx-vg-ph'; ph.setAttribute('data-l', want);
+      ph.innerHTML = '<span class="hmx-tz-deco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 14c6 10 4 22-4 34M60 14c10 4 22 12 26 30"/><circle cx="52" cy="72" r="20"/><circle cx="84" cy="62" r="17"/><path d="M60 14c-14-4-26 0-32 8 12 4 24 2 32-8z" class="lf"/></svg></span><span class="hmx-tz-spark s1"></span><span class="hmx-tz-spark s3"></span>' +
+        '<span class="hmx-tz-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>' +
+        '<em>' + (fr ? 'Bientôt en exclusivité' : 'Exclusive · coming soon') + '</em><b>' + want + '</b>';
+      p.appendChild(ph);
+    });
+  }
   /* v54 — ÉTAPE 1 : TEASER PRINCIPAL SUR L'ACCUEIL (ordi + mobile).
      On garde la fonction d'origine (vrais teasers) et on ajoute seulement :
      - la case « Teaser à venir » pour chaque créatrice sans teaser ;
@@ -2736,6 +2834,7 @@
     try { guardWrap(); } catch (e) {}
     try { suTick(); } catch (e) {}
     document.documentElement.classList.toggle('hmx-tz', on('teaserAccueil'));
+    try { rmWrap(); rmButtons(); rmVignettes(); } catch (e) {}
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

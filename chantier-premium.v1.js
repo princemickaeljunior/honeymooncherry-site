@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v50 : e-mail vérifié seulement en quittant la case ; nom de scène de la modèle vérifié (déjà utilisé ou non) ; pseudo membre vérifié aussi chez les membres.
    v49 : inscription renforcée (pseudo, e-mail, mot de passe). Clé : inscriptionRenforcee.
    Images : hmx-hostess-a.webp (chat blanc, habits noirs) et hmx-hostess-b.webp (noir et rouge) — opératrice avec casque micro.
    v42 — 11/12/2026 : Chat — photo du profil (haut du chat) sans contour
@@ -1100,13 +1101,15 @@
       var uv = u.value.trim(), ul = suLine('hmx-su-u-' + form, u);
       if (!uv) suSet(ul, '', '');
       else if (!/^[a-zA-Z0-9._-]{3,20}$/.test(uv)) suSet(ul, 'warn', fr ? '3 à 20 caractères : lettres, chiffres, point, tiret' : '3 to 20 characters: letters, numbers, dot, dash');
-      else if (suModelTaken(uv)) suSet(ul, 'bad', fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.');
+      else if (suModelTaken(uv) || suTaken[suNorm(uv)] === 1) suSet(ul, 'bad', fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.');
       else suSet(ul, 'ok', fr ? 'Pseudo valide — on vérifie qu’il est libre à la création' : 'Valid username — we check it’s free when you sign up');
     }
     /* e-mail : message d'erreur affiché juste sous la case */
     if (e) {
       var el2 = suLine('hmx-su-e-' + form, e), ev2 = e.value.trim().toLowerCase();
-      if (e.getAttribute('data-hmx-taken') !== ev2 || !ev2) {
+      var inBox = document.activeElement === e;   /* v50 : tant qu'on est dans la case, le robot ne dit rien */
+      if (inBox && e.getAttribute('data-hmx-taken') !== ev2) suSet(el2, '', '');
+      else if (e.getAttribute('data-hmx-taken') !== ev2 || !ev2) {
         var chk = suEmailCheck(ev2);   /* v49 — le robot reconnaît si c'est bien une adresse e-mail */
         if (!ev2) suSet(el2, '', '');
         else if (chk === 'format') suSet(el2, 'bad', fr ? 'Ce n’est pas une adresse e-mail valide (ex. : prenom@gmail.com)' : 'This is not a valid e-mail address (e.g. name@gmail.com)');
@@ -1130,6 +1133,44 @@
     li[1].className = !pw.value ? '' : (probs.indexOf('simple') >= 0 ? 'bad' : 'ok');
     li[1].textContent = fr ? 'pas de suite trop simple (1234, azerty, password…)' : 'no easy pattern (1234, qwerty, password…)';
   }
+  /* v50 — le pseudo est-il déjà utilisé ? (membres + modèles), vérifié en quittant la case */
+  var suTaken = {};
+  function suCheckRemote(name, done) {
+    var n = suNorm(name), raw = String(name || '').trim().toLowerCase();
+    if (n.length < 3 || suTaken[n] !== undefined) { done && done(); return; }
+    var dbs = [];
+    try { if (typeof memberDb !== 'undefined' && memberDb) dbs.push(memberDb); } catch (e) {}
+    try { if (typeof db !== 'undefined' && db && dbs.indexOf(db) < 0) dbs.push(db); } catch (e) {}
+    if (!dbs.length) { done && done(); return; }
+    var d0 = dbs[0];
+    d0.collection('usernames').doc(raw).get().then(function (snap) {
+      if (snap && snap.exists) { suTaken[n] = 1; done && done(); return; }
+      suTaken[n] = 0; done && done();   /* les noms des modèles sont comparés via la liste du site (roster) */
+    }, function () { done && done(); });   /* lecture refusée → le contrôle du site à la création reste actif */
+  }
+  function suStageRefresh() {
+    var inp = document.getElementById('creator-signup-sign-name'); if (!inp) return;
+    var fr = LANG_FR(), v = inp.value.trim(), ln = suLine('hmx-su-stage', inp);
+    if (!v) { suSet(ln, '', ''); return; }
+    if (v.length < 3) { suSet(ln, 'warn', fr ? '3 caractères minimum' : '3 characters minimum'); return; }
+    if (suModelTaken(v) || suTaken[suNorm(v)] === 1) { suSet(ln, 'bad', fr ? 'Ce nom est déjà utilisé par un membre ou une modèle. Choisis-en un autre.' : 'This name is already used by a member or a model. Pick another one.'); return; }
+    if (document.activeElement === inp && suTaken[suNorm(v)] === undefined) { suSet(ln, '', ''); return; }
+    suSet(ln, 'ok', fr ? 'Nom disponible' : 'Name available');
+  }
+  document.addEventListener('focusout', function (ev) {
+    if (!on('inscriptionRenforcee') || !ev.target) return;
+    var id = ev.target.id || '';
+    if (id === 'member-su-username' || id === 'creator-signup-sign-name') suCheckRemote(ev.target.value, suTick);
+    if (/-su-email$/.test(id)) setTimeout(suTick, 0);
+  }, true);
+  document.addEventListener('focusin', function (ev) { if (on('inscriptionRenforcee') && ev.target && /-su-email$/.test(ev.target.id || '')) setTimeout(suTick, 0); }, true);
+  document.addEventListener('click', function (ev) {
+    if (!on('inscriptionRenforcee')) return;
+    var b = ev.target && ev.target.closest && ev.target.closest('#creator-signup-sign-confirm'); if (!b) return;
+    var inp = document.getElementById('creator-signup-sign-name'); if (!inp) return;
+    var v = inp.value.trim();
+    if (v && (suModelTaken(v) || suTaken[suNorm(v)] === 1)) { ev.preventDefault(); ev.stopImmediatePropagation(); suStageRefresh(); inp.focus(); }
+  }, true);
   /* blocage avant création du compte */
   document.addEventListener('click', function (ev) {
     if (!on('inscriptionRenforcee')) return;
@@ -1141,7 +1182,7 @@
     var ec = e ? suEmailCheck(e.value) : 'ok';
     if (ec === 'format') msg = fr ? 'Ce n’est pas une adresse e-mail valide.' : 'This is not a valid e-mail address.';
     else if (ec === 'jetable') msg = fr ? 'Les adresses e-mail jetables ne sont pas acceptées.' : 'Disposable e-mail addresses are not accepted.';
-    else if (u && suModelTaken(u.value.trim())) msg = fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.';
+    else if (u && (suModelTaken(u.value.trim()) || suTaken[suNorm(u.value)] === 1)) msg = fr ? 'Ce pseudo est déjà pris. Choisis-en un autre.' : 'This username is already taken. Pick another one.';
     else if (pw && suPassProblems(pw.value, u ? u.value : '', e ? e.value : '').length) msg = fr ? 'Mot de passe trop facile à deviner : évite ton pseudo, ton e-mail et les suites simples.' : 'Password too easy to guess: avoid your username, your e-mail and easy patterns.';
     if (msg) { ev.preventDefault(); ev.stopImmediatePropagation(); if (err) err.textContent = msg; }
   }, true);
@@ -1156,8 +1197,9 @@
   function suTick() {
     if (!on('inscriptionRenforcee')) return;
     ['member', 'creator'].forEach(function (f) { if (document.getElementById(f + '-su-pass')) { try { suRefresh(f); suEmailWatch(f); } catch (e) {} } });
+    try { suStageRefresh(); } catch (e) {}
   }
-  document.addEventListener('input', function (ev) { if (ev.target && /-su-(username|email|pass)$/.test(ev.target.id || '')) suTick(); }, true);
+  document.addEventListener('input', function (ev) { if (ev.target && (/-su-(username|email|pass)$/.test(ev.target.id || '') || ev.target.id === 'creator-signup-sign-name')) suTick(); }, true);
   /* v45 — fenêtre du lien du site pour la modèle */
   var SITE_LINK = 'https://honeymooncherry.com/premium';
   function linkPop() {

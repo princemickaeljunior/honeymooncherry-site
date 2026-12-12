@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v61 : profil réorganisé — description sous Suivre/J'aime, 2 boutons dorés (Chat, Abonnement), menu en barre d'icônes + flèche « Plus » qui ouvre le tiroir des fonctions à venir (Show privé, Live cam, Photos et Vidéos payantes, Tip Menu). Rien n'est supprimé : les anciens boutons restent cachés dans la page (clé profilLayout).
    v59 : profil — « Galerie » devient « Fil d'actualité » : reels (15 max) en haut, onglets Teasers (15 max) / Photos (illimité) comme Instagram (clé filActu).
    v58 : profil — photo à taille homogène + « Photo à venir » (clé profilPhoto).
    v57 : vignette sans photo = vraie carte gardée (nom, favoris, ⋮, bouton) + « Photo à venir ».
@@ -185,6 +186,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    profilLayout:  { bloque: true, nom: 'Profil v61 (ordi + mobile) : description sous les likes ; boutons Chat / Abonnement ; menu en barre d\'icônes + tiroir « Plus » des fonctions à venir' },
     filActu:       { bloque: true, nom: 'Fil d\'actualité v59 (ordi + mobile) : sur le profil, Galerie → Fil d\'actualité ; reels 15 max, teasers 15 max, photos illimitées' },
     profilPhoto:   { bloque: true, nom: 'Profil v58 (ordi + mobile) : photo du profil réduite à une taille homogène ; sans photo : présentation premium « Photo à venir » comme la vignette' },
     retirerPhoto:  { bloque: true, nom: 'Espace créatrice v56 : bouton « Retirer » pour la photo/vidéo de couverture (vignette) et la photo/vidéo de présentation du profil ; vignette sans photo en version premium « Photo à venir »' },
@@ -1043,6 +1045,39 @@
       'html.hmx-pf body #vitrine-room .vitrine-cover.hmx-pf-empty::after{display:none}',
       'html.hmx-pf body #vitrine-room .vitrine-cover .vitrine-status-badge{z-index:3}',
       '@media (min-width:900px){html.hmx-pf body #vitrine-room .vitrine-cover{height:min(48vh,480px) !important}}',
+      /* v60 — profil réorganisé */
+      'html.hmx-ly #vitrine-room-body .room-subscribe-block,html.hmx-ly #vitrine-room-body > .room-chat-cta,html.hmx-ly #vitrine-room-body > #room-watch-live-btn{display:none !important}',
+      'html.hmx-ly #vitrine-room-body .room-intro-card{margin-top:16px !important}',
+      '.hmx-ly-act{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}',
+      '.hmx-ly-act button{position:relative;height:78px;border-radius:18px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 13px/1.15 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 22px -10px rgba(201,161,90,.7),inset 0 1px 0 rgba(255,255,255,.6);padding:0 6px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important;animation:none !important}',
+      '.hmx-ly-act button:active{filter:brightness(.96)}',
+      '.hmx-ly-act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}',
+      '.hmx-ly-lk{position:absolute;top:7px;right:8px;width:20px;height:20px;border-radius:50%;background:#1a1010;display:flex;align-items:center;justify-content:center}',
+      '.hmx-ly-lk svg{width:11px !important;height:11px !important;stroke:#f1d48c !important}',
+      'html.hmx-ly #vitrine-room .room-tabs{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;grid-template-columns:none !important;width:100% !important;gap:0 !important;overflow:visible !important;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);margin:0 0 18px !important;padding:0 !important}',
+      'html.hmx-ly #vitrine-room .room-tabs .my-tab-btn{flex:1 1 0 !important;min-width:0 !important;width:auto !important;height:auto !important;margin:0 !important;background:none !important;border:0 !important;border-bottom:2px solid transparent !important;border-radius:0 !important;box-shadow:none !important;padding:12px 2px 10px !important;color:#9a8b94 !important;font-size:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;gap:0 !important;position:relative;overflow:visible !important;transform:none !important;transition:none !important;animation:none !important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      'html.hmx-ly #vitrine-room .room-tabs .my-tab-btn > :not(.hmx-ly-t){display:none !important}',
+      'html.hmx-ly #vitrine-room .room-tabs #room-tab-btn-tipmenu,html.hmx-ly #vitrine-room .room-tabs #room-tab-btn-pvt{display:none !important}',
+      '.hmx-ly-more{flex:1 1 0;min-width:0;background:none;border:0;border-bottom:2px solid transparent;padding:12px 2px 10px;color:#9a8b94;font:600 11px/1.2 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-ly-more.on{color:#f1d48c;border-bottom-color:#f1d48c}',
+      '.hmx-ly-more i{width:22px;height:22px;border-radius:50%;border:1.8px solid currentColor;display:flex;align-items:center;justify-content:center;box-sizing:border-box}',
+      '.hmx-ly-more i:after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}',
+      '.hmx-ly-more.on i:after{transform:rotate(-135deg);margin-top:3px}',
+      '.hmx-ly-dr{display:none;margin:-6px 0 20px !important}.hmx-ly-dr.open{display:block}',
+      '.hmx-ly-dr .hmcn-db{display:block !important}',
+      '.hmx-ly-it{display:flex;align-items:center;gap:12px;padding:12px;color:#d8c9d3;font:600 14px/1.3 Inter,system-ui,sans-serif}',
+      '.hmx-ly-it+.hmx-ly-it{border-top:1px solid rgba(214,169,78,.12)}',
+      '.hmx-ly-it > svg{width:22px;height:22px;fill:none;stroke:#f1d48c;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 22px}',
+      '.hmx-ly-it small{display:block;font:500 11.5px/1.3 Inter,system-ui,sans-serif;color:#8f8089;margin-top:2px}',
+      '.hmx-ly-soon{margin-left:auto;font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f1d48c;border:1px solid rgba(241,212,140,.45);border-radius:20px;padding:5px 9px;display:flex;align-items:center;gap:5px;white-space:nowrap}',
+      '.hmx-ly-soon svg{width:10px;height:10px;fill:none;stroke:#f1d48c;stroke-width:2.6}',
+      '@media(min-width:900px){.hmx-ly-more{font-size:13px;padding:14px 4px 12px}}',
+      'html.hmx-ly #vitrine-room .room-tabs .my-tab-btn.active{color:#f1d48c !important;border-bottom-color:#f1d48c !important}',
+      '.hmx-ly-t{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px/1.2 Inter,system-ui,sans-serif;text-align:center;position:relative}',
+      '.hmx-ly-t > svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-ly-t .hmx-ly-lk{top:-4px;right:calc(50% - 20px);width:14px;height:14px;box-shadow:0 0 0 1px rgba(241,212,140,.5)}',
+      '.hmx-ly-t .hmx-ly-lk svg{width:8px !important;height:8px !important;stroke-width:2.6}',
+      '@media(min-width:900px){.hmx-ly-act button{height:64px;flex-direction:row;font-size:15px;gap:10px}.hmx-ly-t{font-size:13px}html.hmx-ly #vitrine-room .room-tabs .my-tab-btn{padding:14px 4px 12px !important}}',
       /* v59 — Fil d'actualité (profil) */
       '#room-tab-panel-gallery.hmx-fv-on > :not(.hmx-fv){display:none !important}',
       '.hmx-fv{padding:6px 0 26px}',
@@ -1256,6 +1291,91 @@
       return o.apply(this, arguments);
     };
     w.__hmx = true; window.vitrineCardHtml = w;
+  }
+  /* v60 — Profil réorganisé (ordi + mobile).
+     RÈGLE D'OR : changer uniquement ce qui est demandé, ne rien supprimer.
+     Les anciens boutons restent dans la page (cachés) : les nouveaux boutons cliquent dessus.
+     Débloquer : SW.profilLayout.bloque = false. */
+  var LY_LK = '<span class="hmx-ly-lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>';
+  var LY_I = {
+    chat: '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    live: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/><circle cx="7.5" cy="10" r="1.2" fill="currentColor"/></svg>',
+    sub: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+    profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    gallery: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>',
+    chatTab: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/></svg>',
+    tipmenu: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg>',
+    pvt: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>'
+  };
+  function profilLayout() {
+    var on1 = on('profilLayout');
+    document.documentElement.classList.toggle('hmx-ly', on1);
+    if (!on1) return;
+    var B = document.getElementById('vitrine-room-body'); if (!B) return;
+    var fr = LANG_FR();
+    var sup = B.querySelector(':scope > .room-support-block'), intro = B.querySelector(':scope > .room-intro-card');
+    if (sup && intro && sup.nextElementSibling !== intro) sup.after(intro);
+    var chat = B.querySelector(':scope > .room-chat-cta'), live = B.querySelector(':scope > #room-watch-live-btn'), sub = B.querySelector('#room-subscribe-btn');
+    var liveLk = !!(live && live.classList.contains('hmcn-btn'));
+    var key = (fr ? 'fr' : 'en') + (liveLk ? 'L' : '') + (chat ? 'c' : '') + (sub ? 's' : '') + (live ? 'v' : '');
+    var act = B.querySelector(':scope > .hmx-ly-act');
+    if (!act || act.getAttribute('data-k') !== key) {
+      if (!act) act = document.createElement('div');
+      act.className = 'hmx-ly-act'; act.setAttribute('data-k', key);
+      var h = '';
+      if (chat) h += '<button type="button" data-go="chat">' + LY_I.chat + (fr ? 'Viens lui parler' : 'Talk to her') + '</button>';
+      if (sub) h += '<button type="button" data-go="sub">' + LY_I.sub + (fr ? 'Son abonnement' : 'Her subscription') + '</button>';
+      act.innerHTML = h;
+      act.style.gridTemplateColumns = 'repeat(' + Math.max(1, act.children.length) + ',1fr)';
+      act.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          var g = b.getAttribute('data-go'), t = g === 'chat' ? B.querySelector(':scope > .room-chat-cta') : g === 'live' ? B.querySelector(':scope > #room-watch-live-btn') : B.querySelector('#room-subscribe-btn');
+          if (t) t.click();
+        };
+      });
+    }
+    var anchor = intro || sup;
+    if (anchor && anchor.nextElementSibling !== act) anchor.after(act);
+    /* flèche « Plus » + tiroir des fonctions à venir (rien n'est supprimé) */
+    var tabsEl = document.querySelector('#vitrine-room .room-tabs');
+    if (tabsEl) {
+      var mo = tabsEl.querySelector(':scope > .hmx-ly-more'), dr = document.querySelector('#vitrine-room-body > .hmx-ly-dr');
+      var dk = fr ? 'fr' : 'en';
+      if (!mo) {
+        mo = document.createElement('button'); mo.type = 'button'; mo.className = 'hmx-ly-more';
+        tabsEl.appendChild(mo);
+        tabsEl.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.hmx-ly-more')) return; var d = document.querySelector('#vitrine-room-body > .hmx-ly-dr'); if (d) d.classList.remove('open'); mo.classList.remove('on'); });
+        mo.onclick = function () { var d = document.querySelector('#vitrine-room-body > .hmx-ly-dr'); if (!d) return; var o = !d.classList.contains('open'); d.classList.toggle('open', o); mo.classList.toggle('on', o); };
+      } else if (mo !== tabsEl.lastElementChild) tabsEl.appendChild(mo);
+      if (mo.getAttribute('data-k') !== dk) { mo.setAttribute('data-k', dk); mo.innerHTML = '<i></i>' + (fr ? 'Plus' : 'More'); }
+      if (!dr || dr.getAttribute('data-k') !== dk) {
+        var wasOpen = !!(dr && dr.classList.contains('open'));
+        if (!dr) { dr = document.createElement('div'); }
+        dr.className = 'hmcn-drawer hmx-ly-dr' + (wasOpen ? ' open' : ''); dr.setAttribute('data-k', dk);
+        var SOON = '<span class="hmx-ly-soon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + (fr ? 'À venir' : 'In the making') + '</span>';
+        var IT = function (ic, t, d) { return '<div class="hmx-ly-it"><svg viewBox="0 0 24 24">' + ic + '</svg><div>' + t + '<small>' + d + '</small></div>' + SOON + '</div>'; };
+        dr.innerHTML = '<div class="hmcn-dh"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">5</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
+          IT('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', fr ? 'Show privé' : 'Private show', fr ? 'Un tête-à-tête rien qu’à vous deux' : 'A one-on-one, just the two of you') +
+          IT('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>', fr ? 'Son live cam' : 'Her live cam', fr ? 'Retrouve-la en direct' : 'Join her live') +
+          IT('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', fr ? 'Photos payantes' : 'Paid photos', fr ? 'Ses photos exclusives' : 'Her exclusive photos') +
+          IT('<rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14"/>', fr ? 'Vidéos payantes' : 'Paid videos', fr ? 'Ses vidéos exclusives' : 'Her exclusive videos') +
+          IT('<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>', 'Tip Menu', fr ? 'Ses envies à la carte' : 'Her menu of treats') + '</div>';
+        dr.querySelector('.hmcn-dh').onclick = function () { dr.classList.remove('open'); mo.classList.remove('on'); };
+      }
+      if (tabsEl.nextElementSibling !== dr) tabsEl.after(dr);
+    }
+    /* menu : barre d'icônes */
+    var LB = { profile: fr ? 'Profil' : 'Profile', gallery: fr ? 'Fil d’actu' : 'News feed', chat: fr ? 'Communauté' : 'Community', tipmenu: 'Tip Menu', pvt: fr ? 'Show privé' : 'Private show' };
+    document.querySelectorAll('#vitrine-room .room-tabs .my-tab-btn').forEach(function (b) {
+      var k = (b.id || '').replace('room-tab-btn-', ''); if (!LB[k]) return;
+      var lk = b.classList.contains('hmcn-btn'), want = k + (fr ? 'fr' : 'en') + (lk ? 'L' : '');
+      var sp = b.querySelector(':scope > .hmx-ly-t');
+      if (sp && sp.getAttribute('data-k') === want) return;
+      if (sp) sp.remove();
+      sp = document.createElement('span'); sp.className = 'hmx-ly-t'; sp.setAttribute('data-k', want);
+      sp.innerHTML = (lk ? LY_LK : '') + (k === 'chat' ? LY_I.chatTab : LY_I[k]) + LB[k];
+      b.appendChild(sp);
+    });
   }
   /* v59 — Fil d'actualité sur le profil (Galerie → Fil d'actualité).
      RÈGLE D'OR : changer uniquement ce qui est demandé, ne rien supprimer.
@@ -2954,6 +3074,7 @@
     try { if (on('retirerPhoto') && window.vitrineCardHtml && !window.__hmxVgDone && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled && !m.photo; })) { window.__hmxVgDone = 1; vgWrap(); try { renderVitrineGrid(); } catch (e) {} } } catch (e) {}
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
+    try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

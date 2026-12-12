@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v53 : mobile — nom sous la flèche retour, en entier, en pastille (clé chatNomPastille).
    v52 : plus de fenêtre « 18 ans ou plus ? » à l'arrivée (clé sansAge18).
    v51 : plus de flou sur les photos et vidéos (clé sansFlou).
    v50 : e-mail vérifié seulement en quittant la case ; nom de scène de la modèle vérifié (déjà utilisé ou non) ; pseudo membre vérifié aussi chez les membres.
@@ -179,6 +180,7 @@
     legalMembre:   { bloque: false, nom: 'Legal framework — menu MEMBRE (débloqué 10/12/2026)' },
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
+    chatNomPastille: { bloque: true, nom: 'Chat v53 (mobile) : le nom passe sous les boutons, centré au-dessus de l\'accueil, dans le même style que « Welcome », dans une pastille plate et discrète, en entier (même 30 lettres) ; accueil légèrement descendu' },
     sansAge18:     { bloque: true, nom: 'v52 : plus de fenêtre « Age verification — Yes, I\'m 18 / No » à l\'arrivée : on entre directement sur le site et le free chat' },
     sansFlou:      { bloque: true, nom: 'v51 : photos et vidéos plus floutées pour les visiteurs (le bandeau 🔞 « Contenus floutés » disparaît). La mention +18 du live reste.' },
     ageInscription:{ bloque: true, nom: "Vérification d'âge à la création de compte (retirée)" },
@@ -976,6 +978,9 @@
       'html.hmx-sansflou #hm-age-bar,html.hmx-sansflou #hm-age-modal{display:none !important}',
       /* v52 — plus de fenêtre 18 ans à l'arrivée */
       'html.hmx-sansage #age-gate{display:none !important}',
+      /* v53 — mobile : nom sous la flèche retour, en entier, pastille Apple premium */
+            'html body #chat-modal.hmcn-chat .hmx-who{display:contents}',
+      '@media (max-width:700px){html body #chat-modal.hmcn-chat .chat-header{flex-wrap:wrap !important}html body #chat-modal.hmcn-chat .hmx-who{display:flex;order:50;flex:0 0 100%;justify-content:center;margin:12px 0 0;min-width:0}html body #chat-modal.hmcn-chat .hmx-who-name{flex:none !important;display:flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;min-width:0;padding:4px 12px;border-radius:999px;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-name{flex:0 1 auto !important;font-family:Inter,sans-serif !important;font-size:15px !important;line-height:22px !important;font-weight:700 !important;letter-spacing:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:anywhere;min-width:0;max-width:100%}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status{flex:none;font-size:12px !important;line-height:1 !important;margin:0 !important;display:flex;align-items:center}html body #chat-modal.hmcn-chat .hmx-who-name .chat-header-status:empty{display:none}html body #chat-modal.hmcn-chat.hmx-th-a .hmx-who-name{background:rgba(255,255,255,.5);border:1px solid rgba(224,40,122,.16);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:none}html body #chat-modal.hmcn-chat.hmx-th-b .hmx-who-name .chat-header-name{color:#fff !important}html body #chat-modal.hmcn-chat.hmx-v44 .chat-header #hmx-chat-welcome{margin-top:12px !important}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -2472,6 +2477,18 @@
       lk.addEventListener('click', linkPop);
     }
     if (lk) lk.title = LANG_FR() ? 'Ton lien à envoyer' : 'Your link to share';
+    /* v53 — mobile : nom sous la flèche retour (à gauche), en entier, dans une pastille (le bloc d'origine est seulement déplacé).
+       Débloquer : SW.chatNomPastille.bloque = false. */
+    if (hd) {
+      var av = hd.querySelector('#chat-header-avatar'), nm = hd.querySelector('#chat-header-name'), blk = nm && nm.parentNode, who = hd.querySelector('.hmx-who');
+      if (on('chatNomPastille') && av && blk && !who) {
+        who = document.createElement('div'); who.className = 'hmx-who';
+        hd.insertBefore(who, blk); who.appendChild(blk); blk.classList.add('hmx-who-name');
+      } else if (!on('chatNomPastille') && who && blk) {
+        hd.insertBefore(blk, who); blk.classList.remove('hmx-who-name'); who.remove();
+      }
+      if (nm && nm.title !== nm.textContent) nm.title = nm.textContent;
+    }
     if (bt) { var ic = th === 'a' ? MOON : SUN; if (bt.getAttribute('data-ic') !== th) { bt.innerHTML = ic; bt.setAttribute('data-ic', th); bt.title = th === 'a' ? (LANG_FR() ? 'Style noir' : 'Dark style') : (LANG_FR() ? 'Style blanc' : 'White style'); } }
     if (!document.getElementById('hmx-chat-deco')) { var dc = document.createElement('div'); dc.id = 'hmx-chat-deco'; dc.setAttribute('aria-hidden', 'true'); m.appendChild(dc); }
     var wrap = m.querySelector('.chat-body-wrap');

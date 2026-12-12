@@ -990,13 +990,23 @@
       'html.hmx-tz .hmx-tz-name{display:flex;align-items:center;gap:8px;min-width:0;font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2;padding:0 2px}',
       'html.hmx-tz .hmx-tz-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html.hmx-tz .hmx-tz-name i{flex:none;width:26px;height:26px;border-radius:50%;background:center/cover;border:2px solid #d9b765;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}',
-      'html.hmx-tz .hmx-tz-name i.e{border-style:dashed;background:rgba(255,255,255,.05)}',
-      'html.hmx-tz .teaser-strip-card.hmx-tz-empty{border:2px dashed rgba(217,183,101,.5) !important;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)) !important}',
+      'html.hmx-tz .hmx-tz-name i.e{border-style:solid;background:linear-gradient(160deg,#ff5c8a,#a80f33);color:#fff}',
+      'html.hmx-tz .teaser-strip-card.hmx-tz-empty{border:1px solid rgba(243,220,156,.55) !important;background:radial-gradient(120% 70% at 50% 18%,rgba(255,92,150,.38),rgba(120,16,52,.35) 45%,rgba(20,8,14,.95) 80%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.35) !important}',
       'html.hmx-tz .hmx-tz-ph{position:absolute;inset:0 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px;color:#c9b8c3;font-family:Inter,system-ui,sans-serif}',
-      'html.hmx-tz .hmx-tz-ph i{font-style:normal;font-size:28px;margin-bottom:8px}',
+      'html.hmx-tz .hmx-tz-ico{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(214,26,72,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+      'html.hmx-tz .hmx-tz-ico svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-tz .hmx-tz-ico svg .f{fill:#fff;stroke:none}',
+      'html.hmx-tz .hmx-tz-ph em{font:800 9.5px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#f3dc9c;margin-bottom:6px}',
+      'html.hmx-tz .hmx-tz-deco{position:absolute;right:-18px;top:-10px;width:120px;height:120px;opacity:.22;pointer-events:none}',
+      'html.hmx-tz .hmx-tz-deco svg{width:100%;height:100%;fill:none;stroke:#ff8fb3;stroke-width:2.2;stroke-linecap:round}',
+      'html.hmx-tz .hmx-tz-deco svg .lf{fill:rgba(243,220,156,.5);stroke:none}',
+      'html.hmx-tz .hmx-tz-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f3dc9c;box-shadow:0 0 10px 2px rgba(243,220,156,.6);pointer-events:none}',
+      'html.hmx-tz .hmx-tz-spark.s1{left:18px;top:26px}',
+      'html.hmx-tz .hmx-tz-spark.s2{left:14px;bottom:62px;width:4px;height:4px;opacity:.7}',
+      'html.hmx-tz .hmx-tz-spark.s3{right:24px;top:52%;width:3px;height:3px;opacity:.8}',
       'html.hmx-tz .hmx-tz-ph b{font:700 14px Inter,system-ui,sans-serif;color:#f5ecf2}',
       'html.hmx-tz .hmx-tz-ph small{font:500 11.5px/1.4 Inter,system-ui,sans-serif;margin-top:4px}',
-      'html.hmx-tz body #vitrine-teaser-section .teaser-strip-card .teaser-strip-viewprofile{white-space:nowrap !important;font-size:10px !important;letter-spacing:-.2px;left:6px !important;right:6px !important;width:auto !important;max-width:none !important;padding-left:4px !important;padding-right:4px !important;overflow:hidden;text-overflow:clip;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
+      'html.hmx-tz body #vitrine-teaser-section .teaser-strip-card .teaser-strip-viewprofile{background:linear-gradient(180deg,#fff,#f1f1f4 55%,#e3e4e9) !important;color:#1d1d1f !important;border:1px solid #fff !important;border-radius:999px !important;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 -2px 5px rgba(0,0,0,.06) !important;font-weight:700 !important;min-height:30px;white-space:nowrap !important;font-size:10px !important;letter-spacing:-.2px;left:6px !important;right:6px !important;width:auto !important;max-width:none !important;padding-left:4px !important;padding-right:4px !important;overflow:hidden;text-overflow:clip;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
@@ -1141,7 +1151,7 @@
     roster.filter(function (m) { return m && m.filled && !have[m.id]; }).forEach(function (m) {
       if (n >= LIMIT) return; n++;
       var it = document.createElement('div'); it.className = 'teaser-strip-item hmx-tz-empty-item';
-      it.innerHTML = '<div class="teaser-strip-card hmx-tz-empty" data-id="' + esc(m.id) + '"><div class="hmx-tz-ph"><i>🎬</i><b>' + (fr ? 'Teaser à venir' : 'Teaser coming soon') + '</b><small>' + (fr ? 'Sa première vidéo arrive bientôt' : 'Her first video is coming soon') + '</small></div><button type="button" class="teaser-strip-viewprofile" data-profile-id="' + esc(m.id) + '"></button></div>';
+      it.innerHTML = '<div class="teaser-strip-card hmx-tz-empty" data-id="' + esc(m.id) + '"><span class="hmx-tz-deco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 14c6 10 4 22-4 34M60 14c10 4 22 12 26 30"/><circle cx="52" cy="72" r="20"/><circle cx="84" cy="62" r="17"/><path d="M60 14c-14-4-26 0-32 8 12 4 24 2 32-8z" class="lf"/></svg></span><span class="hmx-tz-spark s1"></span><span class="hmx-tz-spark s2"></span><span class="hmx-tz-spark s3"></span><div class="hmx-tz-ph"><span class="hmx-tz-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3.5"/><path d="M17 10.2l3.6-2.3c.6-.4 1.4 0 1.4.8v6.6c0 .8-.8 1.2-1.4.8L17 13.8"/><path d="M8.6 9.6v4.8l4-2.4z" class="f"/></svg></span><em>' + (fr ? 'Bientôt en exclusivité' : 'Exclusive · coming soon') + '</em><b>' + (fr ? 'Teaser à venir' : 'Teaser coming soon') + '</b><small>' + (fr ? 'Sa première vidéo arrive bientôt' : 'Her first video is coming soon') + '</small></div><button type="button" class="teaser-strip-viewprofile" data-profile-id="' + esc(m.id) + '"></button></div>';
       row.appendChild(it);
     });
     if (!row.children.length) return;
@@ -1151,7 +1161,7 @@
       var id = card.getAttribute('data-id'), m = roster.find(function (x) { return x && x.id === id; }) || {};
       var hd = it.querySelector(':scope > .hmx-tz-name');
       if (!hd) { hd = document.createElement('div'); hd.className = 'hmx-tz-name'; it.insertBefore(hd, it.firstChild); }
-      var av = (m.photo && m.photoType !== 'video') ? '<i style="background-image:url(\'' + esc(m.photo).replace(/'/g, '%27') + '\')"></i>' : '<i class="e">👤</i>';
+      var av = (m.photo && m.photoType !== 'video') ? '<i style="background-image:url(\'' + esc(m.photo).replace(/'/g, '%27') + '\')"></i>' : '<i class="e"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></i>';
       var want = av + '<span>' + esc(tzName(m)) + '</span>';
       if (hd.innerHTML !== want) hd.innerHTML = want;
       var bt = card.querySelector('.teaser-strip-viewprofile');

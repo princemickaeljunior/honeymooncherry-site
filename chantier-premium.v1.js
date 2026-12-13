@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zt (13/12/2026) : menu public — les 2 formulaires de connexion directement dans le Menu, statiques, sur une seule page : Rejoindre = connexion Membre, Espace créatrice = connexion Créatrice (maquette 54). Les vraies pages de connexion restent (cachées derrière) et font la connexion. Retour arrière : SW.menuFormulaires.bloque = false.
    v81zs (13/12/2026) : connexion unique — une page « Connexion » avec choix Membre / Créatrice dans l'en-tête fixe, textes EN + FR complets (maquette 53). Retour arrière : SW.connexionUnique.bloque = false.
    v81zr (13/12/2026) : message « Un mot sur la sécurité » SUPPRIMÉ des pages Créatrice et Membre (demande de Prince). Retour arrière : SW.entetesIdentiques.bloque = false + remettre le bloc dans index.html / agence.html.
    v81zq (13/12/2026) : message « Un mot sur la sécurité » masqué sur les pages Créatrice et Membre. Retour arrière : SW.entetesIdentiques.bloque = false.
@@ -254,6 +255,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    menuFormulaires: { bloque: true, nom: 'Menu public v81zt (ordi + mobile) : formulaires Membre (dans Rejoindre) et Créatrice (dans Espace créatrice) affichés directement dans le Menu, sur une seule page (maquette 54) — vraies pages de connexion gardées' },
     connexionUnique: { bloque: true, nom: 'Connexion unique v81zs (ordi + mobile) : une seule page « Connexion » avec choix Membre / Créatrice dans l\'en-tête fixe, textes complets EN + FR (maquette 53)' },
     entetesIdentiques: { bloque: true, nom: 'En-têtes v81zp (ordi + mobile) : en-têtes Créatrice et Membre identiques (même hauteur, même trait plein), fixes, le contenu défile dessous (maquette 52)' },
     connexionsIdentiques: { bloque: true, nom: 'Connexions v81zm (ordi + mobile) : connexion créatrice et connexion membre identiques au design des questions (maquette 46) — champs, boutons et liens d\'origine gardés ; logo, sous-titre et ← Retour d\'origine masqués, rien supprimé' },
@@ -3796,10 +3798,212 @@
       if (b.textContent !== t) b.textContent = t;
       if (sp.textContent !== sb) sp.textContent = sb;
       var hide = (r[0] === 'burger-logout-item' || r[0] === 'burger-apply-model'); /* v81zl : « Devenir créatrice » et « Se déconnecter » masqués pour l'instant (pas supprimés) */
+      if (on('menuFormulaires') && (r[0] === 'burger-creator-login' || (r[0] === 'burger-become-member' && !logged))) hide = true; /* v81zt : remplacées par les formulaires (lignes gardées, seulement masquées) */
       var d = hide ? 'none' : ''; if (row.style.display !== d) row.style.display = d;
     });
     var hs = root.querySelector('.bs-home > span'), ht = fr ? 'Accueil' : 'Home';
     if (hs.textContent !== ht) hs.textContent = ht;
+    try { menuFormulaires(root, fr, logged); } catch (e) { console.error('chantier menu formulaires v81zt', e); }
+  }
+
+  /* v81zt — formulaires Membre + Créatrice directement dans le Menu, statiques, sur une seule page (maquette 54 validée).
+     RÈGLE D'OR : les vraies pages de connexion ne sont ni modifiées ni supprimées. Au clic, on ouvre la vraie page,
+     on y recopie l'identifiant et le mot de passe, puis on appuie sur son vrai bouton : mêmes contrôles, mêmes messages
+     d'erreur, même connexion. Les lignes « Rejoindre » et « Espace créatrice » sont seulement masquées.
+     Retour arrière : SW.menuFormulaires.bloque = false */
+  var BF_I = {
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+  };
+  function bfCss() {
+    if (document.getElementById('hmx-bf-css')) return;
+    var s = document.createElement('style'); s.id = 'hmx-bf-css';
+    s.textContent = [
+      'html:not(.hmx-bf) #hmx-bs .hmx-bfw,html:not(.hmx-bf) #hmx-bs .bs-top > .hmx-cxpill{display:none !important}',
+      'html.hmx-bf #hmx-bs .bs-top > .bs-sp{display:none}',
+      'html.hmx-bf #hmx-bs .bs-top > .hmx-cxpill{margin-left:0}',
+      'html.hmx-bf #hmx-bs .bs-top{margin-bottom:4px}',
+      '#hmx-bs .hmx-bfw{padding:0 14px 14px;box-sizing:border-box}',
+      '#hmx-bs .bf-chip{margin:0 0 12px;padding:8px 12px;border-radius:16px;border:1px solid rgba(143,79,224,.28);background:#f4eefc;color:#5b2aa8;font:700 12.5px/1.3 Inter,system-ui,sans-serif;text-align:center}',
+      '#hmx-bs .bf-cards{display:flex;flex-direction:column;gap:12px}',
+      '#hmx-bs .bf-card{margin:0;padding:14px 14px 12px;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(110,50,190,.16);border:1px solid rgba(143,79,224,.18);box-sizing:border-box;color:#2a1140;text-align:left}',
+      '#hmx-bs .bf-hd{display:flex;align-items:center;gap:12px;margin:0 0 10px}',
+      '#hmx-bs .bf-st{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff}',
+      '#hmx-bs .bf-st svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmx-bs .bf-hd b{display:block;font:700 16px/1.2 Inter,system-ui,sans-serif;color:#2a1140}',
+      '#hmx-bs .bf-hd span.s{display:block;margin-top:2px;font:400 12px/1.3 Inter,system-ui,sans-serif;color:#76629a}',
+      '#hmx-bs .bf-f{position:relative;display:block;margin:0 0 7px}',
+      '#hmx-bs .bf-f input{display:block !important;width:100% !important;height:42px !important;margin:0 !important;padding:0 44px 0 13px !important;box-sizing:border-box !important;border-radius:13px !important;border:1px solid rgba(143,79,224,.3) !important;background:#fff !important;color:#2a1140 !important;font:400 15px/1 Inter,system-ui,sans-serif !important;box-shadow:none !important;outline:none !important;-webkit-appearance:none;appearance:none}',
+      '#hmx-bs .bf-f input::placeholder{color:#9a8db3;opacity:1}',
+      '#hmx-bs .bf-f input:focus{border-color:#8f4fe0 !important;box-shadow:0 0 0 3px rgba(143,79,224,.15) !important}',
+      '#hmx-bs .bf-f.err input{border-color:#d6246e !important}',
+      '#hmx-bs .bf-eye{position:absolute;right:6px;top:50%;margin-top:-16px;width:32px;height:32px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;color:#7c3aed;cursor:pointer}',
+      '#hmx-bs .bf-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmx-bs .bf-note{margin:1px 2px 9px;font:400 11px/1.35 Inter,system-ui,sans-serif;color:#6f6290}',
+      '#hmx-bs .bf-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin:0;border:0;border-radius:15px;color:#fff;font:800 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(110,50,190,.22)}',
+      '#hmx-bs .bf-go svg{width:16px;height:16px}',
+      '#hmx-bs .bf-m .bf-go{background:linear-gradient(90deg,#e0559b,#c2246a)}',
+      '#hmx-bs .bf-c .bf-go{background:linear-gradient(90deg,#8f5ce8,#5f2fd0)}',
+      '#hmx-bs .bf-lk{display:flex;justify-content:space-between;gap:10px;margin:9px 2px 0}',
+      '#hmx-bs .bf-lk button{border:0;background:none;padding:2px 0;margin:0;font:700 12px/1.3 Inter,system-ui,sans-serif;color:#5b2aa8;text-decoration:underline;cursor:pointer;text-align:left}',
+      '#hmx-bs .bf-lk button + button{text-align:right}',
+      '@media (max-width:899px) and (max-height:760px){', /* petits téléphones : tout reste sur un seul écran */
+      'html.hmx-bf #hmx-bs .bs-top{height:52px;margin-bottom:2px}',
+      'html.hmx-bf #hmx-bs .bs-bar{height:58px}',
+      'html.hmx-bf #hmx-bs .bs-home{gap:3px}',
+      'html.hmx-bf #hmx-bs .bs-home svg{width:22px;height:22px}',
+      'html.hmx-bf #hmx-bs .bs-rows{padding-bottom:8px}',
+      '#hmx-bs .hmx-bfw{padding-bottom:6px}',
+      '#hmx-bs .bf-chip{margin-bottom:8px;padding:5px 10px;font-size:11.5px}',
+      '#hmx-bs .bf-cards{gap:8px}',
+      '#hmx-bs .bf-card{padding:9px 12px 8px;border-radius:18px}',
+      '#hmx-bs .bf-hd{margin-bottom:6px;gap:10px}',
+      '#hmx-bs .bf-st{width:32px;height:32px;border-radius:10px}',
+      '#hmx-bs .bf-st svg{width:17px;height:17px}',
+      '#hmx-bs .bf-hd b{font-size:15px}',
+      '#hmx-bs .bf-hd span.s{font-size:11px;margin-top:1px}',
+      '#hmx-bs .bf-f{margin-bottom:5px}',
+      '#hmx-bs .bf-f input{height:36px !important;font-size:15px !important;border-radius:11px !important}',
+      '#hmx-bs .bf-note{margin:0 2px 6px;font-size:10px;line-height:1.3}',
+      '#hmx-bs .bf-go{height:38px;border-radius:13px;font-size:14px}',
+      '#hmx-bs .bf-lk{margin-top:6px}',
+      '#hmx-bs .bf-lk button{font-size:11.5px}',
+      '}',
+      '@media (min-width:900px){',
+      'html.hmx-bs.hmx-bf .burger-panel{width:940px !important;max-width:calc(100vw - 40px) !important;left:max(20px,calc(50% - 470px)) !important;margin-left:0 !important}',
+      '#hmx-bs .hmx-bfw{padding:6px 40px 20px}',
+      '#hmx-bs .bf-cards{flex-direction:row;align-items:flex-start;gap:24px}',
+      '#hmx-bs .bf-card{flex:1 1 0;min-width:0;padding:20px 22px 16px}',
+      '#hmx-bs .bf-f input{height:46px !important}',
+      '#hmx-bs .bf-go{height:48px}',
+      '}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+  function bfWait(test, done, ms) {
+    var t0 = Date.now();
+    (function k() { var el = null; try { el = test(); } catch (e) { } if (el) return done(el); if (Date.now() - t0 > (ms || 4000)) return done(null); setTimeout(k, 60); })();
+  }
+  function bfSet(el, v) { if (!el) return; el.value = v; try { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { } }
+  function bfVis(el) { return !!(el && el.style.display !== 'none' && getComputedStyle(el).display !== 'none'); }
+  /* ouvre la vraie page Membre (connexion), comme le faisait la ligne « Rejoindre » */
+  function bfMemberOpen(then) {
+    var c = document.getElementById('burger-close-btn'); if (c) c.click();
+    setTimeout(function () {
+      try { if (typeof openMemberModal === 'function') openMemberModal(); else { var mb = document.getElementById('burger-become-member'); if (mb) mb.click(); } } catch (e) { console.error('menu formulaires : page membre', e); }
+      if (then) then();
+    }, 60);
+  }
+  /* ouvre la vraie page Créatrice (connexion), comme le faisait la ligne « Espace créatrice » */
+  function bfCreatorOpen(then) {
+    var real = document.getElementById('burger-creator-login'); if (real) real.click();
+    bfWait(function () {
+      var g = document.getElementById('creator-gate'); if (!bfVis(g)) return null;
+      var sv = document.getElementById('creator-signup-view'), lb = document.getElementById('show-creator-login');
+      if (bfVis(sv) && lb) lb.click();
+      return bfVis(document.getElementById('creator-login-view')) ? g : null;
+    }, function (g) { if (then) then(g); });
+  }
+  function bfCheck(card) {
+    var ok = true, first = null;
+    Array.prototype.forEach.call(card.querySelectorAll('.bf-f'), function (f) {
+      var i = f.querySelector('input'), bad = !(i.value || '').trim(); f.classList.toggle('err', bad);
+      if (bad) { ok = false; if (!first) first = i; }
+    });
+    if (first) try { first.focus(); } catch (e) { }
+    return ok;
+  }
+  function bfMemberGo(card) {
+    if (!bfCheck(card)) return;
+    var id = card.querySelector('input[data-f="id"]'), pw = card.querySelector('input[data-f="pw"]'), vi = id.value.trim(), vp = pw.value;
+    bfMemberOpen(function () {
+      bfWait(function () { return document.getElementById('member-login-id') && document.getElementById('member-login-pass') && document.getElementById('member-login-submit'); }, function (ok) {
+        if (!ok) return;
+        bfSet(document.getElementById('member-login-id'), vi); bfSet(document.getElementById('member-login-pass'), vp);
+        pw.value = ''; /* le mot de passe ne reste pas dans le menu */
+        document.getElementById('member-login-submit').click();
+      });
+    });
+  }
+  function bfCreatorGo(card) {
+    if (!bfCheck(card)) return;
+    var em = card.querySelector('input[data-f="em"]'), pw = card.querySelector('input[data-f="pw"]'), ve = em.value.trim(), vp = pw.value;
+    bfCreatorOpen(function (g) {
+      if (!g) return;
+      bfSet(document.getElementById('creator-email'), ve); bfSet(document.getElementById('creator-pass'), vp);
+      pw.value = '';
+      var sb = document.getElementById('creator-submit'); if (sb) sb.click();
+    });
+  }
+  function bfLink(k, card) {
+    if (k === 'mforgot') {
+      var mi = card.querySelector('input[data-f="id"]').value.trim();
+      bfMemberOpen(function () { bfWait(function () { return document.getElementById('member-forgot-link'); }, function (l) { if (!l) return; if (mi && /@/.test(mi)) bfSet(document.getElementById('member-login-id'), mi); l.click(); }); });
+    } else if (k === 'mnew') {
+      bfMemberOpen(function () { try { var u = (typeof memberAuth !== 'undefined' && memberAuth) ? memberAuth.currentUser : null; if ((!u || u.isAnonymous) && typeof renderMemberSignup === 'function') renderMemberSignup(); window.scrollTo(0, 0); } catch (e) { console.error('menu formulaires : inscription', e); } });
+    } else if (k === 'cforgot') {
+      var ce = card.querySelector('input[data-f="em"]').value.trim();
+      bfCreatorOpen(function (g) { if (!g) return; if (ce) bfSet(document.getElementById('creator-email'), ce); var l = document.getElementById('creator-forgot-link'); if (l) l.click(); });
+    } else if (k === 'apply') {
+      var ap = document.getElementById('burger-apply-model'); if (ap) ap.click();
+    }
+  }
+  function bfCard(cls, ic, grad, f1, f1type, f1ac, links) {
+    var c = document.createElement('form'); c.className = 'bf-card ' + cls; c.setAttribute('novalidate', ''); c.setAttribute('autocomplete', 'on');
+    c.innerHTML = '<div class="bf-hd"><span class="bf-st" style="background:' + grad + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg></span><span><b></b><span class="s"></span></span></div>' +
+      '<label class="bf-f"><input type="' + f1type + '" data-f="' + f1 + '" autocomplete="' + f1ac + '" maxlength="120" autocapitalize="off" spellcheck="false"></label>' +
+      '<label class="bf-f"><input type="password" data-f="pw" autocomplete="current-password" maxlength="128"><button type="button" class="bf-eye" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true">' + BF_I.eye + '</svg></button></label>' +
+      '<div class="bf-note"></div><button type="submit" class="bf-go"><span></span>' + Q1.chev + '</button>' +
+      '<div class="bf-lk"><button type="button" data-k="' + links[0] + '"></button><button type="button" data-k="' + links[1] + '"></button></div>';
+    c.querySelector('.bf-eye').addEventListener('click', function (e) { e.preventDefault(); var i = c.querySelector('input[data-f="pw"]'); i.type = i.type === 'password' ? 'text' : 'password'; });
+    c.addEventListener('input', function (e) { var f = e.target.closest('.bf-f'); if (f) f.classList.remove('err'); });
+    c.addEventListener('submit', function (e) { e.preventDefault(); e.stopPropagation(); if (cls === 'bf-m') bfMemberGo(c); else bfCreatorGo(c); });
+    c.querySelector('.bf-lk').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; e.preventDefault(); e.stopPropagation(); bfLink(b.getAttribute('data-k'), c); });
+    return c;
+  }
+  function menuFormulaires(root, fr, logged) {
+    var o = on('menuFormulaires'); document.documentElement.classList.toggle('hmx-bf', o); if (!o) return;
+    bfCss();
+    var rows = root.querySelector('.bs-rows'), top = root.querySelector('.bs-top'); if (!rows || !top) return;
+    var w = rows.querySelector(':scope > .hmx-bfw');
+    if (!w) {
+      w = document.createElement('div'); w.className = 'hmx-bfw';
+      w.innerHTML = '<div class="bf-chip"></div><div class="bf-cards"></div>';
+      var cs = w.querySelector('.bf-cards');
+      cs.appendChild(bfCard('bf-m', BF_I.heart, 'linear-gradient(145deg,#ff7ab8,#d6246e)', 'id', 'text', 'username', ['mforgot', 'mnew']));
+      cs.appendChild(bfCard('bf-c', BF_I.lock, 'linear-gradient(145deg,#b58cff,#6a2fd6)', 'em', 'email', 'username', ['cforgot', 'apply']));
+      w.querySelector('.bf-m input[data-f="id"]').id = 'hmx-bf-mid'; w.querySelector('.bf-m input[data-f="pw"]').id = 'hmx-bf-mpw';
+      w.querySelector('.bf-c input[data-f="em"]').id = 'hmx-bf-cem'; w.querySelector('.bf-c input[data-f="pw"]').id = 'hmx-bf-cpw';
+      rows.insertBefore(w, rows.firstChild);
+      root.addEventListener('click', function (e) { if (!e.target.closest('.hmx-cxpill')) Array.prototype.forEach.call(root.querySelectorAll('.hmx-cxpill.open'), function (x) { cxMenu(x, false); }); });
+    }
+    /* bouton des langues (le même que sur les pages de connexion) */
+    var pl = top.querySelector(':scope > .hmx-cxpill');
+    if (!pl && cxVitrineSel()) { pl = cxPill(cxVitrineSel); top.appendChild(pl); }
+    if (pl) cxPillSync(pl);
+    var T = fr ? {
+      chip: 'Compte 100 % gratuit — sans frais d’inscription',
+      m: ['Rejoindre', 'Compte membre — connexion', 'Pseudo ou e-mail', 'Mot de passe', 'Garde ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.', 'Se connecter', 'Mot de passe oublié ?', 'Créer un compte'],
+      c: ['Espace créatrice', 'Accéder à mon tableau de bord', 'Email', 'Mot de passe', 'Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.', 'Entrer', 'Mot de passe oublié ?', 'Postuler pour être modèle']
+    } : {
+      chip: '100% free account — no sign-up fees',
+      m: ['Join', 'Member account — log in', 'Username or email', 'Password', 'Keep your password somewhere safe on your phone so you can find it.', 'Log in', 'Forgot password?', 'Create an account'],
+      c: ['Creator space', 'Go to my dashboard', 'Email', 'Password', 'Save your password somewhere safe on your phone so you can find it.', 'Enter', 'Forgot password?', 'Apply to become a model']
+    };
+    cxTxt(w.querySelector('.bf-chip'), T.chip);
+    [['.bf-m', T.m, 'id'], ['.bf-c', T.c, 'em']].forEach(function (x) {
+      var c = w.querySelector(x[0]), t = x[1]; if (!c) return;
+      cxTxt(c.querySelector('.bf-hd b'), t[0]); cxTxt(c.querySelector('.bf-hd span.s'), t[1]);
+      var i1 = c.querySelector('input[data-f="' + x[2] + '"]'), i2 = c.querySelector('input[data-f="pw"]');
+      if (i1.placeholder !== t[2]) { i1.placeholder = t[2]; i1.setAttribute('aria-label', t[2]); }
+      if (i2.placeholder !== t[3]) { i2.placeholder = t[3]; i2.setAttribute('aria-label', t[3]); }
+      cxTxt(c.querySelector('.bf-note'), t[4]); cxTxt(c.querySelector('.bf-go > span'), t[5]);
+      var lk = c.querySelectorAll('.bf-lk button'); cxTxt(lk[0], t[6]); cxTxt(lk[1], t[7]);
+    });
+    /* membre déjà connecté : pas de formulaire, la ligne « Rejoindre / Mon compte » d'origine revient */
+    var m = w.querySelector('.bf-m'), d = logged ? 'none' : ''; if (m.style.display !== d) m.style.display = d;
+    var ch = w.querySelector('.bf-chip'); if (ch.style.display !== d) ch.style.display = d;
   }
 
   /* v81zl — questions de la créatrice à la 1re ouverture de son espace (maquettes 42 validées). RÈGLE D'OR : mêmes champs que la fiche de profil (nom, pays, plateformes, audience, contenu, disponibilité, origine, nationalité, âge, silhouette, orientation, curseurs, présentation), enregistrés au même endroit (profiles/{slot}, fusion). « Je ne veux pas répondre » partout : on passe, rien n'est enregistré pour cette question. Rien n'est supprimé. Retour arrière : SW.questionsCreatrice.bloque = false */

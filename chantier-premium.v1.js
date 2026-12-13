@@ -36,6 +36,10 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81e : bloc hero (icône + titre + texte encadré) au-dessus des onglets Main reel / Archive ; vidéo 300 px sur ordi.
+   v81d : onglets Main reel / Archive en barre horizontale comme l'accueil (icône + texte, soulignement or), cibles séparées par un espace.
+   v81c : REEL PRINCIPAL en vrai format réseau social (maquette 3) : onglets Main reel / Archive, grande carte vidéo avec nom + légende et icônes grisées, bouton Remplacer le reel, Enregistrer / Supprimer ; légende, visibilité, partage et règles rangés dans « Réglages et partage » (replié, rien supprimé). Interrupteurs : reelSocial, reelIcones.
+   v81b : REEL PRINCIPAL — refait pour de bon comme la maquette 3c : plus de grande carte autour de la page, titre « Main reel » et « Ton teaser principal » masqués (le titre est dans l'en-tête), texte d'intro court de la maquette (l'ancien long texte reste dans la page, caché), interrupteur « Visible » sans chevauchement du texte, « Partager ta page » dans un cadre. Rien supprimé, apparence seulement.
    v81 : ACCUEIL — le haut est fixe sur l'Accueil aussi (Menu + petite photo + 3 chiffres, comme les autres pages) ; le grand cercle de photo ne défile plus (plus de doublon) ; le grand vide sous l'en-tête est retiré. REEL PRINCIPAL — nom + légende affichés sur la carte vidéo, « Partager ta page » dans un cadre, séparateurs retirés (comme la maquette 3c). Apparence seulement.
    v80 : EN-TÊTE FIXE — l'en-tête Menu reste en haut ; une barre profil compacte (photo ronde + abonnements / abonnés / likes, vrais chiffres) est ajoutée DANS l'en-tête fixe, donc le contenu défile dessous sans jamais passer derrière. Toutes les pages créatrice ; sur l'Accueil elle apparaît dès qu'on défile (le grand profil reste en haut de page). Interrupteur : enteteFixe.
    v79b : Messages — l'anneau doré des avatars n'est plus coupé et ne touche plus les bords (marge interne + anneau dessiné dans l'avatar). RÈGLE : aucun élément (cercle, texte, bouton) ne doit en toucher ou en chevaucher un autre.
@@ -238,6 +242,7 @@
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
+    reelIcones:    { bloque: true, nom: 'Reel principal v81c : icônes ♥ 💬 ➤ 🔖 sur la carte vidéo, grisées (affichage seulement, les likes / commentaires seront construits à la fin)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
     pubVide:       { bloque: true, nom: 'Profil public v77 : Teasers / Catalogue vides = 3 rangées de cases grises + texte « bientôt »' },
@@ -1610,6 +1615,38 @@
       '.hmx-mrs-ov span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e7e0d3;overflow-wrap:anywhere}',
       '.hmx-mrs-share{background:#17131a;border:1px solid #2a2430;border-radius:16px;padding:14px;margin-top:18px;box-sizing:border-box}',
       '.hmx-mrs-share > h3:first-child{margin-top:0 !important}',
+      /* v81b — Reel principal exactement comme la maquette 3c (clé reelSocial) */
+      'html.hmx-mrs #my-tab-panel-teaser{background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 auto !important;padding:6px 14px 22px !important;max-width:470px !important}',
+      'html.hmx-mrs #my-tab-panel-teaser > h2,html.hmx-mrs #my-tab-panel-teaser > h3:first-of-type{display:none !important}',
+      'html.hmx-mrs #my-tab-panel-teaser > p.hmx-mrs-old{display:none !important}',
+      'html.hmx-mrs #my-tab-panel-teaser > .hmx-mrs-note{display:block;margin:6px 0 0;padding:12px 14px;background:#17131a;border:1px solid #2a2430;border-radius:14px;color:#cfc8d6;font:400 13.5px/1.55 Inter,system-ui,sans-serif}',
+      'html.hmx-mrs #my-tab-panel-teaser #my-teaser-preview{margin-top:14px !important}',
+      'html.hmx-mrs #my-tab-panel-teaser div[style*="justify-content:space-between"]{gap:14px !important;padding:12px 14px !important}',
+      'html.hmx-mrs #my-tab-panel-teaser div[style*="justify-content:space-between"] > div:first-child{flex:1 1 auto;min-width:0}',
+      'html.hmx-mrs #my-tab-panel-teaser div[style*="justify-content:space-between"] > button{flex:0 0 46px !important}',
+      'html.hmx-mrs .hmx-mrs-share #my-teaser-share-link-note{background:none !important;border:0 !important;padding:0 !important;margin:10px 0 0 !important}',
+      /* v81c — Reel principal format réseau social (maquette 3) */
+      '.hmx-mrs-hero{margin-top:6px;padding:16px;border:1px solid #2a2430;border-radius:18px;background:#120f14;box-sizing:border-box}',
+      '.hmx-mrs-hero .ht{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:#f4efe6;font:700 21px/1.2 Inter,system-ui,sans-serif}',
+      '.hmx-mrs-hero .ht svg{flex:0 0 26px;width:26px;height:26px;fill:none;stroke:#d8b970;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-mrs-hero .hp{padding:14px;border:1px solid #2a2430;border-radius:14px;color:#cfc8d6;font:400 13.5px/1.55 Inter,system-ui,sans-serif}',
+      '.hmx-mrs-hero + .hmx-mrs-seg{margin-top:14px}',
+      '@media(min-width:861px){html.hmx-mrs #my-tab-panel-teaser #my-teaser-preview{width:300px !important;max-width:300px !important}}',
+      '.hmx-mrs-seg{display:flex;margin-top:6px;border-bottom:1px solid #1f1a22;box-sizing:border-box}',
+      '.hmx-mrs-seg button{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 6px;background:none;border:0;border-bottom:2px solid transparent;color:#7e7686;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transform:none !important}',
+      '.hmx-mrs-seg button.on{color:#f4efe6;border-bottom-color:#d8b970}',
+      '.hmx-mrs-seg svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-mrs-seg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html.hmx-mrs #my-tab-panel-teaser #my-teaser-preview{width:min(100%,380px) !important;max-width:380px !important;aspect-ratio:9/14;margin:14px auto 0 !important}',
+      '.hmx-mrs-ov{padding-right:72px !important}',
+      '.hmx-mrs-rail{position:absolute;right:10px;bottom:14px;display:flex;flex-direction:column;gap:10px;pointer-events:none}',
+      '.hmx-mrs-rail i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(20,16,22,.72);border:1px solid #3a3340;opacity:.55}',
+      '.hmx-mrs-rail svg{width:22px;height:22px;fill:none;stroke:#f4efe6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-mrs-setb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:14px;padding:14px;background:#17131a;border:1px solid #2a2430;border-radius:14px;color:#f4efe6;font:700 15px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}',
+      '.hmx-mrs-setb svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#7e7686;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}',
+      '.hmx-mrs-setb.open svg{transform:rotate(90deg)}',
+      '.hmx-mrs-set[hidden]{display:none}.hmx-mrs-set{margin-top:12px}',
+      '.hmx-mrs-set > *:first-child{margin-top:0 !important}',
       /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
       '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
       '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
@@ -2449,8 +2486,68 @@
      (les reels sont dans le Fil d'actualité). Rien n'est supprimé. Débloquer : SW.mainReel.bloque = false. */
   var MR_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z" fill="currentColor"/></svg>';
   /* v81 — Reel principal : nom + légende sur la carte vidéo, « Partager ta page » dans un cadre (apparence seulement, rien déplacé hors de la page) */
+  var mrsOpen = false;
+  var MRS_I = {
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    cmt: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    send: '<svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+    mark: '<svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+    reel: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',
+    arch: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/></svg>',
+    chev: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+  /* v81c — structure réseau social : onglets, carte vidéo + icônes grisées, boutons, réglages repliés. Rien supprimé : les éléments sont seulement déplacés dans « Réglages et partage » (mêmes ids, mêmes boutons). */
+  function mrsLayout(pn, fr) {
+    var pv = pn.querySelector('#my-teaser-preview'), file = pn.querySelector('#my-teaser-file'), sv = pn.querySelector('#my-teaser-save-btn'), share = pn.querySelector('.hmx-mrs-share');
+    if (!pv || !file || !sv || !share) return;
+    /* onglets Main reel / Archive */
+    var seg = pn.querySelector(':scope > .hmx-mrs-seg');
+    if (!seg) {
+      seg = document.createElement('div'); seg.className = 'hmx-mrs-seg';
+      seg.innerHTML = '<button type="button" class="on" data-a="m">' + MRS_I.reel + '<span></span></button><button type="button" data-a="a">' + MRS_I.arch + '<span></span></button>';
+      pn.insertBefore(seg, pn.firstChild);
+      /* v81e : bloc d'introduction (icône + titre + texte encadré) AU-DESSUS des onglets. Le texte vient du paragraphe d'origine, qui reste masqué (rien supprimé). */
+      var oldp = pn.querySelector('.hmx-mrs-old'), hero = document.createElement('div'); hero.className = 'hmx-mrs-hero';
+      hero.innerHTML = '<div class="ht">' + MRS_I.reel + '<span></span></div><div class="hp"></div>';
+      hero.querySelector('.hp').textContent = oldp ? oldp.textContent : ''; if (!oldp) hero.querySelector('.hp').hidden = true;
+      pn.insertBefore(hero, seg);
+      seg.querySelector('[data-a=a]').onclick = function () { var b = document.getElementById('my-tab-btn-content'); if (b) b.click(); };
+    }
+    var hs = pn.querySelector('.hmx-mrs-hero .ht span'); if (hs) hs.textContent = fr ? 'Reel principal' : 'Main reel';
+    var l1 = fr ? 'Reel principal' : 'Main reel', l2 = fr ? 'Archives' : 'Archive', bs = seg.querySelectorAll('button span');
+    if (bs[0].textContent !== l1) bs[0].textContent = l1; if (bs[1].textContent !== l2) bs[1].textContent = l2;
+    /* icônes grisées sur la carte vidéo */
+    var ov = pv.querySelector(':scope > .hmx-mrs-ov');
+    if (ov && on('reelIcones') && !pv.querySelector(':scope > .hmx-mrs-rail')) {
+      var rl = document.createElement('div'); rl.className = 'hmx-mrs-rail'; rl.setAttribute('aria-hidden', 'true');
+      rl.innerHTML = '<i>' + MRS_I.heart + '</i><i>' + MRS_I.cmt + '</i><i>' + MRS_I.send + '</i><i>' + MRS_I.mark + '</i>'; pv.appendChild(rl);
+    }
+    /* bouton « Remplacer le reel » quand une vidéo existe déjà */
+    var lab = file.closest('label'), has = !!pv.querySelector('video,img:not(.hmx-mrs-x)');
+    if (lab) {
+      var want = has ? (fr ? 'Remplacer le reel' : 'Replace reel') : (fr ? 'Choisir une vidéo' : 'Choose a video');
+      for (var ni = 0; ni < lab.childNodes.length; ni++) { var nd = lab.childNodes[ni]; if (nd.nodeType === 3 && nd.nodeValue.trim() && nd.nodeValue.trim() !== want) nd.nodeValue = want; }
+    }
+    /* réglages repliés */
+    var set = pn.querySelector(':scope > .hmx-mrs-set'), sb = pn.querySelector(':scope > .hmx-mrs-setb');
+    if (!set) {
+      var saveRow = sv.parentElement, chooseRow = lab && lab.parentElement;
+      set = document.createElement('div'); set.className = 'hmx-mrs-set'; set.hidden = !mrsOpen;
+      sb = document.createElement('button'); sb.type = 'button'; sb.className = 'hmx-mrs-setb' + (mrsOpen ? ' open' : '');
+      sb.innerHTML = '<span></span>' + MRS_I.chev;
+      sb.onclick = function () { mrsOpen = !mrsOpen; set.hidden = !mrsOpen; sb.classList.toggle('open', mrsOpen); };
+      saveRow.after(sb); sb.after(set);
+      var mv = [pn.querySelector(':scope > .hmx-mrs-note'), chooseRow && chooseRow.nextElementSibling, pn.querySelector('#my-teaser-caption'), (pn.querySelector('#my-teaser-visible-toggle') || {}).parentElement, share];
+      var n = share.nextElementSibling; while (n) { mv.push(n); n = n.nextElementSibling; }
+      mv.forEach(function (x) { if (x && x !== saveRow && x !== sb && x !== set && x.parentElement === pn) set.appendChild(x); });
+    }
+    var sl = sb.firstChild, st = fr ? 'Réglages et partage' : 'Settings and sharing'; if (sl && sl.textContent !== st) sl.textContent = st;
+  }
   function mrsFix(pn) {
     var fr = LANG_FR(), m = dfFindM(), pv = pn.querySelector('#my-teaser-preview');
+    var nt = pn.querySelector(':scope > .hmx-mrs-note'), ntx = fr ? 'C\u2019est ta vitrine gratuite, mise en avant sur l\u2019accueil du site. Un lien à coller dans ta bio pour ramener du monde.' : 'This is your free showcase, featured on the site\u2019s homepage. Paste the link in your bio to bring people in.';
+    if (!nt) { var p0 = pn.querySelector(':scope > p'); if (p0) { nt = document.createElement('p'); nt.className = 'hmx-mrs-note'; p0.classList.add('hmx-mrs-old'); p0.parentNode.insertBefore(nt, p0); } }
+    if (nt && nt.textContent !== ntx) nt.textContent = ntx;
     if (pv) {
       var cap = pn.querySelector('#my-teaser-caption'), txt = cap && cap.value ? cap.value.trim() : '', ph = fr ? 'Ta légende apparaît ici.' : 'Your caption appears here.';
       var ov = pv.querySelector(':scope > .hmx-mrs-ov'); if (!ov) { ov = document.createElement('div'); ov.className = 'hmx-mrs-ov'; pv.appendChild(ov); }
@@ -2464,6 +2561,7 @@
         var n = st; while (n && n.tagName !== 'HR') { var nx = n.nextElementSibling; sh.appendChild(n); n = nx; }
       }
     }
+    mrsLayout(pn, fr);
   }
   function mainReel() {
     var on1 = on('mainReel'); document.documentElement.classList.toggle('hmx-mr', on1); document.documentElement.classList.toggle('hmx-mrs', on1 && on('reelSocial'));

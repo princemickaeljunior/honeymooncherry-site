@@ -43,6 +43,8 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zr (13/12/2026) : message « Un mot sur la sécurité » SUPPRIMÉ des pages Créatrice et Membre (demande de Prince). Retour arrière : SW.entetesIdentiques.bloque = false + remettre le bloc dans index.html / agence.html.
+   v81zq (13/12/2026) : message « Un mot sur la sécurité » masqué sur les pages Créatrice et Membre. Retour arrière : SW.entetesIdentiques.bloque = false.
    v81zp (13/12/2026) : en-têtes Créatrice et Membre identiques (hauteur de barre, trait plein), fixes, contenu qui défile dessous (maquette 52). Retour arrière : SW.entetesIdentiques.bloque = false.
    v81zo (13/12/2026) : connexions — page créatrice construite jusqu'en bas, cadenas de la puce retiré, textes FR selon la langue choisie, haut de la page membre sans clignotement (maquette 50).
    v81zn (13/12/2026) : connexions — haut fixe (barre + rond + titre) avec trait dessous, menu des langues façon Apple, cadenas bleu retiré, « Back to site » sur les deux pages (maquettes 47 + 48). Retour arrière : SW.connexionsIdentiques.bloque = false.
@@ -2392,6 +2394,8 @@
       'html.hmx-ep.hmx-cx #creator-gate.hmx-cxg .hmx-cxtop{border-bottom:1px solid #e0cef6 !important}',
       'html.hmx-ep.hmx-cx #creator-gate.hmx-cxg .hmx-cxhd{border-bottom:1px solid #e0cef6 !important}',
       'html.hmx-ep.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .security-reminder-note::before{display:none !important} /* cadenas bleu qui chevauchait « Un mot sur la sécurité » : masqué, pas supprimé */',
+      '/* v81zq : message « Un mot sur la sécurité » masqué sur les deux pages (Créatrice et Membre) — masqué, pas supprimé. Retour arrière : SW.entetesIdentiques.bloque = false */',
+      'html.hmx-ep.hmx-cx #creator-gate.hmx-cxg .security-reminder-note,html.hmx-ep.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .security-reminder-note{display:none !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3960,6 +3964,12 @@
     };
   }
 
+  /* v81zr (demande de Prince) : le message « Un mot sur la sécurité » est SUPPRIMÉ de la page Membre (construit par l'application) ; il l'est aussi du code de la page Créatrice dans index.html et agence.html. Idempotent. */
+  function motSecuriteSupprime() {
+    if (!on('entetesIdentiques')) return;
+    var l = document.querySelectorAll('#creator-gate .security-reminder-note, #member-modal-body .security-reminder-note');
+    for (var i = 0; i < l.length; i++) l[i].parentNode.removeChild(l[i]);
+  }
   /* v81zb — Postuler / FAQ / Règles du site : décor seulement (héros, cartes, icônes). Les textes juridiques ne sont jamais modifiés : ils sont seulement répartis en cartes. */
   var Q1 = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
@@ -6518,6 +6528,7 @@
     try { pagesQ1(); } catch (e) { console.error('chantier pages v81zb', e); }
     try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }
     try { connexionsIdentiques(); } catch (e) { console.error('chantier connexions v81zm', e); }
+    try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

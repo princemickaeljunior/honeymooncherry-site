@@ -39,6 +39,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81r : 3 pages validées (interrupteur pagesOutils) : Tools (4 onglets sur une ligne, calendrier en cadre), Members (cartes homogènes, lieu sous le nom), Coach (conversation ; seul « Understanding your clients » reste visible, « Tips & growing your page » masqué, pas supprimé).
+   v81q : point 4 — Archive : le haut de la page ne saute plus quand on change d'onglet ou de filtre (textes superposés dans le même cadre, la page ne rétrécit jamais). Rien d'autre.
    v81p : 4 pages validées (interrupteur pagesTextes) : Main reel (texte dans un seul cadre, vidéo ordi en largeur 16:9), Rules (casques retirés, cadenas + « Legal update in progress », lignes homogènes), Business & Advices et règles des teasers (titres dorés, textes en cadres justifiés).
    v81o : Fan lounge sur UNE SEULE page (ordi + mobile) : phrase courte, zone de texte basse, textes en trop masqués (interrupteur loungeUnePage, maquette validée). Rien d'autre.
    v81n : Fan lounge — la page s'ouvre en haut (plus de défilement forcé) et le titre est « Fan lounge / Salon des fans » (même nom et icône que le menu). Rien d'autre.
@@ -257,6 +259,7 @@
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
+    pagesOutils:   { bloque: true, nom: 'v81r : 3 pages validées (Tools, Members, Coach clients seulement) : cadres homogènes, onglets en une ligne, cartes membres' },
     pagesTextes:   { bloque: true, nom: 'v81p : 4 pages validées (Main reel texte + vidéo ordi en largeur, Rules sans casque, Business & Advices, règles des teasers) : cadres homogènes, textes en blocs' },
     menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
     titreAnim:     { bloque: false, nom: 'v81j/k (COUPÉ) : titre animé comme la page' },
@@ -1723,6 +1726,7 @@
       /* v81f — pas de tiroir, onglet Archive, barre titre */
       '.hmx-mrs-note{display:none !important}',
       'html.hmx-tb-on .hmx-mrs-hero .ht{display:none}',
+      '.hmx-mrs-hero .hp{display:grid}.hmx-mrs-hero .hp[hidden]{display:none}.hmx-mrs-hero .hp-m,.hmx-mrs-hero .hp-a{grid-area:1/1}.hmx-mrs-hero .hp-a{visibility:hidden}.hmx-mrs-ta .hmx-mrs-hero .hp-m{visibility:hidden}.hmx-mrs-ta .hmx-mrs-hero .hp-a{visibility:visible}',
       '.hmx-mrs-arch{display:none}',
       'html.hmx-mrs body #my-tab-panel-teaser.hmx-mrs-ta > *:not(.hmx-mrs-hero):not(.hmx-mrs-seg):not(.hmx-mrs-arch){display:none !important}',
       '#my-tab-panel-teaser.hmx-mrs-ta > .hmx-mrs-arch{display:block}',
@@ -1812,6 +1816,53 @@
       '.hmx-as-lvbox .sealw{position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center}',
       '.hmx-as-lvbox .lkb{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#0b090c;border:1px solid #3a3340;color:#cfc8d6;display:flex;align-items:center;justify-content:center}',
       '.hmx-as-lvbox .lkb svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
+      /* v81r — Tools, Members, Coach (clé pagesOutils). Coach : seul le sujet « Understanding your clients » reste visible ; « Tips & growing your page » est MASQUÉ, pas supprimé. */
+      'html.hmx-p5 #my-tab-panel-tools > p{max-width:none !important;margin:6px 0 0 !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p5 #my-tools-zone{margin-top:14px !important}',
+      'html.hmx-p5 #my-tools-zone .tabs-arrows-row-visible{display:none !important}',
+      'html.hmx-p5 #my-tools-zone #tools-tabs{display:grid !important;grid-template-columns:repeat(4,1fr);gap:0 !important;overflow:visible !important;border-bottom:1px solid #2a2430;padding:0 !important;margin:0 !important}',
+      'html.hmx-p5 #tools-tabs .room-tab-btn{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:11px 2px !important;background:none !important;border:0 !important;border-bottom:2px solid transparent !important;border-radius:0 !important;margin-bottom:-1px;color:#7e7686 !important;font:600 12px/1.2 Inter,system-ui,sans-serif !important;box-shadow:none !important;white-space:nowrap}',
+      'html.hmx-p5 #tools-tabs .room-tab-btn svg{width:22px;height:22px;margin:0 !important}',
+      'html.hmx-p5 #tools-tabs .room-tab-btn.active{color:#f4efe6 !important;border-bottom-color:#d8b970 !important}',
+      'html.hmx-p5 #tool-panel-calendar.active{margin-top:14px;padding:16px;border:1px solid #2a2430;border-radius:16px;background:#15111a;box-sizing:border-box}',
+      'html.hmx-p5 #tool-panel-calendar .cal-nav{gap:8px;margin-bottom:14px}',
+      'html.hmx-p5 #tool-panel-calendar .cal-nav-label{order:0;flex:1;text-align:left !important;font:600 22px/1.2 Fraunces,Georgia,serif !important;color:#f4efe6 !important;white-space:nowrap}',
+      'html.hmx-p5 #tool-panel-calendar #cal-prev{order:1}html.hmx-p5 #tool-panel-calendar #cal-year-select{order:2}html.hmx-p5 #tool-panel-calendar #cal-next{order:3}',
+      'html.hmx-p5 #tool-panel-calendar .cal-nav-btn{width:34px !important;height:34px !important;border-radius:50% !important;background:none !important;border:1px solid #3a3340 !important;color:#cfc8d6 !important;flex:none}',
+      'html.hmx-p5 #tool-panel-calendar .cal-year-select{height:34px;padding:0 12px;border-radius:999px !important;border:1px solid #6a5a34 !important;background:#2a2314 !important;color:#d8b970 !important;font:700 14px/1 Inter,system-ui,sans-serif !important;flex:none}',
+      'html.hmx-p5 #tool-panel-calendar .cal-grid{gap:6px 0}',
+      'html.hmx-p5 #tool-panel-calendar .hmx-dow{display:block;text-align:center;padding:4px 0;color:#7e7686;font:600 12px/1.2 Inter,system-ui,sans-serif}',
+      'html.hmx-p5 #tool-panel-calendar .cal-cell{aspect-ratio:auto;height:36px;background:none !important;border:0 !important;border-radius:50% !important;color:#f4efe6;font:400 15px/1 Inter,system-ui,sans-serif}',
+      'html.hmx-p5 #tool-panel-calendar .cal-cell.today{border:2px solid #d8b970 !important;width:36px;margin:0 auto;color:#f4efe6}',
+      'html.hmx-p5 #tool-panel-calendar .cal-cell.empty{height:36px}',
+      'html.hmx-p5.hmx-tb-on #my-profile-body.hm-cview-section > #my-tab-panel-members.active > h2:first-child{display:block !important;margin:16px 2px 10px !important;color:#d8b970 !important;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.12em;text-transform:uppercase}',
+      'html.hmx-p5 #my-tab-panel-members > p{max-width:none !important;margin:0 !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p5 .my-members-filter-row{display:grid !important;grid-template-columns:1fr 1fr;gap:0 !important;max-width:none !important;margin-top:14px !important;border-bottom:1px solid #2a2430}',
+      'html.hmx-p5 .my-members-filter-btn{background:none !important;border:0 !important;border-bottom:2px solid transparent !important;border-radius:0 !important;margin-bottom:-1px;padding:12px 6px !important;color:#7e7686 !important;font:600 15px/1.2 Inter,system-ui,sans-serif !important;box-shadow:none !important}',
+      'html.hmx-p5 .my-members-filter-btn.active{color:#f4efe6 !important;border-bottom-color:#d8b970 !important}',
+      'html.hmx-p5 #my-members-zone{max-width:none !important;margin-top:4px !important}',
+      'html.hmx-p5 #my-members-zone .member-view-card{margin:10px 0 0;border-radius:16px;background:#15111a;border:1px solid #2a2430;overflow:hidden}',
+      'html.hmx-p5 #my-members-zone .member-view-toggle{display:grid !important;grid-template-columns:52px 1fr 20px;column-gap:14px;align-items:center;width:100%;min-height:76px;padding:12px 14px !important;background:none !important;border:0 !important;text-align:left;box-sizing:border-box}',
+      'html.hmx-p5 #my-members-zone .member-view-avatar{grid-column:1;grid-row:1 / span 2;width:52px !important;height:52px !important;margin:4px;border-radius:50%;box-shadow:0 0 0 2px #0b090c,0 0 0 4px #d8b970;box-sizing:border-box;object-fit:cover;font-size:16px}',
+      'html.hmx-p5 #my-members-zone .member-view-name{grid-column:2;grid-row:1;display:block;min-width:0;color:#f4efe6;font:600 16px/1.25 Inter,system-ui,sans-serif}',
+      'html.hmx-p5 #my-members-zone .hmx-ml{grid-column:2;grid-row:2;display:block;min-width:0;margin-top:3px;color:#9b93a3;font:400 13px/1.3 Inter,system-ui,sans-serif}',
+      'html.hmx-p5 #my-members-zone .member-view-toggle:not(:has(.hmx-ml)) .member-view-name{grid-row:1 / span 2}',
+      'html.hmx-p5 #my-members-zone .member-view-chevron{grid-column:3;grid-row:1 / span 2;color:#7e7686;font-size:20px;text-align:center}',
+      'html.hmx-p5 #my-members-zone .member-view-details{padding:0 14px 14px !important}',
+      'html.hmx-p5 #my-members-zone .member-view-loc{display:none}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-bubble-row{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:start;margin-top:12px}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-mini-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#f3dca0,#c9a15a);font-size:16px}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-bubble-text{max-width:none !important;min-width:0;padding:14px 16px !important;background:#15111a !important;border:1px solid #2a2430 !important;border-radius:4px 16px 16px 16px !important;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p5 #coach-cr-body:has(#coach-cr-welcome-bullets ul) #coach-cr-welcome-intro{border-bottom:0 !important;border-radius:4px 16px 0 0 !important;padding-bottom:0 !important}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-welcome-list{margin:0 0 0 44px !important;padding:10px 16px 14px 34px !important;background:#15111a;border:1px solid #2a2430;border-top:0;border-radius:0 0 16px 16px;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-welcome-list li::marker{color:#d8b970}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-welcome-list li:not(:nth-child(2)){display:none}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn[data-theme="tips"]{display:none !important}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-choice{margin:12px 0 0 44px !important}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn[data-theme="clients"]{display:grid !important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;width:100%;padding:14px 16px !important;background:#15111a !important;border:1px solid #d8b970 !important;border-radius:16px !important;box-sizing:border-box;text-align:left}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn[data-theme="clients"] .coach-theme-btn-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;display:flex;align-items:center;justify-content:center}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn-title{display:block;color:#f4efe6;font:600 15px/1.3 Inter,system-ui,sans-serif}',
+      'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn-desc{display:block;margin-top:3px;color:#9b93a3;font:400 13px/1.4 Inter,system-ui,sans-serif}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -2629,14 +2680,22 @@
     mrsArch(pn, fr);
   }
   var mrsTab = 'm', mrsFilt = 'all', mrsKey = '';
+  /* v81q : le haut de la page (titre, texte, onglets, filtres) ne bouge plus quand on change d'onglet ou de filtre : la page ne rétrécit jamais pendant qu'on est dessus */
+  function mrsHold(pn) {
+    try {
+      var cs = getComputedStyle(pn), h = pn.offsetHeight;
+      if (cs.boxSizing !== 'border-box') h -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      var cur = parseFloat(pn.style.minHeight) || 0; if (h > cur) pn.style.minHeight = h + 'px';
+    } catch (e) {}
+  }
   function mrsArch(pn, fr) {
     var seg = pn.querySelector(':scope > .hmx-mrs-seg'), ar = pn.querySelector(':scope > .hmx-mrs-arch'), m = dfFindM(); if (!seg) return;
     if (!ar) {
       ar = document.createElement('div'); ar.className = 'hmx-mrs-arch'; seg.after(ar);
-      seg.querySelector('[data-a=a]').onclick = function () { mrsTab = 'a'; mrsKey = ''; mrsArch(pn, LANG_FR()); try { titreMenu(); } catch (e) {} };
-      seg.querySelector('[data-a=m]').onclick = function () { mrsTab = 'm'; mrsKey = ''; mrsArch(pn, LANG_FR()); try { titreMenu(); } catch (e) {} };
+      seg.querySelector('[data-a=a]').onclick = function () { mrsHold(pn); mrsTab = 'a'; mrsKey = ''; mrsArch(pn, LANG_FR()); try { titreMenu(); } catch (e) {} };
+      seg.querySelector('[data-a=m]').onclick = function () { mrsHold(pn); mrsTab = 'm'; mrsKey = ''; mrsArch(pn, LANG_FR()); try { titreMenu(); } catch (e) {} };
       ar.addEventListener('click', function (e) {
-        var ch = e.target.closest('[data-f]'); if (ch) { mrsFilt = ch.getAttribute('data-f'); mrsKey = ''; mrsArch(pn, LANG_FR()); return; }
+        var ch = e.target.closest('[data-f]'); if (ch) { mrsHold(pn); mrsFilt = ch.getAttribute('data-f'); mrsKey = ''; mrsArch(pn, LANG_FR()); return; }
         var c = e.target.closest('[data-open]'); if (c) { try { openLightbox(c.getAttribute('data-open'), c.getAttribute('data-ty')); } catch (er) {} }
       });
     }
@@ -2645,7 +2704,14 @@
     var hp = pn.querySelector('.hmx-mrs-hero .hp'), oldp = pn.querySelector('.hmx-mrs-old'), htx = mrsTab === 'a'
       ? (fr ? 'Ton espace de rangement : tes reels, tes photos et ton coffre, au même endroit. Toi seule le vois ici.' : 'Your storage space: your reels, photos and vault in one place. Only you see it here.')
       : (oldp ? oldp.textContent : '');
-    if (hp) { if (mrsTab === 'm' && !htx) hp.hidden = true; else { hp.hidden = false; if (hp.textContent !== htx) hp.textContent = htx; } }
+    if (hp) {
+      /* v81q : les deux textes (Main reel / Archive) sont superposés dans le même cadre : le cadre garde toujours la même hauteur, les onglets ne bougent pas */
+      var hm = hp.querySelector('.hp-m'), ha = hp.querySelector('.hp-a');
+      if (!hm || !ha) { hp.textContent = ''; hm = document.createElement('span'); hm.className = 'hp-m'; ha = document.createElement('span'); ha.className = 'hp-a'; hp.appendChild(hm); hp.appendChild(ha); }
+      var tm = oldp ? oldp.textContent : '', ta2 = fr ? 'Ton espace de rangement : tes reels, tes photos et ton coffre, au même endroit. Toi seule le vois ici.' : 'Your storage space: your reels, photos and vault in one place. Only you see it here.';
+      if (hm.textContent !== tm) hm.textContent = tm; if (ha.textContent !== ta2) ha.textContent = ta2;
+      hp.hidden = !tm && mrsTab === 'm';
+    }
     if (mrsTab !== 'a' || !m) return;
     var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; }), tz = (m.galleryVideos || []).filter(function (x) { return x && x.url; }),
         ph = (m.galleryPhotos || []).filter(function (x) { return x && x.url; }), vl = (m.privateVideos || []).concat(m.privatePhotos || []).filter(function (x) { return x && x.url; });
@@ -2887,6 +2953,9 @@
     var onT = on('titreMenu'), tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
     document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates')); document.documentElement.classList.toggle('hmx-lg1', on('loungeUnePage'));
     var p4 = on('pagesTextes'); document.documentElement.classList.toggle('hmx-p4', p4);
+    /* v81r : Tools / Members / Coach (clé pagesOutils) */
+    var p5 = on('pagesOutils'); document.documentElement.classList.toggle('hmx-p5', p5);
+    if (p5) { try { var l5 = LANG_FR() ? 'fr' : 'en'; ['my-tab-panel-tools', 'my-tab-panel-members', 'my-tab-panel-coach'].forEach(function (i) { var e5 = document.getElementById(i); if (e5 && e5.getAttribute('lang') !== l5) e5.setAttribute('lang', l5); }); document.querySelectorAll('#tool-panel-calendar .cal-grid').forEach(function (g5) { if (g5.querySelector('.hmx-dow')) return; var dw = LANG_FR() ? ['D', 'L', 'M', 'M', 'J', 'V', 'S'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S']; for (var q5 = 6; q5 >= 0; q5--) { var sp = document.createElement('span'); sp.className = 'hmx-dow'; sp.textContent = dw[q5]; g5.insertBefore(sp, g5.firstChild); } }); document.querySelectorAll('#my-members-zone .member-view-card').forEach(function (c5) { var tg = c5.querySelector('.member-view-toggle'), lc = c5.querySelector('.member-view-loc'); if (!tg || !lc) return; var tx = lc.textContent.trim(), ml = tg.querySelector('.hmx-ml'); if (!tx) return; if (!ml) { ml = document.createElement('span'); ml.className = 'hmx-ml'; var nm = tg.querySelector('.member-view-name'); if (nm) nm.after(ml); else tg.appendChild(ml); } if (ml.textContent !== tx) ml.textContent = tx; }); } catch (e) {} }
     if (p4) { try { var l4 = LANG_FR() ? 'fr' : 'en'; ['my-tab-panel-teaser', 'my-tab-panel-ideas'].forEach(function (i) { var e4 = document.getElementById(i); if (e4 && e4.getAttribute('lang') !== l4) e4.setAttribute('lang', l4); }); document.querySelectorAll('.hmcn-badge.hmcn-rules b').forEach(function (b4) { var t4 = LANG_FR() ? 'Mise à jour juridique' : 'Legal update in progress'; if (b4.textContent !== t4) b4.textContent = t4; }); } catch (e) {} }
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;

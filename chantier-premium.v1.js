@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v77 : accueil créatrice = 4 symboles (Catalogue, Reels, Salon, Messages) + mini tableau de bord (chiffres réels : photos, teasers, reels, coffre, non lus, conversations, commandes en attente) ; profil public = 3 rangées « bientôt » quand teasers / catalogue vides. Interrupteurs : accueil4, pubVide.
    v76f : « Modifier mes infos » — barre du haut retirée (titre + croix d'origine), pourcentages à la taille des autres textes avec jauge simple (boutons – / + gardés). v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -230,6 +231,8 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
+    pubVide:       { bloque: true, nom: 'Profil public v77 : Teasers / Catalogue vides = 3 rangées de cases grises + texte « bientôt »' },
     feedSocial:    { bloque: true, nom: 'Fil d\'actualité v76e (ordi + mobile) : habillage réseau social noir et or + carte « Quoi de neuf ? » (apparence seulement)' },
     editSocial:    { bloque: true, nom: 'Modifier mes infos v76d (ordi + mobile) : habillage réseau social + pourcentages premium (apparence seulement, enregistrement inchangé)' },
     editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
@@ -1344,6 +1347,7 @@
       '.hmx-fv-grid.t .hmx-fv-cell{aspect-ratio:9/16}.hmx-fv-grid.p .hmx-fv-cell{aspect-ratio:1}',
       '.hmx-fv-cell video,.hmx-fv-cell img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
       '.hmx-fv-cell .pl{position:absolute;right:8px;top:7px;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}',
+      '.hmx-fv-ph{display:flex;align-items:center;justify-content:center;background:#16121a;color:#3a3340;cursor:default;pointer-events:none}.hmx-fv-grid.t .hmx-fv-ph,.hmx-fv-grid.p .hmx-fv-ph{aspect-ratio:1}.hmx-fv-ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hmx-fv-grid.t .hmx-fv-ph svg{fill:currentColor;stroke:none}.hmx-fv-soon{margin:0;padding:16px 8px 0}',
       '.hmx-fv-empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--text-muted,#a99);font:500 13px/1.5 Inter,system-ui,sans-serif}',
       '@media(min-width:900px){.hmx-fv-grid{gap:6px}.hmx-fv-cell{border-radius:6px}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
@@ -1523,6 +1527,24 @@
       '.hmx-as-dash .ch{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#7e7686;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}',
       '.hmx-as-dash.open .ch{transform:rotate(90deg)}',
       '.hmx-as-lv{display:none;margin-top:10px}.hmx-as-lv.open{display:block}',
+      /* v77 — 4e symbole Messages + mini tableau de bord (clé accueil4) */
+      '.hmx-as-tabs button{position:relative}',
+      '.hmx-as-tabs .bd{position:absolute;top:4px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#d8b970;color:#2a1a0c;font:700 10px/16px Inter,system-ui,sans-serif;text-align:center}',
+      '.hmx-as-tabs .bd[hidden],.hmx-as-md[hidden]{display:none}',
+      '.hmx-as-md{margin-top:12px;background:#17131a;border:1px solid #2a2430;border-radius:16px;padding:14px}',
+      '.hmx-as-md h5{margin:0 0 10px;font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d8b970}',
+      '.hmx-as-md .k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}',
+      '.hmx-as-md .k3>div{background:#0f0c11;border:1px solid #2a2430;border-radius:12px;padding:10px 6px;text-align:center;min-width:0}',
+      '.hmx-as-md .k3 b{display:block;font:700 22px/1.2 Inter,system-ui,sans-serif;color:#f4efe6}',
+      '.hmx-as-md .k3 span{display:block;margin-top:2px;font:400 11.5px/1.3 Inter,system-ui,sans-serif;color:#9b93a3;overflow-wrap:anywhere}',
+      '.hmx-as-cv{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none;border:0;border-top:1px solid #1f1a22;color:#f4efe6;text-align:left;cursor:pointer;box-sizing:border-box}',
+      '.hmx-as-cv .a{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#241d1a;display:flex;align-items:center;justify-content:center;color:#8d8496}',
+      '.hmx-as-cv .a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-cv .tx{flex:1;min-width:0}.hmx-as-cv b{display:block;font:600 14px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-as-cv small{display:block;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9b93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-as-cv .u{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#d8b970;color:#2a1a0c;font:700 11px/20px Inter,system-ui,sans-serif;text-align:center}',
+      '.hmx-as-all{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6px;padding:10px 0 0;background:none;border:0;color:#d8b970;font:600 14px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-align:left}',
+      '.hmx-as-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 18px}',
       '.hmx-as-tabs{display:flex;margin-top:14px;border-bottom:1px solid #1f1a22}',
       '.hmx-as-tabs button{flex:1;display:flex;justify-content:center;align-items:center;padding:11px 0;background:none;border:0;border-bottom:2px solid transparent;color:#7e7686;cursor:pointer}',
       '.hmx-as-tabs button.on{color:#f4efe6;border-bottom-color:#d8b970}',
@@ -2411,10 +2433,23 @@
     chev: '<svg class="ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
     reel: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',
+    users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.7c2.2.6 3.5 2.3 3.5 5.3"/></svg>',
+    msg: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
     chat: '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
     play: '<svg class="p" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'
   };
-  var asTab = 'c', asBusy = false;
+  var asTab = 'c', asBusy = false, asMsg = null, asMsgT = 0;
+  /* v77 : lecture des conversations de la créatrice (lecture seule, mêmes données que l'onglet Messages) */
+  function asMsgLoad(m) {
+    if (Date.now() - asMsgT < 45000) return; asMsgT = Date.now();
+    try {
+      db.collection('profiles').doc(m.id).collection('conversations').orderBy('lastMessageAt', 'desc').limit(100).get().then(function (sn) {
+        var u = 0, o = 0, rows = [];
+        sn.forEach(function (d) { var c = d.data() || {}; u += (c.creatorUnreadCount || 0); o += (c.pendingCustomOrderCount || 0) + (c.pendingTipOrderCount || 0); if (rows.length < 3) rows.push({ n: c.memberUsername || '', p: c.lastMessageText || '', u: c.creatorUnreadCount || 0 }); });
+        asMsg = { u: u, c: sn.size, o: o, rows: rows }; var B0 = document.querySelector('#my-profile-body > .hmx-as-b'); if (B0) { B0.removeAttribute('data-gk'); B0.removeAttribute('data-mk'); }
+      }).catch(function (e) { console.error('chantier accueil messages', e); });
+    } catch (e) { console.error('chantier accueil messages', e); }
+  }
   function asClick(id) { var b = document.getElementById(id); if (b) b.click(); }
   /* v76c — niveaux façon réseau social : badges « compte vérifié » colorés selon les 6 paliers du site */
   function asTiers() {
@@ -2483,7 +2518,7 @@
     if (!B) {
       B = document.createElement('div'); B.className = 'hmx-as-b hm-home-part';
       B.innerHTML = '<button type="button" class="hmx-as-dash">' + AS_I.chart + '<span class="tx"><b></b><small></small></span>' + AS_I.chev + '</button><div class="hmx-as-lv"></div>' +
-        '<div class="hmx-as-tabs"><button type="button" data-t="c">' + AS_I.grid + '</button><button type="button" data-t="r">' + AS_I.reel + '</button><button type="button" data-t="l">' + AS_I.chat + '</button></div><div class="hmx-as-gw"></div>';
+        '<div class="hmx-as-tabs"><button type="button" data-t="c">' + AS_I.grid + '</button><button type="button" data-t="r">' + AS_I.reel + '</button><button type="button" data-t="l">' + (on('accueil4') ? AS_I.users : AS_I.chat) + '</button>' + (on('accueil4') ? '<button type="button" data-t="m">' + AS_I.msg + '<span class="bd" hidden></span></button>' : '') + '</div><div class="hmx-as-md" hidden></div><div class="hmx-as-gw"></div>';
       tabsRow.before(B);
       var dbtn = B.querySelector('.hmx-as-dash'), lv = B.querySelector('.hmx-as-lv');
       dbtn.onclick = function () { dbtn.classList.toggle('open'); lv.classList.toggle('open'); };
@@ -2510,7 +2545,37 @@
     var dt = B.querySelector('.hmx-as-dash .tx b'), ds = B.querySelector('.hmx-as-dash .tx small');
     if (dt) { var w1 = fr ? 'Ton tableau de bord' : 'Your dashboard', w2 = fr ? 'Niveau et règles' : 'Level and rules'; if (dt.textContent !== w1) dt.textContent = w1; if (ds.textContent !== w2) ds.textContent = w2; }
     B.querySelectorAll('.hmx-as-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === asTab); });
-    /* grille : Catalogue (photos) ou Reels (stories) */
+    /* v77 : mini tableau de bord sous le symbole choisi (chiffres réels uniquement) */
+    var md = B.querySelector('.hmx-as-md');
+    if (md && on('accueil4')) {
+      asMsgLoad(m);
+      var tbd = B.querySelector('.hmx-as-tabs .bd'); if (tbd) { var uu = asMsg ? asMsg.u : 0; tbd.hidden = !uu; tbd.textContent = uu > 99 ? '99+' : String(uu); }
+      var tv = (m.galleryVideos || []).length, pv = (m.privateVideos || []).length;
+      var cards = {
+        c: ['Catalogue', [[photos.length, 'Photos'], [tv, 'Teasers'], [photos.length + tv, 'Total']]],
+        r: ['Reels', [[reels.length, 'Reels'], [Math.max(0, DF_MAX_R - reels.length), fr ? 'Places libres' : 'Slots left'], [pv, fr ? 'Dans le coffre' : 'In vault']]],
+        m: ['Messages', [[asMsg ? asMsg.u : '…', fr ? 'Non lus' : 'Unread'], [asMsg ? asMsg.c : '…', 'Conversations'], [asMsg ? asMsg.o : '…', fr ? 'Commandes en attente' : 'Pending orders']]]
+      };
+      var cd = cards[asTab];
+      if (!cd) { md.hidden = true; }
+      else {
+        var mk = [asTab, fr ? 'fr' : 'en', JSON.stringify(cd[1]), asMsg ? JSON.stringify(asMsg.rows) : ''].join('|');
+        if (md.getAttribute('data-mk') !== mk) {
+          md.setAttribute('data-mk', mk);
+          var mh = '<h5>' + esc(cd[0]) + '</h5><div class="k3">' + cd[1].map(function (k) { return '<div><b>' + esc(String(k[0])) + '</b><span>' + esc(k[1]) + '</span></div>'; }).join('') + '</div>';
+          if (asTab === 'm') {
+            if (asMsg && asMsg.rows.length) mh += asMsg.rows.map(function (r) { return '<button type="button" class="hmx-as-cv"><span class="a">' + AS_I.user + '</span><span class="tx"><b>' + esc(r.n || (fr ? 'Membre' : 'Member')) + '</b><small>' + esc(r.p) + '</small></span>' + (r.u ? '<span class="u">' + r.u + '</span>' : '') + '</button>'; }).join('');
+            else if (asMsg) mh += '<div class="hmx-as-hint">' + (fr ? 'Aucun message pour le moment. Tes conversations apparaîtront ici.' : 'No messages yet. Your conversations will appear here.') + '</div>';
+            mh += '<button type="button" class="hmx-as-all"><span>' + (fr ? 'Ouvrir tous mes messages' : 'Open all my messages') + '</span>' + AS_I.chev + '</button>';
+          }
+          md.innerHTML = mh;
+          md.querySelectorAll('.hmx-as-cv,.hmx-as-all').forEach(function (bt) { bt.onclick = function () { asClick('my-tab-btn-messages'); }; });
+        }
+        md.hidden = false;
+      }
+    }
+    /* grille : Catalogue (photos) ou Reels (stories) ; v77 : pas de grille sur l'onglet Messages */
+    if (asTab === 'm') { B.querySelector('.hmx-as-gw').innerHTML = ''; B.removeAttribute('data-gk'); return; }
     var items = asTab === 'r' ? reels : photos;
     var gk = [asTab, fr ? 'fr' : 'en', asBusy ? 1 : 0, items.map(function (x) { return x.docId || x.id || x.url; }).join(',')].join('|');
     if (B.getAttribute('data-gk') === gk) return;
@@ -2754,11 +2819,17 @@
       '<button type="button" data-t="p" class="' + (fvTab === 'p' ? 'on' : '') + '"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Catalogue</button></div>';
     h += '<div class="hmx-fv-grid ' + fvTab + '">' + (list.length ? list.map(function (x) {
       return '<button type="button" class="hmx-fv-cell" data-u="' + esc(x.url) + '" data-ty="' + (fvTab === 't' ? 'video' : 'image') + '">' + fvMedia(x.url, fvTab === 't') + (fvTab === 't' ? '<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>' : '') + '</button>';
-    }).join('') : '<p class="hmx-fv-empty">' + emp + '</p>') + '</div>';
+    }).join('') : (on('pubVide') ? hmxPhCells(fvTab) : '<p class="hmx-fv-empty">' + emp + '</p>')) + '</div>' + ((!list.length && on('pubVide')) ? '<p class="hmx-fv-empty hmx-fv-soon">' + emp + '</p>' : '');
     box.innerHTML = h;
     box.querySelectorAll('.hmx-fv-tabs button').forEach(function (b) { b.onclick = function () { fvTab = b.getAttribute('data-t'); box.removeAttribute('data-k'); filActu(); }; });
     box.querySelectorAll('.hmx-fv-reel').forEach(function (b) { b.onclick = function () { try { openStoryViewer(id, +b.getAttribute('data-i')); } catch (e) {} }; });
     box.querySelectorAll('.hmx-fv-cell').forEach(function (b) { b.onclick = function () { try { openLightbox(b.getAttribute('data-u'), b.getAttribute('data-ty')); } catch (e) {} }; });
+  }
+  /* v77 — profil public : teasers / catalogue vides = 3 rangées de 3 cases grises (interrupteur pubVide) */
+  function hmxPhCells(tab) {
+    var ic = tab === 't' ? '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>' : '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.2"/></svg>', o = '';
+    for (var i = 0; i < 9; i++) o += '<div class="hmx-fv-cell hmx-fv-ph" aria-hidden="true">' + ic + '</div>';
+    return o;
   }
   /* v58 — profil : « Photo à venir » premium si pas de photo (même présentation que la vignette).
      Débloquer : SW.profilPhoto.bloque = false. */

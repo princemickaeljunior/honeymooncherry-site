@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v67 : accueil épuré (ordi + mobile) — grand titre et texte de l'accueil cachés (pas supprimés) ; ordi : bloc Bienvenue + Rejoindre centré et resserré, trait doré entre Reels et Nos créatrices ; icône ▶ Reels alignée avec la photo de la créatrice. Clé : accueilEpure. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v66 : salon — messages affichés seulement depuis l'ouverture (tests cachés, pas supprimés), carte « Sois le premier à discuter » (salon + entrée), carte « Reels à venir », mobile : boutons Reels | Catalogue côte à côte ; « Photos » devient « Catalogue » dans le profil et le dashboard.
    v65 : salon — page d'entrée en un seul hero (cerises + règles + Entrer dans le salon) ; bouton Entrer solide ; « Rejoindre le salon » ferme la page profil avant la connexion ; photo de la créatrice de secours ; anciens messages hors règles cachés.
    v64 : salon des fans en plein écran (ordi + mobile) : Reels et Catalogue du Fil d'actualité en haut, chat en dessous, annonce épinglée, messages de la créatrice en rose, modération de chaque bulle (numéros, e-mails, liens, insultes multilingues), dialogue sous chaque reel ; dans le dashboard « Salon des fans » (clé salonFans).
@@ -192,6 +193,7 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     salonFans:     { bloque: true, nom: 'Salon des fans v64 (ordi + mobile) : plein écran, Reels + Catalogue en haut, chat modéré en dessous' },
     mainReel:      { bloque: true, nom: 'Dashboard v63 : Cherry Teaser → Main reel / Reel principal, partie Reels cachée' },
     uniTailles:    { bloque: true, nom: 'Dashboard v63 : Reel principal, Fil d\'actualité et coffre privé à tailles unifiées (ordi + mobile)' },
@@ -1326,7 +1328,14 @@
       '@media(min-width:900px){.hmx-fv-grid{gap:6px}.hmx-fv-cell{border-radius:6px}}',
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
-      '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}'
+      '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}',
+      /* v67 accueil épuré — RÈGLE D'OR : changer uniquement ce qui est demandé. Débloquer : SW.accueilEpure.bloque = false */
+      'html.hmx-acc #t-vitrine-title,html.hmx-acc #t-vitrine-body{display:none !important}',
+      'html.hmx-acc .hm-reels-title{margin-left:6px}',
+      '@media(min-width:900px){html.hmx-acc .hero.hmx-acc-h{min-height:0 !important;padding:34px 0 30px !important;margin:0 auto !important;text-align:center !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;border-bottom:1px solid rgba(212,175,110,.18)}',
+      'html.hmx-acc .hero.hmx-acc-h .eyebrow{justify-content:center !important;margin:0 0 22px !important}',
+      'html.hmx-acc .hero.hmx-acc-h .vitrine-hero-actions{justify-content:center !important;margin:0 !important}',
+      'html.hmx-acc .creator-carousel-section.hmx-acc-sep{border-top:1px solid rgba(212,175,110,.18) !important;padding-top:26px !important;margin-top:10px !important}}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -3958,6 +3967,9 @@
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }
     try { mainReel(); document.documentElement.classList.toggle('hmx-uni', on('uniTailles')); } catch (e) { console.error('chantier main reel', e); }
     try { salonFans(); } catch (e) { console.error('chantier salon des fans', e); }
+    try { /* v67 accueil épuré */ var acc = on('accueilEpure'); document.documentElement.classList.toggle('hmx-acc', acc);
+      if (acc) { var ey = document.getElementById('t-vitrine-eyebrow'), hh = ey && ey.closest('.hero'); if (hh) hh.classList.add('hmx-acc-h');
+        Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

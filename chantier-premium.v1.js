@@ -7,8 +7,11 @@
    3. Débloquer plus tard : quand le site aura du trafic, on
       débloque. Code prévu pour se débloquer facilement.
    4. Ne rien casser : travail propre et professionnel.
-   RÈGLE D'OR : changer uniquement ce qui est demandé, sans
-   toucher à aucun autre élément.
+   RÈGLE D'OR (Prince) : je fais UNIQUEMENT ce qui est demandé,
+   je ne touche à rien d'autre ; toutes les pages sont
+   homogènes ; une maquette validée est IDENTIQUE sur le site
+   (ordi + mobile, EN + FR) ; AUCUN élément n'en touche ou n'en
+   chevauche un autre ; si c'est ambigu, je demande avant de coder.
    ============================================================
 
    chantier-premium.v1.js — 10/12/2026 (maquettes v4 validées)
@@ -36,7 +39,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
-   v81l : RETOUR EN ARRIÈRE — titreMenu et pagesPlates coupés (bloque:false) ; Fan lounge, menu et en-têtes comme avant v81f.
+   v81m : on revient à la v81i (barre titre, trait AU-DESSUS du titre, pages sans contour homogènes, traits sous l'en-tête). Les ajouts v81j/k (renommage du menu, titre animé, Fan lounge une page) sont COUPÉS (interrupteurs menuLounge, titreAnim, loungeUnePage = bloque:false).
+   v81l : (annulé par v81m) RETOUR EN ARRIÈRE — titreMenu et pagesPlates coupés (bloque:false) ; Fan lounge, menu et en-têtes comme avant v81f.
    v81k : le titre part en même temps que la page dès le clic sur le menu.
    v81j : menu « Comments » renommé Fan lounge / Salon des fans ; titre animé comme la page ; Fan lounge sur une seule page (phrase courte, zone de texte basse, liste des commentaires seulement s'il y en a).
    v81i : pages SANS grand contour, colonne centrée 470 px, cadres / boutons / titres de section homogènes (Fan lounge, Fil d'actualité, Main reel, Messages), barre profil resserrée (pagesPlates).
@@ -249,8 +253,11 @@
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
-    pagesPlates:   { bloque: false, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
-    titreMenu:     { bloque: false, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
+    pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
+    menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
+    titreAnim:     { bloque: false, nom: 'v81j/k (COUPÉ) : titre animé comme la page' },
+    loungeUnePage: { bloque: false, nom: 'v81j (COUPÉ) : Fan lounge sur une seule page (zone de texte basse, textes masqués)' },
+    titreMenu:     { bloque: true, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
     reelIcones:    { bloque: true, nom: 'Reel principal v81c : icônes ♥ 💬 ➤ 🔖 sur la carte vidéo, grisées (affichage seulement, les likes / commentaires seront construits à la fin)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
@@ -1608,8 +1615,8 @@
       'html.hmx-cb-on #my-profile-shell > .topbar{display:grid !important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}',
       'html.hmx-cb-on #my-profile-shell > .topbar > *{min-width:0}',
       /* v81g — traits fins comme sur la maquette : sous la ligne Menu / langue, et sous la barre profil (toute la largeur de l'en-tête) */
-      'html.hmx-pp.hmx-cb-on #my-profile-shell > .topbar{border-bottom:1px solid #2a2430 !important;box-shadow:none !important}',
-      'html.hmx-pp.hmx-cb-on .hmx-cb{border-top:1px solid #2a2430 !important;margin-top:8px;padding-top:8px;padding-bottom:8px}',
+      'html.hmx-cb-on #my-profile-shell > .topbar{border-bottom:1px solid #2a2430 !important;box-shadow:none !important}',
+      'html.hmx-cb-on .hmx-cb{border-top:1px solid #2a2430 !important;margin-top:8px;padding-top:8px;padding-bottom:8px}',
       '.hmx-cb{grid-column:1/-1;order:99;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:0 auto;padding:6px 2px 2px;box-sizing:border-box;min-height:56px}',
       '.hmx-cb[hidden]{display:none}',
       '.hmx-cb .a{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid #d8b970;background:#241d1a;display:flex;align-items:center;justify-content:center;color:#8d8496;box-sizing:border-box;overflow:hidden}',
@@ -1662,12 +1669,12 @@
       /* v81j — Fan lounge sur une seule page ; mouvement du titre comme celui de la page */
       '@keyframes hmxTbIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}',
       '.hmx-tb.hmx-tb-in{animation:hmxTbIn .35s ease both}',
-      'html.hmx-pp .lg-dta{min-height:84px !important;height:84px;resize:none}',
-      'html.hmx-pp .lg-dp{font-size:13.5px}',
-      'html.hmx-pp #my-tab-panel-comments > p{display:none}',
-      'html.hmx-pp #my-tab-panel-comments #my-comments-zone{margin-top:12px !important}',
-      'html.hmx-pp #my-comments-zone > .gallery-empty:only-child{display:none}',
-      'html.hmx-pp #my-tab-panel-comments #hmx-lg-dash .lg-dl{margin-top:16px !important}',
+      'html.hmx-pp.hmx-lg1 .lg-dta{min-height:84px !important;height:84px;resize:none}',
+      'html.hmx-pp.hmx-lg1 .lg-dp{font-size:13.5px}',
+      'html.hmx-pp.hmx-lg1 #my-tab-panel-comments > p{display:none}',
+      'html.hmx-pp.hmx-lg1 #my-tab-panel-comments #my-comments-zone{margin-top:12px !important}',
+      'html.hmx-pp.hmx-lg1 #my-comments-zone > .gallery-empty:only-child{display:none}',
+      'html.hmx-pp.hmx-lg1 #my-tab-panel-comments #hmx-lg-dash .lg-dl{margin-top:16px !important}',
       /* v81i — pages sans grand contour, tailles homogènes (cadre 16 px / trait #2a2430, boutons 52 px, titres de section dorés) */
       'html.hmx-pp #my-profile-body.hm-cview-section > .my-tab-panel.active{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:10px 14px 28px !important;max-width:470px !important;margin:0 auto !important;box-sizing:border-box}',
       'html.hmx-pp #my-profile-shell > .topbar{padding-bottom:0 !important}',
@@ -2845,19 +2852,19 @@
   function titreMenu() {
     /* v81l : RETOUR EN ARRIÈRE demandé. Interrupteurs titreMenu et pagesPlates coupés (bloque:false) : plus de barre titre, plus de traits, plus de page sans contour, plus de renommage du menu. Rien n'est supprimé : pour les remettre, passer bloque à true dans SW. */
     var onT = on('titreMenu'), tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
-    document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates'));
+    document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates')); document.documentElement.classList.toggle('hmx-lg1', on('loungeUnePage'));
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;
     if (sect && (!pn || pn.id === 'my-tab-panel-empty')) { if (tb) tb.remove(); return; }
     /* v81j : l'entrée de menu « Comments » devient « Fan lounge / Salon des fans » (icône et fonctions inchangées) */
-    var cbtn = document.getElementById('my-tab-btn-comments');
+    var cbtn = on('menuLounge') ? document.getElementById('my-tab-btn-comments') : null;
     if (cbtn) { var cl = LANG_FR() ? 'Salon des fans' : 'Fan lounge'; if (cbtn.getAttribute('data-hmx-l') !== cl) { var nds = cbtn.childNodes, ln = null; for (var qi = 0; qi < nds.length; qi++) { if (nds[qi].nodeType === 3 && nds[qi].nodeValue.trim()) ln = nds[qi]; } if (ln) { ln.nodeValue = cl; cbtn.setAttribute('data-hmx-l', cl); } } }
     var fr = LANG_FR(), title = '', ico = '', name = 'home';
     if (!sect) { title = fr ? 'Live et profil' : 'Live & profile'; ico = AS_I.grid; }
     else {
       name = pn.id.replace('my-tab-panel-', '');
       var btn = document.getElementById('my-tab-btn-' + name);
-      if (name === 'comments') { title = fr ? 'Salon des fans' : 'Fan lounge'; try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS.members) ico = hmTabIco('members'); } catch (e) {} }
+      if (name === 'comments' && on('menuLounge')) { title = fr ? 'Salon des fans' : 'Fan lounge'; try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS.members) ico = hmTabIco('members'); } catch (e) {} }
       else if (name === 'teaser') { var arch = pn.classList.contains('hmx-mrs-ta'); title = arch ? (fr ? 'Archives' : 'Archive') : (fr ? 'Reel principal' : 'Main reel'); ico = arch ? MRS_I.arch : MRS_I.reel; }
       else {
         if (btn) { var c = btn.cloneNode(true); c.querySelectorAll('.my-tab-icon,.bd,[class*="badge"]').forEach(function (x) { x.remove(); }); title = c.textContent.replace(/\s+/g, ' ').trim(); }
@@ -2877,7 +2884,7 @@
       if (Math.abs(gap) > 1.5 && Math.abs(gap) < 400) { var nm = Math.max(-90, Math.min(0, cur - gap)); if (nm !== cur) tb.style.marginTop = nm + 'px'; }
     }
     /* mouvement léger vers le haut, comme la page (lancé après la mesure de l'écart) */
-    if (tb.getAttribute('data-anim') !== k) { tb.setAttribute('data-anim', k); void tb.offsetWidth; tb.classList.add('hmx-tb-in'); }
+    if (on('titreAnim') && tb.getAttribute('data-anim') !== k) { tb.setAttribute('data-anim', k); void tb.offsetWidth; tb.classList.add('hmx-tb-in'); }
   }
   function barreFixe() {
     var on1 = on('enteteFixe'); document.documentElement.classList.toggle('hmx-cb-on', on1);
@@ -5459,7 +5466,7 @@
     try { tkWrapSummary(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
-    document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
+    document.addEventListener('click', function (e) { if (!on('titreAnim')) return; var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

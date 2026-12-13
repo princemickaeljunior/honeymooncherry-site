@@ -36,7 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
-   v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
+   v76f : « Modifier mes infos » — barre du haut retirée (titre + croix d'origine), pourcentages à la taille des autres textes avec jauge simple (boutons – / + gardés). v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v73 : photos et vidéos payantes gérées par la créatrice dans son Telegram — profil : « Exclusive catalogue » et « Exclusive reels » retirés du tiroir « More / Plus » (3 lignes) ; dashboard : partie « Paid gallery / Galerie payante » cachée (titre, texte, + Paid photo, + Paid video). Clé : sansPayant. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -1559,13 +1559,8 @@
       '.hmx-fs-comp .ch{display:flex;gap:8px;margin-top:12px}.hmx-fs-comp .ch[hidden]{display:none}',
       '.hmx-fs-comp .ch button{flex:1;min-height:42px;border-radius:12px;border:1px solid #3a3340;background:#0f0c11;color:#f4efe6;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}',
       /* v76d — Modifier mes infos façon réseau social (clé editSocial) */
-      '#edit-modal.hmx-es #edit-modal-close,#edit-modal.hmx-es #t-modal-title{display:none !important}',
-      '#edit-modal.hmx-es .hmx-es-hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 -2px 12px;background:rgba(26,19,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}',
-      '.hmx-es-hd .bk{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f6efe6;display:flex;align-items:center;justify-content:center;padding:0;flex:none;cursor:pointer}',
-      '.hmx-es-hd .bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
-      '.hmx-es-hd .tt{flex:1;min-width:0;text-align:center;font:700 16px/1.2 Inter,system-ui,sans-serif;color:#f6efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.hmx-es-hd .sv{flex:none;border:0;border-radius:999px;padding:9px 15px;background:linear-gradient(180deg,#f3dc9c,#c9a052);color:#2a1a08;font:700 13px/1 Inter,system-ui,sans-serif;cursor:pointer}',
-      '#edit-modal.hmx-es .hmx-es-hd,#edit-modal.hmx-es #edit-body{max-width:640px;margin-left:auto !important;margin-right:auto !important}',
+      '#edit-modal.hmx-es #t-modal-title,#edit-modal.hmx-es #edit-body{max-width:640px;margin-left:auto !important;margin-right:auto !important}',
+      '#edit-modal.hmx-es #t-modal-title{font:700 22px/1.2 Inter,system-ui,sans-serif !important}',
       '.hmx-es-av{display:flex;align-items:center;gap:14px;margin:12px 0 4px;cursor:pointer}',
       '.hmx-es-av .ring{position:relative;width:78px;height:78px;flex:0 0 78px;border-radius:50%;padding:3px;background:linear-gradient(180deg,#ecd9a8,#b8935a);box-sizing:border-box}',
       '.hmx-es-av .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1c1720;border:3px solid #1a1320;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#6d6574}',
@@ -1588,15 +1583,18 @@
       '.hmx-es-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);margin-top:8px}',
       '.hmx-es-seg button{flex:1;min-width:0;height:40px;border:0;border-radius:999px;background:transparent;color:rgba(246,239,230,.7);font:600 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}',
       '.hmx-es-seg button.on{background:linear-gradient(180deg,#f3dc9c,#c9a052);color:#2a1a08}',
-      /* pourcentages : ligne premium (icône carrée dorée, valeur en grand) */
-      '#edit-modal.hmx-es .desire-pct-row{padding:16px 0 !important;margin:0 !important;border-radius:0 !important;background:transparent !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important}',
+      /* v76f pourcentages : même taille que les autres textes, jauge simple */
+      '#edit-modal.hmx-es .desire-pct-row{padding:14px 0 !important;margin:0 !important;border-radius:0 !important;background:transparent !important;border:0 !important;border-top:1px solid rgba(255,255,255,.08) !important}',
       '#edit-modal.hmx-es .desire-pct-row:first-of-type{border-top:0 !important}',
-      '#edit-modal.hmx-es .desire-pct-row > label{display:flex !important;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px !important;font:600 17px/1.2 Inter,system-ui,sans-serif !important;color:#f6efe6 !important}',
-      '#edit-modal.hmx-es .desire-pct-row > label > span:first-child{display:flex;align-items:center;gap:12px;min-width:0}',
-      '.hmx-es-sq{width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#f3dca0,#b8935a);display:flex;align-items:center;justify-content:center;color:#2a1a0c;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.25) inset}',
-      '#edit-modal.hmx-es .desire-pct-row label span[id$="-val"]{min-width:0 !important;padding:0 !important;border:0 !important;background:transparent !important;border-radius:0 !important;font:600 24px/1 Inter,system-ui,sans-serif !important;color:#f6efe6 !important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}',
-      '#edit-modal.hmx-es .hmx-pct{gap:20px}',
-      '#edit-modal.hmx-es .hmx-pct button{width:30px;height:30px;font-size:18px}',
+      '#edit-modal.hmx-es .desire-pct-row > label{display:flex !important;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px !important;font:600 15px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:#f6efe6 !important}',
+      '#edit-modal.hmx-es .desire-pct-row > label > span:first-child{display:flex;align-items:center;gap:10px;min-width:0}',
+      '.hmx-es-sq{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,#f3dca0,#b8935a);display:flex;align-items:center;justify-content:center;color:#2a1a0c;flex:none}',
+      '#edit-modal.hmx-es .desire-pct-row label span[id$="-val"]{min-width:0 !important;padding:0 !important;border:0 !important;background:transparent !important;border-radius:0 !important;font:700 15px/1 Inter,system-ui,sans-serif !important;color:#e8cf8f !important;font-variant-numeric:tabular-nums}',
+      '#edit-modal.hmx-es .hmx-pct{gap:14px}',
+      '#edit-modal.hmx-es .hmx-pct button{width:28px;height:28px;font-size:16px}',
+      '#edit-modal.hmx-es input[type=range]{height:10px !important;border-radius:999px !important}',
+      '#edit-modal.hmx-es input[type=range]::-webkit-slider-thumb{width:16px !important;height:16px !important;box-shadow:0 1px 3px rgba(0,0,0,.45) !important;background:#f6efe6 !important}',
+      '#edit-modal.hmx-es input[type=range]::-moz-range-thumb{width:16px !important;height:16px !important;box-shadow:0 1px 3px rgba(0,0,0,.45) !important;background:#f6efe6 !important}',
       'html.hmx-as-on #my-profile-body > .level-bar-wrap{display:none !important}',
       '.hmx-as-lv .hmx-as-rules{display:block !important;margin:12px 0 0 !important;border:1px solid rgba(255,255,255,.22);background:transparent;border-radius:14px;padding:12px 14px;color:#cfc8d6;font:400 13px/1.5 Inter,system-ui,sans-serif;text-align:left}',
       '.hmx-as-lvbox{margin-top:14px;text-align:left}',
@@ -3634,14 +3632,8 @@
     var fr = LANG_FR(), m = null; try { m = dfFindM(); } catch (e) {}
     function $(id) { return document.getElementById(id); }
     function lab(el) { var l = el && el.previousElementSibling; return l && l.tagName === 'LABEL' ? l : null; }
-    /* barre du haut : retour / titre / Enregistrer (les vrais boutons sont cliqués, rien n'est remplacé) */
-    if (!md.querySelector(':scope > .hmx-es-hd')) {
-      var hd = document.createElement('div'); hd.className = 'hmx-es-hd';
-      hd.innerHTML = '<button type="button" class="bk" aria-label="' + (fr ? 'Retour' : 'Back') + '"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><div class="tt">' + (fr ? 'Modifier mes infos' : 'Edit my info') + '</div><button type="button" class="sv">' + (fr ? 'Enregistrer' : 'Save') + '</button>';
-      md.insertBefore(hd, md.firstChild);
-      hd.querySelector('.bk').onclick = function () { var c = $('edit-modal-close') || $('ed-cancel'); if (c) c.click(); };
-      hd.querySelector('.sv').onclick = function () { var sv = $('ed-save'); if (sv) sv.click(); };
-    }
+    /* v76f : la barre du haut (retour / titre / Enregistrer) est retirée ; le titre et la croix d'origine restent */
+    var oldHd = md.querySelector(':scope > .hmx-es-hd'); if (oldHd) oldHd.remove();
     /* photo ronde + « Changer la photo » (ouvre le même champ fichier) */
     var f1 = $('ed-file'), d1 = $('ed-drop');
     if (d1 && f1 && !b.querySelector('.hmx-es-av')) {
@@ -3707,7 +3699,7 @@
       var key = (r.id || '').replace('ed-bio-pct-', ''); if (!ES_ICN[key]) return;
       var nm = row.querySelector('label > span:first-child'); if (!nm || nm.querySelector('.hmx-es-sq')) return;
       var emo = nm.firstElementChild; if (emo) emo.remove();
-      var sq = document.createElement('span'); sq.className = 'hmx-es-sq'; sq.innerHTML = esSvg(key, 22);
+      var sq = document.createElement('span'); sq.className = 'hmx-es-sq'; sq.innerHTML = esSvg(key, 18);
       nm.insertBefore(sq, nm.firstChild);
     });
   }

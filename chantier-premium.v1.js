@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v73 : photos et vidéos payantes gérées par la créatrice dans son Telegram — profil : « Exclusive catalogue » et « Exclusive reels » retirés du tiroir « More / Plus » (3 lignes) ; dashboard : partie « Paid gallery / Galerie payante » cachée (titre, texte, + Paid photo, + Paid video). Clé : sansPayant. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -201,6 +202,7 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    accueilSocial: { bloque: true, nom: 'Accueil dashboard v76 (ordi + mobile) : page d\'accueil façon réseau social (photo ronde, chiffres, onglets Catalogue / Reels / Salon)' },
     vignettePost:  { bloque: true, nom: 'Accueil v75 (ordi + mobile) : vignette façon publication Instagram' },
     menuAllege:    { bloque: true, nom: 'v74 : menus allégés — My complaints, Amicable, Tip Menu, Games, Private show, Revenue & Sales, Tokens · lives, Content · this month cachés ; Tip history → Gift history' },
     sansPayant:    { bloque: true, nom: 'v73 : sans photos / vidéos payantes (tiroir du profil + Paid gallery du dashboard cachés)' },
@@ -1489,6 +1491,53 @@
       '.hmx-vp-cp{padding:6px 0 0;font:400 14px/1.45 Inter,system-ui,sans-serif}.hmx-vp-cp .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word}.hmx-vp-cp.open .t{display:block}',
       '.hmx-vp-cp b{font-weight:700}.hmx-vp-mo{background:none;border:0;padding:2px 0 0;color:#9e9298;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}',
       'html.hmx-vp-on .hmx-vp > .model-body > .tags{margin-top:10px !important}',
+      /* v76 — Accueil du dashboard façon réseau social. Débloquer (revenir à l'ancien) : SW.accueilSocial.bloque = false */
+      'html.hmx-as-on #my-profile-body > .home-photo-row,html.hmx-as-on #my-profile-body > h1.display,html.hmx-as-on #my-profile-body > p,html.hmx-as-on #my-profile-body .popularity-hero,html.hmx-as-on #my-profile-body .hm-earn-note{display:none !important}',
+      'html.hmx-as-on .hmx-as-a,html.hmx-as-on .hmx-as-b,html.hmx-as-on #my-profile-body > .hmx-dh-row,html.hmx-as-on #my-profile-body > .hmx-dh-dr{width:100%;max-width:470px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box;text-align:left}',
+      '.hmx-as-a{padding:14px 14px 0}',
+      '.hmx-as-prof{display:flex;align-items:center;gap:18px}',
+      '.hmx-as-av{position:relative;width:86px;height:86px;flex:0 0 86px;border-radius:50%;padding:3px;background:linear-gradient(180deg,#ecd9a8,#b8935a)}',
+      '.hmx-as-av .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1c1720;border:3px solid #0b090c;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#6d6574}',
+      '.hmx-as-av .in img,.hmx-as-av .in video{width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-as-av .in svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-plus{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#f4efe6;color:#0b090c;border:2px solid #0b090c;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}',
+      '.hmx-as-plus svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}',
+      '.hmx-as-st{flex:1;display:flex;justify-content:space-between;text-align:center;min-width:0;gap:4px}',
+      '.hmx-as-st div{min-width:0}.hmx-as-st b{display:block;font:700 19px/1.2 Inter,system-ui,sans-serif;color:#f4efe6}.hmx-as-st span{display:block;font:500 12.5px/1.3 Inter,system-ui,sans-serif;color:#cfc8d6;overflow-wrap:anywhere}',
+      '.hmx-as-nm{font:700 15px/1.3 Inter,system-ui,sans-serif;color:#f4efe6;margin-top:12px;overflow-wrap:anywhere}',
+      '.hmx-as-chip{display:inline-flex;align-items:center;gap:6px;background:#17131a;border:1px solid #3a3340;border-radius:999px;padding:4px 10px;font:500 12px/1.3 Inter,system-ui,sans-serif;color:#d9c9a3;margin-top:6px}',
+      '.hmx-as-chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-bio{display:block;background:none;border:0;padding:0;margin:8px 0 0;color:#d8b970;font:500 14px/1.45 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}',
+      '.hmx-as-biot{margin:8px 0 0;color:#e7e0d3;font:400 13.5px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
+      'html.hmx-as-on #my-profile-body > .hmx-dh-row{display:grid;grid-template-columns:1fr 1.3fr 50px;gap:8px;max-width:470px;padding:0 14px;margin:14px auto 0 !important}',
+      'html.hmx-as-on .hmx-dh-t{height:auto;min-height:46px;border-radius:12px;flex-direction:row;padding:11px 10px;font-size:13.5px;line-height:1.2;gap:0}',
+      'html.hmx-as-on .hmx-dh-t svg{display:none}',
+      'html.hmx-as-on .hmx-dh-t.more span{display:none}',
+      'html.hmx-as-on #my-profile-body > .hmx-dh-dr{max-width:470px;padding:0 14px;margin:12px auto 0 !important}',
+      '.hmx-as-b{padding:0 14px 22px}',
+      '.hmx-as-dash{display:flex;align-items:center;gap:12px;margin-top:14px;background:#17131a;border:1px solid #2a2430;border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;box-sizing:border-box;text-align:left;color:#f4efe6}',
+      '.hmx-as-dash>svg{width:24px;height:24px;flex:0 0 24px;fill:none;stroke:#d8b970;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-dash .tx{flex:1;min-width:0}.hmx-as-dash b{display:block;font:700 15px/1.3 Inter,system-ui,sans-serif}.hmx-as-dash small{display:block;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9b93a3}',
+      '.hmx-as-dash .ch{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#7e7686;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}',
+      '.hmx-as-dash.open .ch{transform:rotate(90deg)}',
+      '.hmx-as-lv{display:none;margin-top:10px}.hmx-as-lv.open{display:block}',
+      '.hmx-as-tabs{display:flex;margin-top:14px;border-bottom:1px solid #1f1a22}',
+      '.hmx-as-tabs button{flex:1;display:flex;justify-content:center;align-items:center;padding:11px 0;background:none;border:0;border-bottom:2px solid transparent;color:#7e7686;cursor:pointer}',
+      '.hmx-as-tabs button.on{color:#f4efe6;border-bottom-color:#d8b970}',
+      '.hmx-as-tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}',
+      '.hmx-as-g .t{position:relative;aspect-ratio:1;background:#16121a;display:flex;align-items:center;justify-content:center;color:#3a3340;overflow:hidden;cursor:pointer}',
+      '.hmx-as-g .t.ph{cursor:default}',
+      '.hmx-as-g .t img,.hmx-as-g .t video{width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-as-g .t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-as-g .t.pl svg.p{position:absolute;right:6px;top:6px;width:16px;height:16px;fill:#fff;stroke:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}',
+      '.hmx-as-g label.t{background:#1c1720;color:#d8b970;flex-direction:column;gap:4px;font:600 12px/1.2 Inter,system-ui,sans-serif;border:1px dashed #6b5a3a;box-sizing:border-box;text-align:center}',
+      '.hmx-as-g label.t svg{width:22px;height:22px;stroke-width:2}',
+      '.hmx-as-hint{text-align:center;color:#9b93a3;font:400 13px/1.5 Inter,system-ui,sans-serif;padding:14px 8px 0}',
+      '.hmx-as-lg{text-align:center;padding:22px 6px 0;color:#cfc8d6;font:400 14px/1.5 Inter,system-ui,sans-serif}',
+      '.hmx-as-lg .go{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:12px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;width:100%}',
+      'html.hmx-as-on #my-profile-shell .topbar .hmx-as-ht{flex:1 1 auto;min-width:0;text-align:center;font:700 16px/1.2 Inter,system-ui,sans-serif;color:#f4efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}',
+      'html.hmx-as-on #my-profile-shell .topbar .hmx-as-ht.off{display:none}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -2256,6 +2305,107 @@
     edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
     sub: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'
   };
+  /* v76 — ACCUEIL du dashboard façon réseau social (ordi + mobile).
+     Les anciens blocs (cartes photo/vidéo, « Bonjour », chiffres, note) sont CACHÉS par le CSS, jamais supprimés ; le menu ne change pas.
+     Débloquer (revenir à l'ancien accueil) : SW.accueilSocial.bloque = false. */
+  var AS_I = {
+    user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+    chev: '<svg class="ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
+    reel: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    play: '<svg class="p" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'
+  };
+  var asTab = 'c', asBusy = false;
+  function asClick(id) { var b = document.getElementById(id); if (b) b.click(); }
+  function accueilSocial() {
+    var on1 = on('accueilSocial'); document.documentElement.classList.toggle('hmx-as-on', on1);
+    if (!on1) return;
+    var body = document.getElementById('my-profile-body'); if (!body) return;
+    var m = dfFindM(); if (!m) return;
+    var fr = LANG_FR(), row = body.querySelector(':scope > .hmx-dh-row'), tabsRow = body.querySelector(':scope > .tabs-slide-row');
+    if (!row || !tabsRow) return;
+    /* chiffres lus tels quels dans les vrais compteurs du site */
+    var nums = [], lbls = [];
+    body.querySelectorAll('.popularity-hero .tiktok-stat').forEach(function (x, i) { if (i < 3) { var a = x.querySelector('.tiktok-stat-num'), b = x.querySelector('.tiktok-stat-label'); nums.push(a ? a.textContent.trim() : '0'); lbls.push(b ? b.textContent.trim() : ''); } });
+    var cur = body.querySelector('.level-step.current .level-step-label'), lvl = cur ? cur.textContent.trim() : '';
+    var photos = m.galleryPhotos || [], reels = m.stories || [];
+    var bio = m.publicIntro || '';
+    var cover = m.photo && !/^\s*$/.test(m.photo) ? m.photo : '';
+    var covVid = m.photoType === 'video' || (cover && /\.(mp4|webm|mov)(\?|#|$)/i.test(cover));
+    var kA = [fr ? 'fr' : 'en', m.name || '', cover, nums.join(','), lbls.join(','), lvl, bio].join('|');
+    var A = body.querySelector(':scope > .hmx-as-a');
+    if (!A) { A = document.createElement('div'); A.className = 'hmx-as-a hm-home-part'; row.before(A); }
+    if (A.getAttribute('data-k') !== kA) {
+      A.setAttribute('data-k', kA);
+      A.innerHTML = '<div class="hmx-as-prof"><div class="hmx-as-av"><div class="in">' + (cover ? (covVid ? '<video src="' + esc(cover) + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + esc(cover) + '" alt="">') : AS_I.user) + '</div><button type="button" class="hmx-as-plus" aria-label="' + (fr ? 'Modifier ma photo' : 'Change my photo') + '">' + AS_I.plus + '</button></div>' +
+        '<div class="hmx-as-st">' + [0, 1, 2].map(function (i) { return '<div><b>' + esc(nums[i] || '0') + '</b><span>' + esc(lbls[i] || '') + '</span></div>'; }).join('') + '</div></div>' +
+        '<div class="hmx-as-nm">' + esc(m.name || '') + '</div>' +
+        (lvl ? '<div class="hmx-as-chip">' + AS_I.shield + (fr ? 'Niveau ' : 'Level ') + esc(lvl) + '</div>' : '') +
+        (bio ? '<div class="hmx-as-biot">' + esc(bio) + '</div>' : '<button type="button" class="hmx-as-bio">' + (fr ? 'Ajouter ma bio' : 'Add your bio') + '</button>');
+      var pb = A.querySelector('.hmx-as-plus'); if (pb) pb.onclick = function () { asClick('my-edit-btn'); };
+      var bb = A.querySelector('.hmx-as-bio'); if (bb) bb.onclick = function () { asClick('my-edit-btn'); };
+    }
+    /* en-tête : le nom de la créatrice, au centre */
+    var tb = document.querySelector('#my-profile-shell .topbar');
+    if (tb) {
+      var ht = tb.querySelector('.hmx-as-ht');
+      if (!ht) { ht = document.createElement('div'); ht.className = 'hmx-as-ht'; var mp = tb.querySelector('#hm-cmenu-open'); if (mp) mp.after(ht); else tb.insertBefore(ht, tb.firstChild); }
+      if (ht.textContent !== (m.name || '')) ht.textContent = m.name || '';
+      ht.classList.toggle('off', !body.classList.contains('hm-cview-home') && !!body.querySelector('.my-tab-panel.active:not(#my-tab-panel-empty)'));
+    }
+    /* bloc du bas : carte tableau de bord + onglets + grille */
+    var B = body.querySelector(':scope > .hmx-as-b');
+    if (!B) {
+      B = document.createElement('div'); B.className = 'hmx-as-b hm-home-part';
+      B.innerHTML = '<button type="button" class="hmx-as-dash">' + AS_I.chart + '<span class="tx"><b></b><small></small></span>' + AS_I.chev + '</button><div class="hmx-as-lv"></div>' +
+        '<div class="hmx-as-tabs"><button type="button" data-t="c">' + AS_I.grid + '</button><button type="button" data-t="r">' + AS_I.reel + '</button><button type="button" data-t="l">' + AS_I.chat + '</button></div><div class="hmx-as-gw"></div>';
+      tabsRow.before(B);
+      var dbtn = B.querySelector('.hmx-as-dash'), lv = B.querySelector('.hmx-as-lv');
+      dbtn.onclick = function () { dbtn.classList.toggle('open'); lv.classList.toggle('open'); };
+      B.querySelectorAll('.hmx-as-tabs button').forEach(function (b) {
+        b.onclick = function () {
+          var t = b.getAttribute('data-t');
+          if (t === 'l') { asClick(document.getElementById('hmx-lg-menu') ? 'hmx-lg-menu' : 'my-tab-btn-comments'); return; }
+          asTab = t; B.removeAttribute('data-gk'); accueilSocial();
+        };
+      });
+    }
+    var lvw = B.querySelector('.hmx-as-lv');
+    var lb = body.querySelector(':scope > .level-bar-wrap'); if (lb && lvw) lvw.appendChild(lb);
+    if (lvw && !lvw.querySelector('.hmx-as-rules')) {
+      var ps = body.querySelectorAll(':scope > p');
+      for (var pi = 0; pi < ps.length; pi++) { if (/nud/i.test(ps[pi].textContent)) { ps[pi].classList.add('hmx-as-rules'); ps[pi].style.cssText = 'display:block !important;margin:10px 0 0;font-size:13px;color:#9b93a3'; lvw.appendChild(ps[pi]); break; } }
+    }
+    var dt = B.querySelector('.hmx-as-dash .tx b'), ds = B.querySelector('.hmx-as-dash .tx small');
+    if (dt) { var w1 = fr ? 'Ton tableau de bord' : 'Your dashboard', w2 = fr ? 'Niveau et règles' : 'Level and rules'; if (dt.textContent !== w1) dt.textContent = w1; if (ds.textContent !== w2) ds.textContent = w2; }
+    B.querySelectorAll('.hmx-as-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === asTab); });
+    /* grille : Catalogue (photos) ou Reels (stories) */
+    var items = asTab === 'r' ? reels : photos;
+    var gk = [asTab, fr ? 'fr' : 'en', asBusy ? 1 : 0, items.map(function (x) { return x.docId || x.id || x.url; }).join(',')].join('|');
+    if (B.getAttribute('data-gk') === gk) return;
+    B.setAttribute('data-gk', gk);
+    var isR = asTab === 'r', act = isR ? 'addReel' : 'addPhoto';
+    var h = '<div class="hmx-as-g"><label class="t">' + AS_I.plus + '<span>' + (fr ? 'Ajouter' : 'Add') + '</span><input type="file" accept="' + (isR ? 'video/*' : 'image/*') + '" multiple hidden></label>';
+    items.forEach(function (x, i) { var v = isR ? true : dfIsVid(x.url); h += '<div class="t' + (v ? ' pl' : '') + '" data-i="' + i + '">' + dfMedia(x.url, v) + (v ? AS_I.play : '') + '</div>'; });
+    for (var q = items.length + 1; q < 6; q++) h += '<div class="t ph">' + (isR ? AS_I.reel : AS_I.grid) + '</div>';
+    h += '</div>' + (items.length ? '' : '<div class="hmx-as-hint">' + (fr ? 'Tes photos et vidéos apparaissent ici.' : 'Your photos and videos appear here.') + '</div>');
+    B.querySelector('.hmx-as-gw').innerHTML = h;
+    var inp = B.querySelector('.hmx-as-g input');
+    if (inp) inp.onchange = function () {
+      var fl = inp.files; if (!fl || !fl.length) return;
+      if (!dfM || dfM.id !== dfMyId()) dfM = dfFindM();
+      asBusy = true; var pr = dfAct(act, null, fl);
+      Promise.resolve(pr).then(function () { asBusy = false; }, function () { asBusy = false; });
+    };
+    B.querySelectorAll('.hmx-as-g .t[data-i]').forEach(function (tl) {
+      tl.onclick = function () { var x = items[+tl.getAttribute('data-i')]; if (!x) return; try { openLightbox(x.url, (isR || dfIsVid(x.url)) ? 'video' : 'image'); } catch (e) { console.error('chantier accueil lightbox', e); } };
+    });
+  }
+
   function dashTiles() {
     var on1 = on('dashTiles'); document.documentElement.classList.toggle('hmx-dh', on1);
     if (!on1) return;
@@ -4352,6 +4502,7 @@
     try { pfFrame(); } catch (e) { console.error('chantier profil cadre', e); }
     try { profilInsta(); } catch (e) { console.error('chantier profil instagram', e); } /* v71 */
     try { vignettePost(); } catch (e) { console.error('chantier vignette post', e); } /* v75 */
+    try { accueilSocial(); } catch (e) { console.error('chantier accueil social', e); } /* v76 */
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }

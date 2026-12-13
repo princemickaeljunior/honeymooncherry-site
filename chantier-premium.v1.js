@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v78 : REEL PRINCIPAL en habillage réseau social noir et or (carte vidéo, boutons dorés pleine largeur, note encadrée). Apparence seulement : tous les boutons et réglages restent (Choisir une vidéo, Enregistrer, Supprimer, Visible, lien). Pas de ♥ 💬 ➤ 🔖 (option A). Interrupteur : reelSocial.
    v77 : accueil créatrice = 4 symboles (Catalogue, Reels, Salon, Messages) + mini tableau de bord (chiffres réels : photos, teasers, reels, coffre, non lus, conversations, commandes en attente) ; profil public = 3 rangées « bientôt » quand teasers / catalogue vides. Interrupteurs : accueil4, pubVide.
    v76f : « Modifier mes infos » — barre du haut retirée (titre + croix d'origine), pourcentages à la taille des autres textes avec jauge simple (boutons – / + gardés). v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
@@ -231,6 +232,7 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
     pubVide:       { bloque: true, nom: 'Profil public v77 : Teasers / Catalogue vides = 3 rangées de cases grises + texte « bientôt »' },
     feedSocial:    { bloque: true, nom: 'Fil d\'actualité v76e (ordi + mobile) : habillage réseau social noir et or + carte « Quoi de neuf ? » (apparence seulement)' },
@@ -1561,6 +1563,16 @@
       '.hmx-as-lg{text-align:center;padding:22px 6px 0;color:#cfc8d6;font:400 14px/1.5 Inter,system-ui,sans-serif}',
       '.hmx-as-lg .go{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:12px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;width:100%}',
       /* v76c : nom retiré de l'en-tête ; ancienne barre de niveau cachée ; note encadrée ; niveaux en badges */
+      /* v78 — Reel principal façon réseau social noir et or (clé reelSocial). Apparence seulement. */
+      'html.hmx-mrs #my-tab-panel-teaser{padding:0 14px 22px}',
+      'html.hmx-mrs #my-tab-panel-teaser > p:first-of-type{background:none !important;border:1px solid #2a2430;border-radius:14px;padding:12px 14px !important;margin:6px 0 0 !important;color:#cfc8d6 !important}',
+      'html.hmx-mrs #my-teaser-preview{position:relative;border-radius:20px !important;border:1px solid #3a3340 !important;background:linear-gradient(180deg,#1c1720 0%,#120e15 62%,#2a2016 100%) !important;box-shadow:0 0 0 1px rgba(216,185,112,.18),0 10px 30px rgba(0,0,0,.45)}',
+      'html.hmx-mrs #my-teaser-preview video,html.hmx-mrs #my-teaser-preview img{width:100%;height:100%;object-fit:cover}',
+      'html.hmx-mrs #my-tab-panel-teaser .btn-primary{background:linear-gradient(180deg,#f3dca0,#c9a15a) !important;color:#2a1a0c !important;border:1px solid rgba(255,236,190,.55) !important}',
+      'html.hmx-mrs #my-tab-panel-teaser .btn-ghost{background:#17131a !important;color:#f4efe6 !important;border:1px solid #3a3340 !important}',
+      'html.hmx-mrs #my-tab-panel-teaser .btn{transform:none !important;transition:none !important}',
+      'html.hmx-mrs #my-tab-panel-teaser textarea,html.hmx-mrs #my-tab-panel-teaser input[type=text]{background:#17131a !important;border:1px solid #2a2430 !important;color:#f4efe6 !important}',
+      'html.hmx-mrs #my-tab-panel-teaser div[style*="justify-content:space-between"]{background:#17131a !important;border:1px solid #2a2430 !important}',
       /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
       '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
       '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
@@ -2400,7 +2412,7 @@
      (les reels sont dans le Fil d'actualité). Rien n'est supprimé. Débloquer : SW.mainReel.bloque = false. */
   var MR_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z" fill="currentColor"/></svg>';
   function mainReel() {
-    var on1 = on('mainReel'); document.documentElement.classList.toggle('hmx-mr', on1);
+    var on1 = on('mainReel'); document.documentElement.classList.toggle('hmx-mr', on1); document.documentElement.classList.toggle('hmx-mrs', on1 && on('reelSocial'));
     if (!on1) return;
     var lbl = LANG_FR() ? 'Reel principal' : 'Main reel';
     var b = document.getElementById('my-tab-btn-teaser');

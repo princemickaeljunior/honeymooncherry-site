@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zw (13/12/2026) : nouvelle page de chargement partout sur le site — nouveau logo + lumière qui tourne sur le cercle autour de la flèche, couleurs inchangées ; pas de chargement à l'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60). Fichier logo-honeymooncherry-hc.webp à la racine. Retour arrière : SW.chargementHC.bloque = false.
    v81zv (13/12/2026) : connexions Membre + Créatrice — bouton « Copy / Copier » dans chaque case, cadre « Par mesure de sécurité » en bas, menu des langues English puis Français (maquette 58). Retour arrière : SW.connexionSecurite.bloque = false.
    v81zu (13/12/2026) : pages séparées — « Espace créatrice » ouvre seulement la page Créatrice, « Rejoindre » seulement la page Membre (plus de choix Membre | Créatrice), chaque page tient sur un seul écran sans défiler (maquette 55). v81zt coupé (formulaires dans le menu : pas ce qui était demandé). Retour arrière : SW.pagesSeparees.bloque = false.
    v81zt (13/12/2026) : menu public — les 2 formulaires de connexion directement dans le Menu, statiques, sur une seule page : Rejoindre = connexion Membre, Espace créatrice = connexion Créatrice (maquette 54). Les vraies pages de connexion restent (cachées derrière) et font la connexion. Retour arrière : SW.menuFormulaires.bloque = false.
@@ -257,6 +258,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    chargementHC: { bloque: true, nom: 'Chargement v81zw (ordi + mobile) : nouveau logo + lumière qui tourne sur le cercle autour de la flèche ; pas de chargement à l\'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60) — ancien logo masqué, pas supprimé' },
     connexionSecurite: { bloque: true, nom: 'Connexions v81zv (ordi + mobile) : bouton Copy / Copier dans chaque case, cadre « Par mesure de sécurité » en bas des pages Membre et Créatrice, menu des langues English puis Français (maquette 58)' },
     pagesSeparees: { bloque: true, nom: 'Connexions v81zu (ordi + mobile) : Espace créatrice = page Créatrice seule, Rejoindre = page Membre seule (choix Membre | Créatrice masqué), tout sur un seul écran sans défiler (maquette 55) — textes EN + FR de v81zs gardés' },
     menuFormulaires: { bloque: false, nom: '(COUPÉ v81zu) Menu public v81zt (ordi + mobile) : formulaires Membre (dans Rejoindre) et Créatrice (dans Espace créatrice) affichés directement dans le Menu, sur une seule page (maquette 54) — vraies pages de connexion gardées' },
@@ -2464,6 +2466,19 @@
       'html.hmx-cs.hmx-ps .hmx-csec{margin-top:8px !important;padding:8px 10px !important}',
       'html.hmx-cs.hmx-ps .hmx-csec .p{font-size:11px !important;line-height:1.35 !important}',
       '}',
+      '/* v81zw (maquette 60) : nouvelle page de chargement — ancien logo et sa lueur masqués (pas supprimés). Retour arrière : SW.chargementHC.bloque = false */',
+      'html.hmx-ld #hm-loader .hm-ld-logo > img{display:none !important}',
+      'html.hmx-ld #hm-loader .hm-ld-logo:before{display:none !important}',
+      'html:not(.hmx-ld) #hm-loader .hmx-ldl{display:none !important}',
+      '#hm-loader .hmx-ldl{position:relative;width:min(340px,86vw);margin:0 auto}',
+      '#hm-loader .hmx-ldl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}',
+      '#hm-loader .hmx-ldl img{position:relative;display:block;width:100%;height:auto;filter:none !important;-webkit-filter:none !important}',
+      '#hm-loader .hmx-ldl ellipse{animation:hmxLdA 2.2s linear infinite}',
+      '#hm-loader .hmx-ldl .hmx-ld-a{animation-name:hmxLdA}#hm-loader .hmx-ldl .hmx-ld-b{animation-name:hmxLdB}#hm-loader .hmx-ldl .hmx-ld-c{animation-name:hmxLdC}',
+      '@keyframes hmxLdA{from{stroke-dashoffset:22}to{stroke-dashoffset:-78}}',
+      '@keyframes hmxLdB{from{stroke-dashoffset:11}to{stroke-dashoffset:-89}}',
+      '@keyframes hmxLdC{from{stroke-dashoffset:3}to{stroke-dashoffset:-97}}',
+      '@media (prefers-reduced-motion:reduce){#hm-loader .hmx-ldl ellipse{animation-duration:6s}}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4554,6 +4569,70 @@
     cxTxt(s.querySelector('b'), F ? 'Par mesure de sécurité' : 'For your security');
     cxTxt(s.querySelector('.p'), F ? 'Enregistre tes identifiants : copie-colle ton pseudo ou e-mail et ton mot de passe dans un endroit sûr de ton téléphone.' : 'Save your login details: copy and paste your username or email and your password somewhere safe on your phone.');
   }
+  /* v81zw — nouvelle page de chargement (maquette 60 validée) : nouveau logo HoneymoonCherry + lumière qui fait le tour
+     du cercle autour de la flèche ; barre, pourcentage et « Chargement / Loading » inchangés (couleurs inchangées).
+     C'est le même écran de chargement partout sur le site (#hm-loader d'app.js) : seul le logo change ; l'ancien logo et
+     sa lueur sont MASQUÉS, pas supprimés.
+     + pas d'écran de chargement à l'ENTRÉE des pages de connexion Membre et Créatrice ;
+     + à la SORTIE (« Retour au site ») : écran de chargement, puis le Menu s'ouvre.
+     Retour arrière : SW.chargementHC.bloque = false */
+  var LD_LOGO = '/logo-honeymooncherry-hc.webp?v=1';
+  function ldDecor() {
+    var ov = document.getElementById('hm-loader'); if (!ov) return;
+    var lg = ov.querySelector('.hm-ld-logo'); if (!lg || lg.querySelector('.hmx-ldl')) return;
+    var w = document.createElement('div'); w.className = 'hmx-ldl';
+    var el = '';
+    [['a', 22, '#8b3dff', '.35', 14], ['b', 11, '#b47cff', '.75', 12], ['c', 3, '#f1e4ff', '1', 10]].forEach(function (x) {
+      el += '<ellipse class="hmx-ld-' + x[0] + '" cx="700.6" cy="202.3" rx="349" ry="71" pathLength="100" stroke="' + x[2] + '" stroke-opacity="' + x[3] + '" stroke-width="' + x[4] + '" stroke-dasharray="' + x[1] + ' ' + (100 - x[1]) + '"/>';
+    });
+    w.innerHTML = '<svg viewBox="0 0 1508 388" aria-hidden="true"><defs><filter id="hmx-ld-gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+      '<g transform="rotate(-26.33 700.6 202.3)" filter="url(#hmx-ld-gl)" fill="none" stroke-linecap="round">' + el + '</g></svg>' +
+      '<img src="' + LD_LOGO + '" alt="HoneymoonCherry" width="1000" height="257" decoding="async">';
+    lg.appendChild(w);
+  }
+  function chargementHC() {
+    var o = on('chargementHC'); document.documentElement.classList.toggle('hmx-ld', o); if (!o) return;
+    if (!window.__hmxLdObs) {
+      window.__hmxLdObs = true;
+      try { var pre = new Image(); pre.src = LD_LOGO; } catch (e) { }
+      ldDecor();
+      /* l'écran de chargement est créé par app.js au 1er chargement : on change son logo aussitôt */
+      if (window.MutationObserver && !document.getElementById('hm-loader')) {
+        var mo = new MutationObserver(function () { if (document.getElementById('hm-loader')) { ldDecor(); mo.disconnect(); } });
+        mo.observe(document.body, { childList: true });
+      }
+      /* Entrée des pages de connexion : pas d'écran de chargement (seulement si personne n'est connecté) */
+      var om = window.openMemberModal;
+      if (typeof om === 'function' && !om.__hmxLd) {
+        var w2 = function () {
+          var u = null; try { u = (typeof memberAuth !== 'undefined' && memberAuth) ? memberAuth.currentUser : null; } catch (e) { }
+          if (!on('chargementHC') || (u && !u.isAnonymous)) return om.apply(this, arguments);
+          var q = window.hmQuiet; window.hmQuiet = true;
+          try { return om.apply(this, arguments); } finally { window.hmQuiet = q; }
+        };
+        w2.__hmxLd = true;
+        try { window.openMemberModal = w2; openMemberModal = w2; } catch (e) { }
+      }
+      /* Sortie des pages de connexion (« Retour au site ») : écran de chargement puis le Menu s'ouvre */
+      document.addEventListener('click', function (e) {
+        if (!on('chargementHC')) return;
+        var t = e.target && e.target.closest && e.target.closest('#member-login-back, #show-agency-gate');
+        if (!t) return;
+        if (t.id === 'member-login-back' && !document.getElementById('member-login-id')) return;
+        setTimeout(function () {
+          var bp = document.getElementById('burger-panel');
+          var isOpen = function () { var p = document.getElementById('burger-panel'); return !!(p && p.classList.contains('open')); };
+          try { if (window.hmProgress && window.hmProgress.page) window.hmProgress.page(isOpen, { min: 600, max: 6000 }); } catch (e2) { console.error('chargement sortie connexion', e2); }
+          setTimeout(function () {
+            if (isOpen()) return;
+            var mb = document.getElementById('burger-menu-btn'); if (mb) mb.click();
+          }, 120);
+        }, 0);
+      }, true);
+    }
+    ldDecor();
+  }
+
   function connexionSecurite() {
     var o = on('connexionSecurite') && on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cs', o); if (!o) return;
     var F = cxFr();
@@ -6902,6 +6981,7 @@
     try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }
     try { connexionsIdentiques(); } catch (e) { console.error('chantier connexions v81zm', e); }
     try { connexionSecurite(); } catch (e) { console.error('chantier connexions securite v81zv', e); }
+    try { chargementHC(); } catch (e) { console.error('chantier chargement v81zw', e); }
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}

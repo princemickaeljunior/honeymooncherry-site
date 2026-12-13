@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81l : RETOUR EN ARRIÈRE — titreMenu et pagesPlates coupés (bloque:false) ; Fan lounge, menu et en-têtes comme avant v81f.
    v81k : le titre part en même temps que la page dès le clic sur le menu.
    v81j : menu « Comments » renommé Fan lounge / Salon des fans ; titre animé comme la page ; Fan lounge sur une seule page (phrase courte, zone de texte basse, liste des commentaires seulement s'il y en a).
    v81i : pages SANS grand contour, colonne centrée 470 px, cadres / boutons / titres de section homogènes (Fan lounge, Fil d'actualité, Main reel, Messages), barre profil resserrée (pagesPlates).
@@ -248,8 +249,8 @@
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
-    pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
-    titreMenu:     { bloque: true, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
+    pagesPlates:   { bloque: false, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
+    titreMenu:     { bloque: false, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
     reelIcones:    { bloque: true, nom: 'Reel principal v81c : icônes ♥ 💬 ➤ 🔖 sur la carte vidéo, grisées (affichage seulement, les likes / commentaires seront construits à la fin)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
@@ -1607,8 +1608,8 @@
       'html.hmx-cb-on #my-profile-shell > .topbar{display:grid !important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}',
       'html.hmx-cb-on #my-profile-shell > .topbar > *{min-width:0}',
       /* v81g — traits fins comme sur la maquette : sous la ligne Menu / langue, et sous la barre profil (toute la largeur de l'en-tête) */
-      'html.hmx-cb-on #my-profile-shell > .topbar{border-bottom:1px solid #2a2430 !important;box-shadow:none !important}',
-      'html.hmx-cb-on .hmx-cb{border-top:1px solid #2a2430 !important;margin-top:8px;padding-top:8px;padding-bottom:8px}',
+      'html.hmx-pp.hmx-cb-on #my-profile-shell > .topbar{border-bottom:1px solid #2a2430 !important;box-shadow:none !important}',
+      'html.hmx-pp.hmx-cb-on .hmx-cb{border-top:1px solid #2a2430 !important;margin-top:8px;padding-top:8px;padding-bottom:8px}',
       '.hmx-cb{grid-column:1/-1;order:99;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:0 auto;padding:6px 2px 2px;box-sizing:border-box;min-height:56px}',
       '.hmx-cb[hidden]{display:none}',
       '.hmx-cb .a{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid #d8b970;background:#241d1a;display:flex;align-items:center;justify-content:center;color:#8d8496;box-sizing:border-box;overflow:hidden}',
@@ -2521,7 +2522,7 @@
         if (!dsh) { dsh = document.createElement('div'); dsh.id = 'hmx-lg-dash'; cp.insertBefore(dsh, cp.firstChild); }
         dsh.setAttribute('data-k', k + myId);
         dsh.innerHTML = '<h2 class="lg-dh2"><i>' + '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/></svg></i>' + lgT('Mon salon des fans', 'My fan lounge') + '</h2>' +
-          '<p class="lg-dp" title="' + esc(lgT('Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.')) + '">' + lgT('Là où tous tes fans se retrouvent et discutent.', 'Where all your fans meet and chat together.') + '</p>' +
+          '<p class="lg-dp">' + lgT('Ici, tous tes fans se retrouvent et parlent ensemble. Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'This is where all your fans meet and chat together. Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.') + '</p>' +
           '<label class="lg-dl">' + lgT('Mon annonce épinglée', 'My pinned announcement') + '</label><textarea class="lg-dta" maxlength="280" placeholder="' + esc(lgT('Ex. : « Live ce soir à 21h, venez nombreux ! »', 'E.g. “Live tonight at 9pm, see you there!”')) + '"></textarea>' +
           '<div class="lg-drow"><button type="button" class="lg-dgh" data-del>' + lgT('Retirer l’annonce', 'Remove announcement') + '</button><button type="button" class="lg-dpr" data-ok>' + lgT('Épingler', 'Pin') + '</button></div>' +
           '<p class="lg-dnote">' + lgT('Ton annonce reste en haut du salon jusqu’à ce que tu la changes ou la retires.', 'Your announcement stays at the top of the lounge until you change or remove it.') + '</p>' +
@@ -2842,8 +2843,9 @@
   var cbShow = null, cbNums = ['0', '0', '0'], cbLbls = ['', '', ''];
   /* v81f — barre titre (icône + nom du menu) sous le trait de l'en-tête ; défile avec la page ; ajoutée avant la page ouverte, rien supprimé. */
   function titreMenu() {
-    var onT = on('titreMenu'); document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', on('pagesPlates'));
-    var tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
+    /* v81l : RETOUR EN ARRIÈRE demandé. Interrupteurs titreMenu et pagesPlates coupés (bloque:false) : plus de barre titre, plus de traits, plus de page sans contour, plus de renommage du menu. Rien n'est supprimé : pour les remettre, passer bloque à true dans SW. */
+    var onT = on('titreMenu'), tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
+    document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates'));
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;
     if (sect && (!pn || pn.id === 'my-tab-panel-empty')) { if (tb) tb.remove(); return; }

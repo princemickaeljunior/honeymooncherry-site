@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81 : ACCUEIL — le haut est fixe sur l'Accueil aussi (Menu + petite photo + 3 chiffres, comme les autres pages) ; le grand cercle de photo ne défile plus (plus de doublon) ; le grand vide sous l'en-tête est retiré. REEL PRINCIPAL — nom + légende affichés sur la carte vidéo, « Partager ta page » dans un cadre, séparateurs retirés (comme la maquette 3c). Apparence seulement.
    v80 : EN-TÊTE FIXE — l'en-tête Menu reste en haut ; une barre profil compacte (photo ronde + abonnements / abonnés / likes, vrais chiffres) est ajoutée DANS l'en-tête fixe, donc le contenu défile dessous sans jamais passer derrière. Toutes les pages créatrice ; sur l'Accueil elle apparaît dès qu'on défile (le grand profil reste en haut de page). Interrupteur : enteteFixe.
    v79b : Messages — l'anneau doré des avatars n'est plus coupé et ne touche plus les bords (marge interne + anneau dessiné dans l'avatar). RÈGLE : aucun élément (cercle, texte, bouton) ne doit en toucher ou en chevaucher un autre.
    v79 : MESSAGES (côté créatrice) en liste façon réseau social : avatar rond doré, nom, dernier message, pastille dorée avec le vrai nombre de non lus. Apparence seulement (CSS) : clic, badges de commandes et trophée d'abonné inchangés. Interrupteur : msgSocial.
@@ -1590,8 +1591,9 @@
       'html.hmx-ms #my-messages-zone .conv-list-body{min-width:0;flex:1}',
       'html.hmx-ms #my-messages-zone .conv-unread-badge{background:#d8b970 !important;color:#2a1a0c !important;font:700 11px/20px Inter,system-ui,sans-serif !important;min-width:20px;height:20px;padding:0 6px;border-radius:999px;box-sizing:border-box;text-align:center}',
       /* v80 — barre profil compacte dans l'en-tête fixe (clé enteteFixe) */
-      'html.hmx-cb-on #my-profile-shell > .topbar{flex-wrap:wrap !important}',
-      '.hmx-cb{flex:0 0 100%;order:99;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:0 auto;padding:6px 2px 2px;box-sizing:border-box;min-height:56px}',
+      'html.hmx-cb-on #my-profile-shell > .topbar{display:grid !important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}',
+      'html.hmx-cb-on #my-profile-shell > .topbar > *{min-width:0}',
+      '.hmx-cb{grid-column:1/-1;order:99;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:0 auto;padding:6px 2px 2px;box-sizing:border-box;min-height:56px}',
       '.hmx-cb[hidden]{display:none}',
       '.hmx-cb .a{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid #d8b970;background:#241d1a;display:flex;align-items:center;justify-content:center;color:#8d8496;box-sizing:border-box;overflow:hidden}',
       '.hmx-cb .a img,.hmx-cb .a video{width:100%;height:100%;object-fit:cover;display:block}',
@@ -1599,6 +1601,15 @@
       '.hmx-cb .s{flex:1;display:flex;justify-content:space-around;gap:8px;min-width:0}',
       '.hmx-cb .s>div{text-align:center;min-width:0}.hmx-cb .s b{display:block;font:700 16px/1.2 Inter,system-ui,sans-serif;color:#f4efe6}',
       '.hmx-cb .s span{display:block;font:400 11.5px/1.2 Inter,system-ui,sans-serif;color:#9b93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      /* v81 — Accueil : le grand cercle + chiffres ne défilent plus (ils sont dans la barre fixe) ; Reel principal comme la maquette 3c */
+      'html.hmx-cb-on .hmx-as-a .hmx-as-prof{display:none !important}',
+      'html.hmx-cb-on .hmx-as-a{padding-top:12px !important}',
+      'html.hmx-mrs #my-tab-panel-teaser > hr{display:none !important}',
+      '.hmx-mrs-ov{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));pointer-events:none;text-align:left;box-sizing:border-box}',
+      '.hmx-mrs-ov b{display:block;font:700 17px/1.3 Inter,system-ui,sans-serif;color:#f4efe6;overflow-wrap:anywhere}',
+      '.hmx-mrs-ov span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e7e0d3;overflow-wrap:anywhere}',
+      '.hmx-mrs-share{background:#17131a;border:1px solid #2a2430;border-radius:16px;padding:14px;margin-top:18px;box-sizing:border-box}',
+      '.hmx-mrs-share > h3:first-child{margin-top:0 !important}',
       /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
       '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
       '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
@@ -2437,6 +2448,23 @@
   /* v63 — « Cherry Teaser » devient « Main reel / Reel principal » ; la partie Reels de cet onglet est cachée
      (les reels sont dans le Fil d'actualité). Rien n'est supprimé. Débloquer : SW.mainReel.bloque = false. */
   var MR_ICO = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z" fill="currentColor"/></svg>';
+  /* v81 — Reel principal : nom + légende sur la carte vidéo, « Partager ta page » dans un cadre (apparence seulement, rien déplacé hors de la page) */
+  function mrsFix(pn) {
+    var fr = LANG_FR(), m = dfFindM(), pv = pn.querySelector('#my-teaser-preview');
+    if (pv) {
+      var cap = pn.querySelector('#my-teaser-caption'), txt = cap && cap.value ? cap.value.trim() : '', ph = fr ? 'Ta légende apparaît ici.' : 'Your caption appears here.';
+      var ov = pv.querySelector(':scope > .hmx-mrs-ov'); if (!ov) { ov = document.createElement('div'); ov.className = 'hmx-mrs-ov'; pv.appendChild(ov); }
+      var k = ((m && m.name) || '') + '|' + (txt || ph);
+      if (ov.getAttribute('data-k') !== k) { ov.setAttribute('data-k', k); ov.innerHTML = '<b>' + esc((m && m.name) || '') + '</b><span>' + esc(txt || ph) + '</span>'; }
+    }
+    if (!pn.querySelector('.hmx-mrs-share')) {
+      var st = null; pn.querySelectorAll(':scope > h3').forEach(function (h) { if (h.textContent.indexOf('📣') > -1) st = h; });
+      if (st) {
+        var sh = document.createElement('div'); sh.className = 'hmx-mrs-share'; st.parentNode.insertBefore(sh, st);
+        var n = st; while (n && n.tagName !== 'HR') { var nx = n.nextElementSibling; sh.appendChild(n); n = nx; }
+      }
+    }
+  }
   function mainReel() {
     var on1 = on('mainReel'); document.documentElement.classList.toggle('hmx-mr', on1); document.documentElement.classList.toggle('hmx-mrs', on1 && on('reelSocial'));
     if (!on1) return;
@@ -2444,6 +2472,7 @@
     var b = document.getElementById('my-tab-btn-teaser');
     if (b && b.getAttribute('data-hmx-mr') !== lbl) { b.setAttribute('data-hmx-mr', lbl); b.innerHTML = '<span class="my-tab-icon">' + MR_ICO + '</span>' + lbl; }
     var pn = document.getElementById('my-tab-panel-teaser'); if (!pn) return;
+    if (on('reelSocial')) { try { mrsFix(pn); } catch (e) { console.error('chantier reel social', e); } }
     var h2 = pn.querySelector(':scope > h2');
     if (h2 && h2.getAttribute('data-hmx-mr') !== lbl) { h2.setAttribute('data-hmx-mr', lbl); h2.innerHTML = MR_ICO.replace('width:20px;height:20px', 'width:22px;height:22px;color:#f1d48c;flex:0 0 22px') + lbl; }
     var sl = document.getElementById('my-stories-list');
@@ -2654,11 +2683,12 @@
       bar.setAttribute('data-k', k);
       bar.innerHTML = '<div class="a">' + (cover ? (covVid ? '<video src="' + esc(cover) + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + esc(cover) + '" alt="">') : AS_I.user) + '</div><div class="s">' + [0, 1, 2].map(function (i) { return '<div><b>' + esc(cbNums[i]) + '</b><span>' + esc(cbLbls[i]) + '</span></div>'; }).join('') + '</div>';
     }
-    /* Accueil : la barre apparaît quand on défile (avec marge entre apparition et disparition, pour éviter tout clignotement) ; autres pages : toujours */
-    var home = body.classList.contains('hm-cview-home'), y = window.scrollY || window.pageYOffset || 0;
-    var want = !home || (cbShow ? y > 100 : y > 180);
-    if (cbShow !== want || bar.hidden === want) {
-      cbShow = want; bar.hidden = !want;
+    /* v81 : la barre est visible sur TOUTES les pages, Accueil comprise (haut fixe validé par Prince) */
+    if (cbShow !== true || bar.hidden) {
+      cbShow = true; bar.hidden = false;
+    }
+    if (bar.getAttribute('data-h') !== String(tb.offsetHeight)) {
+      bar.setAttribute('data-h', String(tb.offsetHeight));
       try { if (typeof updateTopbarHeight === 'function') { updateTopbarHeight(); setTimeout(updateTopbarHeight, 60); } } catch (e) {}
     }
   }

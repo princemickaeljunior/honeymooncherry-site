@@ -36,6 +36,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81k : le titre part en même temps que la page dès le clic sur le menu.
+   v81j : menu « Comments » renommé Fan lounge / Salon des fans ; titre animé comme la page ; Fan lounge sur une seule page (phrase courte, zone de texte basse, liste des commentaires seulement s'il y en a).
    v81i : pages SANS grand contour, colonne centrée 470 px, cadres / boutons / titres de section homogènes (Fan lounge, Fil d'actualité, Main reel, Messages), barre profil resserrée (pagesPlates).
    v81h : barre titre SANS trait dessous (le trait est au-dessus, sous la barre profil), collée au trait (écart mesuré et rattrapé), icône corrigée, titre aussi sur l'accueil (Live & profile).
    v81g : traits fins sous la ligne Menu et sous la barre profil (comme la maquette), pages collées juste dessous.
@@ -1656,6 +1658,15 @@
       '.hmx-mrs-setb.open svg{transform:rotate(90deg)}',
       '.hmx-mrs-set[hidden]{display:none}.hmx-mrs-set{margin-top:12px}',
       '.hmx-mrs-set > *:first-child{margin-top:0 !important}',
+      /* v81j — Fan lounge sur une seule page ; mouvement du titre comme celui de la page */
+      '@keyframes hmxTbIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}',
+      '.hmx-tb.hmx-tb-in{animation:hmxTbIn .35s ease both}',
+      'html.hmx-pp .lg-dta{min-height:84px !important;height:84px;resize:none}',
+      'html.hmx-pp .lg-dp{font-size:13.5px}',
+      'html.hmx-pp #my-tab-panel-comments > p{display:none}',
+      'html.hmx-pp #my-tab-panel-comments #my-comments-zone{margin-top:12px !important}',
+      'html.hmx-pp #my-comments-zone > .gallery-empty:only-child{display:none}',
+      'html.hmx-pp #my-tab-panel-comments #hmx-lg-dash .lg-dl{margin-top:16px !important}',
       /* v81i — pages sans grand contour, tailles homogènes (cadre 16 px / trait #2a2430, boutons 52 px, titres de section dorés) */
       'html.hmx-pp #my-profile-body.hm-cview-section > .my-tab-panel.active{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:10px 14px 28px !important;max-width:470px !important;margin:0 auto !important;box-sizing:border-box}',
       'html.hmx-pp #my-profile-shell > .topbar{padding-bottom:0 !important}',
@@ -2510,7 +2521,7 @@
         if (!dsh) { dsh = document.createElement('div'); dsh.id = 'hmx-lg-dash'; cp.insertBefore(dsh, cp.firstChild); }
         dsh.setAttribute('data-k', k + myId);
         dsh.innerHTML = '<h2 class="lg-dh2"><i>' + '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/></svg></i>' + lgT('Mon salon des fans', 'My fan lounge') + '</h2>' +
-          '<p class="lg-dp">' + lgT('Ici, tous tes fans se retrouvent et parlent ensemble. Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'This is where all your fans meet and chat together. Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.') + '</p>' +
+          '<p class="lg-dp" title="' + esc(lgT('Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.')) + '">' + lgT('Là où tous tes fans se retrouvent et discutent.', 'Where all your fans meet and chat together.') + '</p>' +
           '<label class="lg-dl">' + lgT('Mon annonce épinglée', 'My pinned announcement') + '</label><textarea class="lg-dta" maxlength="280" placeholder="' + esc(lgT('Ex. : « Live ce soir à 21h, venez nombreux ! »', 'E.g. “Live tonight at 9pm, see you there!”')) + '"></textarea>' +
           '<div class="lg-drow"><button type="button" class="lg-dgh" data-del>' + lgT('Retirer l’annonce', 'Remove announcement') + '</button><button type="button" class="lg-dpr" data-ok>' + lgT('Épingler', 'Pin') + '</button></div>' +
           '<p class="lg-dnote">' + lgT('Ton annonce reste en haut du salon jusqu’à ce que tu la changes ou la retires.', 'Your announcement stays at the top of the lounge until you change or remove it.') + '</p>' +
@@ -2836,12 +2847,16 @@
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;
     if (sect && (!pn || pn.id === 'my-tab-panel-empty')) { if (tb) tb.remove(); return; }
+    /* v81j : l'entrée de menu « Comments » devient « Fan lounge / Salon des fans » (icône et fonctions inchangées) */
+    var cbtn = document.getElementById('my-tab-btn-comments');
+    if (cbtn) { var cl = LANG_FR() ? 'Salon des fans' : 'Fan lounge'; if (cbtn.getAttribute('data-hmx-l') !== cl) { var nds = cbtn.childNodes, ln = null; for (var qi = 0; qi < nds.length; qi++) { if (nds[qi].nodeType === 3 && nds[qi].nodeValue.trim()) ln = nds[qi]; } if (ln) { ln.nodeValue = cl; cbtn.setAttribute('data-hmx-l', cl); } } }
     var fr = LANG_FR(), title = '', ico = '', name = 'home';
     if (!sect) { title = fr ? 'Live et profil' : 'Live & profile'; ico = AS_I.grid; }
     else {
       name = pn.id.replace('my-tab-panel-', '');
       var btn = document.getElementById('my-tab-btn-' + name);
-      if (name === 'teaser') { var arch = pn.classList.contains('hmx-mrs-ta'); title = arch ? (fr ? 'Archives' : 'Archive') : (fr ? 'Reel principal' : 'Main reel'); ico = arch ? MRS_I.arch : MRS_I.reel; }
+      if (name === 'comments') { title = fr ? 'Salon des fans' : 'Fan lounge'; try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS.members) ico = hmTabIco('members'); } catch (e) {} }
+      else if (name === 'teaser') { var arch = pn.classList.contains('hmx-mrs-ta'); title = arch ? (fr ? 'Archives' : 'Archive') : (fr ? 'Reel principal' : 'Main reel'); ico = arch ? MRS_I.arch : MRS_I.reel; }
       else {
         if (btn) { var c = btn.cloneNode(true); c.querySelectorAll('.my-tab-icon,.bd,[class*="badge"]').forEach(function (x) { x.remove(); }); title = c.textContent.replace(/\s+/g, ' ').trim(); }
         try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS[name]) ico = hmTabIco(name); } catch (e) {}
@@ -2851,13 +2866,16 @@
     if (!tb) { tb = document.createElement('div'); tb.id = 'hmx-tb'; tb.className = 'hmx-tb'; tb.innerHTML = '<span class="ic"></span><b></b>'; }
     if (sect) { tb.classList.remove('hm-home-part'); if (tb.nextElementSibling !== pn) pn.before(tb); }
     else if (body.firstElementChild !== tb) body.insertBefore(tb, body.firstChild);
-    var k = name + '|' + title; if (tb.getAttribute('data-k') !== k) { tb.setAttribute('data-k', k); tb.querySelector('.ic').innerHTML = ico || MRS_I.reel; tb.querySelector('b').textContent = title; tb.style.marginTop = ''; tb.removeAttribute('data-gap'); }
+    var k = name + '|' + title; if (tb.getAttribute('data-k') !== k) { tb.setAttribute('data-k', k); tb.querySelector('.ic').innerHTML = ico || MRS_I.reel; tb.querySelector('b').textContent = title; tb.style.marginTop = ''; tb.removeAttribute('data-gap'); tb.classList.remove('hmx-tb-in'); }
     /* titre collé au trait du dessus : on mesure l'écart sous l'en-tête fixe (page tout en haut) et on le rattrape, sans jamais dépasser 90 px */
     var hd = document.querySelector('#my-profile-shell > .topbar'), sc = document.getElementById('hm-cr-scroller');
-    if (hd && (window.scrollY || 0) < 2 && (!sc || sc.scrollTop < 2)) {
+    var anim = tb.getAnimations ? tb.getAnimations().length : 0;
+    if (hd && !anim && (window.scrollY || 0) < 2 && (!sc || sc.scrollTop < 2)) {
       var gap = tb.getBoundingClientRect().top - hd.getBoundingClientRect().bottom, cur = parseFloat(tb.style.marginTop) || 0;
       if (Math.abs(gap) > 1.5 && Math.abs(gap) < 400) { var nm = Math.max(-90, Math.min(0, cur - gap)); if (nm !== cur) tb.style.marginTop = nm + 'px'; }
     }
+    /* mouvement léger vers le haut, comme la page (lancé après la mesure de l'écart) */
+    if (tb.getAttribute('data-anim') !== k) { tb.setAttribute('data-anim', k); void tb.offsetWidth; tb.classList.add('hmx-tb-in'); }
   }
   function barreFixe() {
     var on1 = on('enteteFixe'); document.documentElement.classList.toggle('hmx-cb-on', on1);
@@ -5438,6 +5456,8 @@
     decorate();
     try { tkWrapSummary(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
+    /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
+    document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

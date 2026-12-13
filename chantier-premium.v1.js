@@ -43,7 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
-   v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
+   v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -2115,7 +2115,6 @@
       'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;margin:0 -19px !important;padding:16px 19px 0 !important;box-sizing:border-box;max-height:none !important}',
       'html.hmx-q1 #apply-modal-body{display:block !important}',
       'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions{flex:0 0 auto !important;position:relative !important;margin:0 -19px !important;background:#09020c !important;border-top:1px solid rgba(201,161,90,.4);padding:14px 19px 16px !important}',
-      'html.hmx-q1 #faq-close,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-close{display:flex !important;align-items:center;justify-content:center}',
       '/* v81ze — Postuler : boutons du bas hors de la zone qui défile, fin de page, aucun chevauchement */',
       'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions{display:flex !important;gap:10px;box-shadow:none !important}',
       'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{padding-bottom:22px !important}',
@@ -2136,6 +2135,8 @@
       'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich p{margin:16px 3px 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#d9cfe0}',
       '/* v81zg — Postuler : Annuler / Envoyer à la fin de la page, sous la dernière case, dans le défilement */',
       'html.hmx-q1 #apply-modal-body .modal-actions{position:static !important;margin:26px 0 0 !important;padding:0 0 28px !important;background:none !important;border:0 !important;display:flex !important;gap:10px}',
+      '/* v81zh — pas de bouton Close sur FAQ et Règles (comme avant, non demandé) */',
+      'html.hmx-q1 body #faq-modal .modal-actions,html.hmx-q1 body #legal-modal.hmx-qr .modal-actions,html.hmx-q1 body #faq-modal #faq-close,html.hmx-q1 body #legal-modal.hmx-qr #legal-modal-close{display:none !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',

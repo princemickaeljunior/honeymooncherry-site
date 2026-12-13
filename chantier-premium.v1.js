@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v72 : profil — tiroir « More / Plus » : casque retiré, termes réseaux sociaux (Private show → 1:1 call / Appel privé ; Her live cam → Her live / Son live ; Paid photos → Exclusive catalogue / Catalogue exclusif ; Paid videos → Exclusive reels / Reels exclusifs ; Tip Menu → Support her / Soutiens-la). Clé : termesB. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v71 : profil façon Instagram (ordi + mobile) — en-tête : photo ronde, nom, vrais chiffres (publications, abonnés, j'aime), badge « Verified 18+ / Vérifiée 18+ » si identité vérifiée, « Créatrice · pays », description avec « plus », pastilles Son abonnement + Salon des fans, boutons Suivre / Viens lui parler / J'aime, ronds Reels / Catalogue / Salon ; onglet Profil : photo + cadre « À propos d'elle » de même taille, texte normal, étiquettes, bouton « Plus / Moins » (tiroir) ; option A : pas de liens réseaux sociaux (« Où la retrouver » caché). Les anciens éléments restent dans la page, cachés : les nouveaux boutons cliquent dessus. Clé : profilInsta. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v70 : salon des fans — côté créatrice, Reels / Catalogue rangés dans un tiroir « My reels & catalogue / Mes reels et catalogue » (fermé par défaut) ; Reels / Catalogue en barre d'onglets horizontale avec icônes comme le menu du profil (créatrice + membres + visiteurs) ; « Modifier » de l'annonce sur la ligne du titre (plus de chevauchement) ; point décoratif de « Reels à venir » déplacé ; sur ordi, salon en colonne comme le téléphone. Clé : salonTiroir. Menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés). Clé : sansComments. RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v69 : salon mobile — carte « Sois le premier » compacte (bulle à gauche, texte à droite) et bouton Rejoindre moins haut, Reels gardés à leur taille ; page Profil en cadre noir et or (titres or en majuscules avec leurs icônes, photo de présentation en haut, sinon « Photo à venir »). Clé : profilCadre. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -197,6 +198,7 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    termesB:       { bloque: true, nom: 'Profil v72 : tiroir « More / Plus » sans casque, termes réseaux sociaux (1:1 call, Her live, Exclusive catalogue, Exclusive reels, Support her)' },
     profilInsta:   { bloque: true, nom: 'Profil v71 (ordi + mobile) : présentation façon Instagram + cadre « À propos d’elle » avec Plus / Moins, sans liens réseaux sociaux' },
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
@@ -2361,7 +2363,8 @@
     var tabsEl = document.querySelector('#vitrine-room .room-tabs');
     if (tabsEl) {
       var mo = tabsEl.querySelector(':scope > .hmx-ly-more'), dr = document.querySelector('#vitrine-room-body > .hmx-ly-dr');
-      var dk = fr ? 'fr' : 'en';
+      var tB = on('termesB'); /* v72 : termes réseaux sociaux + sans casque */
+      var dk = (fr ? 'fr' : 'en') + (tB ? 'B' : '');
       if (!mo) {
         mo = document.createElement('button'); mo.type = 'button'; mo.className = 'hmx-ly-more';
         tabsEl.appendChild(mo);
@@ -2375,12 +2378,12 @@
         dr.className = 'hmcn-drawer hmx-ly-dr' + (wasOpen ? ' open' : ''); dr.setAttribute('data-k', dk);
         var SOON = '<span class="hmx-ly-soon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + (fr ? 'À venir' : 'In the making') + '</span>';
         var IT = function (ic, t, d) { return '<div class="hmx-ly-it"><svg viewBox="0 0 24 24">' + ic + '</svg><div>' + t + '<small>' + d + '</small></div>' + SOON + '</div>'; };
-        dr.innerHTML = '<div class="hmcn-dh"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">5</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
-          IT('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', fr ? 'Show privé' : 'Private show', fr ? 'Un tête-à-tête rien qu’à vous deux' : 'A one-on-one, just the two of you') +
-          IT('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>', fr ? 'Son live cam' : 'Her live cam', fr ? 'Retrouve-la en direct' : 'Join her live') +
-          IT('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', fr ? 'Photos payantes' : 'Paid photos', fr ? 'Ses photos exclusives' : 'Her exclusive photos') +
-          IT('<rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14"/>', fr ? 'Vidéos payantes' : 'Paid videos', fr ? 'Ses vidéos exclusives' : 'Her exclusive videos') +
-          IT('<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>', 'Tip Menu', fr ? 'Ses envies à la carte' : 'Her menu of treats') + '</div>';
+        dr.innerHTML = '<div class="hmcn-dh">' + (tB ? '' : '<img src="' + HELMET + '" alt="">') + '<span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">5</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
+          IT('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', tB ? (fr ? 'Appel privé' : '1:1 call') : (fr ? 'Show privé' : 'Private show'), tB ? (fr ? 'Rien que vous deux, en face à face' : 'Just the two of you, face to face') : (fr ? 'Un tête-à-tête rien qu’à vous deux' : 'A one-on-one, just the two of you')) +
+          IT('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>', tB ? (fr ? 'Son live' : 'Her live') : (fr ? 'Son live cam' : 'Her live cam'), tB ? (fr ? 'Rejoins son live' : 'Join her live') : (fr ? 'Retrouve-la en direct' : 'Join her live')) +
+          IT('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>', tB ? (fr ? 'Catalogue exclusif' : 'Exclusive catalogue') : (fr ? 'Photos payantes' : 'Paid photos'), fr ? 'Ses photos exclusives' : 'Her exclusive photos') +
+          IT('<rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14"/>', tB ? (fr ? 'Reels exclusifs' : 'Exclusive reels') : (fr ? 'Vidéos payantes' : 'Paid videos'), fr ? 'Ses vidéos exclusives' : 'Her exclusive videos') +
+          IT('<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>', tB ? (fr ? 'Soutiens-la' : 'Support her') : 'Tip Menu', tB ? (fr ? 'Gâte-la avec un cadeau' : 'Spoil her with a gift') : (fr ? 'Ses envies à la carte' : 'Her menu of treats')) + '</div>';
         dr.querySelector('.hmcn-dh').onclick = function () { dr.classList.remove('open'); mo.classList.remove('on'); };
       }
       if (tabsEl.nextElementSibling !== dr) tabsEl.after(dr);

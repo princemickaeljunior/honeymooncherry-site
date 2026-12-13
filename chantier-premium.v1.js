@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zx (14/12/2026) : page de chargement — jauge violette, pourcentage + « LOADING » + 3 points en blanc (maquette 61). Retour arrière : SW.chargementHC.bloque = false.
    v81zw (13/12/2026) : nouvelle page de chargement partout sur le site — nouveau logo + lumière qui tourne sur le cercle autour de la flèche, couleurs inchangées ; pas de chargement à l'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60). Fichier logo-honeymooncherry-hc.webp à la racine. Retour arrière : SW.chargementHC.bloque = false.
    v81zv (13/12/2026) : connexions Membre + Créatrice — bouton « Copy / Copier » dans chaque case, cadre « Par mesure de sécurité » en bas, menu des langues English puis Français (maquette 58). Retour arrière : SW.connexionSecurite.bloque = false.
    v81zu (13/12/2026) : pages séparées — « Espace créatrice » ouvre seulement la page Créatrice, « Rejoindre » seulement la page Membre (plus de choix Membre | Créatrice), chaque page tient sur un seul écran sans défiler (maquette 55). v81zt coupé (formulaires dans le menu : pas ce qui était demandé). Retour arrière : SW.pagesSeparees.bloque = false.
@@ -2479,6 +2480,11 @@
       '@keyframes hmxLdB{from{stroke-dashoffset:11}to{stroke-dashoffset:-89}}',
       '@keyframes hmxLdC{from{stroke-dashoffset:3}to{stroke-dashoffset:-97}}',
       '@media (prefers-reduced-motion:reduce){#hm-loader .hmx-ldl ellipse{animation-duration:6s}}',
+      '/* v81zx (maquette 61) : jauge violette ; pourcentage, « LOADING » et 3 points en blanc (le bouton Accès express ne change pas) */',
+      'html.hmx-ld #hm-loader .hm-ld-track span{background:linear-gradient(90deg,#6a2fd6,#9b5cff 55%,#d4b4ff) !important;box-shadow:0 0 12px rgba(155,92,255,.65) !important}',
+      'html.hmx-ld #hm-loader .hm-ld-pct,html.hmx-ld #hm-loader .hm-ld-pct b,html.hmx-ld #hm-loader .hm-ld-pct i{color:#fff !important}',
+      'html.hmx-ld #hm-loader .hm-ld-word{color:#fff !important}',
+      'html.hmx-ld #hm-loader .hm-ld-dots em{background:#fff !important;box-shadow:0 0 6px rgba(255,255,255,.6) !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',

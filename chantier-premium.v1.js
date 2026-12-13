@@ -36,7 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
-   v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
+   v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v73 : photos et vidéos payantes gérées par la créatrice dans son Telegram — profil : « Exclusive catalogue » et « Exclusive reels » retirés du tiroir « More / Plus » (3 lignes) ; dashboard : partie « Paid gallery / Galerie payante » cachée (titre, texte, + Paid photo, + Paid video). Clé : sansPayant. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -230,6 +230,7 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    feedSocial:    { bloque: true, nom: 'Fil d\'actualité v76e (ordi + mobile) : habillage réseau social noir et or + carte « Quoi de neuf ? » (apparence seulement)' },
     editSocial:    { bloque: true, nom: 'Modifier mes infos v76d (ordi + mobile) : habillage réseau social + pourcentages premium (apparence seulement, enregistrement inchangé)' },
     editProfil:    { bloque: true, nom: 'Espace créatrice : « Edit my information » en design Apple premium (v20)' },
     membresCreatrice:{ bloque: true, nom: 'Espace créatrice : « Members sharing their profile » en liste + fiche plein écran (v22)' },
@@ -1538,6 +1539,25 @@
       '.hmx-as-lg{text-align:center;padding:22px 6px 0;color:#cfc8d6;font:400 14px/1.5 Inter,system-ui,sans-serif}',
       '.hmx-as-lg .go{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:12px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;width:100%}',
       /* v76c : nom retiré de l'en-tête ; ancienne barre de niveau cachée ; note encadrée ; niveaux en badges */
+      /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
+      '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
+      '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
+      '.hmx-fs .hmx-df-r i{box-shadow:0 0 0 3px var(--bg,#141014),0 0 0 5px #d8b970 !important}',
+      '.hmx-fs .hmx-df-r.add i{box-shadow:0 0 0 2px rgba(216,185,112,.6) !important;color:#d8b970}',
+      '.hmx-fs .hmx-df-x{background:rgba(11,9,12,.82);color:#f4efe6;border-color:rgba(255,255,255,.28)}',
+      '.hmx-fs .hmx-df-tabs button.on{border-top-color:#d8b970;color:#f4efe6}',
+      '.hmx-fs .hmx-df-sec small{color:#d8b970}',
+      '.hmx-fs .hmx-df-grid{gap:2px}.hmx-fs .hmx-df-c{border-radius:0;background:#16121a}',
+      '.hmx-fs .hmx-df-btns label{border-color:rgba(216,185,112,.6);color:#d8b970;background:rgba(216,185,112,.05)}',
+      '.hmx-fs-comp{background:#17131a;border:1px solid #2a2430;border-radius:16px;padding:12px 14px;margin:0 0 16px}',
+      '.hmx-fs-comp .top{display:flex;align-items:center;gap:10px}',
+      '.hmx-fs-comp .av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;overflow:hidden;background:#1c1720;border:2px solid #b8935a;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#6d6574}',
+      '.hmx-fs-comp .av img{width:100%;height:100%;object-fit:cover;display:block}.hmx-fs-comp .av svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}',
+      '.hmx-fs-comp .q{flex:1;min-width:0;color:#9b93a3;font:400 14px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-fs-comp .nw{flex:none;display:flex;align-items:center;gap:4px;min-height:40px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,236,190,.55);background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;font:700 12.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer}',
+      '.hmx-fs-comp .nw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}',
+      '.hmx-fs-comp .ch{display:flex;gap:8px;margin-top:12px}.hmx-fs-comp .ch[hidden]{display:none}',
+      '.hmx-fs-comp .ch button{flex:1;min-height:42px;border-radius:12px;border:1px solid #3a3340;background:#0f0c11;color:#f4efe6;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}',
       /* v76d — Modifier mes infos façon réseau social (clé editSocial) */
       '#edit-modal.hmx-es #edit-modal-close,#edit-modal.hmx-es #t-modal-title{display:none !important}',
       '#edit-modal.hmx-es .hmx-es-hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 -2px 12px;background:rgba(26,19,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}',
@@ -1874,7 +1894,7 @@
     var X = function (a) { return '<button type="button" class="hmx-df-x" ' + a + ' aria-label="' + (fr ? 'Supprimer' : 'Delete') + '">✕</button>'; };
     var EDL = function (acc, act, id) { return '<label class="hmx-df-ed">✎ ' + (fr ? 'Modifier' : 'Edit') + '<input type="file" accept="' + acc + '" data-act="' + act + '" data-id="' + esc(id) + '" style="display:none"></label>'; };
     var EMP = '<p class="hmx-df-empty">' + (fr ? 'Rien ici pour le moment.' : 'Nothing here yet.') + '</p>';
-    var h = '<h2><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></i>' + (fr ? 'Fil d’actualité' : 'News feed') + '</h2>' +
+    var h = fsComposer(m, fr) + '<h2><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></i>' + (fr ? 'Fil d’actualité' : 'News feed') + '</h2>' +
       '<p>' + (fr ? 'Ici tu nourris ton profil : tes reels en haut, tes teasers et tes photos en dessous. Plus tu publies, plus tes fans reviennent.' : 'This is where you feed your profile: your reels on top, your teasers and photos below. The more you post, the more your fans come back.') + '</p>' +
       '<div class="hmx-df-sec">Reels <small>' + st.length + '/' + DF_MAX_R + '</small></div>' +
       '<div class="hmx-df-reels"><label class="hmx-df-r add"><i>+</i>' + (fr ? 'Ajouter' : 'Add') + '<input type="file" accept="video/*,image/*" data-act="addReel" style="display:none"></label>' +
@@ -1895,6 +1915,28 @@
     box.classList.toggle('busy', dfBusy);
     box.querySelectorAll('.hmx-df-tabs button').forEach(function (b) { b.onclick = function () { dfTab = b.getAttribute('data-t'); dfRender(); }; });
     dfWire(box);
+    try { fsWire(box); } catch (e) { console.error('chantier feed social', e); } /* v76e */
+  }
+  /* v76e — Fil d'actualité façon réseau social : carte « Quoi de neuf ? ».
+     RÈGLE D'OR : apparence seulement ; chaque bouton clique sur les vrais champs d'envoi existants. Débloquer : SW.feedSocial.bloque = false. */
+  function fsComposer(m, fr) {
+    if (!on('feedSocial')) return '';
+    var ph = m && m.photo && !dfIsVid(m.photo) ? m.photo : '';
+    var u = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+    return '<div class="hmx-fs-comp"><div class="top"><div class="av">' + (ph ? '<img src="' + esc(ph) + '" alt="">' : u) + '</div><div class="q">' + (fr ? 'Quoi de neuf ?' : 'What’s new?') + '</div>' +
+      '<button type="button" class="nw" data-fs="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>' + (fr ? 'Nouvelle publication' : 'New post') + '</button></div>' +
+      '<div class="ch" hidden><button type="button" data-fs="reel">Reel</button><button type="button" data-fs="teaser">Teaser</button><button type="button" data-fs="photo">Photo</button></div></div>';
+  }
+  function fsWire(box) {
+    var on1 = on('feedSocial'); box.classList.toggle('hmx-fs', on1);
+    if (!on1) return;
+    var c = box.querySelector('.hmx-fs-comp'); if (!c) return;
+    var ch = c.querySelector('.ch');
+    c.querySelector('[data-fs="new"]').onclick = function () { ch.hidden = !ch.hidden; };
+    function toBtns() { setTimeout(function () { var b = document.querySelector('.hmx-df .hmx-df-btns'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
+    c.querySelector('[data-fs="reel"]').onclick = function () { var i = box.querySelector('input[data-act="addReel"]'); if (i) i.click(); };
+    c.querySelector('[data-fs="teaser"]').onclick = function () { dfTab = 't'; dfRender(); toBtns(); };
+    c.querySelector('[data-fs="photo"]').onclick = function () { dfTab = 'p'; dfRender(); toBtns(); };
   }
   function dfWire(box) {
     box.querySelectorAll('[data-open]').forEach(function (el) { el.onclick = function (e) { if (e.target.closest('button,label,input')) return; try { openLightbox(el.getAttribute('data-open'), el.getAttribute('data-ty')); } catch (x) {} }; });

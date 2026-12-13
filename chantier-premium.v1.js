@@ -36,6 +36,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v80 : EN-TÊTE FIXE — l'en-tête Menu reste en haut ; une barre profil compacte (photo ronde + abonnements / abonnés / likes, vrais chiffres) est ajoutée DANS l'en-tête fixe, donc le contenu défile dessous sans jamais passer derrière. Toutes les pages créatrice ; sur l'Accueil elle apparaît dès qu'on défile (le grand profil reste en haut de page). Interrupteur : enteteFixe.
+   v79b : Messages — l'anneau doré des avatars n'est plus coupé et ne touche plus les bords (marge interne + anneau dessiné dans l'avatar). RÈGLE : aucun élément (cercle, texte, bouton) ne doit en toucher ou en chevaucher un autre.
    v79 : MESSAGES (côté créatrice) en liste façon réseau social : avatar rond doré, nom, dernier message, pastille dorée avec le vrai nombre de non lus. Apparence seulement (CSS) : clic, badges de commandes et trophée d'abonné inchangés. Interrupteur : msgSocial.
    v78 : REEL PRINCIPAL en habillage réseau social noir et or (carte vidéo, boutons dorés pleine largeur, note encadrée). Apparence seulement : tous les boutons et réglages restent (Choisir une vidéo, Enregistrer, Supprimer, Visible, lien). Pas de ♥ 💬 ➤ 🔖 (option A). Interrupteur : reelSocial.
    v77 : accueil créatrice = 4 symboles (Catalogue, Reels, Salon, Messages) + mini tableau de bord (chiffres réels : photos, teasers, reels, coffre, non lus, conversations, commandes en attente) ; profil public = 3 rangées « bientôt » quand teasers / catalogue vides. Interrupteurs : accueil4, pubVide.
@@ -233,6 +235,7 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
@@ -1580,12 +1583,22 @@
       'html.hmx-ms #my-tab-panel-messages > h2{font:700 20px/1.25 Inter,system-ui,sans-serif !important}',
       'html.hmx-ms #my-tab-panel-messages > p{color:#9b93a3 !important;font-size:13.5px !important;max-width:none !important}',
       'html.hmx-ms #my-messages-zone{max-width:none !important;margin-top:14px !important}',
-      'html.hmx-ms #my-messages-zone .conv-list-row{background:none !important;border:0 !important;border-radius:0 !important;border-top:1px solid #1f1a22 !important;padding:12px 2px !important;margin:0 !important;gap:14px;transform:none !important;transition:none !important}',
-      'html.hmx-ms #my-messages-zone .conv-list-avatar{width:54px;height:54px;flex:0 0 54px;background:#241d1a !important;border:0 !important;box-shadow:0 0 0 2px #0b090c,0 0 0 4px #d8b970}',
+      'html.hmx-ms #my-messages-zone .conv-list-row{background:none !important;border:0 !important;border-radius:0 !important;border-top:1px solid #1f1a22 !important;padding:14px 10px !important;margin:0 !important;gap:14px;overflow:visible !important;box-sizing:border-box;transform:none !important;transition:none !important}',
+      'html.hmx-ms #my-messages-zone .conv-list-avatar{width:54px;height:54px;flex:0 0 54px;margin:0 !important;box-sizing:border-box;background:#241d1a !important;border:2px solid #d8b970 !important;box-shadow:none !important;overflow:hidden}',
       'html.hmx-ms #my-messages-zone .conv-list-name{font:600 15px/1.3 Inter,system-ui,sans-serif !important;color:#f4efe6 !important}',
       'html.hmx-ms #my-messages-zone .conv-list-preview{font:400 13.5px/1.4 Inter,system-ui,sans-serif !important;color:#9b93a3 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html.hmx-ms #my-messages-zone .conv-list-body{min-width:0;flex:1}',
       'html.hmx-ms #my-messages-zone .conv-unread-badge{background:#d8b970 !important;color:#2a1a0c !important;font:700 11px/20px Inter,system-ui,sans-serif !important;min-width:20px;height:20px;padding:0 6px;border-radius:999px;box-sizing:border-box;text-align:center}',
+      /* v80 — barre profil compacte dans l'en-tête fixe (clé enteteFixe) */
+      'html.hmx-cb-on #my-profile-shell > .topbar{flex-wrap:wrap !important}',
+      '.hmx-cb{flex:0 0 100%;order:99;display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:0 auto;padding:6px 2px 2px;box-sizing:border-box;min-height:56px}',
+      '.hmx-cb[hidden]{display:none}',
+      '.hmx-cb .a{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid #d8b970;background:#241d1a;display:flex;align-items:center;justify-content:center;color:#8d8496;box-sizing:border-box;overflow:hidden}',
+      '.hmx-cb .a img,.hmx-cb .a video{width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-cb .a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-cb .s{flex:1;display:flex;justify-content:space-around;gap:8px;min-width:0}',
+      '.hmx-cb .s>div{text-align:center;min-width:0}.hmx-cb .s b{display:block;font:700 16px/1.2 Inter,system-ui,sans-serif;color:#f4efe6}',
+      '.hmx-cb .s span{display:block;font:400 11.5px/1.2 Inter,system-ui,sans-serif;color:#9b93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
       '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
       '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
@@ -2621,6 +2634,33 @@
     B.querySelectorAll('.hmx-as-g .t[data-i]').forEach(function (tl) {
       tl.onclick = function () { var x = items[+tl.getAttribute('data-i')]; if (!x) return; try { openLightbox(x.url, (isR || dfIsVid(x.url)) ? 'video' : 'image'); } catch (e) { console.error('chantier accueil lightbox', e); } };
     });
+  }
+
+  /* v80 — barre profil compacte fixe (dans l'en-tête, sous le Menu). Débloquer l'ancien comportement : SW.enteteFixe.bloque = false. */
+  var cbShow = null, cbNums = ['0', '0', '0'], cbLbls = ['', '', ''];
+  function barreFixe() {
+    var on1 = on('enteteFixe'); document.documentElement.classList.toggle('hmx-cb-on', on1);
+    var tb = document.querySelector('#my-profile-shell > .topbar'), bar = tb && tb.querySelector(':scope > .hmx-cb');
+    if (!on1) { if (bar) bar.hidden = true; return; }
+    var sh = document.getElementById('my-profile-shell'), body = document.getElementById('my-profile-body');
+    if (!tb || !sh || !body || sh.style.display === 'none') return;
+    var m = dfFindM(); if (!m) return;
+    var fr = LANG_FR();
+    body.querySelectorAll('.popularity-hero .tiktok-stat').forEach(function (x, i) { if (i < 3) { var a = x.querySelector('.tiktok-stat-num'), b = x.querySelector('.tiktok-stat-label'); if (a) cbNums[i] = a.textContent.trim(); if (b) cbLbls[i] = b.textContent.trim(); } });
+    var cover = m.photo && !/^\s*$/.test(m.photo) ? m.photo : '', covVid = m.photoType === 'video' || (cover && /\.(mp4|webm|mov)(\?|#|$)/i.test(cover));
+    var k = [fr ? 'fr' : 'en', cover, cbNums.join(','), cbLbls.join(',')].join('|');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'hmx-cb'; bar.hidden = true; tb.appendChild(bar); }
+    if (bar.getAttribute('data-k') !== k) {
+      bar.setAttribute('data-k', k);
+      bar.innerHTML = '<div class="a">' + (cover ? (covVid ? '<video src="' + esc(cover) + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + esc(cover) + '" alt="">') : AS_I.user) + '</div><div class="s">' + [0, 1, 2].map(function (i) { return '<div><b>' + esc(cbNums[i]) + '</b><span>' + esc(cbLbls[i]) + '</span></div>'; }).join('') + '</div>';
+    }
+    /* Accueil : la barre apparaît quand on défile (avec marge entre apparition et disparition, pour éviter tout clignotement) ; autres pages : toujours */
+    var home = body.classList.contains('hm-cview-home'), y = window.scrollY || window.pageYOffset || 0;
+    var want = !home || (cbShow ? y > 100 : y > 180);
+    if (cbShow !== want || bar.hidden === want) {
+      cbShow = want; bar.hidden = !want;
+      try { if (typeof updateTopbarHeight === 'function') { updateTopbarHeight(); setTimeout(updateTopbarHeight, 60); } } catch (e) {}
+    }
   }
 
   function dashTiles() {
@@ -4824,6 +4864,7 @@
     try { profilInsta(); } catch (e) { console.error('chantier profil instagram', e); } /* v71 */
     try { vignettePost(); } catch (e) { console.error('chantier vignette post', e); } /* v75 */
     try { accueilSocial(); } catch (e) { console.error('chantier accueil social', e); } /* v76 */
+    try { barreFixe(); } catch (e) { console.error('chantier barre fixe', e); } /* v80 */
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }

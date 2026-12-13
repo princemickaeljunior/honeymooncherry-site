@@ -42,6 +42,7 @@
    v81w : accueil public (ordi + mobile) — titre « HoneymoonCherry », téléphone + 5 vignettes HoneymoonCherry (Reels, Catalogue, Chat, Fan lounge, Favoris), rangée du bas Catalogue / Reels / Chat / Fan lounge ; logo du haut et bloc Universe CACHÉS (pas supprimés) ; sélecteur de langue dans l'en-tête. Débloquer : SW.accueilHero.bloque = false.
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
+   v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -244,6 +245,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    menuBurger:    { bloque: true, nom: 'Menu public v81z (ordi + mobile) : design de l\'accueil (cartes prune + contour doré, tuiles d\'icônes, bouton Devenir membre doré) — textes, ordre, liens et survol inchangés' },
     salonTiroir:   { bloque: true, nom: 'Salon des fans v70 (ordi + mobile) : tiroir Reels / Catalogue côté créatrice, onglets à icônes, « Modifier » sans chevauchement, colonne sur ordi' },
     sansComments:  { bloque: true, nom: 'Dashboard v70 : menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés)' },
     salonFans:     { bloque: true, nom: 'Salon des fans v64 (ordi + mobile) : plein écran, Reels + Catalogue en haut, chat modéré en dessous' },
@@ -2016,6 +2018,25 @@
       'html.hmx-ah .hmx-ah-tp em{font:700 9px/1.25 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:#f0c46e;text-transform:uppercase;margin-top:6px}',
       'html.hmx-ah .hmx-ah-tp p{margin:4px 0 0;font:500 10px/1.2 Inter,system-ui,sans-serif;color:#fff}',
       'html.hmx-ah .hmx-ah-tp button{margin-top:auto;display:flex;align-items:center;justify-content:center;width:calc(100% - 8px);height:24px;border-radius:999px;background:#fff;color:#1a0a1c;font:600 10px/1 Inter,system-ui,sans-serif;white-space:nowrap;border:0;cursor:pointer}',
+          '/* v81z — menu public au design de l\'accueil. RÈGLE D\'OR : identique à la maquette 33. Le survol n\'est pas modifié (règles d\'origine reprises). Débloquer : SW.menuBurger.bloque = false */',
+      'html.hmx-bm .burger-panel{background:radial-gradient(80% 22% at 88% 6%,rgba(214,50,160,.5),transparent 70%),radial-gradient(90% 16% at 15% 55%,rgba(160,30,130,.4),transparent 75%),radial-gradient(100% 18% at 80% 95%,rgba(170,30,140,.45),transparent 75%),linear-gradient(180deg,#14041a 0%,#0a020d 45%,#120416 75%,#09020c 100%) !important;border-left:1px solid rgba(214,90,166,.35) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}',
+      'html.hmx-bm .burger-panel-head{border-bottom:1px solid rgba(214,90,166,.45) !important}',
+      'html.hmx-bm .burger-panel-tagline{font:600 10px/1 Inter,system-ui,sans-serif !important;letter-spacing:.22em !important;color:#e3c27a !important;text-transform:uppercase !important}',
+      'html.hmx-bm .burger-nav{gap:8px !important}',
+      'html.hmx-bm .burger-nav-item:not(.burger-nav-primary){width:100%;height:52px;min-height:52px !important;box-sizing:border-box;border:1px solid #c9a15a !important;border-radius:14px !important;background:linear-gradient(160deg,#2a0c2d,#100413) !important;padding:0 12px 0 9px !important;gap:12px !important;font:600 14px/1.15 Inter,system-ui,sans-serif !important;color:#f4efe6 !important;text-align:left;display:flex;align-items:center}',
+      'html.hmx-bm .burger-nav-item:not(.burger-nav-primary):hover,html.hmx-bm .burger-nav-item:not(.burger-nav-primary):active{background:rgba(255,255,255,.05) !important;color:var(--text) !important}',
+      'html.hmx-bm .burger-nav-item:not(.burger-nav-primary)::after{content:\'\';margin-left:auto;flex:0 0 auto;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23e3c27a\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M9 5l7 7-7 7\'/%3E%3C/svg%3E") center/contain no-repeat}',
+      'html.hmx-bm .burger-nav-item .burger-nav-icon{width:34px !important;height:34px;border-radius:10px;display:flex !important;align-items:center;justify-content:center;flex:0 0 auto;color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);font-size:0 !important;opacity:1 !important}',
+      'html.hmx-bm .burger-nav-item .burger-nav-icon svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-bm #burger-home .burger-nav-icon,html.hmx-bm #burger-report-item .burger-nav-icon{background:linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a) !important;color:#2a1a0c !important}',
+      'html.hmx-bm #burger-apply-model .burger-nav-icon,html.hmx-bm #burger-logout-item .burger-nav-icon{background:linear-gradient(145deg,#1d0b24,#08020b) !important;color:#f26cba !important}',
+      'html.hmx-bm #burger-faq .burger-nav-icon,html.hmx-bm #burger-creator-login .burger-nav-icon{background:linear-gradient(145deg,#ff5a6a,#c01f3d) !important}',
+      'html.hmx-bm #burger-rules .burger-nav-icon,html.hmx-bm #burger-universe .burger-nav-icon{background:linear-gradient(145deg,#1d0b24,#08020b) !important;color:#f3dca0 !important}',
+      'html.hmx-bm .burger-nav-primary{height:56px;min-height:56px !important;box-sizing:border-box;border-radius:18px !important;background:linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) !important;color:#2a1a0c !important;font:700 15px/1 Inter,system-ui,sans-serif !important;justify-content:flex-start !important;gap:12px !important;padding:0 10px !important;margin:18px 0 6px !important;text-align:left;overflow:hidden;box-shadow:0 8px 26px rgba(216,185,112,.4),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,80,20,.25) !important}',
+      'html.hmx-bm .burger-nav-primary .burger-nav-icon{width:36px !important;height:36px;border-radius:12px;background:#2a0c2d !important;color:#f6d98a !important;display:flex !important;align-items:center;justify-content:center;flex:0 0 auto;font-size:0 !important}',
+      'html.hmx-bm .burger-nav-primary .burger-nav-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-bm .burger-nav-primary::after{content:\'\';margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#2a0c2d url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23f6d98a\' stroke-width=\'2.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M9 5l7 7-7 7\'/%3E%3C/svg%3E") center/14px no-repeat}',
+      'html.hmx-bm .burger-nav-section-label{font:600 10px/1 Inter,system-ui,sans-serif !important;letter-spacing:.22em !important;color:#e3c27a !important;text-transform:uppercase !important;opacity:1 !important;padding:18px 4px 2px !important}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -3310,6 +3331,31 @@
         grid.appendChild(t);
       }
     }
+  }
+
+  /* v81z — menu public : icônes (SVG) et libellé « Signaler un contenu » sans émoji. Rien n'est supprimé : mêmes boutons, mêmes liens. */
+  var BM_IC = {
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    userplus: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/>',
+    comment: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+    flag: '<path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    star: '<polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9 12 2"/>'
+  };
+  function menuBurger() {
+    var o = on('menuBurger'); document.documentElement.classList.toggle('hmx-bm', o); if (!o) return;
+    var M = { 'burger-become-member': 'heart', 'burger-home': 'home', 'burger-apply-model': 'userplus', 'burger-faq': 'comment', 'burger-rules': 'file', 'burger-report-item': 'flag', 'burger-logout-item': 'logout', 'burger-creator-login': 'lock', 'burger-universe': 'star' };
+    Object.keys(M).forEach(function (id) {
+      var b = document.getElementById(id); if (!b) return;
+      var ic = b.querySelector(':scope > .burger-nav-icon');
+      if (!ic) { ic = document.createElement('span'); ic.className = 'burger-nav-icon'; b.insertBefore(ic, b.firstChild); }
+      if (ic.getAttribute('data-bm') !== M[id]) { ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + BM_IC[M[id]] + '</svg>'; ic.setAttribute('data-bm', M[id]); }
+    });
+    var rp = document.querySelector('#burger-report-item > span:not(.burger-nav-icon)');
+    if (rp && /^\s*\uD83D\uDEA9/.test(rp.textContent)) rp.textContent = rp.textContent.replace(/^\s*\uD83D\uDEA9\s*/, '');
   }
 
   function barreFixe() {
@@ -5550,6 +5596,7 @@
     try { /* v67 accueil épuré */ var acc = on('accueilEpure'); document.documentElement.classList.toggle('hmx-acc', acc);
       if (acc) { var ey = document.getElementById('t-vitrine-eyebrow'), hh = ey && ey.closest('.hero'); if (hh) hh.classList.add('hmx-acc-h');
         Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
+    try { menuBurger(); } catch (e) { console.error('chantier menu public v81z', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

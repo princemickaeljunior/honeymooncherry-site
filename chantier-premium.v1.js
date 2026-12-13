@@ -39,6 +39,9 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
+   v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
+   v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
    v81s : menus Members, Rules et Tools cachés (interrupteur menuAllege2, rien supprimé) ; Coach garde son titre dans le menu, page vide.
    v81r : 3 pages validées (interrupteur pagesOutils) : Tools (4 onglets sur une ligne, calendrier en cadre), Members (cartes homogènes, lieu sous le nom), Coach (conversation ; seul « Understanding your clients » reste visible, « Tips & growing your page » masqué, pas supprimé).
    v81q : point 4 — Archive : le haut de la page ne saute plus quand on change d'onglet ou de filtre (textes superposés dans le même cadre, la page ne rétrécit jamais). Rien d'autre.
@@ -261,6 +264,7 @@
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
     menuAllege2:   { bloque: true, nom: 'v81s : menu Members, Rules et Tools cachés (pas supprimés) ; Coach garde son titre dans le menu mais sa page est vide' },
+    pagesCourtes:  { bloque: true, nom: 'v81t : livraison 1 des pages courtes (une seule page) : Content (3 onglets), Main reel (aperçu 16:9, bloc « À savoir » replié), Business & Advices (3 lignes repliables)' },
     pagesOutils:   { bloque: true, nom: 'v81r : 3 pages validées (Tools, Members, Coach clients seulement) : cadres homogènes, onglets en une ligne, cartes membres' },
     pagesTextes:   { bloque: true, nom: 'v81p : 4 pages validées (Main reel texte + vidéo ordi en largeur, Rules sans casque, Business & Advices, règles des teasers) : cadres homogènes, textes en blocs' },
     menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
@@ -1868,6 +1872,58 @@
       'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn[data-theme="clients"] .coach-theme-btn-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;display:flex;align-items:center;justify-content:center}',
       'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn-title{display:block;color:#f4efe6;font:600 15px/1.3 Inter,system-ui,sans-serif}',
       'html.hmx-p5 #my-tab-panel-coach .coach-theme-btn-desc{display:block;margin-top:3px;color:#9b93a3;font:400 13px/1.4 Inter,system-ui,sans-serif}',
+      /* v81t — pages courtes, livraison 1 (clé pagesCourtes). Rien n\'est supprimé : les blocs sont repliés ou masqués, les mêmes ids restent dans la page. */
+      'html.hmx-p6 #my-tab-panel-content.active{display:flex !important;flex-direction:column}',
+      'html.hmx-p6 #my-tab-panel-content > #my-gallery-zone{display:contents}',
+      'html.hmx-p6 #my-tab-panel-content .content-policy-reminder{order:0;margin:6px 0 0 !important;padding:16px !important;border:1px solid #2a2430 !important;border-radius:16px !important;background:#15111a !important;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      /* v81u : Paid gallery MASQUÉE (pas supprimée) : plus d'onglet ni de section. Débloquer : retirer ces 2 règles. */
+      'html.hmx-p6 .hmx-ct-tabs button[data-t="p"],html.hmx-p6 #my-tab-panel-content .hmx-ct-pp{display:none !important}',
+      'html.hmx-p6 .hmx-ct-tabs{order:1;display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid #2a2430;margin-top:12px}',
+      'html.hmx-p6 .hmx-ct-tabs button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:10px 2px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#7e7686;font:600 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer}',
+      'html.hmx-p6 .hmx-ct-tabs button.on{color:#f4efe6;border-bottom-color:#d8b970}',
+      'html.hmx-p6 .hmx-ct-tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-p6 .hmx-ct-tabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}',
+      'html.hmx-p6 #my-tab-panel-content.hmx-ct-g .gallery-section,html.hmx-p6 #my-tab-panel-content.hmx-ct-g .hmx-ct-pv,html.hmx-p6 #my-tab-panel-content.hmx-ct-g .hmx-ct-pp{order:2}',
+      'html.hmx-p6 #my-tab-panel-content:not(.hmx-ct-g) #my-gallery-zone > *:not(.hmx-ct-tabs){display:none !important}',
+      'html.hmx-p6 #my-tab-panel-content:not(.hmx-ct-g) .content-policy-reminder{display:none !important}',
+      'html.hmx-p6 #my-tab-panel-content.hmx-ct-g .hmx-ct-pv,html.hmx-p6 #my-tab-panel-content.hmx-ct-g .hmx-ct-pp,html.hmx-p6 #my-tab-panel-content.hmx-ct-v .hmx-ct-pp,html.hmx-p6 #my-tab-panel-content.hmx-ct-p .hmx-ct-pv{display:none !important}',
+      'html.hmx-p6 #my-tab-panel-content .hmx-ct-pv,html.hmx-p6 #my-tab-panel-content .hmx-ct-pp{order:2;margin-top:0 !important;padding-top:0 !important;border-top:0 !important}',
+      'html.hmx-p6 #my-tab-panel-content .gallery-section h4{margin:16px 2px 10px;color:#d8b970;font:700 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}',
+      'html.hmx-p6 #my-tab-panel-content .dual-upload-zone{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}',
+      'html.hmx-p6 #my-tab-panel-content .dual-upload-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px dashed #5a4d2e !important;border-radius:14px;background:none !important;color:#d8b970 !important;font:600 13px/1.2 Inter,system-ui,sans-serif;padding:0 8px;box-sizing:border-box;min-width:0;text-align:center}',
+      'html.hmx-p6 #my-tab-panel-content .hmx-ct-pv > h2,html.hmx-p6 #my-tab-panel-content .hmx-ct-pp > h2{margin:16px 2px 10px;color:#d8b970;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.12em;text-transform:uppercase}',
+      'html.hmx-p6 #my-tab-panel-content .hmx-ct-pv > p,html.hmx-p6 #my-tab-panel-content .hmx-ct-pp > p{max-width:none !important;margin:0 0 10px !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p6 #my-tab-panel-content .hmx-ct-pv > div:last-child,html.hmx-p6 #my-tab-panel-content .hmx-ct-pp > div:last-child{margin-top:10px !important}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser > .hmx-mrs-note{display:none !important}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser #my-teaser-preview{width:100% !important;max-width:none !important;aspect-ratio:16/9 !important;margin:12px 0 0 !important}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser #my-teaser-caption{min-height:0 !important;height:48px !important;resize:none}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser > div[style*="flex-wrap"]{margin-top:10px !important}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share > h3,html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share > p:not(#my-teaser-share-link-note),html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share > label{display:none !important}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share{margin-top:12px;padding:12px}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share > div[style*="flex-wrap"]{margin-top:10px !important;gap:8px}',
+      'html.hmx-p6.hmx-mrs #my-tab-panel-teaser .hmx-mrs-share > div:first-of-type{margin-top:0 !important}',
+      'html.hmx-p6 .hmx-abt{margin-top:12px}',
+      'html.hmx-p6 .hmx-abt-b{display:grid;grid-template-columns:40px 1fr 20px;column-gap:12px;align-items:center;width:100%;min-height:64px;padding:12px 14px;background:#15111a;border:1px solid #2a2430;border-radius:16px;color:#f4efe6;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box}',
+      'html.hmx-p6 .hmx-abt-b .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;display:flex;align-items:center;justify-content:center}',
+      'html.hmx-p6 .hmx-abt-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-p6 .hmx-abt-b .ch{color:#7e7686;transition:transform .15s}',
+      'html.hmx-p6 .hmx-abt.open .hmx-abt-b .ch{transform:rotate(90deg)}',
+      'html.hmx-p6 .hmx-abt-body{display:none;margin-top:10px}html.hmx-p6 .hmx-abt.open .hmx-abt-body{display:block}',
+      'html.hmx-p6 .hmx-abt-body > h3{display:block !important;margin:16px 2px 10px !important;color:#d8b970 !important;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.12em;text-transform:uppercase}',
+      'html.hmx-p6 .hmx-abt-body > p{max-width:none !important;margin:0 !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p6 .hmx-abt-body > .hmx-mrs-hero{margin:0 !important}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc{margin-top:10px;background:#15111a;border:1px solid #2a2430;border-radius:16px;overflow:hidden}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc:first-of-type{margin-top:6px}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > summary{list-style:none;display:grid;grid-template-columns:40px 1fr 20px;column-gap:12px;align-items:center;min-height:64px;padding:12px 14px;cursor:pointer;color:#f4efe6;font:600 15px/1.3 Inter,system-ui,sans-serif;box-sizing:border-box}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > summary::-webkit-details-marker{display:none}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > summary .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;display:flex;align-items:center;justify-content:center}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > summary .ch{color:#7e7686;transition:transform .15s}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc[open] > summary .ch{transform:rotate(90deg)}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc > .banner-active-card > .banner-active-head,html.hmx-p6 #my-tab-panel-ideas .hmx-acc > .member-section-title{display:none !important}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc .banner-active-card{border:0 !important;background:none !important;padding:0 !important;margin:0 !important;box-shadow:none !important}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc p,html.hmx-p6 #my-tab-panel-ideas .hmx-acc ul{border:0 !important;background:none !important;border-radius:0 !important;margin:0 !important;padding:0 16px 14px !important;max-width:none !important}',
+      'html.hmx-p6 #my-tab-panel-ideas .hmx-acc ul{padding-left:34px !important}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -2958,6 +3014,9 @@
     var onT = on('titreMenu'), tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
     document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates')); document.documentElement.classList.toggle('hmx-lg1', on('loungeUnePage'));
     var p4 = on('pagesTextes'); document.documentElement.classList.toggle('hmx-p4', p4);
+    /* v81t : pages courtes, livraison 1 (clé pagesCourtes) : Content en 3 onglets, Main reel (bloc « À savoir » replié), Business & Advices (3 lignes repliables). Les éléments sont seulement déplacés ou repliés, jamais supprimés. */
+    var p6 = on('pagesCourtes'); document.documentElement.classList.toggle('hmx-p6', p6);
+    if (p6) { try { pagesCourtes(); } catch (e6) { console.error('chantier pages courtes', e6); } }
     /* v81r : Tools / Members / Coach (clé pagesOutils) */
     var p5 = on('pagesOutils'); document.documentElement.classList.toggle('hmx-p5', p5);
     if (p5) { try { var l5 = LANG_FR() ? 'fr' : 'en'; ['my-tab-panel-tools', 'my-tab-panel-members', 'my-tab-panel-coach'].forEach(function (i) { var e5 = document.getElementById(i); if (e5 && e5.getAttribute('lang') !== l5) e5.setAttribute('lang', l5); }); document.querySelectorAll('#tool-panel-calendar .cal-grid').forEach(function (g5) { if (g5.querySelector('.hmx-dow')) return; var dw = LANG_FR() ? ['D', 'L', 'M', 'M', 'J', 'V', 'S'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S']; for (var q5 = 6; q5 >= 0; q5--) { var sp = document.createElement('span'); sp.className = 'hmx-dow'; sp.textContent = dw[q5]; g5.insertBefore(sp, g5.firstChild); } }); document.querySelectorAll('#my-members-zone .member-view-card').forEach(function (c5) { var tg = c5.querySelector('.member-view-toggle'), lc = c5.querySelector('.member-view-loc'); if (!tg || !lc) return; var tx = lc.textContent.trim(), ml = tg.querySelector('.hmx-ml'); if (!tx) return; if (!ml) { ml = document.createElement('span'); ml.className = 'hmx-ml'; var nm = tg.querySelector('.member-view-name'); if (nm) nm.after(ml); else tg.appendChild(ml); } if (ml.textContent !== tx) ml.textContent = tx; }); } catch (e) {} }
@@ -2995,6 +3054,65 @@
     }
     /* mouvement léger vers le haut, comme la page (lancé après la mesure de l'écart) */
     if (on('titreAnim') && tb.getAttribute('data-anim') !== k) { tb.setAttribute('data-anim', k); void tb.offsetWidth; tb.classList.add('hmx-tb-in'); }
+  }
+  var ctTab = 'g';
+  function pcIco(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
+  function pagesCourtes() {
+    var fr = LANG_FR();
+    /* Content : 3 onglets (Gallery / Private vault / Paid gallery) */
+    var cp = document.getElementById('my-tab-panel-content'), gz = document.getElementById('my-gallery-zone');
+    if (cp && gz) {
+      var vz = document.getElementById('my-vault-zone'), pz = document.getElementById('my-paid-content-zone');
+      if (vz && vz.parentElement && vz.parentElement !== cp) vz.parentElement.classList.add('hmx-ct-pv');
+      if (pz && pz.parentElement && pz.parentElement !== cp) pz.parentElement.classList.add('hmx-ct-pp');
+      var tb = cp.querySelector(':scope > .hmx-ct-tabs');
+      if (!tb) {
+        tb = document.createElement('div'); tb.className = 'hmx-ct-tabs';
+        tb.innerHTML = '<button type="button" data-t="g">' + pcIco('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>') + '<span></span></button><button type="button" data-t="v">' + pcIco('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') + '<span></span></button><button type="button" data-t="p">' + pcIco('<circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2 0 0 1 9.5 15"/>') + '<span></span></button>';
+        cp.insertBefore(tb, cp.firstChild);
+        tb.addEventListener('click', function (e) { var b = e.target.closest('button[data-t]'); if (!b) return; ctTab = b.getAttribute('data-t'); pagesCourtes(); });
+      }
+      var tl = fr ? ['Galerie', 'Coffre privé', 'Galerie payante'] : ['Gallery', 'Private vault', 'Paid gallery'];
+      tb.querySelectorAll('button').forEach(function (b, i) { var sp = b.querySelector('span'); if (sp.textContent !== tl[i]) sp.textContent = tl[i]; b.classList.toggle('on', b.getAttribute('data-t') === ctTab); });
+      /* v81v : titres des deux sections : photos -> Catalogue, vidéos -> Reels (texte seulement ; mêmes zones et mêmes boutons) */
+      cp.querySelectorAll('.gallery-section > h4').forEach(function (h4, i4) { if (i4 > 1) return; var nm = h4.textContent.match(/\((\d+)\)/), tx4 = (i4 === 0 ? 'Catalogue' : 'Reels') + ' (' + (nm ? nm[1] : '0') + ')'; if (h4.textContent !== tx4) h4.textContent = tx4; });
+      cp.classList.toggle('hmx-ct-g', ctTab === 'g'); cp.classList.toggle('hmx-ct-v', ctTab === 'v'); cp.classList.toggle('hmx-ct-p', ctTab === 'p');
+    }
+    /* Main reel : le texte d'explication et les règles sont rangés dans une ligne « À savoir » (déplacés, pas supprimés) */
+    var tp = document.getElementById('my-tab-panel-teaser');
+    if (tp && tp.querySelector(':scope > .hmx-mrs-seg')) {
+      var ab = tp.querySelector(':scope > .hmx-abt');
+      if (!ab) {
+        var hero = tp.querySelector(':scope > .hmx-mrs-hero'), rh = tp.querySelector(':scope > h3:last-of-type'), rp = rh && rh.nextElementSibling;
+        if (hero && rh && rp && rp.tagName === 'P') {
+          ab = document.createElement('div'); ab.className = 'hmx-abt';
+          ab.innerHTML = '<button type="button" class="hmx-abt-b"><span class="ic">' + pcIco('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>') + '</span><span class="tx"></span><span class="ch">' + pcIco('<path d="M9 6l6 6-6 6"/>') + '</span></button><div class="hmx-abt-body"></div>';
+          var bd = ab.querySelector('.hmx-abt-body'); bd.appendChild(hero); bd.appendChild(rh); bd.appendChild(rp);
+          tp.appendChild(ab);
+          ab.querySelector('.hmx-abt-b').onclick = function () { ab.classList.toggle('open'); };
+        }
+      }
+      if (ab) { var at = ab.querySelector('.tx'), atx = fr ? 'À savoir sur ton Reel principal' : 'About your Main reel'; if (at.textContent !== atx) at.textContent = atx; }
+    }
+    /* Business & Advices : 3 lignes repliables (la première est ouverte) */
+    var ip = document.getElementById('my-tab-panel-ideas');
+    if (ip && !ip.querySelector(':scope > .hmx-acc')) {
+      var card = ip.querySelector(':scope > .banner-active-card'), tt = ip.querySelectorAll(':scope > .member-section-title');
+      if (card && tt.length >= 2) {
+        var mk = function (title, nodes, open, icon) {
+          var d = document.createElement('details'); d.className = 'hmx-acc'; if (open) d.open = true;
+          var sm = document.createElement('summary'); sm.innerHTML = '<span class="ic">' + pcIco(icon) + '</span><span class="tx"></span><span class="ch">' + pcIco('<path d="M9 6l6 6-6 6"/>') + '</span>'; sm.querySelector('.tx').textContent = title; d.appendChild(sm);
+          nodes[0].parentNode.insertBefore(d, nodes[0]); nodes.forEach(function (n) { d.appendChild(n); }); return d;
+        };
+        var g1 = [card], g2 = [tt[0]], g3 = [tt[1]], x;
+        x = tt[0].nextElementSibling; while (x && !x.classList.contains('member-section-title')) { g2.push(x); x = x.nextElementSibling; }
+        x = tt[1].nextElementSibling; while (x) { g3.push(x); x = x.nextElementSibling; }
+        var hd = card.querySelector('.banner-active-head');
+        mk(hd ? hd.textContent.trim() : '', g1, true, '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>');
+        mk(tt[0].textContent.trim(), g2, false, '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>');
+        mk(tt[1].textContent.trim(), g3, false, '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>');
+      }
+    }
   }
   function barreFixe() {
     var on1 = on('enteteFixe'); document.documentElement.classList.toggle('hmx-cb-on', on1);

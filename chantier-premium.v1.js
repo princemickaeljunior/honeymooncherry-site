@@ -39,6 +39,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81w : accueil public (ordi + mobile) — titre « HoneymoonCherry », téléphone + 5 vignettes HoneymoonCherry (Reels, Catalogue, Chat, Fan lounge, Favoris), rangée du bas Catalogue / Reels / Chat / Fan lounge ; logo du haut et bloc Universe CACHÉS (pas supprimés) ; sélecteur de langue dans l'en-tête. Débloquer : SW.accueilHero.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -240,6 +241,7 @@
     profilInsta:   { bloque: true, nom: 'Profil v71 (ordi + mobile) : présentation façon Instagram + cadre « À propos d’elle » avec Plus / Moins, sans liens réseaux sociaux' },
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
+    accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
     salonTiroir:   { bloque: true, nom: 'Salon des fans v70 (ordi + mobile) : tiroir Reels / Catalogue côté créatrice, onglets à icônes, « Modifier » sans chevauchement, colonne sur ordi' },
     sansComments:  { bloque: true, nom: 'Dashboard v70 : menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés)' },
     salonFans:     { bloque: true, nom: 'Salon des fans v64 (ordi + mobile) : plein écran, Reels + Catalogue en haut, chat modéré en dessous' },
@@ -1924,6 +1926,51 @@
       'html.hmx-p6 #my-tab-panel-ideas .hmx-acc .banner-active-card{border:0 !important;background:none !important;padding:0 !important;margin:0 !important;box-shadow:none !important}',
       'html.hmx-p6 #my-tab-panel-ideas .hmx-acc p,html.hmx-p6 #my-tab-panel-ideas .hmx-acc ul{border:0 !important;background:none !important;border-radius:0 !important;margin:0 !important;padding:0 16px 14px !important;max-width:none !important}',
       'html.hmx-p6 #my-tab-panel-ideas .hmx-acc ul{padding-left:34px !important}',
+          /* v81w accueil hero — RÈGLE D'OR : identique à la maquette 32. Débloquer : SW.accueilHero.bloque = false. Universe + logo du haut CACHÉS (display:none), pas supprimés (la carte « Live Games » du bloc Universe est cachée aussi). */
+      'html.hmx-ah #vitrine-shell .topbar .logo{display:none !important}',
+      'html.hmx-ah #vitrine-shell .topbar{justify-content:flex-end !important;border-bottom:1px solid rgba(214,90,166,.35) !important;background:rgba(8,2,10,.55) !important}',
+      'html.hmx-ah #vitrine-shell .topbar-left{display:none !important}',
+      'html.hmx-ah #vitrine-universe-title,html.hmx-ah #vitrine-universe-row{display:none !important}',
+      'html.hmx-ah #vitrine-shell .vitrine-lang-row{margin:0 !important;padding:0 !important;min-height:0 !important}',
+      'html.hmx-ah #vitrine-shell .vitrine-lang-row .lang-group{display:none !important}',
+      'html.hmx-ah .hmx-ah-lang{position:relative;display:inline-flex;align-items:center;height:28px;border:1px solid #7b4a6f;border-radius:999px;background:rgba(10,3,12,.6);color:#f4efe6;padding:0 22px 0 26px}',
+      'html.hmx-ah .hmx-ah-lang svg{position:absolute;left:9px;top:7px;width:13px;height:13px;color:#e3c27a;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-lang select{appearance:none;-webkit-appearance:none;background:transparent !important;border:0 !important;color:#f4efe6 !important;font:600 11px Inter,system-ui,sans-serif !important;height:26px;padding:0 !important;outline:0;width:auto;min-width:24px}',
+      'html.hmx-ah .hmx-ah-lang::after{content:"";position:absolute;right:9px;top:10px;width:5px;height:5px;border-right:1.6px solid #f4efe6;border-bottom:1.6px solid #f4efe6;transform:rotate(45deg);pointer-events:none}',
+      'html.hmx-ah #vitrine-shell .hero.hmx-ah-h{padding:0 !important;min-height:0 !important;border:0 !important;display:block !important;margin:0 !important;text-align:left !important}',
+      'html.hmx-ah #vitrine-shell .hero.hmx-ah-h > *:not(.hmx-ah-w){display:none !important}',
+      'html.hmx-ah .hmx-ah-w{position:relative;width:100%;max-width:470px;margin:0 auto;overflow:hidden}',
+      'html.hmx-ah .hmx-ah-st{position:relative;width:390px;height:226px;transform-origin:0 0;background:radial-gradient(170px 150px at 318px 112px,rgba(214,50,160,.45),transparent)}',
+      'html.hmx-ah .hmx-ah-st *{box-sizing:border-box;text-transform:none;letter-spacing:normal}',
+      'html.hmx-ah .hmx-ah-tx{position:absolute;left:24px;top:26px;z-index:4;color:#f4efe6;font-family:Inter,system-ui,sans-serif}',
+      'html.hmx-ah #vitrine-shell .hero .hmx-ah-tx h1{margin:0 !important;padding:0 !important;font:800 31px/.95 Inter,system-ui,sans-serif !important;letter-spacing:-.025em !important;color:#fff !important;animation:none !important;background:none !important;-webkit-text-fill-color:#fff;text-align:left !important;max-width:none !important}',
+      'html.hmx-ah #vitrine-shell .hero .hmx-ah-tx h1 em{display:block !important;font:800 31px/.95 Inter,system-ui,sans-serif !important;font-style:normal !important;background:linear-gradient(90deg,#f8b2dc,#c4429a) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:none !important}',
+      'html.hmx-ah #vitrine-shell .hero .hmx-ah-tx p{margin:12px 0 0 !important;padding:0 !important;font:400 11.5px/1.35 Inter,system-ui,sans-serif !important;color:#f3e9f2 !important;width:165px !important;max-width:165px !important;opacity:1 !important;animation:none !important;text-align:left !important}',
+      '@media(min-width:900px){html.hmx-ah #vitrine-shell main,html.hmx-ah #vitrine-shell .topbar,html.hmx-ah #vitrine-shell .vitrine-lang-row{max-width:470px !important;margin-left:auto !important;margin-right:auto !important}}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-actions{position:absolute;left:24px;top:160px;z-index:4;display:flex !important;align-items:center;gap:6px !important;margin:0 !important;white-space:nowrap}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-cta{display:inline-flex;align-items:center;gap:8px;height:27px !important;min-height:0 !important;padding:0 11px !important;border-radius:999px !important;font:700 11.5px/1 Inter,system-ui,sans-serif !important;margin:0 !important}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-cta::after{content:"";width:11px;height:11px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'black\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cline x1=\'22\' y1=\'2\' x2=\'11\' y2=\'13\'/%3E%3Cpolygon points=\'22 2 15 22 11 13 2 9 22 2\'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'black\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cline x1=\'22\' y1=\'2\' x2=\'11\' y2=\'13\'/%3E%3Cpolygon points=\'22 2 15 22 11 13 2 9 22 2\'/%3E%3C/svg%3E") center/contain no-repeat}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-trust{display:inline-flex !important;align-items:center;gap:0;height:24px;padding:0 8px !important;border:1px solid #6a3a62 !important;border-radius:999px !important;background:rgba(14,4,18,.6) !important;font:500 8px/1 Inter,system-ui,sans-serif !important;color:#f4efe6 !important;margin:0 !important}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-trust #t-vitrine-trust-prefix{font-size:0 !important}',
+      'html.hmx-ah .hmx-ah-st .vitrine-hero-trust #t-vitrine-trust-prefix::before{content:"\\2605";font-size:10px;color:#f3d27a}',
+      'html.hmx-ah .hmx-ah-ph{position:absolute;left:246px;top:54px;width:112px;height:170px;z-index:1;transform:rotate(11deg);border-radius:20px;background:linear-gradient(160deg,#4a1448,#1a0620);border:2px solid #e06cb8;box-shadow:0 0 26px rgba(224,80,180,.6),inset 0 0 18px rgba(224,80,180,.25)}',
+      'html.hmx-ah .hmx-ah-ph::before{content:"";position:absolute;left:50%;top:6px;width:34px;height:7px;border-radius:5px;background:#050208;transform:translateX(-50%)}',
+      'html.hmx-ah .hmx-ah-rg{position:absolute;border-radius:50%;z-index:2;pointer-events:none;border:1.5px solid rgba(255,190,235,.8);box-shadow:0 0 14px rgba(255,120,210,.65)}',
+      'html.hmx-ah .hmx-ah-rg.r1{left:232px;top:84px;width:152px;height:50px;transform:rotate(-12deg)}',
+      'html.hmx-ah .hmx-ah-rg.r2{left:236px;top:150px;width:146px;height:44px;transform:rotate(-14deg);opacity:.7}',
+      'html.hmx-ah .hmx-ah-vg{position:absolute;z-index:5;width:37px;height:37px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}',
+      'html.hmx-ah .hmx-ah-vg svg,html.hmx-ah .hmx-ah-sc .st svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-vg.a1{left:254px;top:88px;background:linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a);color:#2a1a0c;transform:rotate(-6deg)}',
+      'html.hmx-ah .hmx-ah-vg.a2{left:298px;top:92px;background:linear-gradient(145deg,#1d0b24,#08020b);color:#f26cba;transform:rotate(5deg)}',
+      'html.hmx-ah .hmx-ah-vg.a3{left:250px;top:136px;background:linear-gradient(145deg,#ff5a6a,#c01f3d);transform:rotate(-5deg)}',
+      'html.hmx-ah .hmx-ah-vg.a4{left:294px;top:140px;background:linear-gradient(145deg,#1d0b24,#08020b);color:#f3dca0;transform:rotate(4deg)}',
+      'html.hmx-ah .hmx-ah-vg.a5{left:332px;top:166px;background:linear-gradient(145deg,#4aa8ff,#1b55c9);transform:rotate(14deg)}',
+      'html.hmx-ah .hmx-ah-soc{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0 34px}',
+      'html.hmx-ah .hmx-ah-sc{height:76px;border:1px solid #d1a85a;border-radius:12px;background:linear-gradient(160deg,#2a0c2d,#100413);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;min-width:0;text-align:center;cursor:pointer;font-family:Inter,system-ui,sans-serif;color:#fff}',
+      'html.hmx-ah .hmx-ah-sc .st{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}',
+      'html.hmx-ah .hmx-ah-sc .st svg{width:17px;height:17px}',
+      'html.hmx-ah .hmx-ah-sc b{font:700 9.5px/1 Inter,system-ui,sans-serif;color:#fff;white-space:nowrap}',
+      'html.hmx-ah .hmx-ah-sc span.v{font:400 8px/1 Inter,system-ui,sans-serif;color:#e6d4e2;white-space:nowrap}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -3114,6 +3161,64 @@
       }
     }
   }
+  /* v81w — accueil public : titre, téléphone + vignettes, rangée du bas. RÈGLE D'OR : identique à la maquette. Rien n'est supprimé (logo du haut, Universe : cachés en CSS). */
+  var AH_IC = {
+    play: '<svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20" fill="currentColor"/></svg>',
+    camera: '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+    comment: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    users: '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+    reel: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="9" x2="21" y2="9"/><polygon points="10 12 16 15.5 10 19" fill="currentColor"/></svg>',
+    globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>'
+  };
+  function accueilHero() {
+    var H = document.documentElement, o = on('accueilHero'); H.classList.toggle('hmx-ah', o); if (!o) return;
+    var main = document.querySelector('#vitrine-shell main'), hero = main && main.querySelector('.hero'); if (!hero) return;
+    var F = fr();
+    hero.classList.add('hmx-ah-h');
+    var w = hero.querySelector(':scope > .hmx-ah-w');
+    if (!w) {
+      w = document.createElement('div'); w.className = 'hmx-ah-w';
+      var st = document.createElement('div'); st.className = 'hmx-ah-st';
+      st.innerHTML = '<div class="hmx-ah-ph"></div><div class="hmx-ah-rg r1"></div><div class="hmx-ah-rg r2"></div>' +
+        '<div class="hmx-ah-vg a1">' + AH_IC.play + '</div><div class="hmx-ah-vg a2">' + AH_IC.camera + '</div><div class="hmx-ah-vg a3">' + AH_IC.comment + '</div><div class="hmx-ah-vg a4">' + AH_IC.users + '</div><div class="hmx-ah-vg a5">' + AH_IC.heart + '</div>' +
+        '<div class="hmx-ah-tx"><h1>Honeymoon<em>Cherry</em></h1><p></p></div>';
+      var ac = hero.querySelector('.vitrine-hero-actions'); if (ac) st.appendChild(ac);
+      w.appendChild(st); hero.appendChild(w);
+    }
+    var st2 = w.querySelector('.hmx-ah-st'), p = w.querySelector('.hmx-ah-tx p');
+    var sub = F ? 'Suivez-nous et restez connecté avec notre univers' : 'Follow us and stay connected with our universe';
+    if (p && p.textContent !== sub) p.textContent = sub;
+    var sc = Math.min(w.clientWidth / 390, 1.205); if (sc > 0) { st2.style.transform = 'scale(' + sc + ')'; w.style.height = Math.round(226 * sc) + 'px'; }
+    /* sélecteur de langue : déplacé dans l'en-tête, à côté du menu (même <select>, mêmes réglages) */
+    var sel = document.getElementById('vitrine-lang-select'), right = document.querySelector('#vitrine-shell .topbar .right');
+    if (sel && right && !sel.closest('.hmx-ah-lang')) {
+      var lw = document.createElement('span'); lw.className = 'hmx-ah-lang'; lw.innerHTML = AH_IC.globe;
+      right.insertBefore(lw, right.firstChild); lw.appendChild(sel);
+    }
+    /* rangée du bas : Catalogue / Reels / Chat / Fan lounge */
+    var row = main.querySelector('.hmx-ah-soc');
+    if (!row) {
+      var car = null; Array.prototype.forEach.call(main.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) car = c; });
+      if (car) {
+        row = document.createElement('div'); row.className = 'hmx-ah-soc';
+        var T = [['cat', 'camera', 'linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a);color:#2a1a0c'], ['reel', 'reel', 'linear-gradient(145deg,#1d0b24,#08020b);color:#f26cba'], ['chat', 'comment', 'linear-gradient(145deg,#ff5a6a,#c01f3d)'], ['lounge', 'users', 'linear-gradient(145deg,#1d0b24,#08020b);color:#f3dca0']];
+        T.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'hmx-ah-sc'; b.setAttribute('data-k', t[0]);
+          b.innerHTML = '<div class="st" style="background:' + t[2] + '">' + AH_IC[t[1]] + '</div><b></b><span class="v"></span>';
+          b.addEventListener('click', function () {
+            var k = t[0], tg = k === 'cat' ? car : k === 'reel' ? document.getElementById('vitrine-teaser-section') : null;
+            if (tg && tg.offsetParent !== null) { tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+            var cta = document.getElementById('vitrine-hero-cta'); if (cta) cta.click();
+          }); row.appendChild(b); });
+        car.parentNode.insertBefore(row, car.nextSibling);
+      }
+    }
+    if (row) {
+      var N = { cat: ['Catalogue', F ? 'Explorer' : 'Explore'], reel: ['Reels', F ? 'Regarder' : 'Watch'], chat: ['Chat', F ? 'Écrire' : 'Write'], lounge: ['Fan lounge', F ? 'Rejoindre' : 'Join'] };
+      Array.prototype.forEach.call(row.querySelectorAll('.hmx-ah-sc'), function (b) { var n = N[b.getAttribute('data-k')], e1 = b.querySelector('b'), e2 = b.querySelector('.v'); if (e1.textContent !== n[0]) e1.textContent = n[0]; if (e2.textContent !== n[1]) e2.textContent = n[1]; });
+    }
+  }
+
   function barreFixe() {
     var on1 = on('enteteFixe'); document.documentElement.classList.toggle('hmx-cb-on', on1);
     var tb = document.querySelector('#my-profile-shell > .topbar'), bar = tb && tb.querySelector(':scope > .hmx-cb');
@@ -5352,6 +5457,7 @@
     try { /* v67 accueil épuré */ var acc = on('accueilEpure'); document.documentElement.classList.toggle('hmx-acc', acc);
       if (acc) { var ey = document.getElementById('t-vitrine-eyebrow'), hh = ey && ey.closest('.hero'); if (hh) hh.classList.add('hmx-acc-h');
         Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
+    try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();
     if (on('sansAge18')) noAgeGate();

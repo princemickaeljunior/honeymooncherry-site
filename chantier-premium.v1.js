@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zu (13/12/2026) : pages séparées — « Espace créatrice » ouvre seulement la page Créatrice, « Rejoindre » seulement la page Membre (plus de choix Membre | Créatrice), chaque page tient sur un seul écran sans défiler (maquette 55). v81zt coupé (formulaires dans le menu : pas ce qui était demandé). Retour arrière : SW.pagesSeparees.bloque = false.
    v81zt (13/12/2026) : menu public — les 2 formulaires de connexion directement dans le Menu, statiques, sur une seule page : Rejoindre = connexion Membre, Espace créatrice = connexion Créatrice (maquette 54). Les vraies pages de connexion restent (cachées derrière) et font la connexion. Retour arrière : SW.menuFormulaires.bloque = false.
    v81zs (13/12/2026) : connexion unique — une page « Connexion » avec choix Membre / Créatrice dans l'en-tête fixe, textes EN + FR complets (maquette 53). Retour arrière : SW.connexionUnique.bloque = false.
    v81zr (13/12/2026) : message « Un mot sur la sécurité » SUPPRIMÉ des pages Créatrice et Membre (demande de Prince). Retour arrière : SW.entetesIdentiques.bloque = false + remettre le bloc dans index.html / agence.html.
@@ -255,7 +256,8 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
-    menuFormulaires: { bloque: true, nom: 'Menu public v81zt (ordi + mobile) : formulaires Membre (dans Rejoindre) et Créatrice (dans Espace créatrice) affichés directement dans le Menu, sur une seule page (maquette 54) — vraies pages de connexion gardées' },
+    pagesSeparees: { bloque: true, nom: 'Connexions v81zu (ordi + mobile) : Espace créatrice = page Créatrice seule, Rejoindre = page Membre seule (choix Membre | Créatrice masqué), tout sur un seul écran sans défiler (maquette 55) — textes EN + FR de v81zs gardés' },
+    menuFormulaires: { bloque: false, nom: '(COUPÉ v81zu) Menu public v81zt (ordi + mobile) : formulaires Membre (dans Rejoindre) et Créatrice (dans Espace créatrice) affichés directement dans le Menu, sur une seule page (maquette 54) — vraies pages de connexion gardées' },
     connexionUnique: { bloque: true, nom: 'Connexion unique v81zs (ordi + mobile) : une seule page « Connexion » avec choix Membre / Créatrice dans l\'en-tête fixe, textes complets EN + FR (maquette 53)' },
     entetesIdentiques: { bloque: true, nom: 'En-têtes v81zp (ordi + mobile) : en-têtes Créatrice et Membre identiques (même hauteur, même trait plein), fixes, le contenu défile dessous (maquette 52)' },
     connexionsIdentiques: { bloque: true, nom: 'Connexions v81zm (ordi + mobile) : connexion créatrice et connexion membre identiques au design des questions (maquette 46) — champs, boutons et liens d\'origine gardés ; logo, sous-titre et ← Retour d\'origine masqués, rien supprimé' },
@@ -2411,6 +2413,27 @@
       'html.hmx-ct.hmx-cxl.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller > main{min-height:calc(100vh - 222px)}',
       'html.hmx-ct.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd{height:222px !important}',
       'html.hmx-ct.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd > .hmx-cxtabs{position:absolute !important;left:0;right:0;top:164px;margin:0 16px}',
+      '/* v81zu (maquette 55) : pages séparées, chaque page tient sur un seul écran (rien ne défile). Retour arrière : SW.pagesSeparees.bloque = false */',
+      'html.hmx-ps .hmx-cxtabs{display:none !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxtop,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd{height:146px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-login-view{padding-top:146px !important;padding-bottom:12px !important;min-height:100vh !important;min-height:100dvh !important}',
+      'html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller{padding-top:146px !important}',
+      'html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller > main{padding-bottom:12px !important;min-height:calc(100vh - 146px) !important;min-height:calc(100dvh - 146px) !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qhero{margin:14px 20px 0 !important;min-height:56px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero .av,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qav,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qav i{width:56px !important;height:56px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero .eb,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-cxeb{margin:0 0 6px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero .h2,html.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-cxh2{font-size:24px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxchip,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-badge{margin:12px 16px 0 !important;padding:8px 14px !important;font-size:12.5px !important;justify-content:center !important;text-align:center !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxcard,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .hmx-qfc{margin:12px 16px 0 !important;padding:14px 16px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxlb,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .hmx-qfc label:not([for]){margin:0 0 6px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxlb[data-k="pw"]{margin-top:10px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-email,html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-pass,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body #member-login-id,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body #member-login-pass{height:44px !important;min-height:44px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxnote,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .hmx-qfc .member-note{margin:10px 0 0 !important;font-size:12px !important;line-height:1.45 !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-submit,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .modal-actions #member-login-submit{height:48px !important;min-height:48px !important;margin-top:14px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-forgot-link,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-forgot-link{margin-top:12px !important;font-size:13px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #show-creator-signup,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-switch-row{margin-top:8px !important;font-size:13px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #show-creator-signup u,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-switch-row button{font-size:13px !important}',
+      'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-err,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-err{margin-top:8px !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4376,7 +4399,7 @@
     bm.setAttribute('aria-selected', active === 'm' ? 'true' : 'false'); bc2.setAttribute('aria-selected', active === 'c' ? 'true' : 'false');
   }
   function connexionsIdentiques() {
-    var o = on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cx', o); document.documentElement.classList.toggle('hmx-ep', o && on('entetesIdentiques')); var CT = o && on('connexionUnique'); document.documentElement.classList.toggle('hmx-ct', CT);
+    var o = on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cx', o); document.documentElement.classList.toggle('hmx-ep', o && on('entetesIdentiques')); var CT = o && on('connexionUnique'); var PS = CT && on('pagesSeparees'); /* v81zu : pages séparées — textes EN + FR de v81zs gardés, choix Membre | Créatrice masqué */ document.documentElement.classList.toggle('hmx-ct', CT && !PS); document.documentElement.classList.toggle('hmx-ps', o && on('pagesSeparees'));
     var F = cxFr();
     var T = { back: F ? 'Retour au site' : 'Back to site', acc: F ? 'Compte' : 'Account', title: F ? 'Connexion' : 'Log in', cr: F ? 'Créatrice' : 'Creator', mb: F ? 'Membre' : 'Member', chip: F ? 'Compte 100 % gratuit — sans frais d’inscription' : '100% free account — no sign-up fees', em: 'Email', pw: F ? 'Mot de passe' : 'Password', note: F ? 'Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.' : 'Save your password somewhere safe on your phone so you can find it again.' };
     /* ---- Connexion créatrice (#creator-gate) ---- */
@@ -4399,7 +4422,7 @@
         var ls = document.getElementById('creator-lang-select');
         if (ls) { var lw = ls; while (lw.parentNode && lw.parentNode !== v && lw.parentNode !== hd && !(lw.parentNode.classList && lw.parentNode.classList.contains('hmx-cxlang'))) lw = lw.parentNode; if (lw.parentNode === v) { if (lw === ls) { var lsp = document.createElement('span'); lsp.className = 'hmx-cxlang'; hd.appendChild(lsp); lsp.appendChild(ls); } else { lw.classList.add('hmx-cxlang'); hd.appendChild(lw); } } }
         if (ls) { var pl = hd.querySelector(':scope > .hmx-cxpill'); if (!pl) { pl = cxPill(function () { return document.getElementById('creator-lang-select'); }); hd.appendChild(pl); } cxPillSync(pl); }
-        cxTxt(top.querySelector('.hmx-cxhero .eb'), T.acc); cxTxt(top.querySelector('.hmx-cxhero .h2'), CT ? T.title : T.cr); if (CT) cxTabs(top, 'c', F);
+        cxTxt(top.querySelector('.hmx-cxhero .eb'), T.acc); cxTxt(top.querySelector('.hmx-cxhero .h2'), (CT && !PS) ? T.title : T.cr); if (CT && !PS) cxTabs(top, 'c', F);
         var ch = v.querySelector(':scope > .hmx-cxchip'); if (!ch) { ch = cxChip(); top.insertAdjacentElement('afterend', ch); }
         cxTxt(ch.querySelector('span'), T.chip);
         var em = document.getElementById('creator-email'), pw = document.getElementById('creator-pass'), cd = v.querySelector(':scope > .hmx-cxcard');
@@ -4443,10 +4466,10 @@
       var qm = document.getElementById('hmx-qm'), qh = qm && qm.querySelector(':scope > .hmx-qhd');
       if (qh) {
         var qhe = qh.querySelector('.hmx-qhero');
-        if (qhe) { var t2 = qhe.querySelector('.hmx-cxh2'); if (!t2) { t2 = document.createElement('div'); t2.className = 'hmx-cxh2'; var q2 = qhe.querySelector('.hmx-qh2'); if (q2) q2.insertAdjacentElement('afterend', t2); } cxTxt(t2, CT ? T.title : T.mb); var e2 = qhe.querySelector('.hmx-cxeb'); if (!e2) { e2 = document.createElement('div'); e2.className = 'hmx-cxeb'; var q3 = qhe.querySelector('.hmx-qeb'); if (q3) q3.insertAdjacentElement('afterend', e2); } cxTxt(e2, T.acc); }
+        if (qhe) { var t2 = qhe.querySelector('.hmx-cxh2'); if (!t2) { t2 = document.createElement('div'); t2.className = 'hmx-cxh2'; var q2 = qhe.querySelector('.hmx-qh2'); if (q2) q2.insertAdjacentElement('afterend', t2); } cxTxt(t2, (CT && !PS) ? T.title : T.mb); var e2 = qhe.querySelector('.hmx-cxeb'); if (!e2) { e2 = document.createElement('div'); e2.className = 'hmx-cxeb'; var q3 = qhe.querySelector('.hmx-qeb'); if (q3) q3.insertAdjacentElement('afterend', e2); } cxTxt(e2, T.acc); }
         var lp = qh.querySelector(':scope > .hmx-cxpill'); if (!lp && cxVitrineSel()) { lp = cxPill(cxVitrineSel); qh.appendChild(lp); }
         if (lp) cxPillSync(lp);
-        if (CT) { cxTabs(qh, 'm', F); var mbg = document.querySelector('#member-modal-body .member-badge'); if (mbg && mbg.textContent.trim() !== T.chip) mbg.textContent = T.chip; }
+        if (CT) { if (!PS) cxTabs(qh, 'm', F); var mbg = document.querySelector('#member-modal-body .member-badge'); if (mbg && mbg.textContent.trim() !== T.chip) mbg.textContent = T.chip; }
         cxNoEmoji(document.querySelector('#member-modal-body .security-reminder-note'));
       }
     }

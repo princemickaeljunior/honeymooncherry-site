@@ -39,6 +39,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81s : menus Members, Rules et Tools cachés (interrupteur menuAllege2, rien supprimé) ; Coach garde son titre dans le menu, page vide.
    v81r : 3 pages validées (interrupteur pagesOutils) : Tools (4 onglets sur une ligne, calendrier en cadre), Members (cartes homogènes, lieu sous le nom), Coach (conversation ; seul « Understanding your clients » reste visible, « Tips & growing your page » masqué, pas supprimé).
    v81q : point 4 — Archive : le haut de la page ne saute plus quand on change d'onglet ou de filtre (textes superposés dans le même cadre, la page ne rétrécit jamais). Rien d'autre.
    v81p : 4 pages validées (interrupteur pagesTextes) : Main reel (texte dans un seul cadre, vidéo ordi en largeur 16:9), Rules (casques retirés, cadenas + « Legal update in progress », lignes homogènes), Business & Advices et règles des teasers (titres dorés, textes en cadres justifiés).
@@ -259,6 +260,7 @@
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
+    menuAllege2:   { bloque: true, nom: 'v81s : menu Members, Rules et Tools cachés (pas supprimés) ; Coach garde son titre dans le menu mais sa page est vide' },
     pagesOutils:   { bloque: true, nom: 'v81r : 3 pages validées (Tools, Members, Coach clients seulement) : cadres homogènes, onglets en une ligne, cartes membres' },
     pagesTextes:   { bloque: true, nom: 'v81p : 4 pages validées (Main reel texte + vidéo ordi en largeur, Rules sans casque, Business & Advices, règles des teasers) : cadres homogènes, textes en blocs' },
     menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
@@ -1508,6 +1510,9 @@
       /* v74 — menus allégés (caché, pas supprimé). Débloquer : SW.menuAllege.bloque = false */
       'html.hmx-m74 #my-tab-btn-tickets,html.hmx-m74 #my-tab-btn-amicable,html.hmx-m74 #my-tab-btn-tipmenu,html.hmx-m74 #my-tab-btn-games,html.hmx-m74 #my-tab-btn-privateshow,html.hmx-m74 #my-tab-btn-ca{display:none !important}',
       'html.hmx-m74 .hmcn-drawer.hmx-m74-empty{display:none !important}',
+      /* v81s — Members, Rules, Tools cachés (caché, pas supprimé) ; Coach : titre gardé dans le menu, contenu de la page masqué. Débloquer : SW.menuAllege2.bloque = false */
+      'html.hmx-m81s #my-tab-btn-members,html.hmx-m81s #my-tab-btn-rules,html.hmx-m81s #my-tab-btn-tools{display:none !important}',
+      'html.hmx-m81s #my-tab-panel-coach > *{display:none !important}',
       /* v75 — vignette de l'accueil façon publication Instagram. Débloquer : SW.vignettePost.bloque = false */
       'html.hmx-vp-on #vitrine-grid-row1 .model-card.hmx-vp{display:flex !important;flex-direction:column !important;padding:0 !important;border-radius:18px !important;overflow:hidden !important;background:#120c14 !important;border:1px solid #2e2230 !important}',
       'html.hmx-vp-on .hmx-vp > .model-body > .name-row,html.hmx-vp-on .hmx-vp > .model-body > .meta,html.hmx-vp-on .hmx-vp > .model-photo > .status{display:none !important}',
@@ -5280,6 +5285,7 @@
     /* v73 : partie « Paid gallery » du dashboard cachée (pas supprimée). Débloquer : SW.sansPayant.bloque = false */
     document.documentElement.classList.toggle('hmx-np', on('sansPayant'));
     document.documentElement.classList.toggle('hmx-m74', on('menuAllege')); /* v74 */
+    document.documentElement.classList.toggle('hmx-m81s', on('menuAllege2')); /* v81s */
     var zP = document.getElementById('my-paid-content-zone'); if (zP && zP.parentElement) zP.parentElement.classList.add('hmx-np-hide');
     // Galerie payante (Content) : floutée + bandeau, la partie gratuite reste ouverte
     if (on('galeriePayante')) {
@@ -5369,7 +5375,7 @@
         if (c !== last) { var h = document.createElement('div'); h.className = 'hmcn-sub'; h.textContent = c; body.appendChild(h); last = c; }
         body.appendChild(x.b);
       });
-      dr.querySelector('.hmcn-cnt').textContent = String(all.length);
+      dr.querySelector('.hmcn-cnt').textContent = String(all.filter(function (x) { return !(on('menuAllege2') && x.b.id === 'my-tab-btn-rules'); }).length); /* v81s : Rules caché, non compté */
       /* v74 : tiroir du menu caché quand tout ce qu'il contient est caché (menuAllege) */
       dr.classList.toggle('hmx-m74-empty', on('menuAllege') && all.every(function (x) { return M74_HIDE.indexOf(x.b.id) >= 0; }));
       // Catégorie vidée par le tiroir : cachée (elle revient si une partie est débloquée)

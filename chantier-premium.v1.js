@@ -3352,8 +3352,12 @@
       var b = document.getElementById(id); if (!b) return;
       var ic = b.querySelector(':scope > .burger-nav-icon');
       if (!ic) { ic = document.createElement('span'); ic.className = 'burger-nav-icon'; b.insertBefore(ic, b.firstChild); }
-      if (ic.getAttribute('data-bm') !== M[id]) { ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + BM_IC[M[id]] + '</svg>'; ic.setAttribute('data-bm', M[id]); }
+      b.dataset.hmIcon = '1'; /* l'appli ne remet pas ses propres icônes */
+      var cur = ic.firstElementChild;
+      if (!cur || cur.getAttribute('data-bm') !== M[id]) { ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" data-bm="' + M[id] + '">' + BM_IC[M[id]] + '</svg>'; }
     });
+    var bp = document.getElementById('burger-panel');
+    if (bp && !bp.__bmObs) { bp.__bmObs = true; new MutationObserver(function () { if (!window.__bmBusy) { window.__bmBusy = true; try { menuBurger(); } finally { setTimeout(function () { window.__bmBusy = false; }, 0); } } }).observe(bp, { childList: true, subtree: true }); }
     var rp = document.querySelector('#burger-report-item > span:not(.burger-nav-icon)');
     if (rp && /^\s*\uD83D\uDEA9/.test(rp.textContent)) rp.textContent = rp.textContent.replace(/^\s*\uD83D\uDEA9\s*/, '');
   }

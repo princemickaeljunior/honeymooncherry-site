@@ -246,6 +246,8 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    questionsCreatrice: { bloque: true, nom: 'Questions v81zl (ordi + mobile) : à sa 1re ouverture, la créatrice répond à 13 questions simples (« Je ne veux pas répondre » partout) qui remplissent son profil — mêmes champs que la fiche, rien supprimé' },
+    menuSimple:    { bloque: true, nom: 'Menu public v81zk (ordi + mobile) : menu simple blanc/violet (Rejoindre, Devenir créatrice, Espace créatrice, Se déconnecter + barre Accueil) — ancien menu masqué, rien supprimé' },
     pagesReseau2:  { bloque: true, nom: 'Pages v81zi (ordi + mobile) : Signaler un contenu, Inscription membre, Connexion membre au design réseau — textes, champs, boutons et liens inchangés' },
     pagesReseau1:  { bloque: true, nom: 'Pages v81zb (ordi + mobile) : Postuler, FAQ, Règles du site au design réseau de l\'accueil — textes, champs, boutons et liens inchangés' },
     menuBurger:    { bloque: true, nom: 'Menu public v81z (ordi + mobile) : design de l\'accueil (cartes prune + contour doré, tuiles d\'icônes, bouton Devenir membre doré) — textes, ordre, liens et survol inchangés' },
@@ -2216,6 +2218,80 @@
       'html.hmx-q2 .hmx-qf .modal-actions .btn-primary{justify-content:flex-start !important}',
       'html.hmx-q2 .hmx-qf > .btn-ghost{width:100% !important;height:52px !important;margin:16px 0 0 !important;border:1px solid #c9a15a !important;border-radius:16px !important;background:linear-gradient(160deg,#2a0c2d,#100413) !important;color:#f4efe6 !important;font:700 14px/1.1 Inter,system-ui,sans-serif !important;justify-content:center !important}',
       'html.hmx-q1 #apply-modal #apply-modal-body.hm-airy{max-width:none !important;width:auto !important;margin:0 -19px !important;padding:16px 19px 22px !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important}',
+      '/* v81zk — menu public simple (maquette 36). Ancien menu masqué (display:none), rien supprimé. Débloquer l\'ancien : SW.menuSimple.bloque = false */',
+      'html.hmx-bs .burger-panel > .burger-close-btn,html.hmx-bs .burger-panel > .burger-panel-clock,html.hmx-bs .burger-panel > .burger-panel-head,html.hmx-bs .burger-panel > .burger-nav{display:none !important}',
+      'html.hmx-bs .burger-panel{background:linear-gradient(180deg,#ffffff 0%,#f1e9fc 30%,#c9a9f2 65%,#8f4fe0 100%) !important;border:0 !important;padding:0 !important;overflow:hidden !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;color:#2a1140}',
+      'html.hmx-bs #hmx-bs{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}',
+      'html.hmx-bs #hmx-bs .bs-top{flex:0 0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-bottom:10px}',
+      'html.hmx-bs #hmx-bs .bs-bk{width:38px;height:38px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgba(110,50,190,.18);display:flex;align-items:center;justify-content:center;color:#5b2aa8;padding:0;cursor:pointer}',
+      'html.hmx-bs #hmx-bs .bs-bk svg{width:18px;height:18px}',
+      'html.hmx-bs #hmx-bs .bs-tt{font:800 20px/1 Inter,system-ui,sans-serif;color:#2a1140}',
+      'html.hmx-bs #hmx-bs .bs-sp{width:38px}',
+      'html.hmx-bs #hmx-bs .bs-rows{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 0 20px}',
+      'html.hmx-bs #hmx-bs .bs-row{display:flex;align-items:center;gap:14px;width:calc(100% - 28px);margin:0 14px 12px;height:78px;padding:0 16px;box-sizing:border-box;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(110,50,190,.16);border:1px solid rgba(143,79,224,.18);text-align:left;cursor:pointer;color:#2a1140}',
+      'html.hmx-bs #hmx-bs .bs-st{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff}',
+      'html.hmx-bs #hmx-bs .bs-st svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-bs #hmx-bs .bs-tx{flex:1;min-width:0;display:block}',
+      'html.hmx-bs #hmx-bs .bs-tx b{display:block;font:700 16px/1.25 Inter,system-ui,sans-serif;color:#2a1140}',
+      'html.hmx-bs #hmx-bs .bs-tx > span{display:block;margin-top:3px;font:400 12.5px/1.3 Inter,system-ui,sans-serif;color:#76629a}',
+      'html.hmx-bs #hmx-bs .bs-cv{color:#8f4fe0;display:flex;flex:0 0 auto}',
+      'html.hmx-bs #hmx-bs .bs-cv svg{width:16px;height:16px}',
+      'html.hmx-bs #hmx-bs .bs-bar{flex:0 0 auto;height:76px;background:rgba(255,255,255,.92);border-top:1px solid rgba(143,79,224,.25);display:flex;align-items:center;justify-content:center}',
+      'html.hmx-bs #hmx-bs .bs-home{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0 22px;font:700 12px/1 Inter,system-ui,sans-serif;color:#7c3aed;cursor:pointer}',
+      'html.hmx-bs #hmx-bs .bs-home svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '@media (min-width:900px){',
+      'html.hmx-bs .burger-panel{left:50% !important;right:auto !important;width:470px !important;max-width:470px !important;margin-left:-235px;transform:none !important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease !important}',
+      'html.hmx-bs .burger-panel.open{opacity:1;visibility:visible;pointer-events:auto}',
+      '}',
+      '/* v81zl — questions de la créatrice (maquettes 42). Retour arrière : SW.questionsCreatrice.bloque = false */',
+      '#hmx-ob{position:fixed;inset:0;z-index:9999;background:#0b0710;font-family:Inter,system-ui,sans-serif;color:#2a1140;display:flex;justify-content:center}',
+      '#hmx-ob *{box-sizing:border-box}',
+      '#hmx-ob .ob-w{width:min(470px,100%);height:100%;display:flex;flex-direction:column;position:relative;background:linear-gradient(180deg,#ffffff 0%,#f4edfd 40%,#d9c2f6 100%)}',
+      '#hmx-ob button{font-family:inherit;cursor:pointer}',
+      '#hmx-ob .ob-top{flex:0 0 auto;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid rgba(143,79,224,.18)}',
+      '#hmx-ob .ob-bk{width:38px;height:38px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgba(110,50,190,.18);display:flex;align-items:center;justify-content:center;color:#5b2aa8;padding:0}',
+      '#hmx-ob .ob-bk svg{width:18px;height:18px}',
+      '#hmx-ob .ob-n{font:800 15px/1 Inter,system-ui,sans-serif;color:#76629a}',
+      '#hmx-ob .ob-pg{flex:0 0 auto;height:6px;margin:0 16px;border-radius:99px;background:#e6dafa;overflow:hidden}',
+      '#hmx-ob .ob-pg i{display:block;height:100%;background:linear-gradient(90deg,#a066f0,#6a2fd6);border-radius:99px}',
+      '#hmx-ob .ob-bd{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 0 24px}',
+      '#hmx-ob .ob-ct{margin:8px 18px 0;font:700 11.5px/1 Inter,system-ui,sans-serif;color:#8c7aa8;letter-spacing:.08em}',
+      '#hmx-ob .ob-q{margin:18px 20px 0;font:800 26px/1.2 Inter,system-ui,sans-serif;color:#2a1140}',
+      '#hmx-ob .ob-h{margin:10px 20px 0;font:400 13.5px/1.55 Inter,system-ui,sans-serif;color:#5d4a7e}',
+      '#hmx-ob .ob-c{display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}',
+      '#hmx-ob .ob-t{text-align:center}',
+      '#hmx-ob .ob-wel{margin:0 auto;width:110px;height:110px;border-radius:50%;background:linear-gradient(145deg,#ff7ab8,#8f4fe0);display:flex;align-items:center;justify-content:center;color:#fff}',
+      '#hmx-ob .ob-wel svg{width:50px;height:50px}',
+      '#hmx-ob .ob-f{margin:16px 16px 0}',
+      '#hmx-ob .ob-f input,#hmx-ob .ob-f select,#hmx-ob .ob-f textarea{width:100%;height:48px;border-radius:14px;background:#fff;border:1px solid rgba(143,79,224,.28);padding:0 14px;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#2a1140;outline:0;box-shadow:none}',
+      '#hmx-ob .ob-f textarea{height:auto;min-height:120px;padding:14px;resize:none}',
+      '#hmx-ob .ob-f input:focus,#hmx-ob .ob-f select:focus,#hmx-ob .ob-f textarea:focus{border-color:#8f4fe0}',
+      '#hmx-ob .ob-cnt{margin:8px 20px 0;text-align:right;font:500 12px/1 Inter,system-ui,sans-serif;color:#8c7aa8}',
+      '#hmx-ob .ob-err{margin:8px 20px 0;font:600 12.5px/1.4 Inter,system-ui,sans-serif;color:#d6246e}',
+      '#hmx-ob .ob-ch{margin:14px 16px 0;display:flex;flex-wrap:wrap;gap:10px}',
+      '#hmx-ob .ob-ch button{height:46px;padding:0 20px;border-radius:99px;background:#fff;border:1px solid rgba(143,79,224,.28);font:600 14px/1 Inter,system-ui,sans-serif;color:#5d4a7e}',
+      '#hmx-ob .ob-ch button.on{background:linear-gradient(145deg,#a066f0,#6a2fd6);border-color:transparent;color:#fff}',
+      '#hmx-ob .ob-sl{margin:14px 16px 0;background:#fff;border-radius:20px;border:1px solid rgba(143,79,224,.18);box-shadow:0 6px 16px rgba(110,50,190,.1);padding:4px 14px}',
+      '#hmx-ob .ob-sr{padding:14px 0;border-bottom:1px solid #efe6fb}#hmx-ob .ob-sr:last-child{border:0}',
+      '#hmx-ob .ob-sr .h{display:flex;align-items:center;gap:12px}',
+      '#hmx-ob .ob-sr .ic{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#f8c96a,#d28a22);display:flex;align-items:center;justify-content:center;color:#fff}',
+      '#hmx-ob .ob-sr .ic svg{width:19px;height:19px}',
+      '#hmx-ob .ob-sr b{flex:1;font:700 15px/1 Inter,system-ui,sans-serif;color:#2a1140}',
+      '#hmx-ob .ob-sr em{font:800 14px/1 Inter,system-ui,sans-serif;font-style:normal;color:#6a2fd6}',
+      '#hmx-ob .ob-sr .r{display:flex;align-items:center;gap:10px;margin-top:12px}',
+      '#hmx-ob .ob-sr .r button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(143,79,224,.35);background:#fff;display:flex;align-items:center;justify-content:center;color:#6a2fd6;font:700 16px/1 Inter,system-ui,sans-serif;padding:0;flex:0 0 auto}',
+      '#hmx-ob .ob-sr input[type=range]{--v:50%;flex:1;min-width:0;height:14px;margin:0;border-radius:99px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#a066f0 var(--v),#ece3fa var(--v));outline:0}',
+      '#hmx-ob .ob-sr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #6a2fd6;box-shadow:0 2px 6px rgba(106,47,214,.35)}',
+      '#hmx-ob .ob-sr input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #6a2fd6}',
+      '#hmx-ob .ob-sr .pill{margin:10px 0 0 48px;display:inline-block;padding:7px 12px;border-radius:99px;background:#f3ecfd;border:1px solid rgba(143,79,224,.28);font:600 11.5px/1 Inter,system-ui,sans-serif;color:#6a2fd6}',
+      '#hmx-ob .ob-sr .pill.on{background:#6a2fd6;color:#fff;border-color:#6a2fd6}',
+      '#hmx-ob .ob-sr.off .h,#hmx-ob .ob-sr.off .r{opacity:.45}',
+      '#hmx-ob .ob-ft{flex:0 0 auto;padding:14px 16px 20px;background:linear-gradient(180deg,rgba(244,237,253,0),#f1e8fc 40%)}',
+      '#hmx-ob .ob-cta{width:100%;height:54px;border-radius:18px;border:0;background:linear-gradient(145deg,#a066f0,#6a2fd6);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:800 15.5px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 20px rgba(106,47,214,.35)}',
+      '#hmx-ob .ob-cta:disabled{opacity:.6}',
+      '#hmx-ob .ob-cta svg{width:20px;height:20px}',
+      '#hmx-ob .ob-skip{display:block;width:100%;margin-top:12px;border:0;background:none;text-align:center;font:600 13px/1 Inter,system-ui,sans-serif;color:#76629a;padding:4px 0}',
+      '#hmx-ob .ob-last{text-align:center;margin-top:8px;font:500 12px/1.3 Inter,system-ui,sans-serif;color:#8c7aa8}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3565,6 +3641,221 @@
     if (bp && !bp.__bmObs) { bp.__bmObs = true; new MutationObserver(function () { if (!window.__bmBusy) { window.__bmBusy = true; try { menuBurger(); } finally { setTimeout(function () { window.__bmBusy = false; }, 0); } } }).observe(bp, { childList: true, subtree: true }); }
     var rp = document.querySelector('#burger-report-item > span:not(.burger-nav-icon)');
     if (rp && /^\s*\uD83D\uDEA9/.test(rp.textContent)) rp.textContent = rp.textContent.replace(/^\s*\uD83D\uDEA9\s*/, '');
+  }
+
+  /* v81zk — menu public simple (maquette 36 validée) : l'ancien menu (.burger-nav, en-tête, horloge, ✕) est seulement MASQUÉ (display:none), jamais supprimé ; les lignes déclenchent les vrais boutons (mêmes actions). Débloquer l'ancien : SW.menuSimple.bloque = false */
+  function menuSimple() {
+    var o = on('menuSimple'); document.documentElement.classList.toggle('hmx-bs', o); if (!o) return;
+    var bp = document.getElementById('burger-panel'); if (!bp) return;
+    var fr = LANG_FR(), root = document.getElementById('hmx-bs');
+    var ROWS = [
+      ['burger-become-member', 'heart', 'linear-gradient(145deg,#ff7ab8,#d6246e)', fr ? 'Rejoindre' : 'Join', fr ? 'Connexion ou inscription' : 'Log in or sign up'],
+      ['burger-apply-model', 'userplus', 'linear-gradient(145deg,#f8c96a,#d28a22)', fr ? 'Devenir créatrice' : 'Become a creator', fr ? 'Postuler pour rejoindre les créatrices' : 'Apply to join the creators'],
+      ['burger-creator-login', 'lock', 'linear-gradient(145deg,#b58cff,#6a2fd6)', fr ? 'Espace créatrice' : 'Creator space', fr ? 'Accéder à mon tableau de bord' : 'Go to my dashboard'],
+      ['burger-logout-item', 'logout', 'linear-gradient(145deg,#8a8197,#4b4458)', fr ? 'Se déconnecter' : 'Log out', fr ? 'Quitter mon compte' : 'Leave my account']
+    ];
+    if (!root) {
+      root = document.createElement('div'); root.id = 'hmx-bs';
+      var h = '<div class="bs-top"><button type="button" class="bs-bk" data-bs="close" aria-label="Back">' + Q1.back + '</button><span class="bs-tt">Menu</span><span class="bs-sp"></span></div><div class="bs-rows">';
+      ROWS.forEach(function (r) {
+        h += '<button type="button" class="bs-row" data-bs="' + r[0] + '"><span class="bs-st" style="background:' + r[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + BM_IC[r[1]] + '</svg></span><span class="bs-tx"><b></b><span></span></span><span class="bs-cv">' + Q1.chev + '</span></button>';
+      });
+      h += '</div><div class="bs-bar"><button type="button" class="bs-home" data-bs="burger-home"><svg viewBox="0 0 24 24" aria-hidden="true">' + BM_IC.home + '</svg><span></span></button></div>';
+      root.innerHTML = h;
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-bs]'); if (!b) return;
+        var id = b.getAttribute('data-bs'), real = document.getElementById(id === 'close' ? 'burger-close-btn' : id);
+        if (real) real.click();
+      });
+      bp.appendChild(root);
+    }
+    var mb = document.getElementById('burger-become-member');
+    var logged = !!(mb && !mb.hasAttribute('data-i18n') && !mb.querySelector('[data-i18n]')); /* l'appli retire data-i18n quand un membre est connecté */
+    ROWS.forEach(function (r) {
+      var row = root.querySelector('.bs-row[data-bs="' + r[0] + '"]'); if (!row) return;
+      var t = r[3], sb = r[4];
+      if (r[0] === 'burger-become-member' && logged) { t = (mb.textContent || '').trim() || t; sb = fr ? 'Mon compte' : 'My account'; }
+      var b = row.querySelector('b'), sp = row.querySelector('.bs-tx > span');
+      if (b.textContent !== t) b.textContent = t;
+      if (sp.textContent !== sb) sp.textContent = sb;
+      var hide = (r[0] === 'burger-logout-item' || r[0] === 'burger-apply-model'); /* v81zl : « Devenir créatrice » et « Se déconnecter » masqués pour l'instant (pas supprimés) */
+      var d = hide ? 'none' : ''; if (row.style.display !== d) row.style.display = d;
+    });
+    var hs = root.querySelector('.bs-home > span'), ht = fr ? 'Accueil' : 'Home';
+    if (hs.textContent !== ht) hs.textContent = ht;
+  }
+
+  /* v81zl — questions de la créatrice à la 1re ouverture de son espace (maquettes 42 validées). RÈGLE D'OR : mêmes champs que la fiche de profil (nom, pays, plateformes, audience, contenu, disponibilité, origine, nationalité, âge, silhouette, orientation, curseurs, présentation), enregistrés au même endroit (profiles/{slot}, fusion). « Je ne veux pas répondre » partout : on passe, rien n'est enregistré pour cette question. Rien n'est supprimé. Retour arrière : SW.questionsCreatrice.bloque = false */
+  var OB_CC = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FR GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NZ OM PA PE PG PH PK PL PT PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'.split(' ');
+  var OB_TH = ['flirt', 'playful', 'talkative', 'seduction', 'humor', 'travel', 'music', 'restaurants', 'movies', 'food'];
+  var OB_TL = { flirt: ['Flirt', 'Flirt'], playful: ['Joueuse', 'Playful'], talkative: ['Sociabilité', 'Sociability'], seduction: ['Séduction', 'Seduction'], humor: ['Humour', 'Humor'], travel: ['Voyage', 'Travel'], music: ['Musique', 'Music'], restaurants: ['Restaurants', 'Restaurants'], movies: ['Films', 'Movies'], food: ['Cuisine', 'Food'] };
+  var OB_ICO = {
+    flirt: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    playful: '<circle cx="12" cy="9" r="6"/><path d="M12 15v3"/><path d="M10 21h4"/>',
+    talkative: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    seduction: '<path d="M3 12c3-4 6-4 9-2 3-2 6-2 9 2-3 5-6 6-9 6s-6-1-9-6z"/><path d="M3 12h18"/>',
+    humor: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+    travel: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    restaurants: '<path d="M7 2v9a2 2 0 0 0 2 2v9"/><path d="M5 2v6"/><path d="M9 2v6"/><path d="M17 2c-2 2-3 5-3 8h3v12"/>',
+    movies: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4l-2 5"/><path d="M14 4l-2 5"/>',
+    food: '<path d="M12 7c-1.5-2-4-2.5-5.5-1C4.5 8 5 13 8 17c1.5 2 3 3 4 3s2.500-1 4-3c3-4 3.500-9 1.500-11-1.500-1.500-4-1-5.500 1z"/><path d="M12 7c0-2 1-3 3-4"/>'
+  };
+  function obT(k) { var fr = LANG_FR(); var D = {
+    welcomeT: ['Bienvenue dans ton espace', 'Welcome to your space'],
+    welcomeP: ['Réponds à quelques questions simples. Elles construisent ton profil. Tu peux passer celles auxquelles tu ne veux pas répondre, et tout modifier ensuite.', 'Answer a few simple questions. They build your profile. You can skip any you prefer not to answer, and change everything later.'],
+    start: ['Commencer', 'Start'], next: ['Suivant', 'Next'], finish: ['Terminer', 'Finish'], skip: ['Je ne veux pas répondre', 'I prefer not to answer'],
+    last: ['Tu pourras tout modifier dans ton profil', 'You can edit everything in your profile'], back: ['Retour', 'Back'],
+    age18: ['18 ans minimum.', '18 or older.'], ageErr: ['Tu dois avoir 18 ans ou plus.', 'You must be 18 or older.'],
+    comma: ['Sépare tes réponses par des virgules.', 'Separate your answers with commas.'], ph: ['Ta réponse', 'Your answer'],
+    move: ['Déplace chaque curseur.', 'Move each slider.'], chooseC: ['Choisis ton pays', 'Choose your country'], q: ['QUESTION', 'QUESTION']
+  }; return D[k][fr ? 0 : 1]; }
+  function obSteps() {
+    var fr = LANG_FR(), L = function (a, b) { return fr ? a : b; };
+    return [
+      { k: 'name', t: L('Quel est ton nom de scène ?', 'What is your stage name?'), h: L('C’est le nom affiché sur ton profil.', 'This is the name shown on your profile.'), ph: L('Ton nom de scène', 'Your stage name') },
+      { k: 'country', t: L('Quel est ton pays ?', 'What is your country?'), sel: 1 },
+      { k: 'platforms', t: L('Sur quelles plateformes es-tu ?', 'Which platforms are you on?') },
+      { k: 'audience', t: L('Quelle est ton audience ?', 'What is your audience?') },
+      { k: 'contentType', t: L('Quel contenu proposes-tu ?', 'What content do you offer?') },
+      { k: 'availability', t: L('Pour quoi es-tu disponible ?', 'What are you available for?'), h: obT('comma') },
+      { k: 'origin', t: L('Quelle est ton origine ?', 'What is your origin?') },
+      { k: 'nationality', t: L('Quelle est ta nationalité ?', 'What is your nationality?') },
+      { k: 'age', t: L('Quel âge as-tu ?', 'How old are you?'), h: obT('age18'), ph: L('Ton âge', 'Your age'), num: 1 },
+      { k: 'bodyType', t: L('Quelle est ta silhouette ?', 'What is your silhouette?'), chips: L(['Mince', 'Athlétique', 'Moyenne', 'Pulpeuse', 'Autre'], ['Slim', 'Athletic', 'Average', 'Curvy', 'Other']) },
+      { k: 'orientation', t: L('Ton orientation / tes préférences ?', 'Your orientation / preferences?'), chips: L(['Homme', 'Femme', 'Autres'], ['Men', 'Women', 'Others']) },
+      { k: 'pct', t: L('Quelle est ta personnalité ?', 'What is your personality like?'), h: obT('move'), sliders: 1 },
+      { k: 'publicIntro', t: L('Présente-toi en quelques lignes', 'Introduce yourself in a few lines'), h: L('Ta biographie sera visible sur ton profil.', 'Your biography will be shown on your profile.'), ta: 1, ph: L('Écris ta biographie…', 'Write your biography…') }
+    ];
+  }
+  var OB = null;
+  function obEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function obClose() { var d = document.getElementById('hmx-ob'); if (d) d.remove(); document.documentElement.classList.remove('hmx-obo'); OB = null; }
+  function obSave() {
+    var m = OB.m, a = OB.a, bio = {}, top = {};
+    ['name', 'country', 'platforms', 'audience', 'contentType', 'availability'].forEach(function (k) { if (a[k]) top[k] = a[k]; });
+    ['origin', 'nationality', 'age', 'bodyType', 'orientation'].forEach(function (k) { if (a[k]) bio[k] = a[k]; });
+    if (a.publicIntro) top.publicIntro = a.publicIntro.split('\n').slice(0, 10).join('\n');
+    var pct = {}, np = 0; OB_TH.forEach(function (k) { if (a.pct && a.pct[k] != null) { pct[k] = a.pct[k]; np++; } });
+    if (np) bio.desirePercentages = pct;
+    var doc = { slotNumber: parseInt(String(m.id).replace('m', ''), 10), updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+    Object.keys(top).forEach(function (k) { doc[k] = top[k]; });
+    if (top.name) doc.filled = true;
+    if (Object.keys(bio).length) doc.bio = bio;
+    return db.collection('profiles').doc(m.id).set(doc, { merge: true }).then(function () {
+      Object.keys(top).forEach(function (k) { m[k] = top[k]; });
+      if (top.name) m.filled = true;
+      if (Object.keys(bio).length) { m.bio = m.bio || {}; Object.keys(bio).forEach(function (k) { if (k === 'desirePercentages') { m.bio.desirePercentages = Object.assign({}, m.bio.desirePercentages || {}, bio[k]); } else m.bio[k] = bio[k]; }); }
+      try { localStorage.setItem('hmx_ob_' + m.id, '1'); } catch (e) { }
+      return db.collection('profiles').doc(m.id).set({ onboarded: true }, { merge: true }).catch(function () { });
+    });
+  }
+  function obRender() {
+    var d = document.getElementById('hmx-ob'); if (!d || !OB) return;
+    var S = obSteps(), n = OB.n, fr = LANG_FR(), w = d.querySelector('.ob-w'), h = '';
+    if (n === 0) {
+      h = '<div class="ob-bd ob-c"><div class="ob-wel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div class="ob-q ob-t">' + obEsc(obT('welcomeT')) + '</div><div class="ob-h ob-t">' + obEsc(obT('welcomeP')) + '</div></div>' +
+        '<div class="ob-ft"><button type="button" class="ob-cta" data-ob="next">' + obT('start') + Q1.chev + '</button></div>';
+    } else {
+      var s = S[n - 1], tot = S.length, v = OB.a[s.k];
+      h = '<div class="ob-top"><button type="button" class="ob-bk" data-ob="back" aria-label="' + obT('back') + '">' + Q1.back + '</button><span class="ob-n">' + n + ' / ' + tot + '</span></div><div class="ob-pg"><i style="width:' + Math.round(100 * n / tot) + '%"></i></div><div class="ob-bd">' +
+        '<div class="ob-ct">' + obT('q') + ' ' + n + '</div><div class="ob-q">' + obEsc(s.t) + '</div>' + (s.h ? '<div class="ob-h">' + obEsc(s.h) + '</div>' : '');
+      if (s.chips) {
+        h += '<div class="ob-ch">' + s.chips.map(function (c) { return '<button type="button" data-ob="chip" data-v="' + obEsc(c) + '" class="' + (v === c ? 'on' : '') + '">' + obEsc(c) + '</button>'; }).join('') + '</div>';
+      } else if (s.sel) {
+        var nm = null; try { nm = new Intl.DisplayNames([fr ? 'fr' : 'en'], { type: 'region' }); } catch (e) { }
+        if (nm) {
+          var opts = OB_CC.map(function (c) { return nm.of(c); }).filter(Boolean).sort(function (x, y) { return x.localeCompare(y, fr ? 'fr' : 'en'); });
+          h += '<div class="ob-f"><select data-ob="in"><option value="">' + obEsc(obT('chooseC')) + '</option>' + opts.map(function (o) { return '<option' + (v === o ? ' selected' : '') + '>' + obEsc(o) + '</option>'; }).join('') + '</select></div>';
+        } else h += '<div class="ob-f"><input data-ob="in" value="' + obEsc(v || '') + '" placeholder="' + obEsc(obT('chooseC')) + '"></div>';
+      } else if (s.sliders) {
+        h += '<div class="ob-sl">' + OB_TH.map(function (k) {
+          var st = (OB.a.pct && OB.a.pct[k] != null) ? OB.a.pct[k] : null, off = OB.off[k] ? ' off' : '';
+          var val = st == null ? 50 : st;
+          return '<div class="ob-sr' + off + '" data-k="' + k + '"><div class="h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + OB_ICO[k] + '</svg></span><b>' + obEsc(OB_TL[k][fr ? 0 : 1]) + '</b><em>' + (st == null ? '–' : st + '%') + '</em></div>' +
+            '<div class="r"><button type="button" data-ob="dec">−</button><input type="range" min="0" max="100" step="5" value="' + val + '" style="--v:' + val + '%"' + (OB.off[k] ? ' disabled' : '') + ' data-ob="rg"><button type="button" data-ob="inc">+</button></div>' +
+            '<button type="button" class="pill' + (OB.off[k] ? ' on' : '') + '" data-ob="pskip">' + obEsc(obT('skip')) + '</button></div>';
+        }).join('') + '</div>';
+      } else if (s.ta) {
+        h += '<div class="ob-f"><textarea data-ob="in" rows="5" maxlength="600" placeholder="' + obEsc(s.ph || '') + '">' + obEsc(v || '') + '</textarea></div><div class="ob-cnt"><span id="hmx-obc">' + (v ? v.length : 0) + '</span> / 600</div>';
+      } else {
+        h += '<div class="ob-f"><input data-ob="in" ' + (s.num ? 'type="number" min="18" inputmode="numeric"' : 'type="text"') + ' value="' + obEsc(v || '') + '" placeholder="' + obEsc(s.ph || obT('ph')) + '"></div><div class="ob-err" id="hmx-obe"></div>';
+      }
+      h += '</div><div class="ob-ft"><button type="button" class="ob-cta" data-ob="next">' + (n === tot ? obT('finish') + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : obT('next') + Q1.chev) + '</button><button type="button" class="ob-skip" data-ob="skip">' + obT('skip') + '</button>' + (n === tot ? '<div class="ob-last">' + obT('last') + '</div>' : '') + '</div>';
+    }
+    w.innerHTML = h;
+    var bd = w.querySelector('.ob-bd'); if (bd) bd.scrollTop = 0;
+  }
+  function obGo(dn) {
+    var S = obSteps(); if (!OB) return;
+    var n = OB.n + dn;
+    if (n < 0) return;
+    if (n > S.length) { obFinish(); return; }
+    OB.n = n; obRender();
+  }
+  function obFinish() {
+    var d = document.getElementById('hmx-ob'), b = d && d.querySelector('.ob-cta'); if (b) b.disabled = true;
+    var slot = OB && OB.m && OB.m.id;
+    obSave().then(function () {
+      obClose();
+      try { if (typeof renderMyProfile === 'function' && slot) renderMyProfile(slot); } catch (e) { }
+      try { toast(t('savedToast')); } catch (e) { }
+    }).catch(function (e) {
+      console.error('questions créatrice : enregistrement', e);
+      if (b) b.disabled = false;
+      try { toast(t('saveErrorToast')); } catch (e2) { }
+    });
+  }
+  function obOpen(m) {
+    if (document.getElementById('hmx-ob')) return;
+    OB = { m: m, n: 0, a: {}, off: {} };
+    var d = document.createElement('div'); d.id = 'hmx-ob'; d.setAttribute('data-hm-noblur', '');
+    d.innerHTML = '<div class="ob-w"></div>';
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ob]'); if (!b || !OB) return;
+      var act = b.getAttribute('data-ob'), S = obSteps(), s = OB.n > 0 ? S[OB.n - 1] : null;
+      if (act === 'next') {
+        if (s && s.num) { var v = OB.a.age; if (v && (parseInt(v, 10) < 18 || isNaN(parseInt(v, 10)))) { var er = document.getElementById('hmx-obe'); if (er) er.textContent = obT('ageErr'); return; } }
+        obGo(1);
+      } else if (act === 'skip') { if (s) { delete OB.a[s.k]; if (s.sliders) { OB.a.pct = {}; OB.off = {}; } } obGo(1); }
+      else if (act === 'back') obGo(-1);
+      else if (act === 'chip') { OB.a[s.k] = b.getAttribute('data-v'); Array.prototype.forEach.call(d.querySelectorAll('.ob-ch button'), function (x) { x.classList.toggle('on', x === b); }); }
+      else if (act === 'pskip') { var r = b.closest('.ob-sr'), k = r.getAttribute('data-k'); OB.off[k] = !OB.off[k]; if (OB.off[k] && OB.a.pct) delete OB.a.pct[k]; obRender(); }
+      else if (act === 'dec' || act === 'inc') { var r2 = b.closest('.ob-sr'), k2 = r2.getAttribute('data-k'); if (OB.off[k2]) return; var cur = (OB.a.pct && OB.a.pct[k2] != null) ? OB.a.pct[k2] : 50; cur = Math.max(0, Math.min(100, cur + (act === 'inc' ? 5 : -5))); OB.a.pct = OB.a.pct || {}; OB.a.pct[k2] = cur; var ip = r2.querySelector('input'); ip.value = cur; ip.style.setProperty('--v', cur + '%'); r2.querySelector('em').textContent = cur + '%'; }
+    });
+    d.addEventListener('input', function (e) {
+      var b = e.target; if (!OB) return; var act = b.getAttribute('data-ob'), S = obSteps(), s = OB.n > 0 ? S[OB.n - 1] : null;
+      if (act === 'in' && s) { var v = String(b.value).trim(); if (v) OB.a[s.k] = b.tagName === 'TEXTAREA' ? b.value : v; else delete OB.a[s.k]; var c = document.getElementById('hmx-obc'); if (c) c.textContent = String(b.value).length; var er = document.getElementById('hmx-obe'); if (er) er.textContent = ''; }
+      else if (act === 'rg') { var r = b.closest('.ob-sr'), k = r.getAttribute('data-k'); OB.a.pct = OB.a.pct || {}; OB.a.pct[k] = parseInt(b.value, 10) || 0; b.style.setProperty('--v', b.value + '%'); r.querySelector('em').textContent = b.value + '%'; }
+    });
+    d.addEventListener('change', function (e) { var b = e.target; if (b.tagName === 'SELECT' && OB) { var S = obSteps(), s = S[OB.n - 1]; if (b.value) OB.a[s.k] = b.value; else delete OB.a[s.k]; } });
+    document.body.appendChild(d); document.documentElement.classList.add('hmx-obo'); obRender();
+  }
+  function obCheck(slot) {
+    if (!on('questionsCreatrice') || !slot) return;
+    try { if (localStorage.getItem('hmx_ob_' + slot)) return; } catch (e) { }
+    try { if (typeof isAdmin === 'function' && isAdmin()) return; } catch (e) { }
+    var m = (typeof roster !== 'undefined' && roster) ? roster.find(function (x) { return x.id === slot; }) : null;
+    if (!m || m.filled) return;
+    try { if (typeof hmAccountBlockInfo === 'function' && hmAccountBlockInfo(m)) return; } catch (e) { }
+    if (typeof db === 'undefined' || !db) return;
+    db.collection('profiles').doc(slot).get().then(function (d) {
+      var x = d.exists ? d.data() : {};
+      if (x.onboarded || x.filled) return;
+      var sh = document.getElementById('my-profile-shell'); if (!sh || getComputedStyle(sh).display === 'none') return;
+      obOpen(m);
+    }).catch(function () { });
+  }
+  function questionsCreatrice() {
+    if (!on('questionsCreatrice') || window.__hmxObHook) return;
+    if (typeof launchCreatorView !== 'function') return;
+    window.__hmxObHook = true;
+    var orig = launchCreatorView;
+    window.launchCreatorView = function (slot) {
+      var r = orig.apply(this, arguments);
+      Promise.resolve(r).then(function () { try { obCheck(slot); } catch (e) { console.error('questions créatrice', e); } });
+      return r;
+    };
   }
 
   /* v81zb — Postuler / FAQ / Règles du site : décor seulement (héros, cartes, icônes). Les textes juridiques ne sont jamais modifiés : ils sont seulement répartis en cartes. */
@@ -5985,6 +6276,8 @@
       if (acc) { var ey = document.getElementById('t-vitrine-eyebrow'), hh = ey && ey.closest('.hero'); if (hh) hh.classList.add('hmx-acc-h');
         Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
     try { menuBurger(); } catch (e) { console.error('chantier menu public v81z', e); }
+    try { menuSimple(); } catch (e) { console.error('chantier menu simple v81zk', e); }
+    try { questionsCreatrice(); } catch (e) { console.error('chantier questions v81zl', e); }
     try { pagesQ1(); } catch (e) { console.error('chantier pages v81zb', e); }
     try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }

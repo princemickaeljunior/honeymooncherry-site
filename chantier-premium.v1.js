@@ -39,6 +39,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81p : 4 pages validées (interrupteur pagesTextes) : Main reel (texte dans un seul cadre, vidéo ordi en largeur 16:9), Rules (casques retirés, cadenas + « Legal update in progress », lignes homogènes), Business & Advices et règles des teasers (titres dorés, textes en cadres justifiés).
    v81o : Fan lounge sur UNE SEULE page (ordi + mobile) : phrase courte, zone de texte basse, textes en trop masqués (interrupteur loungeUnePage, maquette validée). Rien d'autre.
    v81n : Fan lounge — la page s'ouvre en haut (plus de défilement forcé) et le titre est « Fan lounge / Salon des fans » (même nom et icône que le menu). Rien d'autre.
    v81m : on revient à la v81i (barre titre, trait AU-DESSUS du titre, pages sans contour homogènes, traits sous l'en-tête). Les ajouts v81j/k (renommage du menu, titre animé, Fan lounge une page) sont COUPÉS (interrupteurs menuLounge, titreAnim, loungeUnePage = bloque:false).
@@ -256,6 +257,7 @@
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
+    pagesTextes:   { bloque: true, nom: 'v81p : 4 pages validées (Main reel texte + vidéo ordi en largeur, Rules sans casque, Business & Advices, règles des teasers) : cadres homogènes, textes en blocs' },
     menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
     titreAnim:     { bloque: false, nom: 'v81j/k (COUPÉ) : titre animé comme la page' },
     loungeUnePage: { bloque: true, nom: 'v81o : Fan lounge sur une seule page (zone de texte basse, textes masqués)' },
@@ -1677,6 +1679,34 @@
       'html.hmx-pp.hmx-lg1 #my-tab-panel-comments #my-comments-zone{margin-top:12px !important}',
       'html.hmx-pp.hmx-lg1 #my-comments-zone > .gallery-empty:only-child{display:none}',
       'html.hmx-pp.hmx-lg1 #my-tab-panel-comments #hmx-lg-dash .lg-dl{margin-top:16px !important}',
+      /* v81p — 4 pages validées : cadres homogènes, textes en blocs, Rules sans casque, vidéo ordi en largeur (clé pagesTextes) */
+      'html.hmx-p4 .hmx-mrs-hero{margin-top:6px;padding:0 !important;border:0 !important;background:none !important;border-radius:0 !important}',
+      'html.hmx-p4 .hmx-mrs-hero .hp{padding:16px !important;border:1px solid #2a2430 !important;border-radius:16px !important;background:#15111a !important;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      '@media(min-width:861px){html.hmx-p4.hmx-mrs #my-tab-panel-teaser #my-teaser-preview{width:100% !important;max-width:none !important;aspect-ratio:16/9 !important;margin:14px 0 0 !important}}',
+      'html.hmx-p4.hmx-mrs #my-tab-panel-teaser > hr:last-of-type{display:none !important}',
+      'html.hmx-p4.hmx-mrs #my-tab-panel-teaser > h3:last-of-type{display:block !important;margin:22px 2px 10px !important;color:#d8b970 !important;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.14em;text-transform:uppercase}',
+      'html.hmx-p4.hmx-mrs #my-tab-panel-teaser > p:last-of-type{max-width:none !important;margin:0 !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p4 #my-tab-panel-ideas .banner-active-card{border:0 !important;background:none !important;padding:0 !important;margin:6px 0 0 !important;max-width:none !important;box-shadow:none !important}',
+      'html.hmx-p4 #my-tab-panel-ideas .banner-active-head,html.hmx-p4 #my-tab-panel-ideas .member-section-title{display:block;margin:22px 2px 10px !important;padding:0 !important;color:#d8b970 !important;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important;border:0 !important;background:none !important}',
+      'html.hmx-p4 #my-tab-panel-ideas .banner-active-card .banner-active-head{margin-top:0 !important}',
+      'html.hmx-p4 #my-tab-panel-ideas .banner-active-text,html.hmx-p4 #my-tab-panel-ideas .member-section-title + p{max-width:none !important;margin:0 !important;padding:16px !important;border:1px solid #2a2430;border-radius:16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p4 #my-tab-panel-ideas .member-section-title + p:has(+ ul){border-bottom:0 !important;border-radius:16px 16px 0 0 !important;padding-bottom:6px !important;font-style:italic !important;font-size:13px !important;color:#9b93a3 !important}',
+      'html.hmx-p4 #my-tab-panel-ideas > ul{max-width:none !important;margin:0 !important;padding:6px 16px 16px 36px !important;border:1px solid #2a2430;border-top:0;border-radius:0 0 16px 16px;background:#15111a;color:#cfc8d6 !important;font:400 14px/1.65 Inter,system-ui,sans-serif !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;box-sizing:border-box}',
+      'html.hmx-p4 #my-tab-panel-ideas > ul li{margin:0 0 10px;padding:0 !important}',
+      'html.hmx-p4 #my-tab-panel-ideas > ul li:last-child{margin-bottom:0}',
+      'html.hmx-p4 #my-tab-panel-ideas > ul li::marker{color:#d8b970}',
+      'html.hmx-p4 .hm-legal details{margin:10px 0 0 !important;border:1px solid #2a2430 !important;border-radius:16px !important;background:#15111a !important;box-sizing:border-box;overflow:hidden}',
+      'html.hmx-p4 .hm-legal details > summary{display:grid !important;grid-template-columns:30px 24px minmax(0,1fr) 20px;column-gap:12px;align-items:center;padding:14px !important;min-height:64px;box-sizing:border-box;list-style:none}',
+      'html.hmx-p4 .hm-legal details > summary::-webkit-details-marker{display:none}',
+      'html.hmx-p4 .hm-legal summary .lg-num{grid-column:1;grid-row:1 / span 2;align-self:center;min-width:0}',
+      'html.hmx-p4 .hm-legal summary > svg:not(.lg-chev){grid-column:2;grid-row:1 / span 2;align-self:center}',
+      'html.hmx-p4 .hm-legal summary > span:not(.lg-num):not(.lg-zero):not(.hmcn-badge):not(.hmcn-break){grid-column:3;grid-row:1;min-width:0;color:#f4efe6;font:600 14.5px/1.35 Inter,system-ui,sans-serif}',
+      'html.hmx-p4 .hm-legal summary .lg-zero,html.hmx-p4 .hm-legal summary > .hmcn-badge{grid-column:3;grid-row:2;justify-self:start;order:0;margin:8px 0 0 !important;max-width:100%}',
+      'html.hmx-p4 .hm-legal summary .lg-zero{font-size:11.5px;letter-spacing:.06em;padding:5px 11px}',
+      'html.hmx-p4 .hm-legal summary > .hmcn-break{display:none !important}',
+      'html.hmx-p4 .hm-legal summary .lg-chev{grid-column:4;grid-row:1 / span 2;align-self:center;margin:0 !important}',
+      'html.hmx-p4 .hmcn-badge.hmcn-rules{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid #3a3340;background:#0f0c11}',
+      'html.hmx-p4 .hmcn-badge.hmcn-rules b{font:700 10.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.04em;text-transform:uppercase !important;color:#cfc8d6 !important;white-space:nowrap}',
       /* v81i — pages sans grand contour, tailles homogènes (cadre 16 px / trait #2a2430, boutons 52 px, titres de section dorés) */
       'html.hmx-pp #my-profile-body.hm-cview-section > .my-tab-panel.active{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:10px 14px 28px !important;max-width:470px !important;margin:0 auto !important;box-sizing:border-box}',
       'html.hmx-pp #my-profile-shell > .topbar{padding-bottom:0 !important}',
@@ -1786,10 +1816,11 @@
     document.head.appendChild(s);
   }
 
-  function badge(legal) {
+  function badge(legal, rules) {
     var b = document.createElement('span');
-    b.className = 'hmcn-badge' + (legal ? ' hmcn-legal' : '');
+    b.className = 'hmcn-badge' + (legal ? ' hmcn-legal' : '') + (legal && rules && on('pagesTextes') ? ' hmcn-rules' : '');
     b.setAttribute('data-hm-noblur', '');
+    if (legal && rules && on('pagesTextes')) { b.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#d8b970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="hmcn-tx"><b>' + (LANG_FR() ? 'Mise à jour juridique' : 'Legal update in progress') + '</b></span>'; return b; }
     b.innerHTML = legal
       ? '<img src="' + HELMET + '" alt=""><span class="hmcn-tx"><b>Legal update in progress</b></span>'
       : '<img src="' + HELMET + '" alt=""><span class="hmcn-tx"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span>';
@@ -2855,6 +2886,8 @@
     /* v81l : RETOUR EN ARRIÈRE demandé. Interrupteurs titreMenu et pagesPlates coupés (bloque:false) : plus de barre titre, plus de traits, plus de page sans contour, plus de renommage du menu. Rien n'est supprimé : pour les remettre, passer bloque à true dans SW. */
     var onT = on('titreMenu'), tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
     document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', onT && on('pagesPlates')); document.documentElement.classList.toggle('hmx-lg1', on('loungeUnePage'));
+    var p4 = on('pagesTextes'); document.documentElement.classList.toggle('hmx-p4', p4);
+    if (p4) { try { var l4 = LANG_FR() ? 'fr' : 'en'; ['my-tab-panel-teaser', 'my-tab-panel-ideas'].forEach(function (i) { var e4 = document.getElementById(i); if (e4 && e4.getAttribute('lang') !== l4) e4.setAttribute('lang', l4); }); document.querySelectorAll('.hmcn-badge.hmcn-rules b').forEach(function (b4) { var t4 = LANG_FR() ? 'Mise à jour juridique' : 'Legal update in progress'; if (b4.textContent !== t4) b4.textContent = t4; }); } catch (e) {} }
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;
     if (sect && (!pn || pn.id === 'my-tab-panel-empty')) { if (tb) tb.remove(); return; }
@@ -5310,7 +5343,7 @@
           var sm = d.querySelector(':scope > summary');
           if (!sm) return;
           var br = document.createElement('span'); br.className = 'hmcn-break';
-          sm.appendChild(br); sm.appendChild(badge(true));
+          sm.appendChild(br); sm.appendChild(badge(true, true));
         });
       });
     }

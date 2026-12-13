@@ -41,6 +41,7 @@
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
    v81w : accueil public (ordi + mobile) — titre « HoneymoonCherry », téléphone + 5 vignettes HoneymoonCherry (Reels, Catalogue, Chat, Fan lounge, Favoris), rangée du bas Catalogue / Reels / Chat / Fan lounge ; logo du haut et bloc Universe CACHÉS (pas supprimés) ; sélecteur de langue dans l'en-tête. Débloquer : SW.accueilHero.bloque = false.
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
+   v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -1982,9 +1983,39 @@
       'html.hmx-ah #vitrine-shell .creator-carousel-title,html.hmx-ah #vitrine-shell .hm-reels-title{font:700 16px Inter,system-ui,sans-serif !important;letter-spacing:normal !important}',
       'html.hmx-ah #vitrine-shell .hm-reels-sub{font:400 11px Inter,system-ui,sans-serif !important}',
       'html.hmx-ah #hm-welcome-pill{padding:12px 19px 0 !important}',
+      '@media(min-width:900px){html.hmx-ah #hm-welcome-pill{max-width:470px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}}',
       'html.hmx-ah #hm-welcome-pill .hm-welcome-inner{width:100%;box-sizing:border-box;height:40px;min-height:40px;border:1px solid #c9a15a !important;border-radius:999px !important;background:linear-gradient(160deg,#2a0c2d,#100413) !important;color:#f4efe6 !important;font:500 12px/1 Inter,system-ui,sans-serif !important;gap:10px;padding:0 14px 0 6px !important;justify-content:flex-start}',
       'html.hmx-ah #hm-welcome-pill .hm-welcome-ico{width:28px !important;height:28px !important;flex:0 0 28px !important;background:linear-gradient(180deg,#f5dea4,#c9a15a) !important;color:#2a1a0c !important;border-radius:50% !important}',
       'html.hmx-ah #hm-welcome-pill b{color:#f3d27a !important;font-weight:700 !important}',
+          '/* v81y — accueil : 2 rangées de 3 vignettes (Reels / Notre créatrice), identiques à la maquette 32. Anciennes cartes cachées (hmx-ah-orig), pas supprimées : leurs boutons restent actifs. Débloquer : SW.accueilHero.bloque = false */',
+      'html.hmx-ah #vitrine-teaser-section{display:block !important}',
+      'html.hmx-ah #vitrine-teaser-row > .teaser-strip-item:not(.hm-reel-item):not(.hmx-ah-pad){display:none !important}',
+      'html.hmx-ah #vitrine-grid-row1{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:9px !important;overflow:visible !important;padding:0 !important;margin:8px 0 0 !important;scroll-snap-type:none !important}',
+      'html.hmx-ah body #vitrine-shell #vitrine-grid-row1 > .model-card.hmx-ah-orig,html.hmx-ah body #vitrine-shell #vitrine-grid-row1 > .model-card.social-feed-card.hmx-ah-orig.hmx-vp{display:none !important}',
+      'html.hmx-ah #vitrine-shell .creator-carousel-nav{display:none !important}',
+      'html.hmx-ah .hmx-ah-pc{height:126px;border:1px solid #7a2f6f;border-radius:12px;background:linear-gradient(135deg,#8a2a7c 0%,#4a1245 45%,#250a27 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 4px 12px;box-sizing:border-box;min-width:0;box-shadow:inset 0 1px 0 rgba(255,170,230,.18);color:#fff}',
+      'html.hmx-ah .hmx-ah-pc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-pc button{height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid #e3c27a;border-radius:999px;font:500 10.5px/1 Inter,system-ui,sans-serif;color:#fbefd2;white-space:nowrap;max-width:100%;box-sizing:border-box;background:rgba(40,10,40,.35);cursor:pointer}',
+      'html.hmx-ah #vitrine-teaser-row > .hmx-ah-pad{min-width:0 !important;margin:0 !important}',
+      'html.hmx-ah .hmx-ah-cv{height:126px;border:1px solid #c9a15a;border-radius:12px;background:linear-gradient(160deg,#241026,#0f0412);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;min-width:0;font-family:Inter,system-ui,sans-serif;color:#fff}',
+      'html.hmx-ah .hmx-ah-cv .t{display:flex;align-items:center;gap:6px;padding:7px 7px 5px}',
+      'html.hmx-ah .hmx-ah-cv .av{width:26px;height:26px;border-radius:50%;border:2px solid #d9b765;background:linear-gradient(160deg,#7a1f48,#3a0f24) center/cover;color:#f3dca0;font:700 12px Georgia,serif;display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}',
+      'html.hmx-ah .hmx-ah-cv .av img{width:100%;height:100%;object-fit:cover;display:block}',
+      'html.hmx-ah .hmx-ah-cv .nm{min-width:0;display:flex;flex-direction:column;gap:3px}',
+      'html.hmx-ah .hmx-ah-cv .nm b{font:700 10.5px/1 Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}',
+      'html.hmx-ah .hmx-ah-cv .nm b i{width:6px;height:6px;border-radius:50%;background:#4cd37b;flex:0 0 auto}',
+      'html.hmx-ah .hmx-ah-cv .nm span{font:400 9.5px/1 Inter,system-ui,sans-serif;color:#d9c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html.hmx-ah .hmx-ah-cv .ph2{flex:1;min-height:0;margin:0 7px;border-radius:8px;background:radial-gradient(120% 90% at 50% 20%,#6a2748,#2a0e20);display:flex;align-items:center;justify-content:center;color:#f4efe6;overflow:hidden}',
+      'html.hmx-ah .hmx-ah-cv .ph2 img,html.hmx-ah .hmx-ah-cv .ph2 video{width:100%;height:100%;object-fit:cover;display:block}',
+      'html.hmx-ah .hmx-ah-cv .ph2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-cv .en{height:24px;margin-top:6px;background:linear-gradient(180deg,#f5dea4,#c9a15a);color:#2a1a0c;font:700 10.5px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:0 9px;border:0;width:100%;cursor:pointer}',
+      'html.hmx-ah .hmx-ah-cv .en svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-tp{height:126px;border:1px solid #c9a15a;border-radius:12px;background:linear-gradient(160deg,#4a1446,#1d0820);display:flex;flex-direction:column;align-items:center;padding:10px 4px;box-sizing:border-box;min-width:0;text-align:center;font-family:Inter,system-ui,sans-serif}',
+      'html.hmx-ah .hmx-ah-tp .ci{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#f4efe6}',
+      'html.hmx-ah .hmx-ah-tp .ci svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ah .hmx-ah-tp em{font:700 9px/1.25 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:#f0c46e;text-transform:uppercase;margin-top:6px}',
+      'html.hmx-ah .hmx-ah-tp p{margin:4px 0 0;font:500 10px/1.2 Inter,system-ui,sans-serif;color:#fff}',
+      'html.hmx-ah .hmx-ah-tp button{margin-top:auto;display:flex;align-items:center;justify-content:center;width:calc(100% - 8px);height:24px;border-radius:999px;background:#fff;color:#1a0a1c;font:600 10px/1 Inter,system-ui,sans-serif;white-space:nowrap;border:0;cursor:pointer}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -3224,6 +3255,60 @@
     if (row) {
       var N = { cat: ['Catalogue', F ? 'Explorer' : 'Explore'], reel: ['Reels', F ? 'Regarder' : 'Watch'], chat: ['Chat', F ? 'Écrire' : 'Write'], lounge: ['Fan lounge', F ? 'Rejoindre' : 'Join'] };
       Array.prototype.forEach.call(row.querySelectorAll('.hmx-ah-sc'), function (b) { var n = N[b.getAttribute('data-k')], e1 = b.querySelector('b'), e2 = b.querySelector('.v'); if (e1.textContent !== n[0]) e1.textContent = n[0]; if (e2.textContent !== n[1]) e2.textContent = n[1]; });
+    }
+    /* v81y — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites + vignettes « Voir plus ») / Notre créatrice (carte compacte + teaser ou « bientôt »). Les anciennes cartes sont cachées, pas supprimées. */
+    try { ahRows(main, F); } catch (e) { console.error('chantier accueil rangées v81y', e); }
+  }
+
+  function ahRows(main, F) {
+    var S = function (n) { return AH_IC[n] || ''; };
+    var chev = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+    var xe = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    /* rangée 1 : Reels — jusqu'à 3 vignettes, complétées par des vignettes « Voir plus » (page des teasers) */
+    var row = document.getElementById('vitrine-teaser-row');
+    if (row) {
+      var nReal = row.querySelectorAll(':scope > .hm-reel-item').length, need = Math.max(0, 3 - nReal);
+      var pads = row.querySelectorAll(':scope > .hmx-ah-pad'), key = (F ? 'f' : 'e') + need;
+      if (pads.length !== need || (pads[0] && pads[0].getAttribute('data-k') !== key)) {
+        Array.prototype.forEach.call(pads, function (n) { n.remove(); });
+        for (var i = 0; i < need; i++) {
+          var d = document.createElement('div'); d.className = 'teaser-strip-item hmx-ah-pad'; d.setAttribute('data-k', key);
+          d.innerHTML = '<div class="hmx-ah-pc">' + S('reel') + '<button type="button">' + (F ? 'Voir plus' : 'See more') + ' →</button></div>';
+          d.querySelector('button').addEventListener('click', function () { location.href = 'cherry-teasers.html'; });
+          row.appendChild(d);
+        }
+      }
+    }
+    /* rangée 2 : Notre créatrice */
+    var grid = document.getElementById('vitrine-grid-row1'); if (!grid || typeof roster === 'undefined' || !roster) return;
+    var cards = grid.querySelectorAll(':scope > .model-card.social-feed-card'), nCv = 0, first = null;
+    Array.prototype.forEach.call(cards, function (card) {
+      var fav = card.querySelector('.card-fav-btn'), id = fav && fav.getAttribute('data-id'); if (!id) return;
+      var m = roster.find(function (x) { return x && x.id === id; }); if (!m) return;
+      var st = card.querySelector('.status .led-green') ? 1 : 0, ph = (m.photo && !/about:blank/.test(m.photo) && m.photoType !== 'video') ? m.photo : '';
+      var k = [F ? 'f' : 'e', m.name, m.country, st, ph].join('|');
+      var cv = card.nextElementSibling; if (!(cv && cv.classList.contains('hmx-ah-cv') && cv.getAttribute('data-id') === id)) cv = null;
+      if (!cv || cv.getAttribute('data-k') !== k) {
+        var nv = document.createElement('div'); nv.className = 'hmx-ah-cv'; nv.setAttribute('data-id', id); nv.setAttribute('data-k', k);
+        nv.innerHTML = '<div class="t"><span class="av">' + (ph ? '<img src="' + xe(ph) + '" alt="" loading="lazy" decoding="async">' : xe(((m.name || '?').charAt(0) || '?').toUpperCase())) + '</span><div class="nm"><b>' + xe(m.name || '') + (st ? '<i></i>' : '') + '</b><span>' + xe(m.country || '') + '</span></div></div>' +
+          '<div class="ph2">' + (ph ? '<img src="' + xe(ph) + '" alt="" loading="lazy" decoding="async">' : S('camera')) + '</div><button type="button" class="en"><span>' + (F ? 'Entrer' : 'Enter') + '</span>' + chev + '</button>';
+        nv.querySelector('.en').addEventListener('click', function () { var b = card.querySelector('.vitrine-enter-btn'); if (b) b.click(); });
+        nv.addEventListener('click', function (e) { if (e.target.closest('.en')) return; var b = card.querySelector('.vitrine-enter-btn'); if (b) b.click(); });
+        if (cv) cv.remove(); card.after(nv);
+      }
+      card.classList.add('hmx-ah-orig'); nCv++; if (!first) first = card;
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll(':scope > .hmx-ah-cv'), function (c) { var pv = c.previousElementSibling; if (!(pv && pv.classList.contains('hmx-ah-orig'))) c.remove(); });
+    /* vignettes « teaser » : complètent la rangée jusqu'à 3 */
+    var need2 = nCv ? Math.max(0, 3 - nCv) : 0, tps = grid.querySelectorAll(':scope > .hmx-ah-tp'), k2 = (F ? 'f' : 'e') + need2 + '|' + nCv;
+    if (tps.length !== need2 || (tps[0] && tps[0].getAttribute('data-k') !== k2)) {
+      Array.prototype.forEach.call(tps, function (n) { n.remove(); });
+      for (var j = 0; j < need2; j++) {
+        var t = document.createElement('div'); t.className = 'hmx-ah-tp'; t.setAttribute('data-k', k2);
+        t.innerHTML = '<span class="ci">' + S('camera') + '</span><em>' + (F ? 'Exclusif<br>Bientôt' : 'Exclusive<br>Coming soon') + '</em><p>' + (F ? 'Teaser bientôt' : 'Teaser coming soon') + '</p><button type="button">' + (F ? 'Suivre mes news' : 'Follow my news') + ' ›</button>';
+        t.querySelector('button').addEventListener('click', function () { var b = first && first.querySelector('.vitrine-enter-btn'); if (b) b.click(); });
+        grid.appendChild(t);
+      }
     }
   }
 

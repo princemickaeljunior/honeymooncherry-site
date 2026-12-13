@@ -43,7 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
-   v81zi (Signaler + Inscription + Connexion membre) · v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
+   v81zj (barre membre disparaît au retour + Postuler ordi sans double cadre) · v81zi (Signaler + Inscription + Connexion membre) · v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -2215,6 +2215,7 @@
       'html.hmx-q2 #member-shell.hmx-ql #member-modal-body{border:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;width:100% !important}',
       'html.hmx-q2 .hmx-qf .modal-actions .btn-primary{justify-content:flex-start !important}',
       'html.hmx-q2 .hmx-qf > .btn-ghost{width:100% !important;height:52px !important;margin:16px 0 0 !important;border:1px solid #c9a15a !important;border-radius:16px !important;background:linear-gradient(160deg,#2a0c2d,#100413) !important;color:#f4efe6 !important;font:700 14px/1.1 Inter,system-ui,sans-serif !important;justify-content:center !important}',
+      'html.hmx-q1 #apply-modal #apply-modal-body.hm-airy{max-width:none !important;width:auto !important;margin:0 -19px !important;padding:16px 19px 22px !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3629,7 +3630,8 @@
     var sh = document.getElementById('member-shell'), mb = document.getElementById('member-modal-body');
     if (sh && mb) {
       var isL = !!document.getElementById('member-login-id'), isS = !!document.getElementById('member-su-username');
-      sh.classList.toggle('hmx-ql', isL || isS); mb.classList.toggle('hmx-qf', isL || isS); document.documentElement.classList.toggle('hmx-ql', isL || isS);
+      var qvis = getComputedStyle(sh).display !== 'none' && sh.style.display !== 'none'; sh.classList.toggle('hmx-ql', qvis && (isL || isS)); mb.classList.toggle('hmx-qf', isL || isS); document.documentElement.classList.toggle('hmx-ql', qvis && (isL || isS));
+      if (!window.__hmxQmT) { window.__hmxQmT = setInterval(function () { try { var s2 = document.getElementById('member-shell'); if (!s2) return; var v2 = getComputedStyle(s2).display !== 'none'; if (!v2) { s2.classList.remove('hmx-ql'); document.documentElement.classList.remove('hmx-ql'); } } catch (e) {} }, 200); }
       var qm = document.getElementById('hmx-qm'); if (!qm) { qm = document.createElement('div'); qm.id = 'hmx-qm'; document.body.appendChild(qm); }
       if (isL || isS) {
         var mh3 = mb.querySelector(':scope > h3');

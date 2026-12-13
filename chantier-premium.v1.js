@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v69 : salon mobile — carte « Sois le premier » compacte (bulle à gauche, texte à droite) et bouton Rejoindre moins haut, Reels gardés à leur taille ; page Profil en cadre noir et or (titres or en majuscules avec leurs icônes, photo de présentation en haut, sinon « Photo à venir »). Clé : profilCadre. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v68 : salon — carte « Sois le premier » réduite pour tenir entière à l'écran (clair + sombre, ordi + mobile) ; « Rejoindre le salon » ouvre directement « Créer un compte membre », sans flash de page ; clic fantôme bloqué à l'entrée du salon. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v67 : accueil épuré (ordi + mobile) — grand titre et texte de l'accueil cachés (pas supprimés) ; ordi : bloc Bienvenue + Rejoindre centré et resserré, trait doré entre Reels et Nos créatrices ; icône ▶ Reels alignée avec la photo de la créatrice. Clé : accueilEpure. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v66 : salon — messages affichés seulement depuis l'ouverture (tests cachés, pas supprimés), carte « Sois le premier à discuter » (salon + entrée), carte « Reels à venir », mobile : boutons Reels | Catalogue côte à côte ; « Photos » devient « Catalogue » dans le profil et le dashboard.
@@ -194,6 +195,7 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     salonFans:     { bloque: true, nom: 'Salon des fans v64 (ordi + mobile) : plein écran, Reels + Catalogue en haut, chat modéré en dessous' },
     mainReel:      { bloque: true, nom: 'Dashboard v63 : Cherry Teaser → Main reel / Reel principal, partie Reels cachée' },
@@ -1330,6 +1332,25 @@
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}',
+      /* v69 — salon mobile compact + profil cadre noir et or. RÈGLE D'OR : changer uniquement ce qui est demandé. Débloquer le profil : SW.profilCadre.bloque = false */
+      '@media(max-width:899px){#hmx-lounge .lg-first{display:grid !important;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;text-align:left !important;max-width:none !important;margin:auto 4px !important;padding:10px 12px !important}',
+      '#hmx-lounge .lg-first i{grid-row:1/3;width:36px !important;height:36px !important;margin:0 !important}#hmx-lounge .lg-first i .lg-ic{width:17px !important;height:17px !important}',
+      '#hmx-lounge .lg-first b{font-size:13.5px !important;margin:0 0 2px !important}#hmx-lounge .lg-first span{font-size:11.5px !important;line-height:1.35 !important}',
+      '#hmx-lounge .lg-lock{font-size:12px !important;line-height:1.35 !important;padding-top:4px !important}#hmx-lounge .lg-lock button{height:44px !important;margin-top:8px !important}}',
+      'html.hmx-pfc #room-tab-panel-profile{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 24px !important;border:1px solid rgba(201,161,90,.65);background:#141016 !important;color:#f3ece6;margin-top:14px}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative-cover{position:relative;border-radius:20px;overflow:hidden;margin:0 0 16px !important;border:1px solid rgba(201,161,90,.35)}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative-cover img,html.hmx-pfc #room-tab-panel-profile .bio-narrative-cover video{display:block;width:100%;max-height:380px;object-fit:cover}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative-cover.hmx-pfc-ph{height:min(44vh,380px);background:radial-gradient(120% 70% at 50% 22%,rgba(255,92,150,.38),rgba(120,16,52,.35) 45%,rgba(20,8,14,.95) 80%)}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative-title{color:#d9bf86 !important;text-align:center;text-transform:uppercase;letter-spacing:.06em;font-size:26px !important;margin:4px 0 16px !important}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative > p{display:grid !important;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;margin:0 !important;padding:16px 0 !important}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative > p > svg{width:24px !important;height:24px !important;margin-top:3px;color:#d9bf86;stroke:#d9bf86}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative > p > span{color:#f3ece6 !important;font-size:15.5px !important;line-height:1.55 !important}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative b{display:block;color:#d9bf86 !important;font:800 21px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.03em;text-transform:uppercase;margin:0 0 8px !important;font-style:normal !important}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-narrative-divider{background:rgba(201,161,90,.4) !important;border-color:rgba(201,161,90,.4) !important;height:1px}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-desire-pct-block{padding-top:16px}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-desire-pct-block > p{color:#d9bf86 !important;font:800 21px/1.2 Inter,system-ui,sans-serif !important;text-transform:uppercase;letter-spacing:.03em;margin:0 0 12px !important}',
+      'html.hmx-pfc #room-tab-panel-profile .bio-desire-pct-row span:first-child{color:#f3ece6 !important}html.hmx-pfc #room-tab-panel-profile .bio-desire-pct-row span:last-child{color:#d9bf86 !important}',
+      '@media(min-width:900px){html.hmx-pfc #room-tab-panel-profile{padding:30px 40px !important}html.hmx-pfc #room-tab-panel-profile .bio-narrative-title{font-size:32px !important}}',
       /* v68 carte « Sois le premier » réduite — RÈGLE D'OR : changer uniquement ce qui est demandé */
       '.lg-first{max-width:300px !important;padding:12px 14px !important;border-radius:18px !important}',
       '.lg-first i{width:40px !important;height:40px !important;margin:0 auto 6px !important}.lg-first i .lg-ic{width:20px !important;height:20px !important}',
@@ -2321,6 +2342,23 @@
   }
   /* v58 — profil : « Photo à venir » premium si pas de photo (même présentation que la vignette).
      Débloquer : SW.profilPhoto.bloque = false. */
+  /* v69 — profil en cadre noir et or : « Photo à venir » en haut si pas de photo de présentation. Débloquer : SW.profilCadre.bloque = false */
+  function pfFrame() {
+    var onP = on('profilCadre'); document.documentElement.classList.toggle('hmx-pfc', onP); if (!onP) return;
+    var pn = document.getElementById('room-tab-panel-profile'); if (!pn) return;
+    var t = pn.querySelector('.bio-narrative-title'); if (!t) return;
+    var real = pn.querySelector('.bio-narrative-cover:not(.hmx-pfc-ph)'), c = pn.querySelector('.bio-narrative-cover.hmx-pfc-ph');
+    if (real) { if (c) c.remove(); return; }
+    var fr = LANG_FR(), want = fr ? 'Photo \u00e0 venir' : 'Photo coming soon';
+    if (c && c.getAttribute('data-l') === want) return;
+    if (c) c.remove();
+    c = document.createElement('div'); c.className = 'bio-narrative-cover hmx-pfc-ph'; c.setAttribute('data-l', want);
+    var ph = document.createElement('div'); ph.className = 'hmx-vg-ph';
+    ph.innerHTML = '<span class="hmx-tz-deco" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 14c6 10 4 22-4 34M60 14c10 4 22 12 26 30"/><circle cx="52" cy="72" r="20"/><circle cx="84" cy="62" r="17"/><path d="M60 14c-14-4-26 0-32 8 12 4 24 2 32-8z" class="lf"/></svg></span><span class="hmx-tz-spark s1"></span><span class="hmx-tz-spark s3"></span>' +
+      '<span class="hmx-tz-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>' +
+      '<em>' + (fr ? 'Bientôt en exclusivité' : 'Exclusive · coming soon') + '</em><b>' + want + '</b>';
+    c.appendChild(ph); t.parentNode.insertBefore(c, t);
+  }
   function pfCover() {
     if (!on('profilPhoto')) return;
     var c = document.querySelector('#vitrine-room-body .vitrine-cover'); if (!c) return;
@@ -3971,6 +4009,7 @@
     document.documentElement.classList.toggle('hmx-pf', on('profilPhoto'));
     try { if (on('retirerPhoto') && window.vitrineCardHtml && !window.__hmxVgDone && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled && !m.photo; })) { window.__hmxVgDone = 1; vgWrap(); try { renderVitrineGrid(); } catch (e) {} } } catch (e) {}
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
+    try { pfFrame(); } catch (e) { console.error('chantier profil cadre', e); }
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }

@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81i : pages SANS grand contour, colonne centrée 470 px, cadres / boutons / titres de section homogènes (Fan lounge, Fil d'actualité, Main reel, Messages), barre profil resserrée (pagesPlates).
    v81h : barre titre SANS trait dessous (le trait est au-dessus, sous la barre profil), collée au trait (écart mesuré et rattrapé), icône corrigée, titre aussi sur l'accueil (Live & profile).
    v81g : traits fins sous la ligne Menu et sous la barre profil (comme la maquette), pages collées juste dessous.
    v81f : barre titre (icône + nom du menu) sous le trait, défile avec la page (titreMenu) ; Main reel SANS tiroir ; onglet Archive = grille de ce qui est déjà stocké (reels, teasers, photos, coffre), lecture seule.
@@ -245,6 +246,7 @@
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
     enteteFixe:    { bloque: true, nom: 'En-tête v80 (ordi + mobile) : barre profil compacte (photo + abonnements / abonnés / likes) fixe sous le Menu ; sur l\'Accueil elle apparaît quand on défile' },
     msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
+    pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
     titreMenu:     { bloque: true, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
     reelIcones:    { bloque: true, nom: 'Reel principal v81c : icônes ♥ 💬 ➤ 🔖 sur la carte vidéo, grisées (affichage seulement, les likes / commentaires seront construits à la fin)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
@@ -1654,6 +1656,19 @@
       '.hmx-mrs-setb.open svg{transform:rotate(90deg)}',
       '.hmx-mrs-set[hidden]{display:none}.hmx-mrs-set{margin-top:12px}',
       '.hmx-mrs-set > *:first-child{margin-top:0 !important}',
+      /* v81i — pages sans grand contour, tailles homogènes (cadre 16 px / trait #2a2430, boutons 52 px, titres de section dorés) */
+      'html.hmx-pp #my-profile-body.hm-cview-section > .my-tab-panel.active{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:10px 14px 28px !important;max-width:470px !important;margin:0 auto !important;box-sizing:border-box}',
+      'html.hmx-pp #my-profile-shell > .topbar{padding-bottom:0 !important}',
+      'html.hmx-pp .lg-dh2{display:none !important}',
+      'html.hmx-pp #hmx-lg-dash{margin:0;padding:0;border-bottom:0}',
+      'html.hmx-pp .lg-dp{opacity:1;color:#9b93a3;font-size:14px;line-height:1.55;margin:0 2px}',
+      'html.hmx-pp .lg-dl,html.hmx-pp .hmx-df-sec{display:block;margin:20px 2px 10px !important;color:#d8b970 !important;font:700 12.5px/1.2 Inter,system-ui,sans-serif !important;letter-spacing:.14em !important;text-transform:uppercase !important}',
+      'html.hmx-pp .lg-dta,html.hmx-pp #my-tab-panel-content textarea,html.hmx-pp #my-tab-panel-teaser textarea{border-radius:16px !important;border:1px solid #2a2430 !important;background:#15111a !important;min-height:96px;padding:13px 14px;box-sizing:border-box;width:100%}',
+      'html.hmx-pp .lg-drow{display:grid !important;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}',
+      'html.hmx-pp .lg-drow button,html.hmx-pp .lg-dopen,html.hmx-pp #my-tab-panel-teaser .btn,html.hmx-pp #my-tab-panel-teaser label.btn{height:52px !important;min-height:52px !important;border-radius:16px !important;padding:0 10px !important;line-height:1.2;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}',
+      'html.hmx-pp .lg-dopen{margin-top:12px}',
+      'html.hmx-pp #my-tab-panel-teaser .hmx-mrs-share,html.hmx-pp #my-tab-panel-teaser div[style*="justify-content:space-between"]{border-radius:16px !important;border:1px solid #2a2430 !important;background:#15111a !important}',
+      'html.hmx-pp .hmx-df-btns label,html.hmx-pp .hmx-df-btns button{height:52px !important;min-height:52px !important;border-radius:16px !important}',
       /* v81f — pas de tiroir, onglet Archive, barre titre */
       '.hmx-mrs-note{display:none !important}',
       'html.hmx-tb-on .hmx-mrs-hero .ht{display:none}',
@@ -2816,7 +2831,7 @@
   var cbShow = null, cbNums = ['0', '0', '0'], cbLbls = ['', '', ''];
   /* v81f — barre titre (icône + nom du menu) sous le trait de l'en-tête ; défile avec la page ; ajoutée avant la page ouverte, rien supprimé. */
   function titreMenu() {
-    var onT = on('titreMenu'); document.documentElement.classList.toggle('hmx-tb-on', onT);
+    var onT = on('titreMenu'); document.documentElement.classList.toggle('hmx-tb-on', onT); document.documentElement.classList.toggle('hmx-pp', on('pagesPlates'));
     var tb = document.getElementById('hmx-tb'), body = document.getElementById('my-profile-body');
     if (!onT || !body) { if (tb) tb.remove(); return; }
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;

@@ -39,6 +39,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v81o : Fan lounge sur UNE SEULE page (ordi + mobile) : phrase courte, zone de texte basse, textes en trop masqués (interrupteur loungeUnePage, maquette validée). Rien d'autre.
+   v81n : Fan lounge — la page s'ouvre en haut (plus de défilement forcé) et le titre est « Fan lounge / Salon des fans » (même nom et icône que le menu). Rien d'autre.
    v81m : on revient à la v81i (barre titre, trait AU-DESSUS du titre, pages sans contour homogènes, traits sous l'en-tête). Les ajouts v81j/k (renommage du menu, titre animé, Fan lounge une page) sont COUPÉS (interrupteurs menuLounge, titreAnim, loungeUnePage = bloque:false).
    v81l : (annulé par v81m) RETOUR EN ARRIÈRE — titreMenu et pagesPlates coupés (bloque:false) ; Fan lounge, menu et en-têtes comme avant v81f.
    v81k : le titre part en même temps que la page dès le clic sur le menu.
@@ -256,7 +258,7 @@
     pagesPlates:   { bloque: true, nom: 'Pages v81i : plus de grand contour autour des pages ; cadres, boutons, titres de section et icônes de même taille sur Fan lounge, Fil d\u2019actualité, Main reel, Messages (colonne centrée)' },
     menuLounge:    { bloque: false, nom: 'v81j (COUPÉ) : menu « Comments » renommé Fan lounge + titre Fan lounge' },
     titreAnim:     { bloque: false, nom: 'v81j/k (COUPÉ) : titre animé comme la page' },
-    loungeUnePage: { bloque: false, nom: 'v81j (COUPÉ) : Fan lounge sur une seule page (zone de texte basse, textes masqués)' },
+    loungeUnePage: { bloque: true, nom: 'v81o : Fan lounge sur une seule page (zone de texte basse, textes masqués)' },
     titreMenu:     { bloque: true, nom: 'Barre titre v81f : icône + nom du menu sous le trait de l\u2019en-tête, sur toutes les pages du tableau de bord (défile avec la page)' },
     reelIcones:    { bloque: true, nom: 'Reel principal v81c : icônes ♥ 💬 ➤ 🔖 sur la carte vidéo, grisées (affichage seulement, les likes / commentaires seront construits à la fin)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
@@ -2518,7 +2520,7 @@
     var cb = document.getElementById('my-tab-btn-comments'), cp = document.getElementById('my-tab-panel-comments'), myId = dfMyId();
     if (cb && !document.getElementById('hmx-lg-menu')) {
       var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'my-tab-btn'; nb.id = 'hmx-lg-menu';
-      nb.onclick = function () { cb.click(); setTimeout(function () { var x = document.getElementById('hmx-lg-dash'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); };
+      nb.onclick = function () { cb.click(); /* v81n : la page s'ouvre TOUT EN HAUT (titre visible), comme les autres pages — plus de défilement vers le bas */ [0, 60, 160].forEach(function (d) { setTimeout(function () { try { window.scrollTo(0, 0); var sc = document.getElementById('hm-cr-scroller'); if (sc) sc.scrollTop = 0; } catch (e) {} }, d); }); };
       cb.after(nb);
     }
     var mb = document.getElementById('hmx-lg-menu');
@@ -2529,7 +2531,7 @@
         if (!dsh) { dsh = document.createElement('div'); dsh.id = 'hmx-lg-dash'; cp.insertBefore(dsh, cp.firstChild); }
         dsh.setAttribute('data-k', k + myId);
         dsh.innerHTML = '<h2 class="lg-dh2"><i>' + '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/></svg></i>' + lgT('Mon salon des fans', 'My fan lounge') + '</h2>' +
-          '<p class="lg-dp">' + lgT('Ici, tous tes fans se retrouvent et parlent ensemble. Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'This is where all your fans meet and chat together. Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.') + '</p>' +
+          '<p class="lg-dp">' + (on('loungeUnePage') ? lgT('Là où tous tes fans se retrouvent et discutent ensemble.', 'Where all your fans meet and chat together.') : lgT('Ici, tous tes fans se retrouvent et parlent ensemble. Épingle une annonce (ton prochain live, une nouveauté), passe dire bonjour quand tu veux, et retire les messages qui ne respectent pas les règles.', 'This is where all your fans meet and chat together. Pin an announcement (your next live, something new), drop by whenever you like, and remove any message that breaks the rules.')) + '</p>' +
           '<label class="lg-dl">' + lgT('Mon annonce épinglée', 'My pinned announcement') + '</label><textarea class="lg-dta" maxlength="280" placeholder="' + esc(lgT('Ex. : « Live ce soir à 21h, venez nombreux ! »', 'E.g. “Live tonight at 9pm, see you there!”')) + '"></textarea>' +
           '<div class="lg-drow"><button type="button" class="lg-dgh" data-del>' + lgT('Retirer l’annonce', 'Remove announcement') + '</button><button type="button" class="lg-dpr" data-ok>' + lgT('Épingler', 'Pin') + '</button></div>' +
           '<p class="lg-dnote">' + lgT('Ton annonce reste en haut du salon jusqu’à ce que tu la changes ou la retires.', 'Your announcement stays at the top of the lounge until you change or remove it.') + '</p>' +
@@ -2864,7 +2866,8 @@
     else {
       name = pn.id.replace('my-tab-panel-', '');
       var btn = document.getElementById('my-tab-btn-' + name);
-      if (name === 'comments' && on('menuLounge')) { title = fr ? 'Salon des fans' : 'Fan lounge'; try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS.members) ico = hmTabIco('members'); } catch (e) {} }
+      if (name === 'comments') { /* v81n : même nom et même icône que l'entrée du menu */ title = fr ? 'Salon des fans' : 'Fan lounge'; try { var lgi = document.querySelector('#hmx-lg-menu .my-tab-icon svg'); if (lgi) { var lc = lgi.cloneNode(true); lc.removeAttribute('style'); ico = lc.outerHTML; } } catch (e) {} }
+      else if (name === 'comments' && on('menuLounge')) { title = fr ? 'Salon des fans' : 'Fan lounge'; try { if (typeof HM_TAB_ICONS !== 'undefined' && HM_TAB_ICONS.members) ico = hmTabIco('members'); } catch (e) {} }
       else if (name === 'teaser') { var arch = pn.classList.contains('hmx-mrs-ta'); title = arch ? (fr ? 'Archives' : 'Archive') : (fr ? 'Reel principal' : 'Main reel'); ico = arch ? MRS_I.arch : MRS_I.reel; }
       else {
         if (btn) { var c = btn.cloneNode(true); c.querySelectorAll('.my-tab-icon,.bd,[class*="badge"]').forEach(function (x) { x.remove(); }); title = c.textContent.replace(/\s+/g, ' ').trim(); }

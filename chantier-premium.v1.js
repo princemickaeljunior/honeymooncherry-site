@@ -43,7 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
-   v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
+   v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -2114,13 +2114,28 @@
       'html.hmx-q1 .hmx-qhd{position:relative !important;flex:0 0 auto !important}',
       'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;margin:0 -19px !important;padding:16px 19px 0 !important;box-sizing:border-box;max-height:none !important}',
       'html.hmx-q1 #apply-modal-body{display:block !important}',
-      'html.hmx-q1 #apply-modal-body .modal-actions{position:sticky !important;bottom:0 !important;margin:22px -19px 0 !important}',
       'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions{flex:0 0 auto !important;position:relative !important;margin:0 -19px !important;background:#09020c !important;border-top:1px solid rgba(201,161,90,.4);padding:14px 19px 16px !important}',
       'html.hmx-q1 #faq-close,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-close{display:flex !important;align-items:center;justify-content:center}',
       '/* v81ze — Postuler : boutons du bas hors de la zone qui défile, fin de page, aucun chevauchement */',
-      'html.hmx-q1 #apply-modal > .modal-actions{flex:0 0 auto !important;position:relative !important;margin:0 -19px !important;background:#09020c !important;border-top:1px solid rgba(201,161,90,.4);padding:14px 19px 16px !important}',
-      'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions,html.hmx-q1 #apply-modal > .modal-actions{display:flex !important;gap:10px;box-shadow:none !important}',
+      'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions{display:flex !important;gap:10px;box-shadow:none !important}',
       'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{padding-bottom:22px !important}',
+      '/* v81zf — sur le vrai site le texte est dans .hm-frame-wrap : c\'est ce conteneur qui doit remplir l\'espace et laisser le texte défiler */',
+      'html.hmx-q1 #faq-modal > .hm-frame-wrap,html.hmx-q1 #legal-modal.hmx-qr > .hm-frame-wrap{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;margin:0 !important;padding:0 !important;overflow:hidden !important;position:relative}',
+      'html.hmx-q1 #faq-modal > .hm-frame-wrap > #faq-body,html.hmx-q1 #legal-modal.hmx-qr > .hm-frame-wrap > #legal-modal-body{flex:1 1 auto !important;min-height:0 !important;height:auto !important}',
+      '/* v81zf — ordinateur : le site transforme FAQ/Règles en pleine page qui défile ; on la remet en fenêtre centrée à barre fixe */',
+      '@media (min-width:860px){html.hmx-q1 body #faq-modal.open,html.hmx-q1 body #legal-modal.hmx-qr.open{top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important;width:min(470px,92vw) !important;height:min(88vh,820px) !important;max-height:none !important;border:1px solid #c9a15a !important;border-radius:22px !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;padding:0 19px !important;box-shadow:0 30px 80px rgba(0,0,0,.7) !important}html.hmx-q1 body #faq-modal.open > .hm-frame-wrap,html.hmx-q1 body #legal-modal.hmx-qr.open > .hm-frame-wrap{display:flex !important}html.hmx-q1 body #faq-modal.open #faq-body,html.hmx-q1 body #legal-modal.hmx-qr.open #legal-modal-body{overflow-y:auto !important;overflow-x:hidden !important;flex:1 1 auto !important;min-height:0 !important}html.hmx-q1 body #faq-modal.open .modal-actions,html.hmx-q1 body #legal-modal.hmx-qr.open .modal-actions{max-width:none !important;margin:0 -19px !important;position:relative !important}html.hmx-q1 body #faq-modal .hm-doc-head,html.hmx-q1 body #legal-modal.hmx-qr .hm-doc-head,html.hmx-q1 body #faq-modal .hm-doc-arrows,html.hmx-q1 body #legal-modal.hmx-qr .hm-doc-arrows{display:none !important}}',
+      '/* v81zf — Règles du site : le site fabrique le texte en HTML riche (h4/ol/ul/li) ; on le met en cartes comme la maquette validée */',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich .hm-doc-version{display:block;border:0;padding:0;margin:14px 3px 0;font:400 11px/1.5 Inter,system-ui,sans-serif;color:#b9aac2;letter-spacing:normal}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich h4,html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich h4:first-of-type{margin:22px 3px 0;font:700 10px/1.3 Inter,system-ui,sans-serif;color:#e3c27a;letter-spacing:.22em;text-transform:uppercase}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich ol,html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich ul{list-style:none;margin:0;padding:0;counter-reset:hmxn}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich li{position:relative;margin:14px 0 0;padding:16px;border:1px solid #c9a15a;border-radius:20px;background:linear-gradient(160deg,#2a0c2d,#100413);display:flex;gap:12px;align-items:flex-start;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#e6dcec;counter-increment:hmxn}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich li::before{content:\'\';width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich ol li::before{content:counter(hmxn);background:linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a);color:#2a1a0c;font:800 14px/1 Inter,system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich ul li::before{background:linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%232a1a0c\' stroke-width=\'1.9\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\'/%3E%3Cline x1=\'12\' y1=\'9\' x2=\'12\' y2=\'13\'/%3E%3Cline x1=\'12\' y1=\'17\' x2=\'12.01\' y2=\'17\'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich li::marker{content:\'\'}',
+      'html.hmx-q1 #legal-modal.hmx-qr .hm-doc-rich p{margin:16px 3px 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#d9cfe0}',
+      '/* v81zg — Postuler : Annuler / Envoyer à la fin de la page, sous la dernière case, dans le défilement */',
+      'html.hmx-q1 #apply-modal-body .modal-actions{position:static !important;margin:26px 0 0 !important;padding:0 0 28px !important;background:none !important;border:0 !important;display:flex !important;gap:10px}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3573,12 +3588,6 @@
     /* Postuler */
     var ab = document.getElementById('apply-modal-body');
     if (ab) {
-      /* boutons du bas : sortis de la zone qui défile (ils ne recouvrent plus le contenu) */
-      var nab = ab.querySelector(':scope > .modal-actions'), am = document.getElementById('apply-modal');
-      if (nab && am) {
-        var oab = am.querySelectorAll(':scope > .modal-actions'); for (var oi = 0; oi < oab.length; oi++) oab[oi].remove();
-        am.appendChild(nab);
-      }
       var h3 = ab.querySelector(':scope > h3');
       if (h3 || document.querySelector('#apply-modal .hmx-qhd')) q1hero(document.getElementById('apply-modal'), 'apply', h3 ? h3.textContent : '', 'userplus', DKP, '#f26cba', 'HoneymoonCherry');
       if (!ab.querySelector('.hmx-qfc')) {

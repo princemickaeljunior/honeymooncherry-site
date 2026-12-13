@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zp (13/12/2026) : en-têtes Créatrice et Membre identiques (hauteur de barre, trait plein), fixes, contenu qui défile dessous (maquette 52). Retour arrière : SW.entetesIdentiques.bloque = false.
    v81zo (13/12/2026) : connexions — page créatrice construite jusqu'en bas, cadenas de la puce retiré, textes FR selon la langue choisie, haut de la page membre sans clignotement (maquette 50).
    v81zn (13/12/2026) : connexions — haut fixe (barre + rond + titre) avec trait dessous, menu des langues façon Apple, cadenas bleu retiré, « Back to site » sur les deux pages (maquettes 47 + 48). Retour arrière : SW.connexionsIdentiques.bloque = false.
    v81zm (13/12/2026) : connexion créatrice + connexion membre identiques, design des questions (maquette 46). Retour arrière : SW.connexionsIdentiques.bloque = false.
@@ -250,6 +251,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    entetesIdentiques: { bloque: true, nom: 'En-têtes v81zp (ordi + mobile) : en-têtes Créatrice et Membre identiques (même hauteur, même trait plein), fixes, le contenu défile dessous (maquette 52)' },
     connexionsIdentiques: { bloque: true, nom: 'Connexions v81zm (ordi + mobile) : connexion créatrice et connexion membre identiques au design des questions (maquette 46) — champs, boutons et liens d\'origine gardés ; logo, sous-titre et ← Retour d\'origine masqués, rien supprimé' },
     titresQuestions: { bloque: true, nom: 'Titres des questions v81zm (ordi + mobile) : « Ton nom de scène ? » / « Your stage name? », le « ? » et les mots à trait d\'union (es-tu…) ne passent jamais seuls à la ligne (maquette 43)' },
     questionsCreatrice: { bloque: true, nom: 'Questions v81zl (ordi + mobile) : à sa 1re ouverture, la créatrice répond à 13 questions simples (« Je ne veux pas répondre » partout) qui remplissent son profil — mêmes champs que la fiche, rien supprimé' },
@@ -2384,6 +2386,12 @@
       'html.hmx-cx #creator-gate.hmx-cxg .hmx-cxchip,html.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-badge{padding-left:18px !important}',
       'html.hmx-cxl.hmx-q2 #hmx-qm .hmx-qeb{display:none !important} /* « Compte » d\'origine masqué : remplacé par celui qui suit la langue choisie */',
       'html.hmx-cxl.hmx-q2 #hmx-qm .hmx-cxeb{display:block;margin:0 0 8px;font:700 11.5px/1 Inter,system-ui,sans-serif;color:#8c7aa8;letter-spacing:.08em;text-transform:uppercase}',
+      '/* v81zp (maquette 52 validée) : en-têtes Créatrice et Membre strictement identiques — même hauteur de barre (64 px), même trait plein (plus de trait noir sur la page Membre), contenu qui défile dessous. Retour arrière : SW.entetesIdentiques.bloque = false */',
+      'html.hmx-ep.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd{background:linear-gradient(180deg,#fff 0,#fff 63px,#e0cef6 63px,#e0cef6 64px,#faf6fe 64px) !important;border-bottom:1px solid #e0cef6 !important}',
+      'html.hmx-ep.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd > .hmx-qbk{height:64px !important}',
+      'html.hmx-ep.hmx-cx #creator-gate.hmx-cxg .hmx-cxtop{border-bottom:1px solid #e0cef6 !important}',
+      'html.hmx-ep.hmx-cx #creator-gate.hmx-cxg .hmx-cxhd{border-bottom:1px solid #e0cef6 !important}',
+      'html.hmx-ep.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .security-reminder-note::before{display:none !important} /* cadenas bleu qui chevauchait « Un mot sur la sécurité » : masqué, pas supprimé */',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4116,7 +4124,7 @@
   }
   function cxMemVis() { var sh0 = document.getElementById('member-shell'); return !!(on('connexionsIdentiques') && on('pagesReseau2') && sh0 && document.getElementById('member-login-id') && getComputedStyle(sh0).display !== 'none' && sh0.style.display !== 'none'); }
   function connexionsIdentiques() {
-    var o = on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cx', o);
+    var o = on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cx', o); document.documentElement.classList.toggle('hmx-ep', o && on('entetesIdentiques'));
     var F = cxFr();
     var T = { back: F ? 'Retour au site' : 'Back to site', acc: F ? 'Compte' : 'Account', cr: F ? 'Créatrice' : 'Creator', mb: F ? 'Membre' : 'Member', chip: F ? 'Compte 100 % gratuit — sans frais d’inscription' : '100% free account — no sign-up fees', em: 'Email', pw: F ? 'Mot de passe' : 'Password', note: F ? 'Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.' : 'Save your password somewhere safe on your phone so you can find it again.' };
     /* ---- Connexion créatrice (#creator-gate) ---- */

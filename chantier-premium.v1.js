@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zy (14/12/2026) : accueil — logo dans l'en-tête à gauche, « Cherry » en violet dans le grand titre et dans la pastille de bienvenue (maquette 62). Retour arrière : SW.cherryViolet.bloque = false.
    v81zx (14/12/2026) : page de chargement — jauge violette, pourcentage + « LOADING » + 3 points en blanc (maquette 61). Retour arrière : SW.chargementHC.bloque = false.
    v81zw (13/12/2026) : nouvelle page de chargement partout sur le site — nouveau logo + lumière qui tourne sur le cercle autour de la flèche, couleurs inchangées ; pas de chargement à l'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60). Fichier logo-honeymooncherry-hc.webp à la racine. Retour arrière : SW.chargementHC.bloque = false.
    v81zv (13/12/2026) : connexions Membre + Créatrice — bouton « Copy / Copier » dans chaque case, cadre « Par mesure de sécurité » en bas, menu des langues English puis Français (maquette 58). Retour arrière : SW.connexionSecurite.bloque = false.
@@ -259,6 +260,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    cherryViolet: { bloque: true, nom: 'Accueil v81zy (ordi + mobile) : logo HoneymoonCherry dans l\'en-tête à gauche, « Cherry » en violet dans le grand titre et la pastille de bienvenue (maquette 62)' },
     chargementHC: { bloque: true, nom: 'Chargement v81zw (ordi + mobile) : nouveau logo + lumière qui tourne sur le cercle autour de la flèche ; pas de chargement à l\'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60) — ancien logo masqué, pas supprimé' },
     connexionSecurite: { bloque: true, nom: 'Connexions v81zv (ordi + mobile) : bouton Copy / Copier dans chaque case, cadre « Par mesure de sécurité » en bas des pages Membre et Créatrice, menu des langues English puis Français (maquette 58)' },
     pagesSeparees: { bloque: true, nom: 'Connexions v81zu (ordi + mobile) : Espace créatrice = page Créatrice seule, Rejoindre = page Membre seule (choix Membre | Créatrice masqué), tout sur un seul écran sans défiler (maquette 55) — textes EN + FR de v81zs gardés' },
@@ -2485,6 +2487,12 @@
       'html.hmx-ld #hm-loader .hm-ld-pct,html.hmx-ld #hm-loader .hm-ld-pct b,html.hmx-ld #hm-loader .hm-ld-pct i{color:#fff !important}',
       'html.hmx-ld #hm-loader .hm-ld-word{color:#fff !important}',
       'html.hmx-ld #hm-loader .hm-ld-dots em{background:#fff !important;box-shadow:0 0 6px rgba(255,255,255,.6) !important}',
+      '/* v81zy (maquette 62) : logo dans l\'en-tête de l\'accueil + « Cherry » en violet. Retour arrière : SW.cherryViolet.bloque = false */',
+      'html:not(.hmx-cv) .hmx-hlogo{display:none !important}',
+      'html.hmx-cv #vitrine-shell .topbar > .hmx-hlogo{display:flex;align-items:center;margin-right:auto;flex:0 1 auto;min-width:0}',
+      'html.hmx-cv #vitrine-shell .topbar > .hmx-hlogo img{display:block;height:34px;width:auto;max-width:52vw;object-fit:contain;filter:none !important}',
+      'html.hmx-cv.hmx-ah #vitrine-shell .hero .hmx-ah-tx h1 em{background:linear-gradient(90deg,#b98aff,#9b30ff) !important;-webkit-background-clip:text !important;background-clip:text !important}',
+      'html.hmx-cv #hm-welcome-pill .hmx-cherry{color:#a96cff !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4637,6 +4645,31 @@
       }, true);
     }
     ldDecor();
+  }
+
+  /* v81zy — accueil (maquette 62 validée) : logo HoneymoonCherry dans l'en-tête à gauche ; « Cherry » en violet dans le grand titre
+     et dans la pastille « Welcome, visitor, to HoneymoonCherry ». Rien d'autre ne change. Retour arrière : SW.cherryViolet.bloque = false */
+  function cherryViolet() {
+    var o = on('cherryViolet'); document.documentElement.classList.toggle('hmx-cv', o); if (!o) return;
+    /* logo dans l'en-tête de l'accueil */
+    var bar = document.querySelector('#vitrine-shell .topbar');
+    if (bar && !bar.querySelector(':scope > .hmx-hlogo')) {
+      var lg = document.createElement('span'); lg.className = 'hmx-hlogo';
+      lg.innerHTML = '<img src="' + LD_LOGO + '" alt="HoneymoonCherry" width="1000" height="257" decoding="async">';
+      bar.insertBefore(lg, bar.firstChild);
+    }
+    /* pastille de bienvenue : seul le mot « Cherry » passe en violet (réécrite par app.js quand la langue change) */
+    var sp = document.querySelector('#hm-welcome-pill .hm-welcome-inner > span:not(.hm-welcome-ico)');
+    if (sp && !sp.querySelector('.hmx-cherry')) {
+      for (var i = 0; i < sp.childNodes.length; i++) {
+        var n = sp.childNodes[i]; if (n.nodeType !== 3) continue;
+        var k = n.nodeValue.indexOf('HoneymoonCherry'); if (k < 0) continue;
+        var after = n.splitText(k + 'Honeymoon'.length), rest = after.splitText('Cherry'.length);
+        var c = document.createElement('span'); c.className = 'hmx-cherry'; c.textContent = 'Cherry';
+        sp.replaceChild(c, after); break;
+      }
+    }
+    if (!window.__hmxCvT) window.__hmxCvT = setInterval(function () { try { if (on('cherryViolet') && document.getElementById('hm-welcome-pill') && !document.querySelector('#hm-welcome-pill .hmx-cherry')) cherryViolet(); } catch (e) { } }, 400);
   }
 
   function connexionSecurite() {
@@ -6988,6 +7021,7 @@
     try { connexionsIdentiques(); } catch (e) { console.error('chantier connexions v81zm', e); }
     try { connexionSecurite(); } catch (e) { console.error('chantier connexions securite v81zv', e); }
     try { chargementHC(); } catch (e) { console.error('chantier chargement v81zw', e); }
+    try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}

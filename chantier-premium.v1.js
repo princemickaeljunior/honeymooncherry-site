@@ -43,7 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
-   v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
+   v81zi (Signaler + Inscription + Connexion membre) · v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -246,6 +246,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    pagesReseau2:  { bloque: true, nom: 'Pages v81zi (ordi + mobile) : Signaler un contenu, Inscription membre, Connexion membre au design réseau — textes, champs, boutons et liens inchangés' },
     pagesReseau1:  { bloque: true, nom: 'Pages v81zb (ordi + mobile) : Postuler, FAQ, Règles du site au design réseau de l\'accueil — textes, champs, boutons et liens inchangés' },
     menuBurger:    { bloque: true, nom: 'Menu public v81z (ordi + mobile) : design de l\'accueil (cartes prune + contour doré, tuiles d\'icônes, bouton Devenir membre doré) — textes, ordre, liens et survol inchangés' },
     salonTiroir:   { bloque: true, nom: 'Salon des fans v70 (ordi + mobile) : tiroir Reels / Catalogue côté créatrice, onglets à icônes, « Modifier » sans chevauchement, colonne sur ordi' },
@@ -2137,6 +2138,83 @@
       'html.hmx-q1 #apply-modal-body .modal-actions{position:static !important;margin:26px 0 0 !important;padding:0 0 28px !important;background:none !important;border:0 !important;display:flex !important;gap:10px}',
       '/* v81zh — pas de bouton Close sur FAQ et Règles (comme avant, non demandé) */',
       'html.hmx-q1 body #faq-modal .modal-actions,html.hmx-q1 body #legal-modal.hmx-qr .modal-actions,html.hmx-q1 body #faq-modal #faq-close,html.hmx-q1 body #legal-modal.hmx-qr #legal-modal-close{display:none !important}',
+      'html.hmx-q2 #report-modal .hmx-bk,html.hmx-q2 #hmx-qm .hmx-bk{width:34px;height:34px;border-radius:10px;border:1px solid #c9a15a;background:linear-gradient(160deg,#2a0c2d,#100413);display:flex;align-items:center;justify-content:center;color:#e3c27a;flex:0 0 auto}',
+      'html.hmx-q2 #report-modal .hmx-bk svg,html.hmx-q2 #hmx-qm .hmx-bk svg{width:16px;height:16px;display:block}',
+      'html.hmx-q2 #report-modal .hmx-qhero,html.hmx-q2 #hmx-qm .hmx-qhero{margin:0;display:flex;align-items:center;gap:12px;min-height:54px}',
+      'html.hmx-q2 #report-modal .hmx-qav,html.hmx-q2 #hmx-qm .hmx-qav{width:54px;height:54px;border-radius:50%;padding:3px;box-sizing:border-box;background:conic-gradient(from 200deg,#f8e3ac,#d6489f,#e0b865,#f26cba,#f8e3ac);flex:0 0 auto;box-shadow:0 6px 22px rgba(214,50,160,.35)}',
+      'html.hmx-q2 #report-modal .hmx-qav i,html.hmx-q2 #hmx-qm .hmx-qav i{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #14041a;box-sizing:border-box;font-style:normal}',
+      'html.hmx-q2 #report-modal .hmx-qav svg,html.hmx-q2 #hmx-qm .hmx-qav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-q2 #report-modal .hmx-qeb,html.hmx-q2 #hmx-qm .hmx-qeb{font:600 10px/1 Inter,system-ui,sans-serif;color:#e3c27a;letter-spacing:.22em;text-transform:uppercase}',
+      'html.hmx-q2 #report-modal .hmx-qh2,html.hmx-q2 #hmx-qm .hmx-qh2{margin-top:6px;font:800 19px/1.15 Inter,system-ui,sans-serif;color:#fff;max-height:44px;overflow:hidden}',
+      '/* v81zi — Signaler / Inscription membre / Connexion membre : même modèle (barre du haut fixe, le texte défile dessous, boutons à la fin de la page). Rien n\'est supprimé. Débloquer : SW.pagesReseau2.bloque=false */',
+      'html.hmx-q2 #report-modal{background:radial-gradient(80% 22% at 88% 6%,rgba(214,50,160,.5),transparent 70%),radial-gradient(90% 16% at 15% 55%,rgba(160,30,130,.4),transparent 75%),radial-gradient(100% 18% at 80% 95%,rgba(170,30,140,.45),transparent 75%),linear-gradient(180deg,#14041a 0%,#0a020d 45%,#120416 75%,#09020c 100%) !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;padding:0 19px !important;border:0 !important}',
+      'html.hmx-q2 #report-modal > *{flex-shrink:0}',
+      'html.hmx-q2 #report-modal > .hm-doc-head,html.hmx-q2 #report-modal > .hm-sa,html.hmx-q2 #report-modal > .hm-doc-arrows{display:none !important}',
+      'html.hmx-q2 #report-modal > .hmx-qhd{position:relative;flex:0 0 auto}',
+      'html.hmx-q2 #report-modal .modal-back-btn{display:flex !important;align-items:center;gap:10px;color:#e3c27a !important;font:600 13px/1 Inter,system-ui,sans-serif !important;background:none !important;border:0 !important;padding:0 !important;margin:0 0 12px !important}',
+      'html.hmx-q2 #report-modal .modal-back-btn[style*=\'display: none\'],html.hmx-q2 #report-modal .modal-back-btn[style*=\'display:none\']{display:none !important}',
+      '@media (min-width:860px){html.hmx-q2 body #report-modal.open{top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;transform:translate(-50%,-50%) !important;width:min(470px,92vw) !important;height:min(88vh,820px) !important;max-height:none !important;border:1px solid #c9a15a !important;border-radius:22px !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;padding:0 19px !important;box-shadow:0 30px 80px rgba(0,0,0,.7) !important}html.hmx-q2 body #report-modal.open #report-modal-body{overflow-y:auto !important;overflow-x:hidden !important;flex:1 1 auto !important;min-height:0 !important;max-height:none !important}html.hmx-q2 body #report-modal .hm-doc-head,html.hmx-q2 body #report-modal .hm-doc-arrows{display:none !important}}',
+      'html.hmx-q2 #report-modal-body,html.hmx-q2 #member-shell.hmx-ql #member-modal-body{box-sizing:border-box}',
+      'html.hmx-q2 #report-modal-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;margin:0 -19px !important;padding:16px 19px 22px !important;max-height:none !important}',
+      'html.hmx-q2 #report-modal-body > h3{display:none !important}',
+      'html.hmx-q2 .hmx-qf > p:not(.member-note):not(.member-welcome-line),html.hmx-q2 .hmx-qf .member-welcome-line{color:#d9cfe0 !important;font:400 13px/1.55 Inter,system-ui,sans-serif !important;margin:16px 3px 0 !important}',
+      'html.hmx-q2 .hmx-qf .member-note{color:#b9aac2 !important;font:400 12.5px/1.5 Inter,system-ui,sans-serif !important;margin:10px 3px 0 !important}',
+      'html.hmx-q2 .hmx-qf .hmx-qfc{margin:16px 0 0;padding:2px 16px 18px;border:1px solid rgba(201,161,90,.55);border-radius:20px;background:linear-gradient(160deg,rgba(42,12,45,.75),rgba(16,4,19,.85));box-sizing:border-box}',
+      'html.hmx-q2 .hmx-qf label:not([for]){display:block;margin:18px 3px 8px !important;font:600 10px/1.3 Inter,system-ui,sans-serif !important;color:#e3c27a !important;letter-spacing:.2em !important;text-transform:uppercase !important}',
+      'html.hmx-q2 .hmx-qf .hmx-qfc > label:first-child{margin-top:14px !important}',
+      'html.hmx-q2 .hmx-qf input:not([type=checkbox]):not([type=file]),html.hmx-q2 .hmx-qf textarea,html.hmx-q2 .hmx-qf select{background-color:#0d0310 !important;border:1px solid rgba(201,161,90,.6) !important;border-radius:14px !important;min-height:48px !important;color:#f4efe6 !important;font:400 14px/1.3 Inter,system-ui,sans-serif !important;padding:0 12px 0 52px !important;text-overflow:ellipsis;box-sizing:border-box !important;width:100% !important;margin:0 !important;box-shadow:inset 0 1px 6px rgba(0,0,0,.5) !important;background-repeat:no-repeat !important;background-position:10px center !important;background-size:28px 28px !important}',
+      'html.hmx-q2 .hmx-qf textarea{padding:14px 14px 14px 52px !important;min-height:96px !important;background-position:10px 12px !important}',
+      'html.hmx-q2 .hmx-qf select{-webkit-appearance:none !important;appearance:none !important;padding-right:44px !important}',
+      'html.hmx-q2 .hmx-qf ::placeholder{color:#8f8099 !important}',
+      'html.hmx-q2 .hmx-qf .member-pass-wrap{position:relative}html.hmx-q2 .hmx-qf .member-pass-wrap input{padding-right:48px !important}',
+      'html.hmx-q2 .hmx-qf .member-eye-toggle{color:#e3c27a !important;background:none !important;border:0 !important}',
+      'html.hmx-q2 #report-profile{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z%22/%3E%3Cline x1=%224%22 y1=%2222%22 x2=%224%22 y2=%2215%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #report-details{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20h9%22/%3E%3Cpath d=%22M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #report-contact{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M22 6l-10 7L2 6%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-login-id{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%2212%22 cy=%227%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-login-pass{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-su-username{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%2212%22 cy=%227%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-su-email{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M22 6l-10 7L2 6%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-su-pass{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #member-su-pass2{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/g%3E%3C/svg%3E") !important}',
+      'html.hmx-q2 #report-reason{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Crect x=%22.5%22 y=%22.5%22 width=%2227%22 height=%2227%22 rx=%229%22 fill=%22%231c0a22%22 stroke=%22%23785f3a%22/%3E%3Cg transform=%22translate(6 6) scale(.667)%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z%22/%3E%3Cline x1=%224%22 y1=%2222%22 x2=%224%22 y2=%2215%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E") !important;background-position:10px center,right 14px center !important;background-size:28px 28px,16px 16px !important}',
+      'html.hmx-q2 .hmx-qf .hm-file{display:flex;align-items:center;gap:12px;min-height:54px;border:1px solid rgba(201,161,90,.6) !important;border-radius:14px !important;background:#0d0310 !important;padding:0 8px !important;color:#b9aac2 !important}',
+      'html.hmx-q2 .hmx-qf .hm-file .btn,html.hmx-q2 .hmx-qf .hm-file button,html.hmx-q2 .hmx-qf .hm-file b{background:linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) !important;color:#2a1a0c !important;border:0 !important;border-radius:11px !important;font:700 13px/1 Inter,system-ui,sans-serif !important;padding:12px 14px !important}',
+      'html.hmx-q2 .hmx-qf .hm-consent-box{border:0 !important;background:none !important;padding:0 !important;margin:14px 0 0 !important}',
+      'html.hmx-q2 .hmx-qf .member-check-row{display:flex !important;align-items:flex-start !important;gap:12px !important;margin:16px 0 0 !important}html.hmx-q2 .hmx-qf .member-check-row label{display:block !important;margin:0 !important;font:400 13px/1.5 Inter,system-ui,sans-serif !important;color:#e6dcec !important;text-transform:none !important;letter-spacing:normal !important}',
+      'html.hmx-q2 .hmx-qf input[type=checkbox]{-webkit-appearance:none !important;appearance:none !important;width:24px !important;height:24px !important;min-height:24px !important;flex:0 0 24px !important;padding:0 !important;margin:1px 0 0 !important;border:1.5px solid #c9a15a !important;border-radius:8px !important;background:#0d0310 !important;box-shadow:none !important}',
+      'html.hmx-q2 .hmx-qf input[type=checkbox]:checked{background:linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232a1a0c%22 stroke-width=%223.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%225 12 10 17 19 7%22/%3E%3C/svg%3E") center/16px no-repeat !important}',
+      'html.hmx-q2 .hmx-qf .hm-consent-box a,html.hmx-q2 .hmx-qf .hm-consent-box label a,html.hmx-q2 .hmx-qf .member-switch-row button,html.hmx-q2 .hmx-qf .member-forgot-link{color:#f3dca0 !important;text-decoration:underline !important}',
+      'html.hmx-q2 .hmx-qf .member-forgot-link{display:block;background:none;border:0;padding:0;margin:18px 3px 0;font:600 14px/1.3 Inter,system-ui,sans-serif;text-align:left}',
+      'html.hmx-q2 .hmx-qf .member-switch-row{margin:18px 0 0;text-align:center;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#e6dcec}',
+      'html.hmx-q2 .hmx-qf .member-switch-row button{background:none;border:0;font:600 14px/1.4 Inter,system-ui,sans-serif;padding:0}',
+      'html.hmx-q2 .hmx-qf .member-err{margin:10px 3px 0}',
+      'html.hmx-q2 .hmx-qf .security-reminder-note{display:none !important} /* maquette : non affiché (masqué, rien supprimé) */',
+      'html.hmx-q2 .hmx-qf .member-badge{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;padding:0 16px;height:36px;border:1px solid #c9a15a;border-radius:999px;background:linear-gradient(160deg,#2a0c2d,#100413);color:#f3dca0;font:600 13px/1 Inter,system-ui,sans-serif}',
+      'html.hmx-q2 .hmx-qf .modal-actions{position:static !important;display:flex !important;gap:10px;margin:26px 0 0 !important;padding:0 0 28px !important;background:none !important;border:0 !important}',
+      'html.hmx-q2 .hmx-qf .modal-actions .btn{height:56px;min-height:56px;border-radius:18px !important;font:800 16px/1.1 Inter,system-ui,sans-serif !important;margin:0 !important;flex:1 !important}',
+      'html.hmx-q2 .hmx-qf .modal-actions .btn-ghost{background:linear-gradient(160deg,#2a0c2d,#100413) !important;border:1px solid #c9a15a !important;color:#f4efe6 !important;flex:0 0 36% !important;font-size:14px !important}',
+      'html.hmx-q2 .hmx-qf .modal-actions .btn-primary{background-color:#e0b865 !important;border:0 !important;color:#2a1a0c !important;text-align:left !important;padding:0 56px 0 64px !important;box-shadow:0 8px 26px rgba(216,185,112,.4),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,80,20,.25) !important;background-repeat:no-repeat !important;background-size:36px 36px,32px 32px,100% 100% !important;background-position:left 12px center,right 14px center,center !important}',
+      'html.hmx-q2 #report-send{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Crect width=%2236%22 height=%2236%22 rx=%2211%22 fill=%22%232a0c2d%22/%3E%3Cg transform=%22translate(9 9)%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z%22/%3E%3Cline x1=%224%22 y1=%2222%22 x2=%224%22 y2=%2215%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%232a0c2d%22/%3E%3Cpolyline points=%2213 10 19 16 13 22%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"),linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) !important}',
+      'html.hmx-q2 #member-su-submit{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Crect width=%2236%22 height=%2236%22 rx=%2211%22 fill=%22%232a0c2d%22/%3E%3Cg transform=%22translate(9 9)%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cline x1=%2219%22 y1=%228%22 x2=%2219%22 y2=%2214%22/%3E%3Cline x1=%2222%22 y1=%2211%22 x2=%2216%22 y2=%2211%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%232a0c2d%22/%3E%3Cpolyline points=%2213 10 19 16 13 22%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"),linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) !important}',
+      'html.hmx-q2 #member-login-submit{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Crect width=%2236%22 height=%2236%22 rx=%2211%22 fill=%22%232a0c2d%22/%3E%3Cg transform=%22translate(9 9)%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%2212%22 cy=%227%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%232a0c2d%22/%3E%3Cpolyline points=%2213 10 19 16 13 22%22 fill=%22none%22 stroke=%22%23f3dca0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"),linear-gradient(180deg,#f8e3ac 0%,#e0b865 48%,#b98a3e 100%) !important}',
+      'html.hmx-q2 #member-shell.hmx-ql{background:#09020c}',
+      'html.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller{top:0 !important;padding-top:140px !important;background:radial-gradient(80% 22% at 88% 6%,rgba(214,50,160,.5),transparent 70%),radial-gradient(90% 16% at 15% 55%,rgba(160,30,130,.4),transparent 75%),radial-gradient(100% 18% at 80% 95%,rgba(170,30,140,.45),transparent 75%),linear-gradient(180deg,#14041a 0%,#0a020d 45%,#120416 75%,#09020c 100%) !important;box-sizing:border-box}',
+      'html.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller > main{max-width:470px;margin:0 auto;padding:0 19px 30px !important;box-sizing:border-box}',
+      'html.hmx-q2 #member-shell.hmx-ql #member-modal-body{padding:0 !important;margin:0 !important;max-width:none !important}',
+      'html.hmx-q2 #hmx-qm > .hmx-qhd{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(470px,100%);height:131px;z-index:60;padding:16px 19px 14px;box-sizing:border-box;margin:0}',
+      'html.hmx-q2 #member-shell.hmx-ql #member-login-back,html.hmx-q2 #member-shell.hmx-ql #member-signup-back,html.hmx-q2 #member-shell.hmx-ql #member-modal-body > h3{display:none !important}',
+      'html.hmx-q2 #hmx-qm .hmx-qbk{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0 0 12px;color:#e3c27a;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}',
+      'html.hmx-q2 #hmx-qm .hmx-qbk .hmx-bk{width:34px;height:34px;border-radius:10px;border:1px solid #c9a15a;background:linear-gradient(160deg,#2a0c2d,#100413);display:flex;align-items:center;justify-content:center;color:#e3c27a}html.hmx-q2 #hmx-qm .hmx-qbk .hmx-bk svg{width:16px;height:16px;display:block}',
+      'html.hmx-q2 .hmx-qf .member-badge::before{content:\'\';width:18px;height:18px;flex:0 0 18px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23e3c27a%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 9.9-1%22/%3E%3C/svg%3E") center/contain no-repeat}',
+      'html.hmx-q2 #hmx-qm{display:none}html.hmx-q2.hmx-ql #hmx-qm{display:block}',
+      'html.hmx-q2 .hmx-qhd{background:#12031a;border-bottom:1px solid rgba(201,161,90,.4);box-shadow:0 8px 18px rgba(0,0,0,.5);box-sizing:border-box}',
+      'html.hmx-q2 #hmx-qm > .hmx-qhd{position:fixed !important;margin:0 !important;padding:16px 19px 14px !important}',
+      'html.hmx-q2 #report-modal > .hmx-qhd{position:relative !important;margin:0 -19px !important;padding:16px 19px 14px !important;flex:0 0 auto}',
+      'html.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;height:auto !important;overflow-y:auto !important;overflow-x:hidden !important;z-index:50}',
+      'html.hmx-q2 #member-shell.hmx-ql #member-modal-body{border:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;width:100% !important}',
+      'html.hmx-q2 .hmx-qf .modal-actions .btn-primary{justify-content:flex-start !important}',
+      'html.hmx-q2 .hmx-qf > .btn-ghost{width:100% !important;height:52px !important;margin:16px 0 0 !important;border:1px solid #c9a15a !important;border-radius:16px !important;background:linear-gradient(160deg,#2a0c2d,#100413) !important;color:#f4efe6 !important;font:700 14px/1.1 Inter,system-ui,sans-serif !important;justify-content:center !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3499,6 +3577,9 @@
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+    heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     scale: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/>'
   };
   function q1svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + Q1[n] + '</svg>'; }
@@ -3517,6 +3598,67 @@
     var a = h.querySelector('.hmx-qeb'), b = h.querySelector('.hmx-qh2');
     if (text && b.textContent !== text) b.textContent = text;
     if (a.textContent !== eb) a.textContent = eb;
+  }
+
+  /* v81zi — Signaler / Inscription membre / Connexion membre : même modèle que Cadre légal (décor seulement, rien n'est supprimé) */
+  function pagesQ2() {
+    var o = on('pagesReseau2'); document.documentElement.classList.toggle('hmx-q2', o); if (!o) return;
+    var F = (typeof fr === 'function') ? fr() : false, INFO = F ? 'Informations' : 'Information', ACC = F ? 'Compte' : 'Account';
+    var GOLD = 'linear-gradient(145deg,#f6e0a4,#d49a3c 55%,#b8742a)', DKP = 'linear-gradient(145deg,#1d0b24,#08020b)';
+    /* Signaler */
+    var rm = document.getElementById('report-modal'), rb = document.getElementById('report-modal-body');
+    if (rm && rb) {
+      var rh3 = rb.querySelector(':scope > h3');
+      if (rh3 || rm.querySelector(':scope > .hmx-qhd')) q1hero(rm, 'report', rh3 ? rh3.textContent : '', 'flag', GOLD, '#2a1a0c', INFO);
+      var rbk = document.getElementById('report-back-btn');
+      if (rbk && !rbk.querySelector('.hmx-bk')) {
+        var n0 = rbk.firstChild; if (n0 && n0.nodeType === 3) n0.textContent = n0.textContent.replace(/^\s*\u2190\s*/, '');
+        var t0 = document.createElement('span'); t0.className = 'hmx-bk'; t0.innerHTML = Q1.back; rbk.insertBefore(t0, rbk.firstChild);
+      }
+      rb.classList.add('hmx-qf');
+      if (!rb.querySelector('.hmx-qfc')) {
+        var rf0 = rb.querySelector(':scope > label'), rf1 = document.getElementById('report-contact');
+        if (rf0 && rf1 && rf1.parentNode === rb) {
+          var rw = document.createElement('div'); rw.className = 'hmx-qfc'; rb.insertBefore(rw, rf0);
+          var rc = rf0, rs = rf1.nextSibling;
+          while (rc && rc !== rs) { var rn = rc.nextSibling; rw.appendChild(rc); rc = rn; }
+        }
+      }
+    }
+    /* Connexion / Inscription membre */
+    var sh = document.getElementById('member-shell'), mb = document.getElementById('member-modal-body');
+    if (sh && mb) {
+      var isL = !!document.getElementById('member-login-id'), isS = !!document.getElementById('member-su-username');
+      sh.classList.toggle('hmx-ql', isL || isS); mb.classList.toggle('hmx-qf', isL || isS); document.documentElement.classList.toggle('hmx-ql', isL || isS);
+      var qm = document.getElementById('hmx-qm'); if (!qm) { qm = document.createElement('div'); qm.id = 'hmx-qm'; document.body.appendChild(qm); }
+      if (isL || isS) {
+        var mh3 = mb.querySelector(':scope > h3');
+        q1hero(qm, isL ? 'login' : 'signup', mh3 ? mh3.textContent : '', isL ? 'user' : 'heart', isL ? DKP : GOLD, isL ? '#f26cba' : '#2a1a0c', ACC);
+        var hd = qm.querySelector(':scope > .hmx-qhd'), ob = document.getElementById(isL ? 'member-login-back' : 'member-signup-back');
+        if (hd) {
+          var bb = hd.querySelector('.hmx-qbk');
+          if (!bb) {
+            bb = document.createElement('button'); bb.type = 'button'; bb.className = 'hmx-qbk';
+            bb.innerHTML = '<span class="hmx-bk">' + Q1.back + '</span><span></span>';
+            bb.onclick = function () { var x = document.getElementById('member-login-back') || document.getElementById('member-signup-back'); if (x) x.click(); };
+            hd.insertBefore(bb, hd.firstChild);
+          }
+          if (ob) { var lbl = ob.textContent.replace(/\s+/g, ' ').replace(/^[\u2190\s]+/, '').trim(); if (bb.lastChild.textContent !== lbl) bb.lastChild.textContent = lbl; }
+        }
+        var bg = mb.querySelector('.member-badge');
+        if (bg) { var bn = bg.firstChild; if (bn && bn.nodeType === 3 && /\uD83D\uDD13/.test(bn.textContent)) bn.textContent = bn.textContent.replace(/\uD83D\uDD13\s*/, ''); }
+        if (!mb.querySelector('.hmx-qfc')) {
+          var mf0 = mb.querySelector(':scope > label'), mend = null;
+          if (isL) mend = mb.querySelector(':scope > .member-note');
+          else { var pw = mb.querySelectorAll(':scope > .member-pass-wrap'); if (pw[1]) mend = pw[1].nextElementSibling && pw[1].nextElementSibling.tagName === 'DIV' && !pw[1].nextElementSibling.classList.contains('member-err') ? pw[1].nextElementSibling : pw[1]; }
+          if (mf0 && mend) {
+            var mw = document.createElement('div'); mw.className = 'hmx-qfc'; mb.insertBefore(mw, mf0);
+            var mc = mf0, ms = mend.nextSibling;
+            while (mc && mc !== ms) { var mn = mc.nextSibling; mw.appendChild(mc); mc = mn; }
+          }
+        }
+      }
+    }
   }
   function pagesQ1() {
     var o = on('pagesReseau1'); document.documentElement.classList.toggle('hmx-q1', o); if (!o) return;
@@ -5842,6 +5984,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
     try { menuBurger(); } catch (e) { console.error('chantier menu public v81z', e); }
     try { pagesQ1(); } catch (e) { console.error('chantier pages v81zb', e); }
+    try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

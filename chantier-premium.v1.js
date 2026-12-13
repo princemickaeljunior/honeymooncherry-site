@@ -43,7 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
-   v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
+   v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
    v81v : Content : sections « Catalogue » (photos) et « Reels » (vidéos). Pages courtes livraison 1 validée (Content, Main reel, Business & Advices).
    v81u : Content : Paid gallery masquée (onglet et section), il reste Gallery et Private vault. Rien supprimé.
    v81t : pages courtes, livraison 1 (interrupteur pagesCourtes) : Content en 3 onglets, Main reel avec bloc « À savoir » replié, Business & Advices en 3 lignes repliables. Rien supprimé.
@@ -2108,6 +2108,19 @@
       'html.hmx-q1 #faq-modal > *,html.hmx-q1 #apply-modal > *,html.hmx-q1 #legal-modal.hmx-qr > *{flex-shrink:0}',
       'html.hmx-q1 #faq-modal .modal-actions,html.hmx-q1 #apply-modal-body .modal-actions,html.hmx-q1 #legal-modal.hmx-qr .modal-actions{margin-top:auto !important}',
       'html.hmx-q1 #apply-modal{overflow-y:auto !important}html.hmx-q1 #apply-modal-body{display:flex;flex-direction:column;flex:1 0 auto}',
+      '/* v81zc — structure du modèle « Cadre légal » : barre du haut FIXE (hors zone qui défile), le texte défile dessous, boutons du bas fixes */',
+      'html.hmx-q1 #faq-modal,html.hmx-q1 #apply-modal,html.hmx-q1 #legal-modal.hmx-qr{overflow:hidden !important}',
+      'html.hmx-q1 #faq-modal,html.hmx-q1 #apply-modal,html.hmx-q1 #legal-modal.hmx-qr{overscroll-behavior:contain}',
+      'html.hmx-q1 .hmx-qhd{position:relative !important;flex:0 0 auto !important}',
+      'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;margin:0 -19px !important;padding:16px 19px 0 !important;box-sizing:border-box;max-height:none !important}',
+      'html.hmx-q1 #apply-modal-body{display:block !important}',
+      'html.hmx-q1 #apply-modal-body .modal-actions{position:sticky !important;bottom:0 !important;margin:22px -19px 0 !important}',
+      'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions{flex:0 0 auto !important;position:relative !important;margin:0 -19px !important;background:#09020c !important;border-top:1px solid rgba(201,161,90,.4);padding:14px 19px 16px !important}',
+      'html.hmx-q1 #faq-close,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-close{display:flex !important;align-items:center;justify-content:center}',
+      '/* v81ze — Postuler : boutons du bas hors de la zone qui défile, fin de page, aucun chevauchement */',
+      'html.hmx-q1 #apply-modal > .modal-actions{flex:0 0 auto !important;position:relative !important;margin:0 -19px !important;background:#09020c !important;border-top:1px solid rgba(201,161,90,.4);padding:14px 19px 16px !important}',
+      'html.hmx-q1 #faq-modal > .modal-actions,html.hmx-q1 #legal-modal.hmx-qr > .modal-actions,html.hmx-q1 #apply-modal > .modal-actions{display:flex !important;gap:10px;box-shadow:none !important}',
+      'html.hmx-q1 #faq-body,html.hmx-q1 #legal-modal.hmx-qr #legal-modal-body,html.hmx-q1 #apply-modal-body{padding-bottom:22px !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3538,6 +3551,8 @@
       }
     }
     /* Cadre légal (page plein écran) */
+    var fb = document.getElementById('legal-framework-btn'), lbd = document.getElementById('legal-modal-body');
+    if (fb && lbd && fb.parentNode !== lbd) lbd.appendChild(fb);
     var lp = document.getElementById('hm-legal-page');
     if (lp) {
       var cl = document.getElementById('hm-legal-page-close'), hd2 = cl && cl.parentNode;
@@ -3558,6 +3573,12 @@
     /* Postuler */
     var ab = document.getElementById('apply-modal-body');
     if (ab) {
+      /* boutons du bas : sortis de la zone qui défile (ils ne recouvrent plus le contenu) */
+      var nab = ab.querySelector(':scope > .modal-actions'), am = document.getElementById('apply-modal');
+      if (nab && am) {
+        var oab = am.querySelectorAll(':scope > .modal-actions'); for (var oi = 0; oi < oab.length; oi++) oab[oi].remove();
+        am.appendChild(nab);
+      }
       var h3 = ab.querySelector(':scope > h3');
       if (h3 || document.querySelector('#apply-modal .hmx-qhd')) q1hero(document.getElementById('apply-modal'), 'apply', h3 ? h3.textContent : '', 'userplus', DKP, '#f26cba', 'HoneymoonCherry');
       if (!ab.querySelector('.hmx-qfc')) {

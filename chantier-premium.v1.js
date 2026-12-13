@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v71 : profil façon Instagram (ordi + mobile) — en-tête : photo ronde, nom, vrais chiffres (publications, abonnés, j'aime), badge « Verified 18+ / Vérifiée 18+ » si identité vérifiée, « Créatrice · pays », description avec « plus », pastilles Son abonnement + Salon des fans, boutons Suivre / Viens lui parler / J'aime, ronds Reels / Catalogue / Salon ; onglet Profil : photo + cadre « À propos d'elle » de même taille, texte normal, étiquettes, bouton « Plus / Moins » (tiroir) ; option A : pas de liens réseaux sociaux (« Où la retrouver » caché). Les anciens éléments restent dans la page, cachés : les nouveaux boutons cliquent dessus. Clé : profilInsta. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v70 : salon des fans — côté créatrice, Reels / Catalogue rangés dans un tiroir « My reels & catalogue / Mes reels et catalogue » (fermé par défaut) ; Reels / Catalogue en barre d'onglets horizontale avec icônes comme le menu du profil (créatrice + membres + visiteurs) ; « Modifier » de l'annonce sur la ligne du titre (plus de chevauchement) ; point décoratif de « Reels à venir » déplacé ; sur ordi, salon en colonne comme le téléphone. Clé : salonTiroir. Menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés). Clé : sansComments. RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v69 : salon mobile — carte « Sois le premier » compacte (bulle à gauche, texte à droite) et bouton Rejoindre moins haut, Reels gardés à leur taille ; page Profil en cadre noir et or (titres or en majuscules avec leurs icônes, photo de présentation en haut, sinon « Photo à venir »). Clé : profilCadre. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v68 : salon — carte « Sois le premier » réduite pour tenir entière à l'écran (clair + sombre, ordi + mobile) ; « Rejoindre le salon » ouvre directement « Créer un compte membre », sans flash de page ; clic fantôme bloqué à l'entrée du salon. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -196,6 +197,7 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    profilInsta:   { bloque: true, nom: 'Profil v71 (ordi + mobile) : présentation façon Instagram + cadre « À propos d’elle » avec Plus / Moins, sans liens réseaux sociaux' },
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     salonTiroir:   { bloque: true, nom: 'Salon des fans v70 (ordi + mobile) : tiroir Reels / Catalogue côté créatrice, onglets à icônes, « Modifier » sans chevauchement, colonne sur ordi' },
@@ -1392,6 +1394,63 @@
       'html.hmx-nocm #my-tab-panel-comments > *:not(#hmx-lg-dash){display:none !important}',
       'html.hmx-nocm #hmx-lg-dash{border-bottom:0;padding-bottom:0}',
       '@media(min-width:900px){html.hmx-nocm #hmx-lg-dash{max-width:600px;margin-left:auto;margin-right:auto}}',
+      /* v71 — profil façon Instagram (ordi + mobile). RÈGLE D'OR : changer uniquement ce qui est demandé. Débloquer : SW.profilInsta.bloque = false */
+      'html.hmx-ig #vitrine-room-body > .vitrine-cover,html.hmx-ig #vitrine-room-body > h3,html.hmx-ig #vitrine-room-body > .meta,html.hmx-ig #vitrine-room-body > .room-support-block,html.hmx-ig #vitrine-room-body > .room-intro-card,html.hmx-ig #vitrine-room-body > .hmx-ly-act{display:none !important}',
+      'html.hmx-ig #vitrine-room .fullpage-header #t-vitrine-room-close-label{display:none !important}',
+      '.hmx-ig-tt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:700 17px/1.2 Inter,system-ui,sans-serif;color:#f3ece6}.hmx-ig-tt > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-ig-vf{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font:600 10.5px/1 Inter,system-ui,sans-serif;color:#d9bf86;border:1px solid rgba(217,191,134,.5);border-radius:20px;padding:4px 8px;white-space:nowrap}.hmx-ig-vf svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}',
+      '.hmx-ig{color:#f3ece6;font-family:Inter,system-ui,sans-serif;padding:6px 0 0}',
+      '.hmx-ig-hd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0 6px}',
+      '.hmx-ig-av{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f3dca0,#c9a15a,#e0457b,#f3dca0);border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-sizing:border-box}',
+      '.hmx-ig-av i{display:flex;width:100%;height:100%;border-radius:50%;border:3px solid #0f0c10;overflow:hidden;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#7a2f4a,#2a0f19);font:700 30px Georgia,serif;color:#f3dca0;font-style:normal;box-sizing:border-box}',
+      '.hmx-ig-av i img,.hmx-ig-av i video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}',
+      '.hmx-ig-nm{display:flex;align-items:center;gap:8px;font:600 15px/1.25 Inter,system-ui,sans-serif;margin:0 0 8px;min-width:0}.hmx-ig-nm > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      'html.hmx-ig #vitrine-room .hmx-ig-nm .room-fav-btn{flex:0 0 30px;width:30px !important;min-width:30px;height:30px !important;padding:0 !important;margin:0 !important;border-radius:50%}',
+      '.hmx-ig-st{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:24px}',
+      '.hmx-ig-st div{font:700 17px/1.15 Inter,system-ui,sans-serif}.hmx-ig-st span{display:block;font:400 13px/1.3 Inter,system-ui,sans-serif;color:#b9adb3}',
+      '.hmx-ig-bio{padding:6px 0 0;font:400 14px/1.45 Inter,system-ui,sans-serif}.hmx-ig-cat{color:#9e9298;font-size:13.5px;margin-bottom:2px}',
+      '.hmx-ig-bt{white-space:pre-line;word-break:break-word}.hmx-ig-bio:not(.open) .hmx-ig-bt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
+      '.hmx-ig-bm{background:none;border:0;padding:2px 0 0;color:#9e9298;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.hmx-ig-ch{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 0}',
+      '.hmx-ig-ch button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:18px;border:1px solid #3a3036;background:none;color:#f3ece6;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-ig-ch button.gold{border-color:rgba(217,191,134,.7);color:#d9bf86}',
+      '.hmx-ig svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}.hmx-ig-ch svg.ic{stroke:#d9bf86}',
+      '.hmx-ig-bn{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;padding:14px 0 0}',
+      '.hmx-ig-bn button{height:40px;border-radius:10px;border:0;background:#251e22;color:#f3ece6;display:flex;align-items:center;justify-content:center;gap:7px;font:600 14px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;padding:0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-ig-bn button.f{background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c}.hmx-ig-bn button.f.on{background:#251e22;color:#d9bf86}',
+      '.hmx-ig-bn button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 18px}.hmx-ig-bn button.lk.on svg{fill:#e0457b;stroke:#e0457b}',
+      '.hmx-ig-hl{display:flex;gap:16px;padding:18px 0 12px;overflow-x:auto;scrollbar-width:none}.hmx-ig-hl::-webkit-scrollbar{display:none}',
+      '.hmx-ig-hl button{flex:0 0 70px;width:70px;background:none;border:0;padding:0;color:#d8ccd2;font:500 12px/1.2 Inter,system-ui,sans-serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      '.hmx-ig-hl i{display:flex;width:66px;height:66px;margin:0 auto 6px;border-radius:50%;border:1.5px solid #3a3036;padding:3px;box-sizing:border-box}',
+      '.hmx-ig-hl i b{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(214,40,107,.55),rgba(60,12,28,.95) 75%)}',
+      '.hmx-ig-hl i b svg{width:22px;height:22px;fill:none;stroke:#f3dca0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-ig.hmx-pfc #room-tab-panel-profile{padding:0 !important;border:0 !important;background:none !important;border-radius:0 !important;margin-top:0 !important;overflow:visible !important}',
+      '#room-tab-panel-profile.hmx-ab-on > :not(.hmx-ab){display:none !important}',
+      '.hmx-ab{display:grid;grid-template-columns:1fr;gap:14px;padding:2px 0 24px;color:#f3ece6;font-family:Inter,system-ui,sans-serif}',
+      '.hmx-ab-ph,.hmx-ab-cd{height:300px;box-sizing:border-box;border-radius:16px;border:1px solid #2a2328;overflow:hidden}',
+      '.hmx-ab-ph{position:relative;background:radial-gradient(120% 80% at 50% 20%,rgba(255,92,150,.3),rgba(40,10,20,.95) 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0}',
+      '.hmx-ab-ph img,.hmx-ab-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-ab-ph i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}.hmx-ab-ph i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}',
+      '.hmx-ab-ph span{font:600 12.5px Inter,system-ui,sans-serif;color:#f3dca0}',
+      '.hmx-ab-cd{background:#151116;display:flex;flex-direction:column;padding:14px 14px 0}',
+      '.hmx-ab-cd.open{height:auto}',
+      '.hmx-ab-cd h4{margin:0 0 4px !important;font:600 15px/1.3 Inter,system-ui,sans-serif !important;color:#f3ece6 !important;text-transform:none !important;letter-spacing:0 !important}',
+      '.hmx-ab-cb{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}',
+      '.hmx-ab-cd.ovf:not(.open) .hmx-ab-cb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(21,17,22,0),#151116);pointer-events:none}',
+      '.hmx-ab-mb{display:none;justify-content:flex-end;padding:8px 0 12px;flex:0 0 auto}.hmx-ab-cd.ovf .hmx-ab-mb,.hmx-ab-cd.open .hmx-ab-mb{display:flex}',
+      '.hmx-ab-cd:not(.ovf):not(.open){padding-bottom:12px}',
+      '.hmx-ab-mb button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:16px;border:1px solid rgba(217,191,134,.6);background:none;color:#d9bf86;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      '.hmx-ab-mb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}',
+      '.hmx-ab-rw{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #231d21}.hmx-ab-rw:last-child{border-bottom:0}',
+      '.hmx-ab-rw > svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#b9adb3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}',
+      '.hmx-ab-rw > div{min-width:0;flex:1}.hmx-ab-k{font:400 12.5px/1.3 Inter,system-ui,sans-serif;color:#9e9298;margin-bottom:3px}.hmx-ab-v{font:400 14.5px/1.45 Inter,system-ui,sans-serif;color:#f3ece6;word-break:break-word}',
+      '.hmx-ab-tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.hmx-ab-tg span{font:500 13px/1.2 Inter,system-ui,sans-serif;padding:5px 11px;border-radius:14px;background:#221b20;border:1px solid #2f272c;max-width:100%;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-ab-pc{display:flex;justify-content:space-between;gap:10px;font:400 14px/1.5 Inter,system-ui,sans-serif}.hmx-ab-pc b{color:#d9bf86;font-weight:600}',
+      '@media(min-width:900px){html.hmx-ig #vitrine-room-body{padding-left:max(16px,calc(50% - 380px)) !important;padding-right:max(16px,calc(50% - 380px)) !important}',
+      '.hmx-ig-hd{grid-template-columns:150px minmax(0,1fr);gap:40px;padding:22px 0 10px}.hmx-ig-av{width:150px;height:150px}.hmx-ig-av i{font-size:46px}',
+      '.hmx-ig-nm{font-size:18px;margin-bottom:12px}.hmx-ig-st{column-gap:36px}.hmx-ig-st div{font-size:18px}',
+      '.hmx-ig-bn{grid-template-columns:200px 200px 44px;justify-content:start}',
+      '.hmx-ab{grid-template-columns:1fr 1fr;gap:18px;align-items:start}.hmx-ab-ph,.hmx-ab-cd{height:340px}.hmx-ab-cd.open{height:auto}}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -2402,6 +2461,152 @@
       '<em>' + (fr ? 'Bientôt en exclusivité' : 'Exclusive · coming soon') + '</em><b>' + want + '</b>';
     c.appendChild(ph); t.parentNode.insertBefore(c, t);
   }
+  /* v71 — Profil façon Instagram (ordi + mobile).
+     RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé, ne rien supprimer.
+     Les anciens éléments du profil (photo, nom, Suivre / J'aime, description, boutons dorés, texte « Profil de la créatrice »)
+     restent dans la page, cachés : les nouveaux boutons cliquent dessus. Chiffres = vraies données uniquement.
+     Option A : pas de liens réseaux sociaux sur le profil (« Où la retrouver » n'est pas repris).
+     Débloquer : SW.profilInsta.bloque = false. */
+  var IG = { id: '', bioOpen: false, abOpen: false, likes: {}, likesAt: {} };
+  var IG_I = {
+    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/>',
+    heart: '<path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 2.9 1.5-1.8 3.1-2.9 5.1-2.9 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/>',
+    troph: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+    lounge: '<circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/>',
+    reel: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z"/>',
+    cat: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15.5l-5-5L5 21"/>',
+    shield: '<path d="M12 3l7.5 3.2v5.3c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6.2z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1 .1-2.2 1.3-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+    gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8s-1.5-5-4.5-5a2 2 0 0 0 0 4H12zM12 8s1.5-5 4.5-5a2 2 0 0 1 0 4H12z"/>',
+    world: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    rocket: '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a20 20 0 0 1 11-9c0 3-1 8-8 12z"/>',
+    talk: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    cup: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    flame: '<path d="M12 2s-6 6-6 12a6 6 0 0 0 12 0c0-2-1-3-1-3s-.5 2-2 2c-2 0-1.5-3-1.5-3s-1.5 1-1.5 3c-3-2-3-6 0-11z"/>',
+    cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    down: '<path d="M6 9l6 6 6-6"/>', up: '<path d="M6 15l6-6 6 6"/>'
+  };
+  function igSv(k, c) { return '<svg viewBox="0 0 24 24"' + (c ? ' class="' + c + '"' : '') + '>' + IG_I[k] + '</svg>'; }
+  function igT(k, fb) { try { if (typeof t === 'function') { var v = t(k); if (v && v !== k) return v; } } catch (e) {} return fb; }
+  function igEmpty(u) { u = String(u || '').trim(); return !u || u === 'undefined' || u === 'null' || u.indexOf('about:blank') === 0; }
+  function igMedia(u, vid) { return vid || dfIsVid(u) ? '<video src="' + esc(u) + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + esc(u) + '" alt="" decoding="async">'; }
+  function igLikes(id) {
+    var now = Date.now();
+    if (IG.likesAt[id] && now - IG.likesAt[id] < 20000) return;
+    IG.likesAt[id] = now;
+    try { db.collection('profiles').doc(id).get().then(function (d) { var n = (d && d.exists && d.data().likesCount) || 0; IG.likes[id] = Math.max(0, n); }).catch(function () {}); } catch (e) {}
+  }
+  function igTags(s, sep) { return String(s || '').split(sep).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function igAbout(m, fr) {
+    var bio = m.bio || {}, rows = [];
+    var row = function (ic, k, v) { if (v) rows.push('<div class="hmx-ab-rw">' + igSv(ic) + '<div><div class="hmx-ab-k">' + esc(k) + '</div><div class="hmx-ab-v">' + v + '</div></div></div>'); };
+    var tags = function (a) { return a.length ? '<div class="hmx-ab-tg">' + a.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : ''; };
+    var base = [];
+    if (bio.age) base.push(bio.age + (fr ? ' ans' : ' y/o'));
+    if (bio.origin || bio.nationality) base.push(bio.origin || bio.nationality);
+    if (m.country) base.push(m.country);
+    row('pin', fr ? 'Infos' : 'Basics', esc(base.join(' · ')));
+    row('spark', fr ? 'Personnalité' : 'Personality', tags([].concat(igTags(bio.personality, ','), igTags(bio.bodyType, ','), igTags(bio.orientation, ','))));
+    row('palette', fr ? 'Passions et univers' : 'Passions & universe', tags([].concat(igTags(bio.passions, ','), igTags(bio.hobbies, ','), igTags(bio.universe, ','))));
+    row('gift', igT('bioNarrativeContentTitle', fr ? 'Ce qu’elle propose' : 'What she offers'), esc([m.contentType, m.platforms].filter(Boolean).join(' · ')));
+    row('flame', igT('bioNarrativeUniverseTitle', fr ? 'Son univers' : 'Her world'), esc([bio.fantasies, bio.fetish].filter(Boolean).join(' · ')));
+    row('search', igT('bioNarrativeLookingForTitle', fr ? 'Ce qu’elle recherche' : 'What she’s looking for'), esc([bio.lookingFor, m.availability].filter(Boolean).join(' · ')));
+    row('rocket', igT('bioNarrativeAmbitionsTitle', fr ? 'Ses ambitions' : 'Her ambitions'), esc(bio.ambitions || ''));
+    row('talk', igT('bioNarrativeDiscussionStyleTitle', fr ? 'Ce qui l’enthousiasme dans une conversation' : 'What excites her in a conversation'), esc(bio.discussionStyle || ''));
+    row('moon', igT('bioNarrativeDreamsTitle', fr ? 'Ses rêves' : 'Her dreams'), esc(bio.dreams || ''));
+    row('alert', igT('bioNarrativeFearsTitle', fr ? 'Ses peurs' : 'Her fears'), esc(bio.fears || ''));
+    row('cup', igT('bioNarrativeVictoriesTitle', fr ? 'Ses victoires' : 'Her victories'), esc(bio.victories || ''));
+    row('target', igT('bioNarrativeChallengesTitle', fr ? 'Ses défis' : 'Her challenges'), esc(bio.challenges || ''));
+    /* « Où la retrouver » (réseaux sociaux) non repris : option A, pas de liens réseaux sociaux sur le profil */
+    try {
+      var dp = bio.desirePercentages || {};
+      if (typeof DESIRE_THEMES !== 'undefined') {
+        var pc = DESIRE_THEMES.map(function (k) { var v = parseInt(dp[k], 10) || 0; return v ? '<div class="hmx-ab-pc"><span>' + esc(igT('desireTheme_' + k, k)) + '</span><b>' + v + '%</b></div>' : ''; }).join('');
+        row('heart', igT('bioDesireProfileTitle', fr ? 'Ses envies' : 'Her desires'), pc);
+      }
+    } catch (e) {}
+    return rows.join('');
+  }
+  function profilInsta() {
+    var onI = on('profilInsta'); document.documentElement.classList.toggle('hmx-ig', onI); if (!onI) return;
+    var B = document.getElementById('vitrine-room-body'); if (!B) return;
+    var fav = B.querySelector('.room-fav-btn'), id = fav && fav.getAttribute('data-id');
+    if (!id || typeof roster === 'undefined' || !roster) return;
+    var m = roster.find(function (x) { return x && x.id === id; }); if (!m) return;
+    if (IG.id !== id) { IG.id = id; IG.bioOpen = false; IG.abOpen = false; }
+    var fr = LANG_FR(); igLikes(id);
+    var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
+    var gp = (Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []).filter(function (x) { return x && x.url; });
+    var gv = (Array.isArray(m.galleryVideos) ? m.galleryVideos : []).filter(function (x) { return x && x.url; });
+    var posts = st.length + gp.length + gv.length;
+    var fb = B.querySelector('#room-follower-badge .follower-badge'), followers = fb ? (parseInt(fb.textContent, 10) || 0) : (m.followersCount || 0);
+    var likes = IG.likes[id] || 0;
+    var fo = B.querySelector('#room-follow-btn'), lk = B.querySelector('#room-like-btn');
+    var foOn = !!(fo && fo.classList.contains('following')), foTx = (fo && fo.textContent.trim()) || (fr ? 'Suivre' : 'Follow');
+    var lkOn = !!(lk && lk.classList.contains('following'));
+    var sub = B.querySelector('#room-subscribe-btn'), chat = B.querySelector(':scope > .room-chat-cta');
+    var intro = m.publicIntro || '', photo = igEmpty(m.photo) ? '' : m.photo;
+    /* titre du haut : nom + badge vérifié (le titre « Profil » reste dans la page, caché) */
+    var hdr = document.querySelector('#vitrine-room .fullpage-header');
+    if (hdr) {
+      var tt = hdr.querySelector('.hmx-ig-tt'), tk = id + (fr ? 'fr' : 'en') + (m.name || '') + (m.verified18 ? 'v' : '');
+      if (!tt) { tt = document.createElement('div'); tt.className = 'hmx-ig-tt'; hdr.appendChild(tt); }
+      if (tt.getAttribute('data-k') !== tk) { tt.setAttribute('data-k', tk); tt.innerHTML = '<span>' + esc(m.name || '') + '</span>' + (m.verified18 ? '<span class="hmx-ig-vf">' + igSv('shield') + (fr ? 'Vérifiée 18+' : 'Verified 18+') + '</span>' : ''); }
+    }
+    var key = [id, fr ? 'fr' : 'en', m.name, photo, intro, m.country, posts, followers, likes, foOn ? 1 : 0, foTx, lkOn ? 1 : 0, sub ? 1 : 0, chat ? 1 : 0, IG.bioOpen ? 1 : 0, on('salonFans') ? 1 : 0].join('|');
+    var w = B.querySelector(':scope > .hmx-ig');
+    if (!w || w.getAttribute('data-k') !== key) {
+      if (!w) { w = document.createElement('div'); w.className = 'hmx-ig'; }
+      if (B.firstElementChild !== w) B.insertBefore(w, B.firstChild);
+      w.setAttribute('data-k', key);
+      w.innerHTML = '<div class="hmx-ig-hd"><button type="button" class="hmx-ig-av" data-ig="av" aria-label="' + esc(m.name || '') + '"><i>' + (photo ? igMedia(photo, m.photoType === 'video') : esc(((m.name || '?').charAt(0) || '?').toUpperCase())) + '</i></button>' +
+        '<div><div class="hmx-ig-nm"><span>' + esc(m.name || '') + '</span></div><div class="hmx-ig-st"><div>' + posts + '<span>' + (fr ? 'publications' : 'posts') + '</span></div><div>' + followers + '<span>' + (fr ? 'abonnés' : 'followers') + '</span></div><div>' + likes + '<span>' + (fr ? 'j’aime' : 'likes') + '</span></div></div></div></div>' +
+        '<div class="hmx-ig-bio' + (IG.bioOpen ? ' open' : '') + '"><div class="hmx-ig-cat">' + (fr ? 'Créatrice' : 'Creator') + (m.country ? ' · ' + esc(m.country) : '') + '</div>' + (intro ? '<div class="hmx-ig-bt">' + esc(intro) + '</div><button type="button" class="hmx-ig-bm" data-ig="bm" hidden>' + (IG.bioOpen ? (fr ? 'moins' : 'less') : (fr ? 'plus' : 'more')) + '</button>' : '') + '</div>' +
+        '<div class="hmx-ig-ch">' + (sub ? '<button type="button" class="gold" data-ig="sub">' + igSv('troph', 'ic') + (fr ? 'Son abonnement' : 'Her subscription') + '</button>' : '') + '<button type="button" data-ig="lounge">' + igSv('lounge', 'ic') + (fr ? 'Salon des fans' : 'Fan lounge') + '</button></div>' +
+        '<div class="hmx-ig-bn"><button type="button" class="f' + (foOn ? ' on' : '') + '" data-ig="fo">' + esc(foTx) + '</button><button type="button" data-ig="chat">' + igSv('chat') + (fr ? 'Viens lui parler' : 'Talk to her') + '</button><button type="button" class="lk' + (lkOn ? ' on' : '') + '" data-ig="lk" aria-label="' + (fr ? 'J’aime' : 'Like') + '">' + igSv('heart') + '</button></div>' +
+        '<div class="hmx-ig-hl"><button type="button" data-ig="reels"><i><b>' + igSv('reel') + '</b></i>Reels</button><button type="button" data-ig="cat"><i><b>' + igSv('cat') + '</b></i>Catalogue</button><button type="button" data-ig="lounge"><i><b>' + igSv('lounge') + '</b></i>' + (fr ? 'Salon' : 'Lounge') + '</button></div>';
+      var nmEl = w.querySelector('.hmx-ig-nm'); if (fav && nmEl) nmEl.appendChild(fav); /* le cœur favori garde sa fonction, à côté du nom */
+      var goTab = function (n) { var b = document.getElementById('room-tab-btn-' + n); if (b) { b.click(); var tb = document.querySelector('#vitrine-room .room-tabs'); if (tb) tb.scrollIntoView({ block: 'start', behavior: 'smooth' }); } };
+      w.querySelectorAll('[data-ig]').forEach(function (b) {
+        b.onclick = function () {
+          var g = b.getAttribute('data-ig');
+          if (g === 'av') { if (photo) { try { openLightbox(photo, m.photoType === 'video' || dfIsVid(photo) ? 'video' : 'image'); } catch (e) {} } }
+          else if (g === 'bm') { IG.bioOpen = !IG.bioOpen; profilInsta(); }
+          else if (g === 'sub') { var s0 = B.querySelector('#room-subscribe-btn'); if (s0) s0.click(); }
+          else if (g === 'lounge') { if (on('salonFans')) lgOpen(id, false); else goTab('chat'); }
+          else if (g === 'fo') { var f0 = B.querySelector('#room-follow-btn'); if (f0) f0.click(); }
+          else if (g === 'chat') { var c0 = B.querySelector(':scope > .room-chat-cta'); if (c0) c0.click(); }
+          else if (g === 'lk') { var l0 = B.querySelector('#room-like-btn'); if (l0) { l0.click(); IG.likesAt[id] = 0; setTimeout(function () { igLikes(id); }, 1500); } }
+          else if (g === 'reels') { if (st.length) { try { openStoryViewer(id, 0); } catch (e) {} } else goTab('gallery'); }
+          else if (g === 'cat') { try { fvTab = 'p'; var bx = document.querySelector('#room-tab-panel-gallery > .hmx-fv'); if (bx) bx.removeAttribute('data-k'); } catch (e) {} goTab('gallery'); }
+        };
+      });
+      var bt = w.querySelector('.hmx-ig-bt'), bm = w.querySelector('.hmx-ig-bm');
+      if (bt && bm) requestAnimationFrame(function () { bm.hidden = !(IG.bioOpen || bt.scrollHeight > bt.clientHeight + 2); });
+    }
+    /* onglet Profil : photo + cadre « À propos d'elle » de même taille, « Plus / Moins » */
+    var pn = document.getElementById('room-tab-panel-profile'); if (!pn) return;
+    var bp = igEmpty(m.bioCoverPhoto) ? '' : m.bioCoverPhoto;
+    var rows = igAbout(m, fr);
+    var ak = [id, fr ? 'fr' : 'en', bp, rows, IG.abOpen ? 1 : 0].join('|');
+    var ab = pn.querySelector(':scope > .hmx-ab');
+    if (ab && ab.getAttribute('data-k') === ak) return;
+    if (!ab) { ab = document.createElement('div'); ab.className = 'hmx-ab'; pn.insertBefore(ab, pn.firstChild); }
+    ab.setAttribute('data-k', ak); pn.classList.add('hmx-ab-on');
+    ab.innerHTML = '<div class="hmx-ab-ph">' + (bp ? (m.bioCoverPhotoType === 'video' ? '<video src="' + esc(bp) + '" controls loop playsinline></video>' : '<img src="' + esc(bp) + '" alt="" loading="lazy" decoding="async">') : '<i>' + igSv('cam') + '</i><span>' + (fr ? 'Photo à venir' : 'Photo coming soon') + '</span>') + '</div>' +
+      '<div class="hmx-ab-cd' + (IG.abOpen ? ' open' : '') + '"><h4>' + (fr ? 'À propos d’elle' : 'About her') + '</h4><div class="hmx-ab-cb">' + (rows || '<div class="hmx-ab-rw"><div><div class="hmx-ab-v">' + (fr ? 'Elle complète son profil très bientôt ✨' : 'She’s completing her profile very soon ✨') + '</div></div></div>') + '</div>' +
+      '<div class="hmx-ab-mb"><button type="button">' + (IG.abOpen ? (fr ? 'Moins' : 'Less') + igSv('up') : (fr ? 'Plus' : 'More') + igSv('down')) + '</button></div></div>';
+    var cd = ab.querySelector('.hmx-ab-cd'), cb = ab.querySelector('.hmx-ab-cb');
+    ab.querySelector('.hmx-ab-mb button').onclick = function () { IG.abOpen = !IG.abOpen; ab.removeAttribute('data-k'); profilInsta(); if (!IG.abOpen) cd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    requestAnimationFrame(function () { if (!IG.abOpen) cd.classList.toggle('ovf', cb.scrollHeight > cb.clientHeight + 2); });
+  }
+
   function pfCover() {
     if (!on('profilPhoto')) return;
     var c = document.querySelector('#vitrine-room-body .vitrine-cover'); if (!c) return;
@@ -4053,6 +4258,7 @@
     try { if (on('retirerPhoto') && window.vitrineCardHtml && !window.__hmxVgDone && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled && !m.photo; })) { window.__hmxVgDone = 1; vgWrap(); try { renderVitrineGrid(); } catch (e) {} } } catch (e) {}
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
     try { pfFrame(); } catch (e) { console.error('chantier profil cadre', e); }
+    try { profilInsta(); } catch (e) { console.error('chantier profil instagram', e); } /* v71 */
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }

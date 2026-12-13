@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zv (13/12/2026) : connexions Membre + Créatrice — bouton « Copy / Copier » dans chaque case, cadre « Par mesure de sécurité » en bas, menu des langues English puis Français (maquette 58). Retour arrière : SW.connexionSecurite.bloque = false.
    v81zu (13/12/2026) : pages séparées — « Espace créatrice » ouvre seulement la page Créatrice, « Rejoindre » seulement la page Membre (plus de choix Membre | Créatrice), chaque page tient sur un seul écran sans défiler (maquette 55). v81zt coupé (formulaires dans le menu : pas ce qui était demandé). Retour arrière : SW.pagesSeparees.bloque = false.
    v81zt (13/12/2026) : menu public — les 2 formulaires de connexion directement dans le Menu, statiques, sur une seule page : Rejoindre = connexion Membre, Espace créatrice = connexion Créatrice (maquette 54). Les vraies pages de connexion restent (cachées derrière) et font la connexion. Retour arrière : SW.menuFormulaires.bloque = false.
    v81zs (13/12/2026) : connexion unique — une page « Connexion » avec choix Membre / Créatrice dans l'en-tête fixe, textes EN + FR complets (maquette 53). Retour arrière : SW.connexionUnique.bloque = false.
@@ -256,6 +257,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    connexionSecurite: { bloque: true, nom: 'Connexions v81zv (ordi + mobile) : bouton Copy / Copier dans chaque case, cadre « Par mesure de sécurité » en bas des pages Membre et Créatrice, menu des langues English puis Français (maquette 58)' },
     pagesSeparees: { bloque: true, nom: 'Connexions v81zu (ordi + mobile) : Espace créatrice = page Créatrice seule, Rejoindre = page Membre seule (choix Membre | Créatrice masqué), tout sur un seul écran sans défiler (maquette 55) — textes EN + FR de v81zs gardés' },
     menuFormulaires: { bloque: false, nom: '(COUPÉ v81zu) Menu public v81zt (ordi + mobile) : formulaires Membre (dans Rejoindre) et Créatrice (dans Espace créatrice) affichés directement dans le Menu, sur une seule page (maquette 54) — vraies pages de connexion gardées' },
     connexionUnique: { bloque: true, nom: 'Connexion unique v81zs (ordi + mobile) : une seule page « Connexion » avec choix Membre / Créatrice dans l\'en-tête fixe, textes complets EN + FR (maquette 53)' },
@@ -2434,6 +2436,34 @@
       'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #show-creator-signup,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-switch-row{margin-top:8px !important;font-size:13px !important}',
       'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #show-creator-signup u,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-switch-row button{font-size:13px !important}',
       'html.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-err,html.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-err{margin-top:8px !important}',
+      '/* v81zv (maquette 58) : bouton Copy / Copier dans chaque case + cadre « Par mesure de sécurité ». Retour arrière : SW.connexionSecurite.bloque = false */',
+      'html.hmx-cs .hmx-cpw{position:relative;display:block}',
+      'html.hmx-cs.hmx-cx #creator-gate.hmx-cxg .hmx-cxpw,html.hmx-cs.hmx-cxl #member-shell.hmx-ql #member-modal-body .member-pass-wrap{position:relative !important}',
+      'html.hmx-cs.hmx-cx #creator-gate.hmx-cxg #creator-email,html.hmx-cs.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body #member-login-id{padding-right:92px !important;text-overflow:ellipsis}',
+      'html.hmx-cs.hmx-cx #creator-gate.hmx-cxg #creator-pass,html.hmx-cs.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body #member-login-pass{padding-right:128px !important;text-overflow:ellipsis}',
+      'html.hmx-cs.hmx-cx #creator-gate.hmx-cxg .hmx-cxcard button.hmx-cpb.hmx-cpb,html.hmx-cs.hmx-cxl #member-shell.hmx-ql #member-modal-body button.hmx-cpb.hmx-cpb{position:absolute !important;top:50% !important;right:8px !important;transform:translateY(-50%) !important;display:flex !important;align-items:center !important;gap:4px !important;height:30px !important;min-height:30px !important;width:auto !important;margin:0 !important;padding:0 9px !important;border-radius:10px !important;border:1px solid rgba(143,79,224,.35) !important;background:#f8f3fe !important;color:#6a2fd6 !important;font:700 11.5px/1 Inter,system-ui,sans-serif !important;box-shadow:none !important;cursor:pointer;z-index:2;white-space:nowrap}',
+      'html.hmx-cs.hmx-cx #creator-gate.hmx-cxg .hmx-cxcard button.hmx-cpb.hmx-cpb.eye,html.hmx-cs.hmx-cxl #member-shell.hmx-ql #member-modal-body button.hmx-cpb.hmx-cpb.eye{right:46px !important}',
+      'html.hmx-cs .hmx-cpb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}',
+      'html.hmx-cs .hmx-cpb.done{background:#6a2fd6 !important;color:#fff !important;border-color:#6a2fd6 !important}',
+      'html.hmx-cs .hmx-csec{display:flex;gap:10px;align-items:flex-start;margin:14px 16px 0;padding:11px 12px;border:1.5px solid #b9a27c;border-radius:16px;background:#fffaf1;box-sizing:border-box;text-align:left;font-family:Inter,system-ui,sans-serif}',
+      'html.hmx-cs .hmx-csec .s{width:30px;height:30px;border-radius:9px;flex:0 0 auto;background:linear-gradient(145deg,#efe2c6,#cdb184);display:flex;align-items:center;justify-content:center;color:#5a4320}',
+      'html.hmx-cs .hmx-csec .s svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-cs .hmx-csec b{display:block;margin:0 0 3px;font:700 13px/1.3 Inter,system-ui,sans-serif;color:#2a1140}',
+      'html.hmx-cs .hmx-csec .p{display:block;font:400 11.5px/1.45 Inter,system-ui,sans-serif;color:#5d4a7e}',
+      'html.hmx-cs.hmx-ps .hmx-csec{margin-top:12px}',
+      '@media (max-height:690px){', /* petits écrans : la page reste sur un seul écran */
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxtop,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd{height:132px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-login-view{padding-top:132px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller{padding-top:132px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #hm-mem-scroller > main{min-height:calc(100vh - 132px) !important;min-height:calc(100dvh - 132px) !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qhero{margin-top:8px !important;min-height:50px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxhero .av,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qav,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #hmx-qm .hmx-qav i{width:50px !important;height:50px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxchip,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-badge,html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxcard,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .hmx-qfc{margin-top:8px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg .hmx-cxcard,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .hmx-qfc{padding-top:10px !important;padding-bottom:10px !important}',
+      'html.hmx-cs.hmx-ps.hmx-cx #creator-gate.hmx-cxg #creator-submit,html.hmx-cs.hmx-ps.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .modal-actions #member-login-submit{margin-top:10px !important}',
+      'html.hmx-cs.hmx-ps .hmx-csec{margin-top:8px !important;padding:8px 10px !important}',
+      'html.hmx-cs.hmx-ps .hmx-csec .p{font-size:11px !important;line-height:1.35 !important}',
+      '}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4348,7 +4378,9 @@
     var sig = (F ? 'fr' : 'en') + '|' + se.value + '|' + Array.prototype.map.call(se.options, function (o) { return o.value + '=' + o.text; }).join('|');
     if (mn.getAttribute('data-sig') !== sig) {
       mn.setAttribute('data-sig', sig);
-      mn.innerHTML = '<div class="t">' + (F ? 'Langue' : 'Language') + '</div>' + Array.prototype.map.call(se.options, function (o, i) {
+      var opts = Array.prototype.slice.call(se.options);
+      if (on('connexionSecurite')) { var rk = function (o) { return /^en/i.test(o.value) ? 0 : /^fr/i.test(o.value) ? 1 : 2; }; opts = opts.map(function (o, i) { return [o, i]; }).sort(function (a, b) { return (rk(a[0]) - rk(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); } /* v81zv : English puis Français */
+      mn.innerHTML = '<div class="t">' + (F ? 'Langue' : 'Language') + '</div>' + opts.map(function (o, i) {
         var on0 = o.value === se.value;
         return (i ? '<div class="sep"></div>' : '') + '<button type="button" role="menuitem" class="o' + (on0 ? ' sel' : '') + '" data-v="' + obEsc(o.value) + '"><span class="f">' + obEsc(String(o.value || o.text).slice(0, 2).toUpperCase()) + '</span><span class="n">' + obEsc(o.text) + '</span>' + (on0 ? '<span class="c">' + cxSvg('<polyline points="20 6 9 17 4 12"/>', 18) + '</span>' : '') + '</button>';
       }).join('');
@@ -4472,6 +4504,72 @@
         if (CT) { if (!PS) cxTabs(qh, 'm', F); var mbg = document.querySelector('#member-modal-body .member-badge'); if (mbg && mbg.textContent.trim() !== T.chip) mbg.textContent = T.chip; }
         cxNoEmoji(document.querySelector('#member-modal-body .security-reminder-note'));
       }
+    }
+  }
+
+  /* v81zv — pages Connexion Membre + Créatrice (maquette 58 validée) : bouton « Copy / Copier » dans chaque case, cadre « Par mesure de sécurité » en bas, menu des langues English puis Français. RÈGLE D'OR : champs, boutons et liens d'origine inchangés (rien supprimé). Retour arrière : SW.connexionSecurite.bloque = false */
+  var CS_I = {
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+  };
+  function csCopy(txt, done) {
+    var ok = function () { done(true); }, ko = function () {
+      try { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); var r = document.execCommand('copy'); ta.remove(); done(!!r); } catch (e) { done(false); }
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ko); else ko(); } catch (e) { ko(); }
+  }
+  function csBtn(input, F) {
+    var host = input.parentNode; if (!host) return;
+    if (!(host.classList && host.classList.contains('hmx-cpw')) && host.querySelectorAll('input').length > 1) { csWrapId(input); host = input.parentNode; } /* la case n'a pas de cadre à elle : on lui en donne un */
+    var b = host.querySelector(':scope > .hmx-cpb[data-for="' + input.id + '"]');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'hmx-cpb'; b.setAttribute('data-for', input.id); b.tabIndex = -1;
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CS_I.copy + '</svg><span></span>';
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var inp = document.getElementById(b.getAttribute('data-for')), v = inp ? inp.value : '', fr0 = cxFr();
+        if (!v) { if (inp) try { inp.focus(); } catch (e2) { } return; }
+        csCopy(v, function (r) {
+          b.classList.add('done'); b.querySelector('span').textContent = r ? (fr0 ? 'Copié !' : 'Copied!') : (fr0 ? 'Échec' : 'Failed');
+          clearTimeout(b.__t); b.__t = setTimeout(function () { b.classList.remove('done'); b.querySelector('span').textContent = cxFr() ? 'Copier' : 'Copy'; }, 1600);
+        });
+      });
+      host.appendChild(b);
+    }
+    var eye = Array.prototype.some.call(host.children, function (c) { return c !== b && c.tagName === 'BUTTON' && getComputedStyle(c).display !== 'none'; });
+    b.classList.toggle('eye', eye); /* un œil à droite : le bouton Copier se place juste à sa gauche */
+    if (!b.classList.contains('done')) cxTxt(b.querySelector('span'), F ? 'Copier' : 'Copy');
+    var lbl = F ? 'Copier' : 'Copy'; if (b.getAttribute('aria-label') !== lbl) b.setAttribute('aria-label', lbl);
+  }
+  /* le champ identifiant n'a pas de cadre à lui : on l'entoure d'un cadre (le champ lui-même ne change pas) */
+  function csWrapId(input) {
+    var p = input.parentNode; if (!p) return;
+    if (p.classList && p.classList.contains('hmx-cpw')) return;
+    var w = document.createElement('span'); w.className = 'hmx-cpw'; p.insertBefore(w, input); w.appendChild(input);
+  }
+  function csSec(parent, F, ref) {
+    var s = parent.querySelector(':scope > .hmx-csec');
+    if (!s) { s = document.createElement('div'); s.className = 'hmx-csec'; s.innerHTML = '<span class="s"><svg viewBox="0 0 24 24" aria-hidden="true">' + CS_I.shield + '</svg></span><span><b></b><span class="p"></span></span>'; }
+    if (ref) { if (ref.nextSibling !== s) parent.insertBefore(s, ref.nextSibling); } else if (s.parentNode !== parent) parent.appendChild(s);
+    cxTxt(s.querySelector('b'), F ? 'Par mesure de sécurité' : 'For your security');
+    cxTxt(s.querySelector('.p'), F ? 'Enregistre tes identifiants : copie-colle ton pseudo ou e-mail et ton mot de passe dans un endroit sûr de ton téléphone.' : 'Save your login details: copy and paste your username or email and your password somewhere safe on your phone.');
+  }
+  function connexionSecurite() {
+    var o = on('connexionSecurite') && on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cs', o); if (!o) return;
+    var F = cxFr();
+    /* Créatrice */
+    var g = document.getElementById('creator-gate'), v = document.getElementById('creator-login-view');
+    if (g && v && g.classList.contains('hmx-cxg')) {
+      var em = document.getElementById('creator-email'), pw = document.getElementById('creator-pass');
+      if (em) { csWrapId(em); csBtn(em, F); }
+      if (pw) csBtn(pw, F);
+      csSec(v, F, document.getElementById('show-creator-signup'));
+    }
+    /* Membre */
+    var mb = document.getElementById('member-modal-body'), mi = document.getElementById('member-login-id'), mp = document.getElementById('member-login-pass');
+    if (mb && mi && mp) {
+      csWrapId(mi); csBtn(mi, F); csBtn(mp, F);
+      csSec(mb, F, mb.querySelector('.member-switch-row'));
     }
   }
 
@@ -6803,6 +6901,7 @@
     try { pagesQ1(); } catch (e) { console.error('chantier pages v81zb', e); }
     try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }
     try { connexionsIdentiques(); } catch (e) { console.error('chantier connexions v81zm', e); }
+    try { connexionSecurite(); } catch (e) { console.error('chantier connexions securite v81zv', e); }
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}

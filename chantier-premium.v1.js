@@ -36,7 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
-   v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
+   v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
    v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v73 : photos et vidéos payantes gérées par la créatrice dans son Telegram — profil : « Exclusive catalogue » et « Exclusive reels » retirés du tiroir « More / Plus » (3 lignes) ; dashboard : partie « Paid gallery / Galerie payante » cachée (titre, texte, + Paid photo, + Paid video). Clé : sansPayant. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -1492,8 +1492,8 @@
       '.hmx-vp-cp b{font-weight:700}.hmx-vp-mo{background:none;border:0;padding:2px 0 0;color:#9e9298;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}',
       'html.hmx-vp-on .hmx-vp > .model-body > .tags{margin-top:10px !important}',
       /* v76 — Accueil du dashboard façon réseau social. Débloquer (revenir à l'ancien) : SW.accueilSocial.bloque = false */
-      'html.hmx-as-on #my-profile-body > .home-photo-row,html.hmx-as-on #my-profile-body > h1.display,html.hmx-as-on #my-profile-body > p,html.hmx-as-on #my-profile-body .popularity-hero,html.hmx-as-on #my-profile-body .hm-earn-note{display:none !important}',
-      'html.hmx-as-on .hmx-as-a,html.hmx-as-on .hmx-as-b,html.hmx-as-on #my-profile-body > .hmx-dh-row,html.hmx-as-on #my-profile-body > .hmx-dh-dr{width:100%;max-width:470px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box;text-align:left}',
+      'html.hmx-as-on #my-profile-body .hmx-as-w > .home-photo-row,html.hmx-as-on #my-profile-body .hmx-as-w > h1.display,html.hmx-as-on #my-profile-body .hmx-as-w > p,html.hmx-as-on #my-profile-body > p:not(.hmx-as-rules),html.hmx-as-on #my-profile-body .popularity-hero,html.hmx-as-on #my-profile-body .hm-earn-note{display:none !important}',
+      'html.hmx-as-on .hmx-as-a,html.hmx-as-on .hmx-as-b,html.hmx-as-on .hmx-as-w > .hmx-dh-row,html.hmx-as-on .hmx-as-w > .hmx-dh-dr{width:100%;max-width:470px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box;text-align:left}',
       '.hmx-as-a{padding:14px 14px 0}',
       '.hmx-as-prof{display:flex;align-items:center;gap:18px}',
       '.hmx-as-av{position:relative;width:86px;height:86px;flex:0 0 86px;border-radius:50%;padding:3px;background:linear-gradient(180deg,#ecd9a8,#b8935a)}',
@@ -1509,11 +1509,11 @@
       '.hmx-as-chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
       '.hmx-as-bio{display:block;background:none;border:0;padding:0;margin:8px 0 0;color:#d8b970;font:500 14px/1.45 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}',
       '.hmx-as-biot{margin:8px 0 0;color:#e7e0d3;font:400 13.5px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
-      'html.hmx-as-on #my-profile-body > .hmx-dh-row{display:grid;grid-template-columns:1fr 1.3fr 50px;gap:8px;max-width:470px;padding:0 14px;margin:14px auto 0 !important}',
+      'html.hmx-as-on .hmx-as-w > .hmx-dh-row{display:grid;grid-template-columns:1fr 1.3fr 50px;gap:8px;max-width:470px;padding:0 14px;margin:14px auto 0 !important}',
       'html.hmx-as-on .hmx-dh-t{height:auto;min-height:46px;border-radius:12px;flex-direction:row;padding:11px 10px;font-size:13.5px;line-height:1.2;gap:0}',
       'html.hmx-as-on .hmx-dh-t svg{display:none}',
       'html.hmx-as-on .hmx-dh-t.more span{display:none}',
-      'html.hmx-as-on #my-profile-body > .hmx-dh-dr{max-width:470px;padding:0 14px;margin:12px auto 0 !important}',
+      'html.hmx-as-on .hmx-as-w > .hmx-dh-dr{max-width:470px;padding:0 14px;margin:12px auto 0 !important}',
       '.hmx-as-b{padding:0 14px 22px}',
       '.hmx-as-dash{display:flex;align-items:center;gap:12px;margin-top:14px;background:#17131a;border:1px solid #2a2430;border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;box-sizing:border-box;text-align:left;color:#f4efe6}',
       '.hmx-as-dash>svg{width:24px;height:24px;flex:0 0 24px;fill:none;stroke:#d8b970;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
@@ -2326,8 +2326,9 @@
     if (!on1) return;
     var body = document.getElementById('my-profile-body'); if (!body) return;
     var m = dfFindM(); if (!m) return;
-    var fr = LANG_FR(), row = body.querySelector(':scope > .hmx-dh-row'), tabsRow = body.querySelector(':scope > .tabs-slide-row');
+    var fr = LANG_FR(), row = body.querySelector('.hmx-dh-row'), tabsRow = body.querySelector(':scope > .tabs-slide-row');
     if (!row || !tabsRow) return;
+    var wrap = row.parentElement; wrap.classList.add('hmx-as-w');
     /* chiffres lus tels quels dans les vrais compteurs du site */
     var nums = [], lbls = [];
     body.querySelectorAll('.popularity-hero .tiktok-stat').forEach(function (x, i) { if (i < 3) { var a = x.querySelector('.tiktok-stat-num'), b = x.querySelector('.tiktok-stat-label'); nums.push(a ? a.textContent.trim() : '0'); lbls.push(b ? b.textContent.trim() : ''); } });
@@ -2337,7 +2338,7 @@
     var cover = m.photo && !/^\s*$/.test(m.photo) ? m.photo : '';
     var covVid = m.photoType === 'video' || (cover && /\.(mp4|webm|mov)(\?|#|$)/i.test(cover));
     var kA = [fr ? 'fr' : 'en', m.name || '', cover, nums.join(','), lbls.join(','), lvl, bio].join('|');
-    var A = body.querySelector(':scope > .hmx-as-a');
+    var A = wrap.querySelector(':scope > .hmx-as-a');
     if (!A) { A = document.createElement('div'); A.className = 'hmx-as-a hm-home-part'; row.before(A); }
     if (A.getAttribute('data-k') !== kA) {
       A.setAttribute('data-k', kA);
@@ -2375,7 +2376,7 @@
       });
     }
     var lvw = B.querySelector('.hmx-as-lv');
-    var lb = body.querySelector(':scope > .level-bar-wrap'); if (lb && lvw) lvw.appendChild(lb);
+    var lb = body.querySelector('.level-bar-wrap'); if (lb && lvw) lvw.appendChild(lb);
     if (lvw && !lvw.querySelector('.hmx-as-rules')) {
       var ps = body.querySelectorAll(':scope > p');
       for (var pi = 0; pi < ps.length; pi++) { if (/nud/i.test(ps[pi].textContent)) { ps[pi].classList.add('hmx-as-rules'); ps[pi].style.cssText = 'display:block !important;margin:10px 0 0;font-size:13px;color:#9b93a3'; lvw.appendChild(ps[pi]); break; } }

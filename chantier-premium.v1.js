@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v81zn (13/12/2026) : connexions — haut fixe (barre + rond + titre) avec trait dessous, menu des langues façon Apple, cadenas bleu retiré, « Back to site » sur les deux pages (maquettes 47 + 48). Retour arrière : SW.connexionsIdentiques.bloque = false.
    v81zm (13/12/2026) : connexion créatrice + connexion membre identiques, design des questions (maquette 46). Retour arrière : SW.connexionsIdentiques.bloque = false.
    v81zm (13/12/2026) : titres des questions — « Ton nom de scène ? » / « Your stage name? », « ? » et traits d'union insécables (maquette 43). Retour arrière : SW.titresQuestions.bloque = false.
    v81zj (barre membre disparaît au retour + Postuler ordi sans double cadre) · v81zi (Signaler + Inscription + Connexion membre) · v81zh (Close retiré FAQ + Règles) · v81zg (Postuler : boutons en fin de page) · v81zf (FAQ + Règles : défilement réparé, cartes Règles) · v81ze (Postuler : boutons hors zone qui défile) · v81zd (modèle Cadre légal : barre fixe + texte défile) · v81zc (barres du bas fixes, cadre légal) · v81zb : Postuler, FAQ, Règles du site au design réseau (héros à anneau, cartes, icônes, boutons collants) ; textes et fonctions inchangés. Débloquer : SW.pagesReseau1.bloque = false.
@@ -2352,6 +2353,29 @@
       'html.hmx-cx #creator-gate.hmx-cxg #creator-err:empty,html.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .member-err:empty{display:none !important}',
       'html.hmx-cx #creator-gate.hmx-cxg .security-reminder-note,html.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .security-reminder-note{display:block !important;margin:22px 16px 0 !important;padding:16px !important;background:#fff !important;border-radius:20px !important;border:1px solid rgba(143,79,224,.18) !important;box-shadow:0 6px 16px rgba(110,50,190,.1) !important;font:400 13px/1.55 Inter,system-ui,sans-serif !important;color:#5d4a7e !important;text-align:left !important;box-sizing:border-box}',
       'html.hmx-cx #creator-gate.hmx-cxg .security-reminder-note b,html.hmx-cxl.hmx-q2 #member-shell.hmx-ql #member-modal-body .security-reminder-note b{display:inline-block;margin:0 0 6px;font:800 14px/1.3 Inter,system-ui,sans-serif !important;color:#2a1140 !important}',
+      '/* v81zm (maquettes 47 + 48) : haut fixe (barre + rond + titre), trait sous le titre, menu des langues façon Apple */',
+      'html.hmx-cx #creator-gate.hmx-cxg{margin:0 !important;position:fixed !important;inset:0 !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;z-index:50}html.hmx-cx #creator-gate.hmx-cxg #creator-login-view{padding-top:164px !important}',
+      'html.hmx-cx #creator-gate.hmx-cxg .hmx-cxtop{position:fixed !important;top:0;left:50%;transform:translateX(-50%);width:min(470px,100%);height:164px;z-index:60;padding:0 !important;box-sizing:border-box;border-bottom:1px solid rgba(143,79,224,.28) !important;box-shadow:0 6px 14px rgba(110,50,190,.08) !important}',
+      'html.hmx-cx #creator-gate.hmx-cxg .hmx-cxhd > .hmx-cxlang{display:none !important} /* ancien choix de langue : masqué, il reçoit toujours le choix */',
+      'html.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd{border-bottom:1px solid rgba(143,79,224,.28) !important;box-shadow:0 6px 14px rgba(110,50,190,.08) !important}',
+      'html.hmx-cxl.hmx-q2 #hmx-qm > .hmx-qhd > .hmx-cxpill{position:absolute !important;top:14px;right:16px}',
+      'html.hmx-cx #creator-gate.hmx-cxg .hmx-cxhd > .hmx-cxpill{margin-left:auto}',
+      '.hmx-cxpill{position:relative;z-index:70;font-family:Inter,system-ui,sans-serif}',
+      '.hmx-cxpill .hmx-cxpb{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 13px;border-radius:99px;border:1px solid rgba(143,79,224,.28);background:#fff;color:#5b2aa8;font:700 13px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none;transition:border-color .15s,box-shadow .15s}',
+      '.hmx-cxpill .hmx-cxpb b{font-weight:700}',
+      '.hmx-cxpill.open .hmx-cxpb{border-color:#8f4fe0;box-shadow:0 0 0 4px rgba(143,79,224,.14)}',
+      '.hmx-cxpill .hmx-cxmenu{position:absolute;right:0;top:44px;width:220px;padding:6px;box-sizing:border-box;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(143,79,224,.16);border-radius:16px;box-shadow:0 18px 40px rgba(60,20,120,.22),0 2px 8px rgba(60,20,120,.08);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility .16s}',
+      '.hmx-cxpill.open .hmx-cxmenu{opacity:1;visibility:visible;transform:none}',
+      '.hmx-cxpill .hmx-cxmenu .t{padding:10px 12px 8px;font:700 11px/1 Inter,system-ui,sans-serif;color:#8c7aa8;letter-spacing:.08em;text-transform:uppercase}',
+      '.hmx-cxpill .hmx-cxmenu .o{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 12px;border:0;border-radius:11px;background:none;font:600 15px/1 Inter,system-ui,sans-serif;color:#2a1140;cursor:pointer;text-align:left;box-sizing:border-box}',
+      '.hmx-cxpill .hmx-cxmenu .o .f{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#f3ecfd;display:flex;align-items:center;justify-content:center;font:800 11px/1 Inter,system-ui,sans-serif;color:#6a2fd6}',
+      '.hmx-cxpill .hmx-cxmenu .o .c{margin-left:auto;color:#6a2fd6;display:flex}',
+      '.hmx-cxpill .hmx-cxmenu .o.sel{background:#f3ecfd}.hmx-cxpill .hmx-cxmenu .o.sel .f{background:linear-gradient(145deg,#a066f0,#6a2fd6);color:#fff}',
+      '.hmx-cxpill .hmx-cxmenu .sep{height:1px;background:#efe6fb;margin:2px 12px}',
+      '#hmx-cxveil{position:fixed;inset:0;z-index:55;background:rgba(42,17,64,.08);opacity:0;visibility:hidden;transition:opacity .16s}#hmx-cxveil.on{opacity:1;visibility:visible}',
+      '.hmx-cxhid{display:none !important}',
+      'html:not(.hmx-cx) .hmx-cxpill,html:not(.hmx-cx) #hmx-cxveil{display:none !important}',
+      'html:not(.hmx-cx) .hmx-cxhid{display:revert !important}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -4025,26 +4049,58 @@
   function cxTxt(el, t) { if (el && el.textContent !== t) el.textContent = t; }
   function cxHero() { var h = document.createElement('div'); h.className = 'hmx-cxhero'; h.innerHTML = '<span class="av">' + cxSvg(CX_I.user, 28) + '</span><span><span class="eb"></span><span class="h2"></span></span>'; return h; }
   function cxChip() { var c = document.createElement('div'); c.className = 'hmx-cxchip'; c.innerHTML = cxSvg(CX_I.lock, 18) + '<span></span>'; return c; }
-  function cxLangProxy() {
-    var src = document.getElementById('vitrine-lang-select') || document.querySelector('select.lang-select');
-    if (!src || !src.options || !src.options.length) return null;
-    var w = document.createElement('label'); w.className = 'hmx-cxlang hmx-cxlp';
-    w.innerHTML = cxSvg(CX_I.globe, 16) + '<select aria-label="Language"></select>';
-    var se = w.querySelector('select');
-    se.addEventListener('change', function () { var s0 = document.getElementById('vitrine-lang-select') || document.querySelector('select.lang-select'); if (!s0 || s0 === se) return; s0.value = se.value; s0.dispatchEvent(new Event('change', { bubbles: true })); });
+  /* v81zm (maquette 48) : menu des langues façon Apple — le vrai <select> d'origine reste en place (caché) et reçoit le choix (même événement « change » que d'habitude) */
+  function cxPill(getSel) {
+    var w = document.createElement('div'); w.className = 'hmx-cxpill';
+    w.innerHTML = '<button type="button" class="hmx-cxpb" aria-haspopup="true" aria-expanded="false">' + cxSvg(CX_I.globe, 16) + '<b></b>' + cxSvg('<polyline points="6 9 12 15 18 9"/>', 14) + '</button><div class="hmx-cxmenu" role="menu"></div>';
+    w.__sel = getSel;
+    w.querySelector('.hmx-cxpb').addEventListener('click', function (e) { e.stopPropagation(); cxMenu(w, !w.classList.contains('open')); });
+    w.querySelector('.hmx-cxmenu').addEventListener('click', function (e) {
+      var it = e.target.closest('[data-v]'); if (!it) return; e.stopPropagation();
+      var se = w.__sel(); if (se && se.value !== it.getAttribute('data-v')) { se.value = it.getAttribute('data-v'); se.dispatchEvent(new Event('change', { bubbles: true })); }
+      cxMenu(w, false); cxPillSync(w);
+    });
     return w;
   }
-  function cxLangSync(w) {
-    var src = document.getElementById('vitrine-lang-select') || document.querySelector('select.lang-select'), se = w && w.querySelector('select');
-    if (!src || !se) return;
-    var sig = Array.prototype.map.call(src.options, function (o) { return o.value + '=' + o.text; }).join('|');
-    if (se.getAttribute('data-sig') !== sig) { se.innerHTML = src.innerHTML; se.setAttribute('data-sig', sig); }
-    if (se.value !== src.value) se.value = src.value;
+  function cxMenu(w, open) {
+    w.classList.toggle('open', open); w.querySelector('.hmx-cxpb').setAttribute('aria-expanded', open ? 'true' : 'false');
+    var vl = document.getElementById('hmx-cxveil');
+    if (open) {
+      cxPillSync(w);
+      if (!vl) { vl = document.createElement('div'); vl.id = 'hmx-cxveil'; vl.addEventListener('click', function () { Array.prototype.forEach.call(document.querySelectorAll('.hmx-cxpill.open'), function (x) { cxMenu(x, false); }); }); document.body.appendChild(vl); }
+      var vh0 = w.closest('#creator-gate') || document.body; if (vl.parentNode !== vh0) vh0.appendChild(vl); /* même couche que la page affichée */
+      vl.classList.add('on');
+    } else if (vl && !document.querySelector('.hmx-cxpill.open')) vl.classList.remove('on');
+  }
+  function cxPillSync(w) {
+    var se = w.__sel && w.__sel(); if (!se || !se.options) return;
+    var F = (typeof fr === 'function') ? fr() : false, cur = se.options[se.selectedIndex] || se.options[0];
+    var code = cur ? String(cur.value || cur.text).slice(0, 2).toUpperCase() : '';
+    cxTxt(w.querySelector('.hmx-cxpb b'), code);
+    var mn = w.querySelector('.hmx-cxmenu');
+    var sig = (F ? 'fr' : 'en') + '|' + se.value + '|' + Array.prototype.map.call(se.options, function (o) { return o.value + '=' + o.text; }).join('|');
+    if (mn.getAttribute('data-sig') !== sig) {
+      mn.setAttribute('data-sig', sig);
+      mn.innerHTML = '<div class="t">' + (F ? 'Langue' : 'Language') + '</div>' + Array.prototype.map.call(se.options, function (o, i) {
+        var on0 = o.value === se.value;
+        return (i ? '<div class="sep"></div>' : '') + '<button type="button" role="menuitem" class="o' + (on0 ? ' sel' : '') + '" data-v="' + obEsc(o.value) + '"><span class="f">' + obEsc(String(o.value || o.text).slice(0, 2).toUpperCase()) + '</span><span class="n">' + obEsc(o.text) + '</span>' + (on0 ? '<span class="c">' + cxSvg('<polyline points="20 6 9 17 4 12"/>', 18) + '</span>' : '') + '</button>';
+      }).join('');
+    }
+  }
+  if (!window.__hmxCxEsc) { window.__hmxCxEsc = true; document.addEventListener('keydown', function (e) { if (e.key === 'Escape') Array.prototype.forEach.call(document.querySelectorAll('.hmx-cxpill.open'), function (x) { cxMenu(x, false); }); }); }
+  function cxVitrineSel() { return document.getElementById('vitrine-lang-select') || document.querySelector('select.lang-select'); }
+  /* maquette 47 : le cadenas bleu (emoji) devant « A word on security » est retiré de l'affichage — le texte reste */
+  function cxNoEmoji(root) {
+    if (!root) return;
+    var re = /[\u2600-\u27BF\uFE0F]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]/g, tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (x) { if (re.test(x.nodeValue)) { re.lastIndex = 0; var t = x.nodeValue.replace(re, '').replace(/^\s+/, x.previousSibling ? ' ' : ''); if (t !== x.nodeValue) x.nodeValue = t; } re.lastIndex = 0; });
+    Array.prototype.forEach.call(root.querySelectorAll('*'), function (e) { if (e.tagName === 'BR' || e.tagName === 'B' || e.tagName === 'STRONG') return; if (!e.textContent.trim() && !e.classList.contains('hmx-cxhid')) e.classList.add('hmx-cxhid'); });
   }
   function connexionsIdentiques() {
     var o = on('connexionsIdentiques'); document.documentElement.classList.toggle('hmx-cx', o);
     var F = (typeof fr === 'function') ? fr() : false;
-    var T = { acc: F ? 'Compte' : 'Account', cr: F ? 'Créatrice' : 'Creator', mb: F ? 'Membre' : 'Member', chip: F ? 'Compte 100 % gratuit — sans frais d’inscription' : '100% free account — no sign-up fees', em: 'Email', pw: F ? 'Mot de passe' : 'Password', note: F ? 'Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.' : 'Save your password somewhere safe on your phone so you can find it again.' };
+    var T = { back: F ? 'Retour au site' : 'Back to site', acc: F ? 'Compte' : 'Account', cr: F ? 'Créatrice' : 'Creator', mb: F ? 'Membre' : 'Member', chip: F ? 'Compte 100 % gratuit — sans frais d’inscription' : '100% free account — no sign-up fees', em: 'Email', pw: F ? 'Mot de passe' : 'Password', note: F ? 'Conserve ton mot de passe dans un endroit sûr de ton téléphone pour le retrouver.' : 'Save your password somewhere safe on your phone so you can find it again.' };
     /* ---- Connexion créatrice (#creator-gate) ---- */
     var g = document.getElementById('creator-gate'), v = document.getElementById('creator-login-view');
     if (g && v && !g.__hmxCxObs && window.MutationObserver) { g.__hmxCxObs = true; var cxo = new MutationObserver(function () { try { connexionsIdentiques(); } catch (e) { } }); cxo.observe(g, { attributes: true, attributeFilter: ['style', 'class'] }); cxo.observe(v, { attributes: true, attributeFilter: ['style'] }); } /* la page s'affiche parfois sans autre changement : on la décore dès qu'elle apparaît */
@@ -4061,9 +4117,10 @@
         }
         var hd = top.querySelector('.hmx-cxhd');
         var ab = document.getElementById('show-agency-gate');
-        if (ab) cxTxt(top.querySelector('.hmx-cxbk .l'), ab.textContent.replace(/\s+/g, ' ').replace(/^[←\s]+/, '').trim());
+        cxTxt(top.querySelector('.hmx-cxbk .l'), T.back); /* maquette 47 : même texte que la page membre */
         var ls = document.getElementById('creator-lang-select');
         if (ls) { var lw = ls; while (lw.parentNode && lw.parentNode !== v && lw.parentNode !== hd && !(lw.parentNode.classList && lw.parentNode.classList.contains('hmx-cxlang'))) lw = lw.parentNode; if (lw.parentNode === v) { if (lw === ls) { var lsp = document.createElement('span'); lsp.className = 'hmx-cxlang'; hd.appendChild(lsp); lsp.appendChild(ls); } else { lw.classList.add('hmx-cxlang'); hd.appendChild(lw); } } }
+        if (ls) { var pl = hd.querySelector(':scope > .hmx-cxpill'); if (!pl) { pl = cxPill(function () { return document.getElementById('creator-lang-select'); }); hd.appendChild(pl); } cxPillSync(pl); }
         cxTxt(top.querySelector('.hmx-cxhero .eb'), T.acc); cxTxt(top.querySelector('.hmx-cxhero .h2'), T.cr);
         var ch = v.querySelector(':scope > .hmx-cxchip'); if (!ch) { ch = cxChip(); top.insertAdjacentElement('afterend', ch); }
         cxTxt(ch.querySelector('span'), T.chip);
@@ -4099,8 +4156,9 @@
       if (qh) {
         var qhe = qh.querySelector('.hmx-qhero');
         if (qhe) { var t2 = qhe.querySelector('.hmx-cxh2'); if (!t2) { t2 = document.createElement('div'); t2.className = 'hmx-cxh2'; var q2 = qhe.querySelector('.hmx-qh2'); if (q2) q2.insertAdjacentElement('afterend', t2); } cxTxt(t2, T.mb); }
-        var lp = qh.querySelector(':scope > .hmx-cxlp'); if (!lp) { lp = cxLangProxy(); if (lp) qh.appendChild(lp); }
-        if (lp) cxLangSync(lp);
+        var lp = qh.querySelector(':scope > .hmx-cxpill'); if (!lp && cxVitrineSel()) { lp = cxPill(cxVitrineSel); qh.appendChild(lp); }
+        if (lp) cxPillSync(lp);
+        cxNoEmoji(document.querySelector('#member-modal-body .security-reminder-note'));
       }
     }
   }

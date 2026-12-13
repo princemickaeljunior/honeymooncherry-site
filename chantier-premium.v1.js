@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v70 : salon des fans — côté créatrice, Reels / Catalogue rangés dans un tiroir « My reels & catalogue / Mes reels et catalogue » (fermé par défaut) ; Reels / Catalogue en barre d'onglets horizontale avec icônes comme le menu du profil (créatrice + membres + visiteurs) ; « Modifier » de l'annonce sur la ligne du titre (plus de chevauchement) ; point décoratif de « Reels à venir » déplacé ; sur ordi, salon en colonne comme le téléphone. Clé : salonTiroir. Menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés). Clé : sansComments. RÈGLE D'OR : changer uniquement ce qui est demandé, exactement comme demandé ; aucun texte ne chevauche un autre texte ou un bouton.
    v69 : salon mobile — carte « Sois le premier » compacte (bulle à gauche, texte à droite) et bouton Rejoindre moins haut, Reels gardés à leur taille ; page Profil en cadre noir et or (titres or en majuscules avec leurs icônes, photo de présentation en haut, sinon « Photo à venir »). Clé : profilCadre. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v68 : salon — carte « Sois le premier » réduite pour tenir entière à l'écran (clair + sombre, ordi + mobile) ; « Rejoindre le salon » ouvre directement « Créer un compte membre », sans flash de page ; clic fantôme bloqué à l'entrée du salon. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v67 : accueil épuré (ordi + mobile) — grand titre et texte de l'accueil cachés (pas supprimés) ; ordi : bloc Bienvenue + Rejoindre centré et resserré, trait doré entre Reels et Nos créatrices ; icône ▶ Reels alignée avec la photo de la créatrice. Clé : accueilEpure. RÈGLE D'OR : changer uniquement ce qui est demandé.
@@ -197,6 +198,8 @@
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
+    salonTiroir:   { bloque: true, nom: 'Salon des fans v70 (ordi + mobile) : tiroir Reels / Catalogue côté créatrice, onglets à icônes, « Modifier » sans chevauchement, colonne sur ordi' },
+    sansComments:  { bloque: true, nom: 'Dashboard v70 : menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés)' },
     salonFans:     { bloque: true, nom: 'Salon des fans v64 (ordi + mobile) : plein écran, Reels + Catalogue en haut, chat modéré en dessous' },
     mainReel:      { bloque: true, nom: 'Dashboard v63 : Cherry Teaser → Main reel / Reel principal, partie Reels cachée' },
     uniTailles:    { bloque: true, nom: 'Dashboard v63 : Reel principal, Fil d\'actualité et coffre privé à tailles unifiées (ordi + mobile)' },
@@ -1362,6 +1365,33 @@
       'html.hmx-acc .hero.hmx-acc-h .eyebrow{justify-content:center !important;margin:0 0 22px !important}',
       'html.hmx-acc .hero.hmx-acc-h .vitrine-hero-actions{justify-content:center !important;margin:0 !important}',
       'html.hmx-acc .creator-carousel-section.hmx-acc-sep{border-top:1px solid rgba(212,175,110,.18) !important;padding-top:26px !important;margin-top:10px !important}}',
+      /* v70 — salon des fans : tiroir créatrice, onglets à icônes, annonce sans chevauchement, colonne sur ordi. RÈGLE D'OR : changer uniquement ce qui est demandé. Débloquer : SW.salonTiroir.bloque = false */
+      'html.hmx-sl70 .lg-dr{display:none}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-dr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 24px);max-width:1076px;box-sizing:border-box;margin:0 auto 10px;height:44px;padding:0 14px;border-radius:14px;border:1px solid rgba(201,161,90,.6);background:none;color:inherit;font:700 12.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-dr span{display:flex;align-items:center;gap:8px;min-width:0}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-dr svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-top.dr-open .lg-dr{background:linear-gradient(180deg,#f3dca0,#c9a15a);color:#2a1a0c;border-color:transparent}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-top.dr-open .lg-dr .lg-chev{transform:rotate(180deg)}',
+      'html.hmx-sl70 #hmx-lounge .lg-sw{display:grid !important;grid-template-columns:1fr 1fr;gap:0;padding:0 14px;margin:0 auto 6px;max-width:1100px;box-sizing:border-box;border-top:1px solid rgba(201,161,90,.28);border-bottom:1px solid rgba(201,161,90,.28)}',
+      'html.hmx-sl70 #hmx-lounge .lg-sw button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:auto;padding:10px 0 9px;border:0;border-radius:0;background:none !important;color:inherit;opacity:.55;font:600 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform:none !important;transition:none !important}',
+      'html.hmx-sl70 #hmx-lounge .lg-sw button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      'html.hmx-sl70 #hmx-lounge .lg-sw button.on{opacity:1;color:#a8782c}html.hmx-sl70 #hmx-lounge.lg-th-b .lg-sw button.on{color:#e6c98a}',
+      'html.hmx-sl70 #hmx-lounge .lg-sw button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:#d9b46a}',
+      'html.hmx-sl70 #hmx-lounge .lg-top.sw-r .lg-sec-c,html.hmx-sl70 #hmx-lounge .lg-top.sw-r .lg-cat,html.hmx-sl70 #hmx-lounge .lg-top.sw-c .lg-sec-r,html.hmx-sl70 #hmx-lounge .lg-top.sw-c .lg-reels{display:none !important}',
+      'html.hmx-sl70 #hmx-lounge .lg-sec{font-size:0;justify-content:flex-end;padding-top:2px;padding-bottom:4px}html.hmx-sl70 #hmx-lounge .lg-sec:not(:has(.lg-add)){display:none}',
+      'html.hmx-sl70 #hmx-lounge.lg-cr .lg-top:not(.dr-open) .lg-sw,html.hmx-sl70 #hmx-lounge.lg-cr .lg-top:not(.dr-open) .lg-sec,html.hmx-sl70 #hmx-lounge.lg-cr .lg-top:not(.dr-open) .lg-reels,html.hmx-sl70 #hmx-lounge.lg-cr .lg-top:not(.dr-open) .lg-cat{display:none !important}',
+      'html.hmx-sl70 .lg-pin.lg-pin-cr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}',
+      'html.hmx-sl70 .lg-pin.lg-pin-cr em{grid-column:1;grid-row:1;margin:0;min-width:0}',
+      'html.hmx-sl70 .lg-pin.lg-pin-cr .lg-pin-ed{position:static;grid-column:2;grid-row:1;white-space:nowrap}',
+      'html.hmx-sl70 .lg-pin.lg-pin-cr .lg-pin-tx{grid-column:1/-1;grid-row:2;margin-top:6px}',
+      'html.hmx-sl70 .lg-rph .d2{right:12px;top:14px;bottom:auto}',
+      'html.hmx-sl70 .lg-col{display:contents}html.hmx-sl70 #hmx-lounge .lg-col > *{position:relative;z-index:1}',
+      '@media(min-width:900px){html.hmx-sl70 #hmx-lounge{align-items:center}html.hmx-sl70 #hmx-lounge .lg-col{display:flex;flex-direction:column;position:relative;z-index:1;width:600px;max-width:100%;height:100%;min-height:0;border-left:1px solid rgba(201,161,90,.35);border-right:1px solid rgba(201,161,90,.35);box-shadow:0 0 60px -20px rgba(80,20,40,.35)}html.hmx-sl70 #hmx-lounge.lg-th-a .lg-col{background:linear-gradient(180deg,#fdf9f3 0%,#f7eee2 55%,#efe1d0 100%)}html.hmx-sl70 #hmx-lounge.lg-th-b .lg-col{background:linear-gradient(180deg,#4a1820 0%,#6a2631 50%,#3a1117 100%)}html.hmx-sl70 #hmx-lounge.lg-th-a{background:#efe4d6}html.hmx-sl70 #hmx-lounge.lg-th-b{background:#1a0a0e}html.hmx-sl70 #hmx-lounge:before{display:none}html.hmx-sl70 #hmx-lounge .lg-ph{flex-basis:110px}html.hmx-sl70 #hmx-lounge .lg-phi{width:110px;height:110px}}',
+      /* v70 — Dashboard : menu « Comments » et ancienne liste « Comments received » cachés (pas supprimés). Débloquer : SW.sansComments.bloque = false */
+      'html.hmx-nocm #my-tab-btn-comments{display:none !important}',
+      'html.hmx-nocm #my-tab-panel-comments > *:not(#hmx-lg-dash){display:none !important}',
+      'html.hmx-nocm #hmx-lg-dash{border-bottom:0;padding-bottom:0}',
+      '@media(min-width:900px){html.hmx-nocm #hmx-lg-dash{max-width:600px;margin-left:auto;margin-right:auto}}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -1783,13 +1813,18 @@
   var LG_OPEN = Date.UTC(2026, 11, 13, 2, 30); /* ouverture du salon : les messages plus anciens (tests) ne s'affichent pas, ils restent dans la base */
   function lgTs(a) { try { return a && a.toDate ? a.toDate().getTime() : (a ? new Date(a).getTime() : Date.now()); } catch (e) { return Date.now(); } }
   function lgShow(x, crIds) { var isCr = x.isCreator || (crIds || []).indexOf(x.id) >= 0; if (lgTs(x.at) < LG_OPEN && !isCr) return false; return isCr || !lgBlocked(x.text); }
-  var LG = { id: null, creator: false, unsub: null, unsubP: null, prof: {}, msgs: [], myName: '', tag: '' };
+  var LG = { id: null, creator: false, unsub: null, unsubP: null, prof: {}, msgs: [], myName: '', tag: '', drOpen: false }; /* v70 : drOpen = tiroir créatrice ouvert */
   var LG_HE = '<svg viewBox="0 0 24 24" class="lg-ic"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 2.9 1.5-1.8 3.1-2.9 5.1-2.9 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
   var LG_CM = '<svg viewBox="0 0 24 24" class="lg-ic"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
   var LG_PIN = '<svg viewBox="0 0 24 24" class="lg-ic"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
   var LG_MOON = '<svg viewBox="0 0 24 24" class="lg-ic"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
   var LG_SUN = '<svg viewBox="0 0 24 24" class="lg-ic"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   var LG_BACK = '<svg viewBox="0 0 24 24" class="lg-ic"><path d="M15 5l-7 7 7 7"/></svg>';
+  /* v70 — icônes des onglets Reels / Catalogue et du tiroir créatrice (clé salonTiroir) */
+  var LG_IR = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5"/><path d="M10.5 12.5v5l4.2-2.5z" fill="currentColor"/></svg>';
+  var LG_IC = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15.5l-5-5L5 21"/></svg>';
+  var LG_IG = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+  var LG_CHV = '<svg viewBox="0 0 24 24" class="lg-chev"><path d="M6 9l6 6 6-6"/></svg>';
   function lgT(fr, en) { return LANG_FR() ? fr : en; }
   function lgNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   /* ---------- Modération de chaque bulle ---------- */
@@ -1859,7 +1894,7 @@
     if (!id) return;
     window.__hmxLgAt = Date.now(); /* v68 : anti clic fantôme */
     lgClose();
-    LG.id = id; LG.creator = !!creator; LG.msgs = []; LG.prof = {};
+    LG.id = id; LG.creator = !!creator; LG.msgs = []; LG.prof = {}; LG.drOpen = false; /* v70 : tiroir fermé à l'ouverture */
     var o = document.createElement('div'); o.id = 'hmx-lounge'; o.className = 'lg-th-' + lgTheme();
     document.body.appendChild(o); document.documentElement.classList.add('hmx-lg-open');
     lgFrame();
@@ -1889,18 +1924,23 @@
     var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
     var ph = (Array.isArray(m.galleryPhotos) ? m.galleryPhotos : []).slice().reverse();
     var ttl = fr ? 'Le salon des fans de ' + esc(m.name || '') : esc(m.name || '') + '’s fan lounge';
-    o.innerHTML = '<section class="lg-top"><div class="lg-bar"><button type="button" class="lg-rb" data-x aria-label="' + lgT('Retour', 'Back') + '">' + LG_BACK + '</button>' +
+    var v70 = on('salonTiroir'); o.classList.toggle('lg-cr', v70 && cr); /* v70 : tiroir + onglets à icônes + colonne ordi */
+    o.innerHTML = (v70 ? '<div class="lg-col">' : '') + '<section class="lg-top"><div class="lg-bar"><button type="button" class="lg-rb" data-x aria-label="' + lgT('Retour', 'Back') + '">' + LG_BACK + '</button>' +
       '<span class="lg-av"' + lgAvatar(m) + '></span><div class="lg-tt">' + ttl + '<small>' + lgT('Tous ses fans réunis ici', 'All her fans in one place') + '</small></div>' +
       '<button type="button" class="lg-rb" data-th aria-label="' + lgT('Ambiance', 'Mood') + '">' + (o.classList.contains('lg-th-b') ? LG_SUN : LG_MOON) + '</button></div>' +
-      '<div class="lg-sw"><button type="button" data-sw="r" class="on">Reels</button><button type="button" data-sw="c">Catalogue</button></div>' +
+      (v70 && cr ? '<button type="button" class="lg-dr" aria-expanded="false"><span>' + LG_IG + lgT('Mes reels et catalogue', 'My reels & catalogue') + '</span>' + LG_CHV + '</button>' : '') +
+      (v70 ? '<div class="lg-sw"><button type="button" data-sw="r" class="on">' + LG_IR + '<span>Reels</span></button><button type="button" data-sw="c">' + LG_IC + '<span>Catalogue</span></button></div>'
+           : '<div class="lg-sw"><button type="button" data-sw="r" class="on">Reels</button><button type="button" data-sw="c">Catalogue</button></div>') +
       '<div class="lg-sec lg-sec-r">Reels' + (cr ? '<label class="lg-add">+ Reel<input type="file" accept="video/*,image/*" data-up="addReel" hidden></label>' : '') + '</div>' +
       '<div class="lg-reels">' + (st.length ? st.map(function (r, i) { return '<button type="button" class="lg-rl" data-r="' + i + '"><i style="background-image:url(\'' + esc(r.url) + '\')">' + (dfIsVid(r.url) ? '<video src="' + esc(r.url) + '#t=0.1" muted playsinline preload="metadata"></video>' : '') + '</i>Reel ' + (i + 1) + '</button>'; }).join('') : '<div class="lg-rph"><span class="d1"></span><span class="d2"></span><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/><path d="M8 10l3.5 2L8 14z" fill="#fff"/></svg></i><em>' + lgT('Exclusif \u00b7 bient\u00f4t', 'Exclusive \u00b7 coming soon') + '</em><b>' + lgT('Reels \u00e0 venir', 'Reels coming soon') + '</b><small>' + lgT('Sa premi\u00e8re vid\u00e9o arrive bient\u00f4t', 'Her first video is coming soon') + '</small></div>') + '</div>' +
       '<div class="lg-sec lg-sec-c">Catalogue' + (cr ? '<label class="lg-add">+ Photo<input type="file" accept="image/*" multiple data-up="addPhoto" hidden></label>' : '') + '</div>' +
       '<div class="lg-cat">' + (ph.length ? ph.map(function (p) { var fav = false; try { fav = localStorage.getItem('hm_mfav_' + p.docId) === '1'; } catch (e) {} return '<div class="lg-ph"><button type="button" class="lg-phi" data-open="' + esc(p.url) + '" style="background-image:url(\'' + esc(p.url) + '\')"></button><button type="button" class="lg-like' + (fav ? ' active' : '') + '" data-fav="' + esc(p.docId) + '">' + LG_HE + '<span>' + lgT('J’aime', 'Like') + '</span><span hidden>' + (p.favorites || 0) + '</span></button></div>'; }).join('') : '<p class="lg-none">' + lgT('Ses photos arrivent bientôt.', 'Her photos are coming soon.') + '</p>') + '</div></section>' +
       '<section class="lg-chat"><div class="lg-lbl">' + lgT('Discussion libre', 'Open chat') + '</div><div class="lg-pin-wrap"></div><div class="lg-msgs"></div></section>' +
-      '<div class="lg-rules">' + lgT('Salon modéré : pas de numéros, d’e-mails, de liens ni d’insultes.', 'Moderated lounge: no numbers, emails, links or insults.') + '</div><div class="lg-in-wrap"></div>';
+      '<div class="lg-rules">' + lgT('Salon modéré : pas de numéros, d’e-mails, de liens ni d’insultes.', 'Moderated lounge: no numbers, emails, links or insults.') + '</div><div class="lg-in-wrap"></div>' + (v70 ? '</div>' : '');
     o.querySelector('[data-x]').onclick = lgClose;
     var top0 = o.querySelector('.lg-top'); top0.classList.add('sw-r');
+    var dr = o.querySelector('.lg-dr'); /* v70 : tiroir créatrice (garde son état après un ajout) */
+    if (dr) { top0.classList.toggle('dr-open', LG.drOpen); dr.setAttribute('aria-expanded', LG.drOpen ? 'true' : 'false'); dr.onclick = function () { LG.drOpen = !LG.drOpen; top0.classList.toggle('dr-open', LG.drOpen); dr.setAttribute('aria-expanded', LG.drOpen ? 'true' : 'false'); }; }
     o.querySelectorAll('[data-sw]').forEach(function (b) { b.onclick = function () { var c = b.getAttribute('data-sw'); top0.classList.toggle('sw-r', c === 'r'); top0.classList.toggle('sw-c', c === 'c'); o.querySelectorAll('[data-sw]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
     o.querySelector('[data-th]').onclick = function () { var b = o.classList.contains('lg-th-b'); o.classList.toggle('lg-th-b', !b); o.classList.toggle('lg-th-a', b); try { localStorage.setItem('hmx_chat_theme', b ? 'a' : 'b'); } catch (e) {} this.innerHTML = b ? LG_MOON : LG_SUN; };
     o.querySelectorAll('.lg-rl').forEach(function (b) { b.onclick = function () { lgReel(st, +b.getAttribute('data-r')); }; });
@@ -1913,8 +1953,9 @@
     var w = document.querySelector('#hmx-lounge .lg-pin-wrap'); if (!w) return;
     var m = lgM() || {}, p = LG.prof && LG.prof.loungePin, txt = p && p.text ? p.text : '';
     if (!txt && !LG.creator) { w.innerHTML = ''; return; }
-    w.innerHTML = '<div class="lg-pin"><em>' + LG_PIN + (LANG_FR() ? 'Annonce de ' : 'Announcement from ') + esc(m.name || '') + '</em>' +
-      (txt ? esc(txt) : '<span class="lg-pin-ph">' + lgT('Pas encore d’annonce. Épingle ton prochain live ou une nouveauté.', 'No announcement yet. Pin your next live or something new.') + '</span>') +
+    var v70p = on('salonTiroir') && LG.creator; /* v70 : « Modifier » sur la ligne du titre, plus de chevauchement */
+    w.innerHTML = '<div class="lg-pin' + (v70p ? ' lg-pin-cr' : '') + '"><em>' + LG_PIN + (LANG_FR() ? 'Annonce de ' : 'Announcement from ') + esc(m.name || '') + '</em>' +
+      (txt ? (v70p ? '<span class="lg-pin-tx">' + esc(txt) + '</span>' : esc(txt)) : '<span class="lg-pin-ph' + (v70p ? ' lg-pin-tx' : '') + '">' + lgT('Pas encore d’annonce. Épingle ton prochain live ou une nouveauté.', 'No announcement yet. Pin your next live or something new.') + '</span>') +
       (LG.creator ? '<button type="button" class="lg-pin-ed">✎ ' + lgT('Modifier', 'Edit') + '</button>' : '') + '</div>';
     var ed = w.querySelector('.lg-pin-ed'); if (ed) ed.onclick = function () { lgPinEdit(); };
   }
@@ -2035,6 +2076,8 @@
   /* ---------- Entrées : onglet Communauté du profil + dashboard ---------- */
   function salonFans() {
     var on1 = on('salonFans'); document.documentElement.classList.toggle('hmx-lg', on1);
+    document.documentElement.classList.toggle('hmx-sl70', on1 && on('salonTiroir')); /* v70 */
+    document.documentElement.classList.toggle('hmx-nocm', on('sansComments')); /* v70 : Comments caché, pas supprimé */
     if (!on1) return;
     var fr = LANG_FR(), k = fr ? 'fr' : 'en';
     /* profil (fan) */

@@ -36,6 +36,8 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v75 : vignette de l'accueil façon publication Instagram (ordi + mobile) — en-tête : photo ronde, nom, pays, « Verified 18+ » si vérifiée, statut, ⋮ ; grande photo ; barre dorée « Enter / Entrer › » ; cœur favori + vrai nombre d'abonnés ; « Followed by N followers / Suivie par N abonnés » ; nom + description avec « more / plus » ; étiquette honeymooncherry gardée. Les vrais boutons sont déplacés, pas recréés (mêmes fonctions). Clé : vignettePost. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
+   v74 : menus allégés (ordi + mobile) — « My space » : My complaints et Amicable cachés ; tiroir « Crafted for our first members » du menu (Tip Menu, Games, Private show, Revenue & Sales) caché ; tiroir « More / Plus » du dashboard : Start my live gardé, Tip history → Gift history / Historique des cadeaux, Tokens · lives et Content · this month cachés (2). Clé : menuAllege. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v73 : photos et vidéos payantes gérées par la créatrice dans son Telegram — profil : « Exclusive catalogue » et « Exclusive reels » retirés du tiroir « More / Plus » (3 lignes) ; dashboard : partie « Paid gallery / Galerie payante » cachée (titre, texte, + Paid photo, + Paid video). Clé : sansPayant. Caché, pas supprimé. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v72 : profil — tiroir « More / Plus » : casque retiré, termes réseaux sociaux (Private show → 1:1 call / Appel privé ; Her live cam → Her live / Son live ; Paid photos → Exclusive catalogue / Catalogue exclusif ; Paid videos → Exclusive reels / Reels exclusifs ; Tip Menu → Support her / Soutiens-la). Clé : termesB. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v71 : profil façon Instagram (ordi + mobile) — en-tête : photo ronde, nom, vrais chiffres (publications, abonnés, j'aime), badge « Verified 18+ / Vérifiée 18+ » si identité vérifiée, « Créatrice · pays », description avec « plus », pastilles Son abonnement + Salon des fans, boutons Suivre / Viens lui parler / J'aime, ronds Reels / Catalogue / Salon ; onglet Profil : photo + cadre « À propos d'elle » de même taille, texte normal, étiquettes, bouton « Plus / Moins » (tiroir) ; option A : pas de liens réseaux sociaux (« Où la retrouver » caché). Les anciens éléments restent dans la page, cachés : les nouveaux boutons cliquent dessus. Clé : profilInsta. RÈGLE D'OR : changer uniquement ce qui est demandé ; aucun texte ne chevauche un autre texte ou un bouton.
@@ -199,6 +201,8 @@
     regles:        { bloque: true, nom: 'Rules + Legal framework (Legal update in progress)' },
     abonnement:    { bloque: true, nom: 'Subscription offer → honeymooncherry.com/premium' },
     filActuDash:   { bloque: true, nom: 'Dashboard v63 : Contenus → Fil d\'actualité (reels 15, teasers 15, photos illimitées) + archives dans Mon coffre privé (50 vidéos)' },
+    vignettePost:  { bloque: true, nom: 'Accueil v75 (ordi + mobile) : vignette façon publication Instagram' },
+    menuAllege:    { bloque: true, nom: 'v74 : menus allégés — My complaints, Amicable, Tip Menu, Games, Private show, Revenue & Sales, Tokens · lives, Content · this month cachés ; Tip history → Gift history' },
     sansPayant:    { bloque: true, nom: 'v73 : sans photos / vidéos payantes (tiroir du profil + Paid gallery du dashboard cachés)' },
     termesB:       { bloque: true, nom: 'Profil v72 : tiroir « More / Plus » sans casque, termes réseaux sociaux (1:1 call, Her live, Exclusive catalogue, Exclusive reels, Support her)' },
     profilInsta:   { bloque: true, nom: 'Profil v71 (ordi + mobile) : présentation façon Instagram + cadre « À propos d’elle » avec Plus / Moins, sans liens réseaux sociaux' },
@@ -1457,6 +1461,34 @@
       '.hmx-ab{grid-template-columns:1fr 1fr;gap:18px;align-items:start}.hmx-ab-ph,.hmx-ab-cd{height:340px}.hmx-ab-cd.open{height:auto}}',
       /* v73 — Paid gallery du dashboard cachée. Débloquer : SW.sansPayant.bloque = false */
       'html.hmx-np .hmx-np-hide{display:none !important}',
+      /* v74 — menus allégés (caché, pas supprimé). Débloquer : SW.menuAllege.bloque = false */
+      'html.hmx-m74 #my-tab-btn-tickets,html.hmx-m74 #my-tab-btn-amicable,html.hmx-m74 #my-tab-btn-tipmenu,html.hmx-m74 #my-tab-btn-games,html.hmx-m74 #my-tab-btn-privateshow,html.hmx-m74 #my-tab-btn-ca{display:none !important}',
+      'html.hmx-m74 .hmcn-drawer.hmx-m74-empty{display:none !important}',
+      /* v75 — vignette de l'accueil façon publication Instagram. Débloquer : SW.vignettePost.bloque = false */
+      'html.hmx-vp-on #vitrine-grid-row1 .model-card.hmx-vp{display:flex !important;flex-direction:column !important;padding:0 !important;border-radius:18px !important;overflow:hidden !important;background:#120c14 !important;border:1px solid #2e2230 !important}',
+      'html.hmx-vp-on .hmx-vp > .model-body > .name-row,html.hmx-vp-on .hmx-vp > .model-body > .meta,html.hmx-vp-on .hmx-vp > .model-photo > .status{display:none !important}',
+      'html.hmx-vp-on #vitrine-shell #vitrine-grid-row1 .social-feed-card.hmx-vp{width:100% !important;max-width:400px !important;flex:0 0 100% !important;box-sizing:border-box !important}',
+      '.hmx-vp-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px;color:#f3ece6;font-family:Inter,system-ui,sans-serif}',
+      '.hmx-vp-av{width:42px;height:42px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#f3dca0,#c9a15a,#e0457b,#f3dca0);flex:0 0 42px;box-sizing:border-box}',
+      '.hmx-vp-av i{display:flex;width:100%;height:100%;border-radius:50%;border:2px solid #120c14;overflow:hidden;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#7a2f4a,#2a0f19);font:700 16px Georgia,serif;color:#f3dca0;font-style:normal;box-sizing:border-box}.hmx-vp-av img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-vp-nm{flex:1;min-width:0}.hmx-vp-nm b{display:block;font:700 15px/1.25 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.hmx-vp-nm > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:400 12.5px/1.3 Inter,system-ui,sans-serif;color:#a99ba5;margin-top:3px}',
+      '.hmx-vp-vf{display:inline-flex;align-items:center;gap:3px;font:600 10px/1 Inter,system-ui,sans-serif;font-style:normal;color:#d9bf86;border:1px solid rgba(217,191,134,.5);border-radius:20px;padding:3px 6px;white-space:nowrap}.hmx-vp-vf svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.2}',
+      '.hmx-vp-st{flex:0 0 auto;display:flex;align-items:center;gap:6px;font:600 10.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(217,191,134,.7);border-radius:20px;padding:6px 9px;color:#f3dca0;white-space:nowrap}',
+      '.hmx-vp-st i{width:7px;height:7px;border-radius:50%;background:#e0455b}.hmx-vp-st i.g{background:#3fbf6a}',
+      '.hmx-vp-rp{flex:0 0 auto;display:flex}',
+      'html.hmx-vp-on .hmx-vp .hmx-vp-rp .card-report-btn{width:32px !important;height:32px !important;min-width:32px;padding:0 !important;margin:0 !important;border:0 !important;background:none !important;box-shadow:none !important;color:#d8ccd2 !important;font:700 18px/1 Inter,system-ui,sans-serif !important}',
+      'html.hmx-vp-on .hmx-vp > .vitrine-enter-btn{display:flex !important;align-items:center !important;justify-content:space-between !important;width:100% !important;height:50px !important;margin:0 !important;padding:0 16px !important;border:0 !important;border-radius:0 !important;background:linear-gradient(180deg,#f3dca0,#c9a15a) !important;color:#2a1a0c !important;font:700 16px Inter,system-ui,sans-serif !important;box-shadow:none !important;transform:none !important;transition:none !important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+      'html.hmx-vp-on .hmx-vp > .vitrine-enter-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;flex:0 0 20px}',
+      'html.hmx-vp-on .hmx-vp > .model-body{padding:10px 14px 14px !important;color:#f3ece6}',
+      '.hmx-vp-ac{display:flex;align-items:center;gap:14px}',
+      'html.hmx-vp-on .hmx-vp .hmx-vp-fv .card-fav-btn{width:34px !important;height:34px !important;min-width:34px;padding:0 !important;margin:0 !important;border:0 !important;background:none !important;box-shadow:none !important;display:flex !important;align-items:center;justify-content:center}',
+      'html.hmx-vp-on .hmx-vp .hmx-vp-fv .card-fav-btn svg{width:26px !important;height:26px !important}',
+      '.hmx-vp-fl{display:flex;align-items:center;gap:6px;font:600 15px Inter,system-ui,sans-serif}.hmx-vp-fl svg{width:25px;height:25px;fill:none;stroke:#f3ece6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.hmx-vp-by{padding:6px 0 0;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#d8ccd2}.hmx-vp-by b{color:#f3ece6}',
+      '.hmx-vp-cp{padding:6px 0 0;font:400 14px/1.45 Inter,system-ui,sans-serif}.hmx-vp-cp .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word}.hmx-vp-cp.open .t{display:block}',
+      '.hmx-vp-cp b{font-weight:700}.hmx-vp-mo{background:none;border:0;padding:2px 0 0;color:#9e9298;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}',
+      'html.hmx-vp-on .hmx-vp > .model-body > .tags{margin-top:10px !important}',
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -2228,7 +2260,8 @@
     var on1 = on('dashTiles'); document.documentElement.classList.toggle('hmx-dh', on1);
     if (!on1) return;
     var e = document.getElementById('my-edit-btn'); if (!e) return;
-    var fr = LANG_FR(), k = (fr ? 'fr' : 'en') + (on('telegramSub') ? 't' : '');
+    var mA = on('menuAllege'); /* v74 : tiroir allégé */
+    var fr = LANG_FR(), k = (fr ? 'fr' : 'en') + (on('telegramSub') ? 't' : '') + (mA ? 'A' : '');
     var row = e.parentElement.querySelector(':scope > .hmx-dh-row');
     if (!row) { row = document.createElement('div'); row.className = 'hmx-dh-row'; e.before(row); }
     var dr = e.parentElement.querySelector(':scope > .hmx-dh-dr');
@@ -2251,11 +2284,11 @@
       dr.className = 'hmcn-drawer hmx-dh-dr' + (open ? ' open' : '');
       var SOON = '<span class="hmx-ly-soon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' + (fr ? 'À venir' : 'In the making') + '</span>';
       var IT = function (ic, t, d) { return '<div class="hmx-ly-it"><svg viewBox="0 0 24 24">' + ic + '</svg><div>' + t + '<small>' + d + '</small></div>' + SOON + '</div>'; };
-      dr.innerHTML = '<div class="hmcn-dh"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">4</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
+      dr.innerHTML = '<div class="hmcn-dh"><img src="' + HELMET + '" alt=""><span class="hmcn-dt"><b>Crafted for our first members</b><i>HoneymoonCherry team</i></span><span class="hmcn-cnt">' + (mA ? 2 : 4) + '</span><span class="hmcn-chev"></span></div><div class="hmcn-db">' +
         IT('<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/>', fr ? 'Démarrer mon live' : 'Start my live', fr ? 'Passe en direct avec tes fans' : 'Go live with your fans') +
-        IT('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', fr ? 'Historique des tips' : 'Tip history', fr ? 'Tous les tips reçus' : 'All the tips you received') +
-        IT('<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2.5-5 2.5-5 5a2.5 2.5 0 0 0 5 0M12 6v2M12 16v2"/>', 'Tokens · lives', fr ? 'Tes gains des lives et shows privés' : 'Your earnings from lives and private shows') +
-        IT('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', fr ? 'Contenus · ce mois' : 'Content · this month', fr ? 'Tes gains des contenus payants' : 'Your earnings from paid content') + '</div>';
+        IT('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', mA ? (fr ? 'Historique des cadeaux' : 'Gift history') : (fr ? 'Historique des tips' : 'Tip history'), mA ? (fr ? 'Tous les cadeaux que tu as reçus' : 'All the gifts you received') : (fr ? 'Tous les tips reçus' : 'All the tips you received')) +
+        (mA ? '' : IT('<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2.5-5 2.5-5 5a2.5 2.5 0 0 0 5 0M12 6v2M12 16v2"/>', 'Tokens · lives', fr ? 'Tes gains des lives et shows privés' : 'Your earnings from lives and private shows')) +
+        (mA ? '' : IT('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', fr ? 'Contenus · ce mois' : 'Content · this month', fr ? 'Tes gains des contenus payants' : 'Your earnings from paid content')) + '</div>';
       dr.querySelector('.hmcn-dh').onclick = function () { dr.classList.remove('open'); var mb = row.querySelector('.more'); if (mb) mb.classList.remove('on'); };
     }
     if (row.nextElementSibling !== dr) row.after(dr);
@@ -2613,6 +2646,57 @@
     var cd = ab.querySelector('.hmx-ab-cd'), cb = ab.querySelector('.hmx-ab-cb');
     ab.querySelector('.hmx-ab-mb button').onclick = function () { IG.abOpen = !IG.abOpen; ab.removeAttribute('data-k'); profilInsta(); if (!IG.abOpen) cd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     requestAnimationFrame(function () { if (!IG.abOpen) cd.classList.toggle('ovf', cb.scrollHeight > cb.clientHeight + 2); });
+  }
+
+  /* v75 — Vignette de l'accueil façon publication Instagram (ordi + mobile).
+     RÈGLE D'OR : changer uniquement ce qui est demandé, ne rien supprimer.
+     Les vrais boutons (⋮ signaler, cœur favori, Enter) sont déplacés dans la nouvelle présentation : ils gardent leur fonction.
+     Le nom et le pays d'origine restent dans la carte, cachés. Chiffres = vraies données uniquement.
+     Débloquer : SW.vignettePost.bloque = false. */
+  var VP_SH = '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3.2v5.3c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6.2z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>';
+  var VP_US = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>';
+  var VP_CH = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+  function vignettePost() {
+    var onV = on('vignettePost'); document.documentElement.classList.toggle('hmx-vp-on', onV); if (!onV) return;
+    if (typeof roster === 'undefined' || !roster) return;
+    var fr = LANG_FR();
+    document.querySelectorAll('#vitrine-grid-row1 .model-card.social-feed-card').forEach(function (card) {
+      var fav = card.querySelector('.card-fav-btn'); if (!fav) return;
+      var id = fav.getAttribute('data-id'), m = roster.find(function (x) { return x && x.id === id; }); if (!m) return;
+      var ph = card.querySelector(':scope > .model-photo'), body = card.querySelector(':scope > .model-body'); if (!ph || !body) return;
+      var st = ph.querySelector(':scope > .status'), stTx = st ? st.textContent.trim() : '', stOn = !!(st && st.querySelector('.led-green'));
+      var photo = (m.photo && !/about:blank/.test(m.photo)) ? m.photo : '', intro = m.publicIntro || '', n = m.followersCount || 0;
+      var k = [fr ? 'fr' : 'en', m.name, m.country, n, m.verified18 ? 1 : 0, stTx, stOn ? 1 : 0, photo, m.photoType, intro].join('|');
+      if (card.getAttribute('data-vp') === k) return;
+      card.setAttribute('data-vp', k); card.classList.add('hmx-vp');
+      var rp = card.querySelector('.card-report-btn'), ent = card.querySelector('.vitrine-enter-btn'), tags = body.querySelector(':scope > .tags');
+      /* en-tête */
+      var hd = card.querySelector(':scope > .hmx-vp-hd'); if (!hd) { hd = document.createElement('div'); hd.className = 'hmx-vp-hd'; card.insertBefore(hd, card.firstChild); }
+      var av = photo && m.photoType !== 'video' ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : esc(((m.name || '?').charAt(0) || '?').toUpperCase());
+      hd.innerHTML = '<span class="hmx-vp-av"><i>' + av + '</i></span><div class="hmx-vp-nm"><b>' + esc(m.name || '') + '</b><span>' + esc(m.country || '—') + (m.verified18 ? '<em class="hmx-vp-vf">' + VP_SH + (fr ? 'Vérifiée 18+' : 'Verified 18+') + '</em>' : '') + '</span></div>' +
+        (stTx ? '<span class="hmx-vp-st">' + esc(stTx) + '<i class="' + (stOn ? 'g' : 'r') + '"></i></span>' : '') + '<span class="hmx-vp-rp"></span>';
+      if (rp) hd.querySelector('.hmx-vp-rp').appendChild(rp);
+      /* barre dorée Enter (le vrai bouton) */
+      if (ent) {
+        if (!ent.getAttribute('data-vp-l')) ent.setAttribute('data-vp-l', ent.textContent.trim());
+        ent.innerHTML = '<span>' + esc(ent.getAttribute('data-vp-l')) + '</span>' + VP_CH;
+        if (ph.nextElementSibling !== ent) ph.after(ent);
+      }
+      /* actions + abonnés + description */
+      var old = body.querySelector(':scope > .hmx-vp-x'); if (old) old.remove();
+      var x = document.createElement('div'); x.className = 'hmx-vp-x';
+      x.innerHTML = '<div class="hmx-vp-ac"><span class="hmx-vp-fv"></span><span class="hmx-vp-fl">' + VP_US + n + '</span></div>' +
+        '<div class="hmx-vp-by">' + (fr ? 'Suivie par <b>' + n + ' abonné' + (n > 1 ? 's' : '') + '</b>' : 'Followed by <b>' + n + ' follower' + (n === 1 ? '' : 's') + '</b>') + '</div>' +
+        (intro ? '<div class="hmx-vp-cp"><span class="t"><b>' + esc(m.name || '') + '</b> ' + esc(intro) + '</span><button type="button" class="hmx-vp-mo" hidden>' + (fr ? 'plus' : 'more') + '</button></div>' : '');
+      x.querySelector('.hmx-vp-fv').appendChild(fav);
+      if (tags) body.insertBefore(x, tags); else body.appendChild(x);
+      var cp = x.querySelector('.hmx-vp-cp');
+      if (cp) {
+        var tt = cp.querySelector('.t'), mo = cp.querySelector('.hmx-vp-mo');
+        mo.onclick = function (e) { e.stopPropagation(); var o = !cp.classList.contains('open'); cp.classList.toggle('open', o); mo.textContent = o ? (fr ? 'moins' : 'less') : (fr ? 'plus' : 'more'); };
+        requestAnimationFrame(function () { mo.hidden = !(tt.scrollHeight > tt.clientHeight + 2); });
+      }
+    });
   }
 
   function pfCover() {
@@ -4267,6 +4351,7 @@
     try { vgWrap(); rmWrap(); rmButtons(); rmVignettes(); pfCover(); } catch (e) {}
     try { pfFrame(); } catch (e) { console.error('chantier profil cadre', e); }
     try { profilInsta(); } catch (e) { console.error('chantier profil instagram', e); } /* v71 */
+    try { vignettePost(); } catch (e) { console.error('chantier vignette post', e); } /* v75 */
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }
@@ -4325,6 +4410,7 @@
 
     /* v73 : partie « Paid gallery » du dashboard cachée (pas supprimée). Débloquer : SW.sansPayant.bloque = false */
     document.documentElement.classList.toggle('hmx-np', on('sansPayant'));
+    document.documentElement.classList.toggle('hmx-m74', on('menuAllege')); /* v74 */
     var zP = document.getElementById('my-paid-content-zone'); if (zP && zP.parentElement) zP.parentElement.classList.add('hmx-np-hide');
     // Galerie payante (Content) : floutée + bandeau, la partie gratuite reste ouverte
     if (on('galeriePayante')) {
@@ -4374,6 +4460,7 @@
   /* ---------- Menu créatrice : tiroir des fonctionnalités en préparation ----------
      Ordre et numéros fixes (1 à 7). Une partie débloquée (false) n'entre pas
      dans le tiroir : elle reste à sa place d'origine dans sa catégorie. */
+  var M74_HIDE = ['my-tab-btn-tipmenu', 'my-tab-btn-games', 'my-tab-btn-privateshow', 'my-tab-btn-ca']; /* v74 */
   var DRAWER = ['my-tab-btn-tipmenu', 'my-tab-btn-games', 'my-tab-btn-privateshow', 'my-tab-btn-ca', 'my-tab-btn-coach', 'my-tab-btn-rules', 'my-tab-btn-legal'];
   function drawer() {
     document.querySelectorAll('.my-tabs.hm-cat-wrap').forEach(function (wrap) {
@@ -4414,6 +4501,8 @@
         body.appendChild(x.b);
       });
       dr.querySelector('.hmcn-cnt').textContent = String(all.length);
+      /* v74 : tiroir du menu caché quand tout ce qu'il contient est caché (menuAllege) */
+      dr.classList.toggle('hmx-m74-empty', on('menuAllege') && all.every(function (x) { return M74_HIDE.indexOf(x.b.id) >= 0; }));
       // Catégorie vidée par le tiroir : cachée (elle revient si une partie est débloquée)
       wrap.querySelectorAll(':scope > .hm-cat').forEach(function (cat) {
         cat.classList.toggle('hmcn-cat-empty', !cat.querySelector('.hm-cat-grid > *'));

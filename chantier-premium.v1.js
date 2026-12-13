@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v79 : MESSAGES (côté créatrice) en liste façon réseau social : avatar rond doré, nom, dernier message, pastille dorée avec le vrai nombre de non lus. Apparence seulement (CSS) : clic, badges de commandes et trophée d'abonné inchangés. Interrupteur : msgSocial.
    v78 : REEL PRINCIPAL en habillage réseau social noir et or (carte vidéo, boutons dorés pleine largeur, note encadrée). Apparence seulement : tous les boutons et réglages restent (Choisir une vidéo, Enregistrer, Supprimer, Visible, lien). Pas de ♥ 💬 ➤ 🔖 (option A). Interrupteur : reelSocial.
    v77 : accueil créatrice = 4 symboles (Catalogue, Reels, Salon, Messages) + mini tableau de bord (chiffres réels : photos, teasers, reels, coffre, non lus, conversations, commandes en attente) ; profil public = 3 rangées « bientôt » quand teasers / catalogue vides. Interrupteurs : accueil4, pubVide.
    v76f : « Modifier mes infos » — barre du haut retirée (titre + croix d'origine), pourcentages à la taille des autres textes avec jauge simple (boutons – / + gardés). v76e : FIL D'ACTUALITÉ façon réseau social (clé feedSocial) — carte « Quoi de neuf ? » (Reel / Teaser / Photo), anneaux dorés, grille serrée noir et or. Mêmes boutons, mêmes envois, mêmes limites. v76d : « Modifier mes infos » façon réseau social (clé editSocial) — barre du haut (retour / titre / Enregistrer), photo ronde, bannière, compteur de la bio, biographie en blocs repliables, statut en switch, pourcentages en icônes SVG au design premium. Mêmes champs, mêmes ids, même enregistrement. v76c : ACCUEIL — nom retiré de l'en-tête ; note des règles dans un cadre transparent ; niveaux refaits en badges « compte vérifié » (6 paliers du site, barre de progression, 3 colonnes). Ancienne barre de niveau cachée, pas supprimée. v76b : correctif structure (bloc du haut dans son conteneur). v76 : ACCUEIL DU DASHBOARD façon réseau social (ordi + mobile) — en-tête avec le nom ; photo ronde + Abonnements / Abonnés / J'aime (vrais chiffres) ; nom, niveau, bio ; rangée Modifier mes infos / Abonnement Telegram / Plus (gardée) ; carte « Ton tableau de bord » (niveau + règles dépliables) ; onglets Catalogue / Reels / Salon des fans avec ses vraies photos et reels. Anciens éléments cachés, pas supprimés. Clé : accueilSocial.
@@ -232,6 +233,7 @@
     universe:      { bloque: true, nom: 'Cartes « Universe » de l\'accueil + menu Universe (titre : One world…)' },
     pageModele:    { bloque: true, nom: 'Vignette accueil + page modèle : sans Cam & Content, boutons Apple premium, Subscribe → /premium, menus en construction en bas (v15)' },
     outilsCreatrice:{ bloque: true, nom: 'Espace créatrice : calendrier + notes en design Apple premium (v19)' },
+    msgSocial:     { bloque: true, nom: 'Messages v79 (ordi + mobile) : liste des conversations façon réseau social noir et or (apparence seulement)' },
     reelSocial:    { bloque: true, nom: 'Reel principal v78 (ordi + mobile) : habillage réseau social noir et or (apparence seulement, aucun bouton retiré)' },
     accueil4:      { bloque: true, nom: 'Accueil v77 : 4e symbole Messages + mini tableau de bord sous chaque symbole (chiffres réels seulement)' },
     pubVide:       { bloque: true, nom: 'Profil public v77 : Teasers / Catalogue vides = 3 rangées de cases grises + texte « bientôt »' },
@@ -1573,6 +1575,17 @@
       'html.hmx-mrs #my-tab-panel-teaser .btn{transform:none !important;transition:none !important}',
       'html.hmx-mrs #my-tab-panel-teaser textarea,html.hmx-mrs #my-tab-panel-teaser input[type=text]{background:#17131a !important;border:1px solid #2a2430 !important;color:#f4efe6 !important}',
       'html.hmx-mrs #my-tab-panel-teaser div[style*="justify-content:space-between"]{background:#17131a !important;border:1px solid #2a2430 !important}',
+      /* v79 — Messages (créatrice) façon réseau social noir et or (clé msgSocial). Apparence seulement. */
+      'html.hmx-ms #my-tab-panel-messages{max-width:470px;margin-left:auto !important;margin-right:auto !important;padding:0 14px 22px}',
+      'html.hmx-ms #my-tab-panel-messages > h2{font:700 20px/1.25 Inter,system-ui,sans-serif !important}',
+      'html.hmx-ms #my-tab-panel-messages > p{color:#9b93a3 !important;font-size:13.5px !important;max-width:none !important}',
+      'html.hmx-ms #my-messages-zone{max-width:none !important;margin-top:14px !important}',
+      'html.hmx-ms #my-messages-zone .conv-list-row{background:none !important;border:0 !important;border-radius:0 !important;border-top:1px solid #1f1a22 !important;padding:12px 2px !important;margin:0 !important;gap:14px;transform:none !important;transition:none !important}',
+      'html.hmx-ms #my-messages-zone .conv-list-avatar{width:54px;height:54px;flex:0 0 54px;background:#241d1a !important;border:0 !important;box-shadow:0 0 0 2px #0b090c,0 0 0 4px #d8b970}',
+      'html.hmx-ms #my-messages-zone .conv-list-name{font:600 15px/1.3 Inter,system-ui,sans-serif !important;color:#f4efe6 !important}',
+      'html.hmx-ms #my-messages-zone .conv-list-preview{font:400 13.5px/1.4 Inter,system-ui,sans-serif !important;color:#9b93a3 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html.hmx-ms #my-messages-zone .conv-list-body{min-width:0;flex:1}',
+      'html.hmx-ms #my-messages-zone .conv-unread-badge{background:#d8b970 !important;color:#2a1a0c !important;font:700 11px/20px Inter,system-ui,sans-serif !important;min-width:20px;height:20px;padding:0 6px;border-radius:999px;box-sizing:border-box;text-align:center}',
       /* v76e — Fil d'actualité façon réseau social noir et or (clé feedSocial) */
       '.hmx-df.hmx-fs{max-width:470px;margin-left:auto;margin-right:auto}',
       '.hmx-fs h2 i{background:linear-gradient(160deg,#f3dca0,#b8935a) !important}.hmx-fs h2 svg{stroke:#2a1a0c !important}',
@@ -4814,6 +4827,7 @@
     try { filActu(); } catch (e) { console.error('chantier fil actu', e); }
     try { profilLayout(); } catch (e) { console.error('chantier profil layout', e); }
     try { dfWrap(); dfMenu(); dashTiles(); tgWire(); } catch (e) { console.error('chantier dashboard v62', e); }
+    try { document.documentElement.classList.toggle('hmx-ms', on('msgSocial')); } catch (e) { console.error('chantier messages', e); } /* v79 */
     try { mainReel(); document.documentElement.classList.toggle('hmx-uni', on('uniTailles')); } catch (e) { console.error('chantier main reel', e); }
     try { salonFans(); } catch (e) { console.error('chantier salon des fans', e); }
     try { /* v67 accueil épuré */ var acc = on('accueilEpure'); document.documentElement.classList.toggle('hmx-acc', acc);

@@ -36,6 +36,7 @@
    v46 : le lien du site honeymooncherry.com passe le filtre du chat privé (liens externes toujours bloqués).
    v47 : plus de « Signaler » sur ses propres messages (menu ⋮). Clé : chatNoSelfReport.
    v48 : Mon espace — 1re rubrique « Accueil et profil » + icône maison. Clé : menuAccueil.
+   v68 : salon — carte « Sois le premier » réduite pour tenir entière à l'écran (clair + sombre, ordi + mobile) ; « Rejoindre le salon » ouvre directement « Créer un compte membre », sans flash de page ; clic fantôme bloqué à l'entrée du salon. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v67 : accueil épuré (ordi + mobile) — grand titre et texte de l'accueil cachés (pas supprimés) ; ordi : bloc Bienvenue + Rejoindre centré et resserré, trait doré entre Reels et Nos créatrices ; icône ▶ Reels alignée avec la photo de la créatrice. Clé : accueilEpure. RÈGLE D'OR : changer uniquement ce qui est demandé.
    v66 : salon — messages affichés seulement depuis l'ouverture (tests cachés, pas supprimés), carte « Sois le premier à discuter » (salon + entrée), carte « Reels à venir », mobile : boutons Reels | Catalogue côte à côte ; « Photos » devient « Catalogue » dans le profil et le dashboard.
    v65 : salon — page d'entrée en un seul hero (cerises + règles + Entrer dans le salon) ; bouton Entrer solide ; « Rejoindre le salon » ferme la page profil avant la connexion ; photo de la créatrice de secours ; anciens messages hors règles cachés.
@@ -1329,6 +1330,10 @@
       '.hmcn-col-badge{display:flex !important;align-items:center;gap:8px;margin-top:6px;width:max-content;max-width:100%;padding:4px 10px 4px 4px;border-radius:10px;background:rgba(10,4,14,.6);border:1px solid rgba(232,190,150,.45);font:700 10.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f1d48c;white-space:normal}',
       '.hmcn-col-badge img{height:24px;width:auto;flex:0 0 auto}',
       '#hmcn-pop .hmcn-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:rgba(255,255,255,.55);font-size:22px;line-height:1;cursor:pointer}',
+      /* v68 carte « Sois le premier » réduite — RÈGLE D'OR : changer uniquement ce qui est demandé */
+      '.lg-first{max-width:300px !important;padding:12px 14px !important;border-radius:18px !important}',
+      '.lg-first i{width:40px !important;height:40px !important;margin:0 auto 6px !important}.lg-first i .lg-ic{width:20px !important;height:20px !important}',
+      '.lg-first b{font-size:15px !important;line-height:1.25 !important;margin-bottom:4px !important}.lg-first span{font-size:12px !important;line-height:1.4 !important;display:block}',
       /* v67 accueil épuré — RÈGLE D'OR : changer uniquement ce qui est demandé. Débloquer : SW.accueilEpure.bloque = false */
       'html.hmx-acc #t-vitrine-title,html.hmx-acc #t-vitrine-body{display:none !important}',
       'html.hmx-acc .hm-reels-title{margin-left:6px}',
@@ -1831,6 +1836,7 @@
   /* ---------- Ouverture plein écran ---------- */
   function lgOpen(id, creator) {
     if (!id) return;
+    window.__hmxLgAt = Date.now(); /* v68 : anti clic fantôme */
     lgClose();
     LG.id = id; LG.creator = !!creator; LG.msgs = []; LG.prof = {};
     var o = document.createElement('div'); o.id = 'hmx-lounge'; o.className = 'lg-th-' + lgTheme();
@@ -1927,7 +1933,10 @@
     var w = document.querySelector('#hmx-lounge .lg-in-wrap'); if (!w) return;
     if (!lgLoggedIn()) {
       w.innerHTML = '<div class="lg-lock">' + lgT('Connecte-toi ou crée ton compte gratuit pour écrire dans le salon.', 'Log in or create your free account to write in the lounge.') + '<button type="button">' + lgT('Rejoindre le salon', 'Join the lounge') + '</button></div>';
-      w.querySelector('button').onclick = function () { lgClose(); try { if (typeof closeVitrineRoom === 'function') closeVitrineRoom(); } catch (e) {} setTimeout(function () { try { openMemberModal(); window.scrollTo(0, 0); } catch (e) {} }, 60); };
+      w.querySelector('button').onclick = function () { /* v68 : pas de clic fantôme, salon gardé à l'écran jusqu'à l'inscription (pas de flash), page « Créer un compte membre » */
+        if (Date.now() - (window.__hmxLgAt || 0) < 800) return;
+        try { if (typeof closeVitrineRoom === 'function') closeVitrineRoom(); } catch (e) {}
+        setTimeout(function () { try { openMemberModal(); var u = memberAuth && memberAuth.currentUser; if ((!u || u.isAnonymous) && typeof renderMemberSignup === 'function') renderMemberSignup(); window.scrollTo(0, 0); } catch (e) {} lgClose(); }, 60); };
       return;
     }
     if (w.querySelector('.lg-in')) return;

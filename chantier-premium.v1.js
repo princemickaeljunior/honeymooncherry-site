@@ -263,6 +263,9 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    jaugesSocial: { bloque: true, nom: 'Jauges v82c (ordi + mobile) : style réseau social (cadres compacts, icônes SVG brillantes, barre violet → rose) ; « Seduction » devient « Sociabilité » ; titre « Mon univers » (maquette 81)' },
+    legalCaches: { bloque: true, nom: 'Cadre légal v82c : les 2 chapitres floutés (Protection des mineurs à l’accès, Règles par format) sont CACHÉS (pas supprimés), numéros remis à la suite (maquette 75)' },
+    coachStream: { bloque: true, nom: 'Coach HoneymoonCherry v82c (créatrice, ordi + mobile) : page « stream » façon Instagram — marque du site, sujets en ronds, posts sourcés, icônes SVG premium ; l’ancien contenu du Coach est caché, pas supprimé (maquette 80)' },
     profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
@@ -2588,6 +2591,68 @@
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-intro{color:#e6dcec !important;font:400 13px/1.55 Inter,system-ui,sans-serif}',
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-h{font:700 10px/1 Inter,system-ui,sans-serif !important;color:#e3c27a !important;letter-spacing:.2em !important;margin:16px 0 8px !important}',
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-law{border-left:3px solid #e3c27a !important;background:rgba(227,194,122,.07) !important;border-radius:0 12px 12px 0 !important}',
+      /* v82c jaugesSocial : jauges façon réseau social (maquette 81) */
+      'html.hmx-js #edit-modal.hmx-es .desire-pct-row{padding:10px 12px !important;margin:0 0 8px !important;border-radius:16px !important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)) !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}',
+      'html.hmx-js #edit-modal.hmx-es .desire-pct-row > label{margin:0 0 8px !important;font:650 14px/1.2 Inter,system-ui,sans-serif !important}',
+      'html.hmx-js #edit-modal.hmx-es .desire-pct-row label span[id$="-val"]{font:800 13px/1 Inter,system-ui,sans-serif !important;color:#f5b4e6 !important}',
+      'html.hmx-js #edit-modal.hmx-es .hmx-es-sq{position:relative;overflow:hidden;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:var(--g,linear-gradient(150deg,#c4b5fd,#7c3aed 55%,#4c1d95));box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),0 6px 14px var(--s,rgba(124,58,237,.4));color:#fff}',
+      'html.hmx-js #edit-modal.hmx-es .hmx-es-sq:before{content:"";position:absolute;left:2px;right:2px;top:1px;height:48%;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}',
+      'html.hmx-js #edit-modal.hmx-es .hmx-es-sq svg{position:relative;width:19px;height:19px;stroke:#fff;fill:rgba(255,255,255,.28);filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}',
+      'html.hmx-js #edit-modal.hmx-es .hmx-pct{gap:9px !important}',
+      'html.hmx-js #edit-modal.hmx-es .hmx-pct button{width:26px !important;height:26px !important;border-radius:50% !important;font:600 15px/1 Inter,system-ui,sans-serif !important;color:#eadcff !important;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.22),rgba(255,255,255,.05) 70%) !important;border:1px solid rgba(255,255,255,.18) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}',
+      'html.hmx-js #edit-modal.hmx-es input[type=range]{height:6px !important;padding:0 !important;border:0 !important;box-sizing:border-box !important;border-radius:6px !important;background:linear-gradient(90deg,#8b5cf6 0,#ec4899 var(--p,0%),rgba(255,255,255,.1) var(--p,0%)) !important}',
+      'html.hmx-js #edit-modal.hmx-es input[type=range]::-webkit-slider-thumb{width:16px !important;height:16px !important;background:radial-gradient(circle at 35% 30%,#fff,#ece4f5) !important;box-shadow:0 2px 6px rgba(0,0,0,.4),0 0 0 3px rgba(236,72,153,.3) !important}',
+      'html.hmx-js #edit-modal.hmx-es input[type=range]::-moz-range-thumb{width:16px !important;height:16px !important;background:#f6efe6 !important;box-shadow:0 2px 6px rgba(0,0,0,.4),0 0 0 3px rgba(236,72,153,.3) !important}',
+      'html.hmx-js #edit-modal.hmx-edit h3.hmx-js-h{display:block !important;margin:0 0 4px !important;font:800 22px/1.2 Inter,system-ui,sans-serif !important;color:#f6f0fa !important;letter-spacing:-.01em}',
+      /* v82c legalCaches : chapitres floutés cachés (pas supprimés) */
+      'html.hmx-lc details.hmcn-lock[id="hm-legal-ch-access"],html.hmx-lc details.hmcn-lock[id="hm-legal-ch-formats"],html.hmx-lc .lg-toc button[data-target="hm-legal-ch-access"],html.hmx-lc .lg-toc button[data-target="hm-legal-ch-formats"]{display:none !important}',
+      /* v82c coachStream : Coach HoneymoonCherry façon stream (maquette 80) */
+      'html.hmx-cst #my-tab-panel-coach > :not(#hmx-cst){display:none !important}',
+      'html.hmx-cst #my-tab-panel-coach > #hmx-cst{display:block !important}',
+      '#hmx-cst{position:relative;margin:10px 0 24px;padding:14px 12px 16px;border-radius:26px;overflow:hidden;color:#f6f0fa;font-family:Inter,system-ui,sans-serif;background:radial-gradient(130% 45% at 50% 0%,#57308a 0%,#2c1846 42%,#150c20 78%,#0e0816 100%);border:1px solid rgba(216,180,254,.18)}',
+      '#hmx-cst svg.ci{width:20px;height:20px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmx-cst .sk{position:absolute;color:#f5d0fe;font-size:12px;opacity:.6;pointer-events:none;animation:hmxCsTw 3.2s ease-in-out infinite}',
+      '@keyframes hmxCsTw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.8;transform:scale(1.15)}}',
+      '#hmx-cst .hero{position:relative;border-radius:24px;height:200px;overflow:hidden;background:linear-gradient(155deg,rgba(168,85,247,.42),rgba(236,72,153,.16) 60%,rgba(20,10,30,.4));border:1px solid rgba(233,213,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}',
+      '#hmx-cst .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,rgba(255,255,255,.12),transparent 70%)}',
+      '#hmx-cst .hero img{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(290px,80%);animation:hmxCsFl 5s ease-in-out infinite}',
+      '@keyframes hmxCsFl{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-56%)}}',
+      '#hmx-cst .live{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#ff5fa2,#d81b75);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(236,72,153,.5)}',
+      '#hmx-cst .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:hmxCsPu 1.6s ease-in-out infinite}',
+      '@keyframes hmxCsPu{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 5px rgba(255,255,255,0)}}',
+      '#hmx-cst .hero .t{position:absolute;left:0;right:0;bottom:62px;text-align:center;font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:#f3e8ff;padding:0 10px}',
+      '#hmx-cst .btns{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}',
+      '#hmx-cst .b1,#hmx-cst .b2{flex:1;min-width:0;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;font:700 13px/1 Inter,system-ui,sans-serif;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}',
+      '#hmx-cst .b1{border:0;background:linear-gradient(180deg,#b06bff,#7c3aed 55%,#6d28d9);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 5px rgba(0,0,0,.25),0 8px 20px rgba(124,58,237,.55)}',
+      '#hmx-cst .b2{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}',
+      '#hmx-cst .b2.on{background:rgba(232,200,119,.18);border-color:rgba(232,200,119,.6);color:#f7e3ad}',
+      '#hmx-cst .b1 svg,#hmx-cst .b2 svg{width:16px;height:16px;stroke:currentColor}',
+      '#hmx-cst .st{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin:14px -12px 12px;padding:2px 12px}#hmx-cst .st::-webkit-scrollbar{display:none}',
+      '#hmx-cst .st button{flex:none;width:66px;background:none;border:0;padding:0;text-align:center;font:600 10.5px/1.2 Inter,system-ui,sans-serif;color:#eadcff;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '#hmx-cst .ring{box-sizing:border-box;width:60px;height:60px;margin:0 auto 5px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,#f7e3ad,#ec4899,#a855f7,#f7e3ad)}',
+      '#hmx-cst .st button:not(.on) .ring{background:conic-gradient(from 200deg,rgba(247,227,173,.55),rgba(236,72,153,.55),rgba(168,85,247,.55),rgba(247,227,173,.55))}#hmx-cst .st button.on{color:#fff}',
+      '#hmx-cst .ring span{box-sizing:border-box;position:relative;overflow:hidden;display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;border:2.5px solid #1a0f28;background:radial-gradient(circle at 35% 25%,#4a2a70,#1e1230 70%)}',
+      '#hmx-cst .ring span:before{content:"";position:absolute;left:9px;right:9px;top:3px;height:40%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0))}',
+      '#hmx-cst .ring svg{position:relative;width:25px;height:25px;stroke:url(#hmxCsGold);fill:url(#hmxCsGoldF);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}',
+      '#hmx-cst .post{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:13px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}',
+      '#hmx-cst .pu{display:flex;align-items:center;gap:9px;font:700 13px/1.2 Inter,system-ui,sans-serif}',
+      '#hmx-cst .av{box-sizing:border-box;flex:none;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(#f7e3ad,#ec4899,#a855f7,#f7e3ad)}#hmx-cst .av b{box-sizing:border-box;display:flex;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#3a2350,#160d20);align-items:center;justify-content:center;font:800 12px/1 Inter,system-ui,sans-serif;color:#f0d79a;border:2px solid #1a0f28}',
+      '#hmx-cst .pu small{display:block;font:500 11px/1.3 Inter,system-ui,sans-serif;color:#c9b6dc;margin-top:2px}#hmx-cst .vf{width:15px;height:15px;stroke:#fff;fill:#8b5cf6;vertical-align:-3px;margin-left:3px}',
+      '#hmx-cst .pt{font:800 15.5px/1.3 Inter,system-ui,sans-serif;margin:11px 0 6px;color:#fff}#hmx-cst .pp{font:400 13px/1.55 Inter,system-ui,sans-serif;color:#e6dbf0;margin:0}',
+      '#hmx-cst ol{margin:10px 0 0;padding:0 0 0 20px;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#efe6f7}#hmx-cst ol li{margin:0 0 6px}#hmx-cst ol li::marker{color:#f0d79a;font-weight:800}',
+      '#hmx-cst .more{display:none}#hmx-cst .post.open .more{display:block}',
+      '#hmx-cst .src{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#hmx-cst .src a{display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1.2 Inter,system-ui,sans-serif;color:#f0d79a;border-radius:10px;padding:5px 9px;background:rgba(232,200,119,.1);border:1px solid rgba(232,200,119,.35);text-decoration:none}#hmx-cst .src svg{width:12px;height:12px;stroke:#f0d79a}',
+      '#hmx-cst .act{display:flex;align-items:center;gap:8px;margin-top:11px}',
+      '#hmx-cst .ab{position:relative;overflow:hidden;flex:none;width:36px;height:36px;padding:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '#hmx-cst .ab:before{content:"";position:absolute;left:3px;right:3px;top:1px;height:45%;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none}',
+      '#hmx-cst .ab svg{position:relative;width:18px;height:18px;stroke:#f3e8ff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}',
+      '#hmx-cst .ab.on{background:linear-gradient(180deg,#ff5fa2,#d81b75);border-color:transparent}#hmx-cst .ab.on svg{fill:#fff;stroke:#fff}',
+      '#hmx-cst .ab.sv.on{background:linear-gradient(180deg,#f7e3ad,#c99a4c)}#hmx-cst .ab.sv.on svg{fill:#2a1a06;stroke:#2a1a06}',
+      '#hmx-cst .rd{margin-left:auto;height:36px;padding:0 14px;border:0;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 12.5px/1 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#f7e3ad,#c99a4c);color:#2a1a06;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px rgba(201,154,76,.35);cursor:pointer}#hmx-cst .rd svg{width:14px;height:14px;stroke:#2a1a06;transition:transform .2s}#hmx-cst .post.open .rd svg{transform:rotate(90deg)}',
+      '#hmx-cst .note{margin:4px 2px 0;font:400 11.5px/1.5 Inter,system-ui,sans-serif;color:#b9a8c9;text-align:center}',
+      '#hmx-cst .empty{padding:22px 10px;text-align:center;color:#cdb8e6;font:500 13px/1.5 Inter,system-ui,sans-serif}',
+      '@media (min-width:701px){#hmx-cst{max-width:620px;margin-left:auto;margin-right:auto;padding:18px 18px 20px}#hmx-cst .hero{height:230px}#hmx-cst .st{margin-left:0;margin-right:0;padding:2px 0}}',
+      '@media (prefers-reduced-motion:reduce){#hmx-cst .sk,#hmx-cst .hero img,#hmx-cst .live i{animation:none}}',
       /* v82b profilViolet : profil de la modèle aux couleurs de l'accueil (seules les couleurs changent) */
       'html.hmx-pv #vitrine-room{background:linear-gradient(180deg,#2a1d3c 0%,#241932 30%,#1a1125 62%,#0e0914 100%) !important}',
       'html.hmx-pv #vitrine-room .fullpage-header{background:#1b1320 !important;border-bottom-color:rgba(160,120,200,.18) !important}',
@@ -7180,6 +7245,231 @@
     hostPlace();
   }
 
+  /* ================= v82c jaugesSocial ================= */
+  var JS_G = { flirt: ['#ff8fb8,#f43f74 55%,#be123c', 'rgba(244,63,116,.45)'], playful: ['#fde68a,#f59e0b 55%,#b45309', 'rgba(245,158,11,.4)'], talkative: ['#a5b4fc,#7c3aed 55%,#4c1d95', 'rgba(124,58,237,.45)'], seduction: ['#f0abfc,#c026d3 55%,#86198f', 'rgba(192,38,211,.45)'], humor: ['#fcd34d,#f97316 60%,#c2410c', 'rgba(249,115,22,.4)'], travel: ['#93c5fd,#6366f1 55%,#4338ca', 'rgba(99,102,241,.45)'], music: ['#f9a8d4,#db2777 55%,#9d174d', 'rgba(219,39,119,.45)'], restaurants: ['#fdba74,#e11d48 60%,#9f1239', 'rgba(225,29,72,.4)'], movies: ['#67e8f9,#0ea5e9 55%,#0369a1', 'rgba(14,165,233,.4)'], food: ['#fca5a5,#ef4444 55%,#991b1b', 'rgba(239,68,68,.4)'] };
+  var JS_SOC = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
+  var JS_LBL = { fr: 'Sociabilité', en: 'Sociability', es: 'Sociabilidad', it: 'Socievolezza' };
+  var JS_OLD = null;
+  function jaugesSocial() {
+    var onJ = on('jaugesSocial'); document.documentElement.classList.toggle('hmx-js', onJ);
+    try {
+      if (typeof I18N !== 'undefined' && I18N) {
+        if (onJ && !JS_OLD) { JS_OLD = {}; Object.keys(JS_LBL).forEach(function (l) { if (I18N[l]) { JS_OLD[l] = I18N[l].desireTheme_seduction; I18N[l].desireTheme_seduction = JS_LBL[l]; } }); OB_TL.seduction = ['Sociabilité', 'Sociability']; OB_TL.talkative = ['Bavarde', 'Talkative']; }
+        if (!onJ && JS_OLD) { Object.keys(JS_OLD).forEach(function (l) { if (I18N[l] && JS_OLD[l] !== undefined) I18N[l].desireTheme_seduction = JS_OLD[l]; }); JS_OLD = null; OB_TL.seduction = ['Séduction', 'Seduction']; OB_TL.talkative = ['Sociabilité', 'Sociability']; }
+      }
+    } catch (e) {}
+    if (!onJ) return;
+    var b = document.getElementById('edit-body'); if (!b) return;
+    var fr = LANG_FR(), rows = b.querySelectorAll('.desire-pct-row');
+    rows.forEach(function (row) {
+      var r = row.querySelector('input[type=range]'); if (!r) return;
+      var key = (r.id || '').replace('ed-bio-pct-', '');
+      var sq = row.querySelector('.hmx-es-sq');
+      if (sq && JS_G[key] && sq.getAttribute('data-js') !== key) {
+        sq.setAttribute('data-js', key); sq.style.setProperty('--g', 'linear-gradient(150deg,' + JS_G[key][0] + ')'); sq.style.setProperty('--s', JS_G[key][1]);
+        if (key === 'seduction') sq.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + JS_SOC + '</svg>';
+      }
+      if (key === 'seduction') {
+        var nm = row.querySelector('label > span:first-child'); var want = JS_LBL[(typeof LANG !== 'undefined' && JS_LBL[LANG]) ? LANG : 'en'];
+        if (nm) { var tn = null; nm.childNodes.forEach(function (c) { if (c.nodeType === 3 && c.textContent.trim()) tn = c; }); if (tn && tn.textContent.trim() !== want) tn.textContent = want; }
+      }
+    });
+    if (!rows.length) return;
+    var box = rows[0].parentElement, h3 = box && box.querySelector(':scope > h3'), p = box && box.querySelector(':scope > p');
+    var tt = fr ? 'Mon univers' : 'My universe', tx = fr ? 'Montre à ta communauté ce qui te ressemble. Sois sincère : tes pourcentages aident tes fans à trouver ce qui vous rapproche.' : 'Show your community what you are like. Be honest: your percentages help your fans find what you have in common.';
+    if (h3 && h3.textContent !== tt) { h3.textContent = tt; h3.classList.add('hmx-js-h'); }
+    if (p && p.textContent !== tx) p.textContent = tx;
+  }
+
+  /* ================= v82c legalCaches ================= */
+  function legalCaches() {
+    var onL = on('legalCaches'); document.documentElement.classList.toggle('hmx-lc', onL);
+    if (!onL) return;
+    document.querySelectorAll('.hm-legal').forEach(function (lg) {
+      var n = 0, list = [];
+      lg.querySelectorAll('details[id^="hm-legal-ch-"]').forEach(function (d) {
+        var hid = d.classList.contains('hmcn-lock') && (d.id === 'hm-legal-ch-access' || d.id === 'hm-legal-ch-formats');
+        if (!hid) { n++; list.push([d.id, n]); var num = d.querySelector(':scope > summary .lg-num'); var w = String(n).padStart(2, '0'); if (num && num.textContent !== w) num.textContent = w; }
+      });
+      list.forEach(function (x) { var bt = lg.querySelector('.lg-toc button[data-target="' + x[0] + '"] span'); var w = String(x[1]).padStart(2, '0'); if (bt && bt.textContent !== w) bt.textContent = w; });
+    });
+  }
+
+  /* ================= v82c coachStream ================= */
+  var CS_I = {
+    cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+    play: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>', bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>', send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    euro: '<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+    shuffle: '<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    spark: '<path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17v4"/><path d="M17 19h4"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+    msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>', share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+    book: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>', arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
+  };
+  function csSvg(k, cls) { return '<svg class="ci' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (CS_I[k] || '') + '</svg>'; }
+  var CS_SRC = {
+    ig: ['Instagram — aide', 'Instagram — help', 'https://help.instagram.com/362497417173378'],
+    igc: ['Instagram — règles', 'Instagram — guidelines', 'https://help.instagram.com/477434105621119'],
+    igh: ['Instagram — centre d’aide', 'Instagram — help centre', 'https://help.instagram.com/'],
+    igcr: ['Instagram pour les créateurs', 'Instagram for creators', 'https://creators.instagram.com/'],
+    tt: ['TikTok — centre d’aide', 'TikTok — help centre', 'https://support.tiktok.com/'],
+    ttc: ['TikTok — règles', 'TikTok — guidelines', 'https://www.tiktok.com/community-guidelines'],
+    tg: ['Telegram — abonnements', 'Telegram — subscriptions', 'https://telegram.org/blog/superchannels-star-reactions-subscriptions'],
+    tgs: ['Telegram — Stars', 'Telegram — Stars', 'https://telegram.org/blog/Telegram-Stars'],
+    ur: ['Urssaf auto-entrepreneur', 'Urssaf (France)', 'https://www.autoentrepreneur.urssaf.fr/'],
+    eco: ['economie.gouv.fr', 'economie.gouv.fr', 'https://www.economie.gouv.fr/entreprises/micro-entreprise-auto-entreprise-charges-sociales'],
+    mbs: ['Meta Business Suite', 'Meta Business Suite', 'https://www.facebook.com/business/tools/meta-business-suite'],
+    ph: ['PHAROS (signalement)', 'PHAROS (reporting)', 'https://www.internet-signalement.gouv.fr/'],
+    cnil: ['CNIL', 'CNIL', 'https://www.cnil.fr/'],
+    hc: ['HoneymoonCherry — CGU', 'HoneymoonCherry — Terms', '#cgu']
+  };
+  var CS_POSTS = [
+    { id: 'trafic', cat: 'trafic', min: 3,
+      t: ['Amène tes fans sur HoneymoonCherry', 'Bring your fans to HoneymoonCherry'],
+      p: ['Ton public est déjà sur tes réseaux : montre-lui où te retrouver.', 'Your audience is already on your socials: show them where to find you.'],
+      l: [['Ajoute honeymooncherry.com dans tes liens Instagram : un profil peut afficher jusqu’à 5 liens.', 'Add honeymooncherry.com to your Instagram links: a profile can show up to 5 links.'],
+          ['Sur TikTok, le lien cliquable dans la bio est réservé aux comptes de 1 000 abonnés ou aux comptes professionnels. Sinon, écris le nom du site dans ta bio.', 'On TikTok, a clickable bio link needs 1,000 followers or a business account. Otherwise, write the site name in your bio.'],
+          ['Annonce ton salon des fans en story, avec un rendez-vous fixe chaque semaine.', 'Announce your fan lounge in your stories, with a fixed weekly meeting time.'],
+          ['Épingle un post qui explique pourquoi te suivre sur HoneymoonCherry.', 'Pin a post explaining why fans should follow you on HoneymoonCherry.']],
+      s: ['ig', 'tt'] },
+    { id: 'accroche', cat: 'comptes', min: 3,
+      t: ['Rends tes comptes accrocheurs', 'Make your accounts catchy'],
+      p: ['Un profil clair et vivant donne envie de s’abonner en quelques secondes.', 'A clear, lively profile makes people want to follow within seconds.'],
+      l: [['Une photo de profil nette, un nom facile à retenir, une bio qui dit qui tu es et ce qu’on trouve chez toi.', 'A sharp profile photo, an easy name, a bio that says who you are and what people get.'],
+          ['Accroche dès les premières secondes de chaque vidéo : un geste, une question, une promesse simple.', 'Hook people in the first seconds of every video: a move, a question, a simple promise.'],
+          ['Publie régulièrement et suis les tendances qui collent à ton style (musique, danse, défis).', 'Post regularly and follow the trends that fit your style (music, dance, challenges).'],
+          ['Réponds aux commentaires : les plateformes mettent en avant les échanges.', 'Reply to comments: platforms push conversations.']],
+      s: ['igcr', 'tt'] },
+    { id: 'communaute', cat: 'communaute', min: 4,
+      t: ['Fonde ta communauté', 'Build your community'],
+      p: ['Des fans fidèles valent plus que des vues sans lendemain.', 'Loyal fans are worth more than one-off views.'],
+      l: [['Donne un nom à ta communauté et crée des petits rituels (le live du dimanche, la question du jour).', 'Name your community and create small rituals (Sunday live, question of the day).'],
+          ['Ton salon des fans HoneymoonCherry est l’endroit pour discuter avec eux et les remercier.', 'Your HoneymoonCherry fan lounge is the place to chat with them and thank them.'],
+          ['Fixe des règles de respect claires : tu protèges ta communauté et ton image.', 'Set clear respect rules: you protect your community and your image.']],
+      s: ['igcr', 'hc'] },
+    { id: 'telegram', cat: 'telegram', min: 4,
+      t: ['Ouvre un abonnement Telegram pour tes fans', 'Open a Telegram subscription for your fans'],
+      p: ['Telegram permet de créer un canal privé payant au mois, réglé en Telegram Stars.', 'Telegram lets you create a private channel with a monthly fee, paid in Telegram Stars.'],
+      l: [['Crée un canal privé, puis : Paramètres du canal > Type de canal > Gérer les liens d’invitation > Créer un nouveau lien, et active « Frais mensuels ».', 'Create a private channel, then: Channel Settings > Channel Type > Manage Invite Links > Create a New Link, and enable "Require Monthly Fee".'],
+          ['Colle ce lien dans ton espace HoneymoonCherry : le bouton « Son abonnement » de ton profil y mène.', 'Paste this link in your HoneymoonCherry space: the "Her subscription" button on your profile leads to it.'],
+          ['Tout ce qui se passe sur Telegram (contenus, paiements) est entre toi et tes abonnés, sous ta responsabilité. HoneymoonCherry ne prend aucune commission.', 'Everything on Telegram (content, payments) is between you and your subscribers, under your responsibility. HoneymoonCherry takes no commission.'],
+          ['Depuis HoneymoonCherry, aucun lien vers de la nudité ou des services sexuels : c’est interdit par nos règles.', 'From HoneymoonCherry, no links to nudity or sexual services: our rules forbid it.']],
+      s: ['tg', 'hc'] },
+    { id: 'tgcaptive', cat: 'telegram', min: 3,
+      t: ['Captive tes abonnés sur Telegram', 'Keep your Telegram subscribers hooked'],
+      p: ['Un abonné reste quand il sait ce qu’il va recevoir, et quand.', 'Subscribers stay when they know what they get, and when.'],
+      l: [['Un message de bienvenue épinglé qui explique le programme de la semaine.', 'A pinned welcome message that explains the weekly programme.'],
+          ['Des coulisses, des avant-premières, des sondages pour les faire participer.', 'Behind the scenes, early access, polls to get them involved.'],
+          ['Tes abonnés peuvent te soutenir avec des réactions en Stars, que tu peux activer dans les paramètres du canal.', 'Subscribers can support you with Star reactions, which you can turn on in channel settings.']],
+      s: ['tg', 'tgs'] },
+    { id: 'revenus', cat: 'revenus', min: 4,
+      t: ['Calcule tes revenus en ligne', 'Work out your online income'],
+      p: ['Ce que tes fans paient n’est pas ce qui arrive dans ta poche : calcule le vrai chiffre.', 'What fans pay is not what ends up in your pocket: work out the real figure.'],
+      l: [['Pars du montant encaissé, puis retire les frais des plateformes (Telegram, boutiques d’applications, conversion).', 'Start from what you receive, then remove platform fees (Telegram, app stores, conversion).'],
+          ['En France, en micro-entreprise, tu déclares ton chiffre d’affaires chaque mois ou chaque trimestre à l’Urssaf, même s’il est à zéro.', 'In France, as a micro-entrepreneur, you declare your turnover to the Urssaf every month or quarter, even if it is zero.'],
+          ['Les cotisations sont un pourcentage fixe de ce chiffre, qui dépend de ton activité : vérifie ton taux sur le site de l’Urssaf et mets cette part de côté.', 'Contributions are a fixed percentage of that turnover, depending on your activity: check your rate on the Urssaf site and set that share aside.'],
+          ['Hors de France, renseigne-toi auprès de l’administration de ton pays.', 'Outside France, check with your own country’s tax office.']],
+      s: ['ur', 'eco'] },
+    { id: 'comptes', cat: 'comptes', min: 3,
+      t: ['Gère plusieurs comptes', 'Manage several accounts'],
+      p: ['Plusieurs réseaux, un seul planning : reste organisée et en sécurité.', 'Several networks, one schedule: stay organised and safe.'],
+      l: [['Instagram permet d’ajouter plusieurs comptes et de passer de l’un à l’autre sans te déconnecter.', 'Instagram lets you add several accounts and switch between them without logging out.'],
+          ['Programme tes publications à l’avance avec Meta Business Suite.', 'Schedule your posts in advance with Meta Business Suite.'],
+          ['Active la double authentification partout et ne partage jamais tes mots de passe.', 'Turn on two-factor authentication everywhere and never share your passwords.']],
+      s: ['igh', 'mbs'] },
+    { id: 'image', cat: 'securite', min: 3,
+      t: ['Protège ton image', 'Protect your image'],
+      p: ['Tes photos et tes vidéos t’appartiennent.', 'Your photos and videos belong to you.'],
+      l: [['Ajoute un petit filigrane (ton nom) sur tes contenus.', 'Add a small watermark (your name) on your content.'],
+          ['Si quelqu’un vole ou republie ton contenu, signale-le directement à la plateforme concernée.', 'If someone steals or reposts your content, report it directly to that platform.'],
+          ['Pour un contenu illégal (chantage, image publiée sans accord), tu peux aussi le signaler sur PHAROS. Sur HoneymoonCherry, utilise le bouton « Signaler ».', 'For illegal content (blackmail, images shared without consent), you can also report it on PHAROS. On HoneymoonCherry, use the "Report" button.']],
+      s: ['ph', 'cnil'] },
+    { id: 'bans', cat: 'securite', min: 3,
+      t: ['Évite les bannissements', 'Avoid getting banned'],
+      p: ['Un compte bloqué, c’est ta communauté perdue : connais les règles.', 'A blocked account means a lost community: know the rules.'],
+      l: [['Lis les règles d’Instagram et de TikTok : nudité et contenus sexuels y sont interdits.', 'Read Instagram’s and TikTok’s rules: nudity and sexual content are forbidden there.'],
+          ['Lingerie, danse et twerk passent souvent, mais restent soumis aux règles de chaque plateforme.', 'Lingerie, dance and twerk often pass, but each platform’s rules still apply.'],
+          ['Évite les liens douteux en bio et les promesses trompeuses.', 'Avoid dodgy links in your bio and misleading promises.']],
+      s: ['igc', 'ttc'] },
+    { id: 'planning', cat: 'comptes', min: 2,
+      t: ['Tiens un planning de publication', 'Keep a posting schedule'],
+      p: ['La régularité bat l’inspiration du moment.', 'Consistency beats last-minute inspiration.'],
+      l: [['Choisis tes jours et tes heures, et tiens-les.', 'Pick your days and times, and stick to them.'],
+          ['Prépare plusieurs contenus d’un coup, puis programme-les.', 'Prepare several pieces at once, then schedule them.'],
+          ['Regarde quelles publications marchent le mieux et refais-en.', 'Check which posts work best and do more of them.']],
+      s: ['mbs', 'igcr'] },
+    { id: 'hc', cat: 'hc', min: 2,
+      t: ['Ce que HoneymoonCherry t’apporte', 'What HoneymoonCherry gives you'],
+      p: ['Des outils simples, gratuits, et pas de fausses promesses.', 'Simple, free tools, and no false promises.'],
+      l: [['Un profil vérifié 18+, tes feeds, ton salon des fans et le chat avec ta communauté.', 'A verified 18+ profile, your feeds, your fan lounge and chat with your community.'],
+          ['Le bouton « Son abonnement » sur ton profil, vers ton canal Telegram.', 'The "Her subscription" button on your profile, leading to your Telegram channel.'],
+          ['Le décor de ton salon au choix.', 'Your choice of lounge decor.'],
+          ['HoneymoonCherry ne prend aucune commission et ne promet aucun revenu : tes résultats dépendent de ton travail et de ta communauté.', 'HoneymoonCherry takes no commission and promises no income: your results depend on your work and your community.']],
+      s: ['hc'] }
+  ];
+  var CS_CATS = [['all', 'all', 'Tout', 'All'], ['trafic', 'trend', 'Trafic', 'Traffic'], ['comptes', 'shuffle', 'Comptes', 'Accounts'], ['communaute', 'users', 'Communauté', 'Community'], ['telegram', 'send', 'Telegram', 'Telegram'], ['revenus', 'euro', 'Revenus', 'Income'], ['securite', 'shield', 'Sécurité', 'Safety'], ['hc', 'star', 'HoneymoonCherry', 'HoneymoonCherry'], ['saved', 'book', 'Enregistrés', 'Saved']];
+  var CS = { cat: 'all', open: {} };
+  function csGet(k) { try { return JSON.parse(localStorage.getItem('hmx_cs_' + k) || '{}'); } catch (e) { return {}; } }
+  function csSet(k, v) { try { localStorage.setItem('hmx_cs_' + k, JSON.stringify(v)); } catch (e) {} }
+  function csRender(box) {
+    var F = LANG_FR(), L = F ? 0 : 1, likes = csGet('like'), saved = csGet('save'), ntf = csGet('notify').on;
+    var list = CS_POSTS.filter(function (p) { return CS.cat === 'all' || (CS.cat === 'saved' ? saved[p.id] : p.cat === CS.cat); });
+    var h = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hmxCsGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#fbe9b7"/><stop offset="1" stop-color="#d4a24f"/></linearGradient><linearGradient id="hmxCsGoldF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#fbe9b7" stop-opacity=".45"/><stop offset="1" stop-color="#b9822f" stop-opacity=".15"/></linearGradient></defs></svg>' +
+      '<span class="sk" style="left:8%;top:40px">✦</span><span class="sk" style="right:12%;top:150px;animation-delay:1s">✧</span><span class="sk" style="left:55%;top:16px;animation-delay:2s">✦</span>' +
+      '<div class="hero"><img src="/logo-honeymooncherry-hc.webp" alt="HoneymoonCherry"><span class="live"><i></i>STREAM</span>' +
+      '<div class="t">' + (F ? 'On t’aide à faire grandir ta communauté' : 'We help you grow your community') + '</div>' +
+      '<div class="btns"><button type="button" class="b1" data-cs="go">' + csSvg('play') + (F ? 'Regarder le stream' : 'Watch the stream') + '</button>' +
+      '<button type="button" class="b2' + (ntf ? ' on' : '') + '" data-cs="ntf">' + csSvg('bell') + (ntf ? (F ? 'C’est noté' : 'Noted') : (F ? 'Me prévenir' : 'Notify me')) + '</button></div></div>' +
+      '<div class="st">' + CS_CATS.map(function (c) { return '<button type="button" data-cat="' + c[0] + '"' + (CS.cat === c[0] ? ' class="on"' : '') + '><div class="ring"><span>' + csSvg(c[1]) + '</span></div>' + (F ? c[2] : c[3]) + '</button>'; }).join('') + '</div><div class="feed">';
+    if (!list.length) h += '<div class="empty">' + (F ? 'Aucun post enregistré pour l’instant. Appuie sur le signet d’un post pour le retrouver ici.' : 'No saved posts yet. Tap a post’s bookmark to find it here.') + '</div>';
+    list.forEach(function (p) {
+      var op = !!CS.open[p.id];
+      h += '<article class="post' + (op ? ' open' : '') + '" data-id="' + p.id + '"><div class="pu"><div class="av"><b>HC</b></div><div>HoneymoonCherry<svg class="ci vf" viewBox="0 0 24 24"><path d="M12 2l2.4 2 3.1-.3.9 3 2.7 1.6-1 3 1 3-2.7 1.6-.9 3-3.1-.3L12 22l-2.4-2-3.1.3-.9-3L2.9 15.7l1-3-1-3 2.7-1.6.9-3 3.1.3z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/></svg><small>' + (F ? 'Coach' : 'Coach') + ' · ' + p.min + ' min</small></div></div>' +
+        '<p class="pt">' + esc(p.t[L]) + '</p><p class="pp">' + esc(p.p[L]) + '</p>' +
+        '<div class="more"><ol>' + p.l.map(function (x) { return '<li>' + esc(x[L]) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="src">' + p.s.map(function (k) { var s0 = CS_SRC[k]; return '<a href="' + s0[2] + '"' + (s0[2].charAt(0) === '#' ? ' data-cs="cgu"' : ' target="_blank" rel="noopener noreferrer"') + '>' + csSvg('link') + esc((F ? 'Source : ' : 'Source: ') + s0[L]) + '</a>'; }).join('') + '</div>' +
+        '<div class="act"><button type="button" class="ab' + (likes[p.id] ? ' on' : '') + '" data-cs="like" aria-label="' + (F ? 'J’aime' : 'Like') + '">' + csSvg('heart') + '</button>' +
+        '<button type="button" class="ab" data-cs="ask" aria-label="' + (F ? 'Poser une question' : 'Ask a question') + '">' + csSvg('msg') + '</button>' +
+        '<button type="button" class="ab" data-cs="share" aria-label="' + (F ? 'Partager' : 'Share') + '">' + csSvg('share') + '</button>' +
+        '<button type="button" class="ab sv' + (saved[p.id] ? ' on' : '') + '" data-cs="save" aria-label="' + (F ? 'Enregistrer' : 'Save') + '">' + csSvg('book') + '</button>' +
+        '<button type="button" class="rd" data-cs="read">' + (op ? (F ? 'Fermer' : 'Close') : (F ? 'Lire' : 'Read')) + csSvg('arrow') + '</button></div></article>';
+    });
+    h += '</div><p class="note">' + (F ? 'Conseils informatifs, sources officielles. Aucune promesse de revenus.' : 'Informational tips, official sources. No income promises.') + '</p>';
+    box.innerHTML = h;
+  }
+  function csClick(e) {
+    var box = document.getElementById('hmx-cst'); if (!box) return;
+    var cat = e.target.closest('[data-cat]'); if (cat) { CS.cat = cat.getAttribute('data-cat'); csRender(box); return; }
+    var b = e.target.closest('[data-cs]'); if (!b) return;
+    var k = b.getAttribute('data-cs'), art = b.closest('.post'), id = art && art.getAttribute('data-id'), F = LANG_FR();
+    if (k === 'go') { var fd = box.querySelector('.st'); if (fd) fd.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (k === 'ntf') { var n = csGet('notify'); n.on = !n.on; csSet('notify', n); csRender(box); if (n.on) dfToast('C’est noté : le stream en direct arrive bientôt.', 'Noted: the live stream is coming soon.'); return; }
+    if (k === 'cgu') { e.preventDefault(); try { openLegalDoc('terms', false); } catch (x) {} return; }
+    if (!id) return;
+    if (k === 'read') { CS.open[id] = !CS.open[id]; csRender(box); return; }
+    if (k === 'like' || k === 'save') { var m = csGet(k); if (m[id]) delete m[id]; else m[id] = 1; csSet(k, m); csRender(box); if (k === 'save' && m[id]) dfToast('Enregistré', 'Saved'); return; }
+    if (k === 'ask') { location.href = 'mailto:contact@honeymooncherry.com?subject=' + encodeURIComponent('Coach HoneymoonCherry'); return; }
+    if (k === 'share') {
+      var p0 = CS_POSTS.filter(function (x) { return x.id === id; })[0], ti = p0 ? p0.t[F ? 0 : 1] : 'HoneymoonCherry', url = 'https://honeymooncherry.com';
+      if (navigator.share) { navigator.share({ title: ti, text: ti + ' — HoneymoonCherry', url: url }).catch(function () {}); }
+      else { try { navigator.clipboard.writeText(ti + ' — ' + url); dfToast('Lien copié', 'Link copied'); } catch (x) {} }
+    }
+  }
+  function coachStream() {
+    var onC = on('coachStream'); document.documentElement.classList.toggle('hmx-cst', onC);
+    if (!onC) return;
+    var P = document.getElementById('my-tab-panel-coach'); if (!P) return;
+    var box = document.getElementById('hmx-cst');
+    if (!box || box.parentNode !== P) { if (box) box.remove(); box = document.createElement('div'); box.id = 'hmx-cst'; P.insertBefore(box, P.firstChild); box.addEventListener('click', csClick); }
+    var key = LANG_FR() ? 'fr' : 'en';
+    if (box.getAttribute('data-k') !== key) { box.setAttribute('data-k', key); csRender(box); }
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -7236,7 +7526,10 @@
     try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
-    try { document.documentElement.classList.toggle('hmx-pv', on('profilViolet')); } catch (e) {} /* v82b profil aux couleurs de l'accueil */
+    try { document.documentElement.classList.toggle('hmx-pv', on('profilViolet')); } catch (e) {}
+    try { jaugesSocial(); } catch (e) { console.error('chantier jauges v82c', e); }
+    try { legalCaches(); } catch (e) { console.error('chantier legal v82c', e); }
+    try { coachStream(); } catch (e) { console.error('chantier coach v82c', e); } /* v82b profil aux couleurs de l'accueil */
     try { feedsDecor(); } catch (e) { console.error('chantier feeds v81zz', e); } /* après accueilHero : les vignettes existent */
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

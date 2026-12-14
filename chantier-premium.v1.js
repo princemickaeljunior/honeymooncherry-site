@@ -265,6 +265,7 @@
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
     jaugesSocial: { bloque: true, nom: 'Jauges v82c (ordi + mobile) : style réseau social (cadres compacts, icônes SVG brillantes, barre violet → rose) ; « Seduction » devient « Sociabilité » ; titre « Mon univers » (maquette 81)' },
     legalCaches: { bloque: true, nom: 'Cadre légal v82c : les 2 chapitres floutés (Protection des mineurs à l’accès, Règles par format) sont CACHÉS (pas supprimés), numéros remis à la suite (maquette 75)' },
+    menuReseau: { bloque: true, nom: 'Menu v82j (maquettes 102-103, ordi + mobile) : titre « Rejoins la communauté / Join the community », fond en dégradé de l’accueil, boutons transparents ; ordi en plein écran avec 2 grandes cartes. Mêmes boutons, mêmes actions' },
     accueilPremium: { bloque: true, nom: 'Accueil v82f (maquettes 98-99) — ORDI : barre du haut sur toute la largeur, hero à gauche, Feeds et créatrices en grand à droite avec détails, 4 cartes sur une ligne, fond plus clair en dégradé, espaces PUBLICITÉ (carré à gauche + bannière). MOBILE : grandes vignettes qui défilent au doigt + 2 bannières PUBLICITÉ. Rien n’est supprimé' },
     coachRing: { bloque: true, nom: 'Coach HoneymoonCherry v82d (créatrice, ordi + mobile) : recherche + catégories, sujets en anneau incliné avec flèches blanches, stream sobre tapé mot par mot, J’aime/Copier/Partager, liste des sujets avec sources ; 33 sujets sourcés (maquettes 92 à 96). Remplace coachStream (gardé)' },
     coachStream: { bloque: false, nom: 'Coach HoneymoonCherry v82c (créatrice, ordi + mobile) : page « stream » façon Instagram — marque du site, sujets en ronds, posts sourcés, icônes SVG premium ; l’ancien contenu du Coach est caché, pas supprimé (maquette 80)' },
@@ -2655,6 +2656,31 @@
       '#hmx-cst .empty{padding:22px 10px;text-align:center;color:#cdb8e6;font:500 13px/1.5 Inter,system-ui,sans-serif}',
       '@media (min-width:701px){#hmx-cst{max-width:620px;margin-left:auto;margin-right:auto;padding:18px 18px 20px}#hmx-cst .hero{height:230px}#hmx-cst .st{margin-left:0;margin-right:0;padding:2px 0}}',
       '@media (prefers-reduced-motion:reduce){#hmx-cst .sk,#hmx-cst .hero img,#hmx-cst .live i{animation:none}}',
+      /* v82j menuReseau : Menu aux couleurs de l'accueil (maquettes 102-103) */
+      'html.hmx-bs.hmx-mr .burger-panel{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 70% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) !important}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-top{height:auto;flex-wrap:wrap;padding:16px 16px 0;margin-bottom:18px}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-bk{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#fff}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-sp{display:none}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-tt{order:3;flex:1 0 100%;margin-top:18px;font:800 32px/1.08 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-tt em{font-style:normal;color:#c084fc}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-row:hover{background:rgba(255,255,255,.11)}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-st{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(0,0,0,.25)}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-tx b{color:#fff;font-weight:800;font-size:17px}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-tx > span{color:#d6c6e8}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-cv{color:#e9d5ff}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-bg{display:none}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-bar{background:rgba(20,12,36,.5);border-top:1px solid rgba(255,255,255,.12)}',
+      'html.hmx-bs.hmx-mr #hmx-bs .bs-home{color:#e9d5ff}',
+      '@media (min-width:900px){html.hmx-bs.hmx-mr .burger-panel{left:0 !important;right:0 !important;top:0 !important;bottom:0 !important;width:100vw !important;max-width:none !important;height:100vh !important;max-height:none !important;margin:0 !important;border-radius:0 !important}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-top{padding:22px 40px 0}html.hmx-bs.hmx-mr #hmx-bs .bs-bk{width:48px;height:48px;border-radius:16px}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-tt{text-align:center;font-size:52px;margin-top:0}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-content:center;width:100%;max-width:1040px;margin:0 auto;padding:0 40px 60px;box-sizing:border-box}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-row{position:relative;overflow:hidden;width:100%;margin:0;height:300px;padding:30px;border-radius:28px;flex-direction:column;align-items:flex-start;gap:0}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-st{width:76px;height:76px;border-radius:23px}html.hmx-bs.hmx-mr #hmx-bs .bs-st svg{width:34px;height:34px}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-tx{flex:0 0 auto;margin-top:auto;position:relative;text-align:left}html.hmx-bs.hmx-mr #hmx-bs .bs-tx b{font-size:32px}html.hmx-bs.hmx-mr #hmx-bs .bs-tx > span{font-size:16px;margin-top:6px}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-cv{position:absolute;right:26px;bottom:30px;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}html.hmx-bs.hmx-mr #hmx-bs .bs-cv svg{width:20px;height:20px}' +
+        'html.hmx-bs.hmx-mr #hmx-bs .bs-bg{display:block;position:absolute;right:-30px;top:-30px;width:220px;height:220px;opacity:.09;color:#fff;pointer-events:none}html.hmx-bs.hmx-mr #hmx-bs .bs-bg svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}}',
       /* v82f accueilPremium — commun ordi + mobile : espaces publicité, détails des cartes créatrices */
       '.hmx-ap-ad{display:none}',
       'html.hmx-ap .hmx-ap-ad{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border-radius:20px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#efe3fa;font-family:Inter,system-ui,sans-serif;padding:30px 14px 14px}',
@@ -8025,6 +8051,22 @@
     });
   }
 
+  /* ================= v82j menuReseau ================= */
+  function menuReseau() {
+    var o = on('menuReseau') && on('menuSimple'); document.documentElement.classList.toggle('hmx-mr', o);
+    var root = document.getElementById('hmx-bs'); if (!root) return;
+    var tt = root.querySelector('.bs-tt'), F = LANG_FR();
+    var want = o ? (F ? 'Rejoins la communauté' : 'Join the community') : 'Menu';
+    if (tt && tt.textContent !== want) tt.textContent = want;
+    if (!o) return;
+    var IC = { 'burger-become-member': 'heart', 'burger-apply-model': 'userplus', 'burger-creator-login': 'lock', 'burger-logout-item': 'logout' };
+    root.querySelectorAll('.bs-row').forEach(function (r) {
+      if (r.querySelector('.bs-bg')) return;
+      var k = IC[r.getAttribute('data-bs')]; if (!k || !BM_IC[k]) return;
+      var d = document.createElement('span'); d.className = 'bs-bg'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<svg viewBox="0 0 24 24">' + BM_IC[k] + '</svg>'; r.appendChild(d);
+    });
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -8072,6 +8114,7 @@
         Array.prototype.forEach.call(document.querySelectorAll('.creator-carousel-section'), function (c) { if (!c.closest('.teaser-strip-section')) c.classList.add('hmx-acc-sep'); }); } } catch (e) { console.error('chantier accueil', e); }
     try { menuBurger(); } catch (e) { console.error('chantier menu public v81z', e); }
     try { menuSimple(); } catch (e) { console.error('chantier menu simple v81zk', e); }
+    try { menuReseau(); } catch (e) { console.error('chantier menu reseau v82j', e); }
     try { questionsCreatrice(); } catch (e) { console.error('chantier questions v81zl', e); }
     try { pagesQ1(); } catch (e) { console.error('chantier pages v81zb', e); }
     try { pagesQ2(); } catch (e) { console.error('chantier pages v81zi', e); }

@@ -265,7 +265,8 @@
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
     jaugesSocial: { bloque: true, nom: 'Jauges v82c (ordi + mobile) : style réseau social (cadres compacts, icônes SVG brillantes, barre violet → rose) ; « Seduction » devient « Sociabilité » ; titre « Mon univers » (maquette 81)' },
     legalCaches: { bloque: true, nom: 'Cadre légal v82c : les 2 chapitres floutés (Protection des mineurs à l’accès, Règles par format) sont CACHÉS (pas supprimés), numéros remis à la suite (maquette 75)' },
-    coachStream: { bloque: true, nom: 'Coach HoneymoonCherry v82c (créatrice, ordi + mobile) : page « stream » façon Instagram — marque du site, sujets en ronds, posts sourcés, icônes SVG premium ; l’ancien contenu du Coach est caché, pas supprimé (maquette 80)' },
+    coachRing: { bloque: true, nom: 'Coach HoneymoonCherry v82d (créatrice, ordi + mobile) : recherche + catégories, sujets en anneau incliné avec flèches blanches, stream sobre tapé mot par mot, J’aime/Copier/Partager, liste des sujets avec sources ; 33 sujets sourcés (maquettes 92 à 96). Remplace coachStream (gardé)' },
+    coachStream: { bloque: false, nom: 'Coach HoneymoonCherry v82c (créatrice, ordi + mobile) : page « stream » façon Instagram — marque du site, sujets en ronds, posts sourcés, icônes SVG premium ; l’ancien contenu du Coach est caché, pas supprimé (maquette 80)' },
     profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
@@ -2653,6 +2654,73 @@
       '#hmx-cst .empty{padding:22px 10px;text-align:center;color:#cdb8e6;font:500 13px/1.5 Inter,system-ui,sans-serif}',
       '@media (min-width:701px){#hmx-cst{max-width:620px;margin-left:auto;margin-right:auto;padding:18px 18px 20px}#hmx-cst .hero{height:230px}#hmx-cst .st{margin-left:0;margin-right:0;padding:2px 0}}',
       '@media (prefers-reduced-motion:reduce){#hmx-cst .sk,#hmx-cst .hero img,#hmx-cst .live i{animation:none}}',
+      /* v82d coachRing : Coach — recherche, anneau incliné, stream tapé mot par mot (maquettes 92 à 96) */
+      'html.hmx-cr #my-tab-panel-coach > :not(#hmx-cr){display:none !important}',
+      'html.hmx-cr #my-tab-panel-coach > #hmx-cr{display:block !important}',
+      '#hmx-cr{margin:6px 0 28px;color:#f6f0fa;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}',
+      '#hmx-cr svg.ci{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmx-cr button{font-family:inherit;cursor:pointer}',
+      '#hmx-cr .cr-sr{height:46px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 5px 0 16px;background:#17111f;border:1px solid rgba(255,255,255,.14)}',
+      '#hmx-cr .cr-sr:focus-within{border-color:rgba(168,85,247,.7);box-shadow:0 0 0 3px rgba(168,85,247,.18)}',
+      '#hmx-cr .cr-sr svg{width:18px;height:18px;color:#cbb8dc;flex:none}',
+      '#hmx-cr .cr-sr input{flex:1;min-width:0;height:100%;background:transparent !important;border:0 !important;outline:0;color:#fff;font:500 15px Inter,system-ui,sans-serif;padding:0 !important;box-shadow:none !important}',
+      '#hmx-cr .cr-sr input::placeholder{color:#8f7fa0}',
+      '#hmx-cr .cr-sr button{flex:none;height:36px;padding:0 16px;border:0;border-radius:999px;font:700 13px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#a855f7,#7c3aed)}',
+      '#hmx-cr .cr-ch{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px}#hmx-cr .cr-ch::-webkit-scrollbar{display:none}',
+      '#hmx-cr .cr-ch button{flex:none;height:32px;padding:0 13px;border-radius:999px;display:flex;align-items:center;gap:6px;font:600 12.5px Inter,system-ui,sans-serif;color:#e3d6ee;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}',
+      '#hmx-cr .cr-ch button small{font:600 10.5px Inter,system-ui,sans-serif;opacity:.6}',
+      '#hmx-cr .cr-ch button.on{background:#f3eef8;color:#1a1024;border-color:transparent}',
+      '#hmx-cr .cr-ring{position:relative;height:330px;overflow:hidden;touch-action:pan-y}#hmx-cr.wide .cr-ring{height:380px}',
+      '#hmx-cr .cr-orb{position:absolute;left:50%;top:50%;border-radius:50%;border:1px dashed rgba(168,85,247,.32);pointer-events:none;transform:translate(-50%,-50%) rotate(-10deg)}',
+      '#hmx-cr .cr-cd{position:absolute;left:0;top:0;box-sizing:border-box;width:116px;height:76px;padding:8px 9px;border-radius:14px;text-align:left;color:#fff;background:linear-gradient(180deg,#23172f,#140d1c);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(0,0,0,.45);will-change:transform,opacity}',
+      '#hmx-cr.wide .cr-cd{width:132px;height:84px}',
+      '#hmx-cr .cr-cd svg.ci{width:16px;height:16px;color:#e8d6b0}',
+      '#hmx-cr .cr-cd em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 11px/1.25 Inter,system-ui,sans-serif;font-style:normal;margin-top:4px}',
+      '#hmx-cr .cr-cd small{display:block;margin-top:3px;font:500 9.5px Inter,system-ui,sans-serif;color:#b9a8c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '#hmx-cr .cr-cd.f{border-color:#a855f7;box-shadow:0 0 0 1px #a855f7,0 14px 34px rgba(124,58,237,.45)}',
+      '#hmx-cr .cr-cd .sl{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);pointer-events:none;opacity:0;transition:opacity .3s}',
+      '#hmx-cr .cr-cd.sel .sl{opacity:1}#hmx-cr .cr-cd.sel .sl rect{animation:hmxCrDash 1.2s linear infinite}',
+      '@keyframes hmxCrDash{to{stroke-dashoffset:-24}}',
+      '#hmx-cr .cr-ar{position:absolute;z-index:60;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;filter:drop-shadow(0 4px 10px rgba(124,58,237,.35))}#hmx-cr.wide .cr-ar{width:38px;height:38px}',
+      '#hmx-cr .cr-ar svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.3,.7,.2,1)}',
+      '#hmx-cr .cr-ar.bl{left:6px;bottom:6px}#hmx-cr .cr-ar.bl svg{transform:scaleX(-1)}#hmx-cr .cr-ar.tr{right:6px;top:6px}',
+      '#hmx-cr .cr-ar.bl.spin svg{transform:scaleX(-1) rotate(360deg)}#hmx-cr .cr-ar.tr.spin svg{transform:rotate(360deg)}',
+      '#hmx-cr .cr-ar:focus-visible{outline:2px solid #a855f7;outline-offset:2px}',
+      '#hmx-cr .cr-ct{margin:2px 0 0;text-align:center;font:600 11.5px Inter,system-ui,sans-serif;color:#b9a8c9}',
+      '#hmx-cr .cr-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#cdb8e6;font:500 14px/1.5 Inter,system-ui,sans-serif;padding:0 20px}',
+      '#hmx-cr .cr-wrap{margin-top:12px}#hmx-cr.wide .cr-wrap{display:flex;gap:20px;align-items:stretch}',
+      '#hmx-cr .cr-main{min-width:0}#hmx-cr.wide .cr-main{flex:1}',
+      '#hmx-cr .cr-pl{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(180deg,#1b1228,#110b18);border:1px solid rgba(255,255,255,.1)}#hmx-cr.wide .cr-pl{aspect-ratio:16/9}',
+      '#hmx-cr .cr-lv{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.5);font:800 10px/1 Inter,system-ui,sans-serif;letter-spacing:.05em;color:#f9a8d4}',
+      '#hmx-cr .cr-lv i{width:6px;height:6px;border-radius:50%;background:#ec4899;animation:hmxCrBl 1.6s ease-in-out infinite}@keyframes hmxCrBl{50%{opacity:.25}}',
+      '#hmx-cr .cr-stp{position:absolute;right:14px;top:17px;font:600 11px Inter,system-ui,sans-serif;color:#b9a8c9}',
+      '#hmx-cr .cr-tx{position:absolute;left:22px;right:68px;top:50%;transform:translateY(-50%)}#hmx-cr.wide .cr-tx{left:56px;right:110px}',
+      '#hmx-cr .cr-kk{font:700 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#c9a96a;text-transform:uppercase;margin-bottom:12px}',
+      '#hmx-cr .cr-ty{font:600 21px/1.45 Inter,system-ui,sans-serif;color:#fff;min-height:2.9em}#hmx-cr.wide .cr-ty{font-size:28px}',
+      '#hmx-cr .cr-cur{display:inline-block;width:2px;height:1.05em;background:#f9a8d4;vertical-align:-3px;margin-left:3px;box-shadow:0 0 8px #ec4899;animation:hmxCrBl 1s steps(1) infinite}',
+      '#hmx-cr .cr-rl{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;align-items:center}',
+      '#hmx-cr .cr-rb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;font:600 10px Inter,system-ui,sans-serif;color:#e7dcf1}',
+      '#hmx-cr .cr-rb i{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}',
+      '#hmx-cr .cr-rb svg.ci{width:19px;height:19px;color:#fff}',
+      '#hmx-cr .cr-rb.on i{background:linear-gradient(180deg,#a855f7,#ec4899);border-color:transparent;box-shadow:0 0 18px rgba(236,72,153,.5)}#hmx-cr .cr-rb.on svg.ci{fill:#fff}',
+      '#hmx-cr .cr-rb.pp i{transform:scale(1.25) rotate(-12deg)}',
+      '#hmx-cr .cr-pop{position:absolute;right:40px;top:0;font:800 13px Inter,system-ui,sans-serif;color:#f9a8d4;pointer-events:none;animation:hmxCrPop .9s ease-out forwards}@keyframes hmxCrPop{from{opacity:1;transform:translateY(6px)}to{opacity:0;transform:translateY(-22px)}}',
+      '#hmx-cr .cr-bt{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px}',
+      '#hmx-cr .cr-cb{flex:none;width:34px;height:34px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff}#hmx-cr .cr-cb svg.ci{width:16px;height:16px}#hmx-cr .cr-cb.p svg.ci{fill:#fff}',
+      '#hmx-cr .cr-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#hmx-cr .cr-bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .25s linear}',
+      '#hmx-cr .cr-ti{margin:12px 0 0;font:800 16px/1.3 Inter,system-ui,sans-serif;color:#fff}#hmx-cr.wide .cr-ti{font-size:18px}',
+      '#hmx-cr .cr-so{margin:6px 0 0;font:400 13px/1.5 Inter,system-ui,sans-serif;color:#fff}',
+      '#hmx-cr .cr-side{margin-top:16px}#hmx-cr.wide .cr-side{margin-top:0;width:340px;flex:none;position:relative}',
+      '#hmx-cr .cr-side h4{margin:0 0 10px;font:800 14px Inter,system-ui,sans-serif;color:#fff}#hmx-cr .cr-side h4 small{font:500 11px Inter,system-ui,sans-serif;color:#b9a8c9}',
+      '#hmx-cr .cr-ls{max-height:540px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(168,85,247,.4) transparent;padding-right:4px}#hmx-cr.wide .cr-ls{position:absolute;top:30px;left:0;right:0;bottom:0;max-height:none}',
+      '#hmx-cr .cr-it{display:flex;gap:10px;margin-bottom:10px;width:100%;padding:0;border:0;background:none;text-align:left;color:#fff}',
+      '#hmx-cr .cr-th{position:relative;flex:none;width:140px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#22162f,#130c1b);border:1px solid rgba(255,255,255,.08)}',
+      '#hmx-cr .cr-th svg.ci{position:absolute;left:10px;top:8px;width:18px;height:18px;color:#e8d6b0}',
+      '#hmx-cr .cr-th em{position:absolute;left:10px;right:8px;bottom:8px;font:700 11px/1.25 Inter,system-ui,sans-serif;font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '#hmx-cr .cr-th small{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.7);border-radius:4px;padding:1px 5px;font:700 10px Inter,system-ui,sans-serif}',
+      '#hmx-cr .cr-it.now .cr-th{box-shadow:0 0 0 2px #a855f7}',
+      '#hmx-cr .cr-tt{min-width:0;font:700 13px/1.3 Inter,system-ui,sans-serif}#hmx-cr .cr-tt small{display:block;font:400 11px/1.4 Inter,system-ui,sans-serif;color:#fff;opacity:.85;margin-top:4px}#hmx-cr .cr-tt i{display:block;font:500 11px Inter,system-ui,sans-serif;color:#b9a8c9;font-style:normal;margin-top:2px}#hmx-cr .cr-it.now .cr-tt i{color:#f9a8d4}',
+      '@media (prefers-reduced-motion:reduce){#hmx-cr .cr-cur,#hmx-cr .cr-lv i,#hmx-cr .cr-cd.sel .sl rect{animation:none}}',
       /* v82b profilViolet : profil de la modèle aux couleurs de l'accueil (seules les couleurs changent) */
       'html.hmx-pv #vitrine-room{background:linear-gradient(180deg,#2a1d3c 0%,#241932 30%,#1a1125 62%,#0e0914 100%) !important}',
       'html.hmx-pv #vitrine-room .fullpage-header{background:#1b1320 !important;border-bottom-color:rgba(160,120,200,.18) !important}',
@@ -7470,6 +7538,365 @@
     if (box.getAttribute('data-k') !== key) { box.setAttribute('data-k', key); csRender(box); }
   }
 
+  /* ================= v82d coachRing ================= */
+  var CR_SRC = {
+    tg: ['Telegram (telegram.org)', 'Telegram (telegram.org)'],
+    ig: ['Centre d’aide Instagram (help.instagram.com)', 'Instagram Help Centre (help.instagram.com)'],
+    igc: ['Instagram pour les créateurs (creators.instagram.com)', 'Instagram for Creators (creators.instagram.com)'],
+    igr: ['Règles de la communauté Instagram', 'Instagram Community Guidelines'],
+    tt: ['Centre d’aide TikTok (support.tiktok.com)', 'TikTok Help Centre (support.tiktok.com)'],
+    ttr: ['Règles de la communauté TikTok', 'TikTok Community Guidelines'],
+    ur: ['Urssaf (autoentrepreneur.urssaf.fr)', 'Urssaf (autoentrepreneur.urssaf.fr)'],
+    eco: ['Ministère de l’Économie (economie.gouv.fr)', 'French Ministry of Economy (economie.gouv.fr)'],
+    mbs: ['Meta Business Suite', 'Meta Business Suite'],
+    ph: ['PHAROS (internet-signalement.gouv.fr)', 'PHAROS (internet-signalement.gouv.fr)'],
+    cy: ['Cybermalveillance.gouv.fr', 'Cybermalveillance.gouv.fr'],
+    cnil: ['CNIL (cnil.fr)', 'CNIL (cnil.fr)'],
+    hcg: ['Conditions d’utilisation HoneymoonCherry', 'HoneymoonCherry Terms of Use'],
+    hcr: ['Règles du site HoneymoonCherry', 'HoneymoonCherry Site Rules'],
+    hc: ['Conseil HoneymoonCherry', 'HoneymoonCherry tip']
+  };
+  var CR_CATS = [['all', 'Tout', 'All'], ['telegram', 'Telegram', 'Telegram'], ['trafic', 'Trafic', 'Traffic'], ['revenus', 'Revenus', 'Income'], ['image', 'Image', 'Image'], ['communaute', 'Communauté', 'Community'], ['comptes', 'Comptes', 'Accounts'], ['securite', 'Sécurité', 'Safety'], ['honey', 'HoneymoonCherry', 'HoneymoonCherry']];
+  /* [id, catégorie, icône, [titre FR, titre EN], [[étape FR, étape EN], …], [sources]] */
+  var CR_T = [
+    ['tg-abo', 'telegram', 'send', ['Ouvre un abonnement Telegram pour tes fans', 'Open a Telegram subscription for your fans'], [
+      ['Crée un canal privé sur Telegram, à ton nom.', 'Create a private Telegram channel under your name.'],
+      ['Dans les paramètres du canal, ouvre les liens d’invitation et crée un nouveau lien.', 'In the channel settings, open invite links and create a new link.'],
+      ['Active les frais mensuels et choisis ton prix en Stars.', 'Turn on the monthly fee and set your price in Stars.'],
+      ['Colle ce lien dans ton espace HoneymoonCherry : le bouton « Son abonnement » de ton profil y mène.', 'Paste this link in your HoneymoonCherry space: the "Her subscription" button on your profile leads to it.']], ['tg', 'hcg']],
+    ['tg-captive', 'telegram', 'send', ['Captive tes abonnés Telegram', 'Keep your Telegram subscribers hooked'], [
+      ['Épingle un message qui annonce le programme de la semaine.', 'Pin a message announcing the week’s programme.'],
+      ['Publie à jours fixes : tes abonnés savent quand revenir.', 'Post on fixed days: subscribers know when to come back.'],
+      ['Fais-les participer avec des sondages.', 'Get them involved with polls.']], ['tg']],
+    ['tg-prix', 'telegram', 'euro', ['Fixe le prix de ton abonnement', 'Set your subscription price'], [
+      ['Regarde les prix des créateurs qui ont un public proche du tien.', 'Look at prices from creators with an audience like yours.'],
+      ['Commence par un prix accessible, tu pourras l’ajuster plus tard.', 'Start with an affordable price, you can adjust it later.'],
+      ['Annonce clairement ce que l’abonnement contient.', 'Say clearly what the subscription includes.']], ['tg', 'hc']],
+    ['tg-bienvenue', 'telegram', 'send', ['Un message de bienvenue qui accroche', 'A welcome message that hooks'], [
+      ['Dis merci et présente-toi en deux phrases.', 'Say thank you and introduce yourself in two sentences.'],
+      ['Explique ce qu’on trouve dans le canal, et à quel rythme.', 'Explain what the channel offers, and how often.'],
+      ['Rappelle les règles de respect de ton canal.', 'Remind people of your channel’s respect rules.']], ['tg', 'hc']],
+    ['tg-stars', 'telegram', 'star', ['Les réactions en Stars', 'Star reactions'], [
+      ['Sur Telegram, tes abonnés peuvent réagir avec des Stars à tes publications.', 'On Telegram, subscribers can react to your posts with Stars.'],
+      ['Active-les dans les paramètres de ton canal.', 'Turn them on in your channel settings.'],
+      ['Remercie ceux qui te soutiennent.', 'Thank the people who support you.']], ['tg']],
+    ['tg-protege', 'telegram', 'shield', ['Protège ton canal Telegram', 'Protect your Telegram channel'], [
+      ['Active la vérification en deux étapes dans les paramètres de confidentialité.', 'Turn on two-step verification in privacy settings.'],
+      ['Ne donne les droits d’administrateur qu’à des personnes de confiance.', 'Only give admin rights to people you trust.'],
+      ['Tu peux limiter l’enregistrement et le transfert des contenus de ton canal.', 'You can restrict saving and forwarding of your channel’s content.']], ['tg']],
+    ['tg-regles', 'telegram', 'shield', ['Telegram et les règles HoneymoonCherry', 'Telegram and HoneymoonCherry rules'], [
+      ['Ton lien Telegram n’est autorisé que sur ton profil HoneymoonCherry.', 'Your Telegram link is only allowed on your HoneymoonCherry profile.'],
+      ['Ce qui se passe sur Telegram est entre toi et tes abonnés : HoneymoonCherry ne prend aucune commission.', 'What happens on Telegram is between you and your subscribers: HoneymoonCherry takes no commission.'],
+      ['Depuis le site, aucun lien vers de la nudité ou des services sexuels.', 'From the site, no links to nudity or sexual services.']], ['hcg', 'hcr']],
+    ['tr-fans', 'trafic', 'trend', ['Amène tes fans sur HoneymoonCherry', 'Bring your fans to HoneymoonCherry'], [
+      ['Ajoute honeymooncherry.com dans tes liens Instagram : un profil peut en afficher jusqu’à 5.', 'Add honeymooncherry.com to your Instagram links: a profile can show up to 5.'],
+      ['Annonce ton salon des fans en story, avec un rendez-vous fixe.', 'Announce your fan lounge in stories, with a fixed meeting time.'],
+      ['Épingle un post qui explique pourquoi te suivre ici.', 'Pin a post explaining why people should follow you here.']], ['ig']],
+    ['tr-tiktok', 'trafic', 'trend', ['Ton lien sur TikTok', 'Your link on TikTok'], [
+      ['Le lien cliquable dans la bio TikTok demande 1 000 abonnés ou un compte professionnel.', 'A clickable TikTok bio link needs 1,000 followers or a business account.'],
+      ['En attendant, écris le nom du site dans ta bio.', 'Until then, write the site name in your bio.'],
+      ['Parle de ton salon des fans dans tes vidéos.', 'Mention your fan lounge in your videos.']], ['tt']],
+    ['tr-accroche', 'trafic', 'spark', ['Accroche dès les premières secondes', 'Hook people in the first seconds'], [
+      ['Commence par un geste, une question ou une promesse simple.', 'Start with a move, a question or a simple promise.'],
+      ['Ajoute un texte à l’écran pour ceux qui regardent sans le son.', 'Add on-screen text for people watching without sound.'],
+      ['Termine en disant où te retrouver.', 'End by saying where to find you.']], ['igc']],
+    ['tr-moment', 'trafic', 'clock', ['Publier au bon moment', 'Post at the right time'], [
+      ['Les statistiques d’un compte professionnel montrent quand tes abonnés sont en ligne.', 'A professional account’s insights show when your followers are online.'],
+      ['Publie juste avant ces heures-là.', 'Post just before those times.'],
+      ['Compare tes résultats d’une semaine à l’autre.', 'Compare your results week by week.']], ['ig']],
+    ['tr-collab', 'trafic', 'users', ['Collabore avec d’autres créatrices', 'Collaborate with other creators'], [
+      ['Choisis des créatrices qui ont un public proche du tien.', 'Pick creators whose audience is close to yours.'],
+      ['Faites un contenu à deux.', 'Make a piece of content together.'],
+      ['Sur Instagram, une publication en collaboration apparaît sur vos deux profils.', 'On Instagram, a collab post appears on both profiles.']], ['ig', 'igc']],
+    ['rv-calcul', 'revenus', 'euro', ['Calcule tes revenus en ligne', 'Work out your online income'], [
+      ['Pars de ce que tu encaisses, pas de ce que paient tes fans.', 'Start from what you receive, not what fans pay.'],
+      ['Retire les frais des plateformes et de conversion.', 'Remove platform and conversion fees.'],
+      ['Mets de côté la part des cotisations et des impôts.', 'Set aside the share for contributions and taxes.']], ['tg', 'ur']],
+    ['rv-declare', 'revenus', 'euro', ['Déclare ton chiffre d’affaires', 'Declare your turnover'], [
+      ['En micro-entreprise, tu déclares chaque mois ou chaque trimestre à l’Urssaf.', 'As a French micro-entrepreneur, you declare to the Urssaf every month or quarter.'],
+      ['Tu déclares même si ton chiffre d’affaires est à zéro.', 'You declare even if your turnover is zero.'],
+      ['Le taux de cotisation dépend de ton activité : vérifie-le sur le site de l’Urssaf.', 'The contribution rate depends on your activity: check it on the Urssaf site.']], ['ur', 'eco']],
+    ['rv-compte', 'revenus', 'euro', ['Sépare tes comptes bancaires', 'Keep separate bank accounts'], [
+      ['Ouvre un compte bancaire réservé à ton activité.', 'Open a bank account just for your activity.'],
+      ['En micro-entreprise, il devient obligatoire si ton chiffre d’affaires dépasse 10 000 € deux années de suite.', 'For a French micro-business, it becomes mandatory if turnover exceeds €10,000 two years in a row.'],
+      ['Tes comptes restent clairs et faciles à vérifier.', 'Your accounts stay clear and easy to check.']], ['eco']],
+    ['rv-suivi', 'revenus', 'trend', ['Suis tes progrès chaque mois', 'Track your progress every month'], [
+      ['Note chaque mois tes revenus et ton nombre d’abonnés.', 'Each month, note your income and subscriber count.'],
+      ['Compare-toi à toi-même, pas aux autres.', 'Compare yourself to yourself, not to others.'],
+      ['Garde ce qui marche, change ce qui ne marche pas.', 'Keep what works, change what doesn’t.']], ['hc']],
+    ['im-photo', 'image', 'camera', ['Réussis ta photo de profil', 'Nail your profile photo'], [
+      ['Un visage net et bien éclairé.', 'A sharp, well-lit face.'],
+      ['Un fond simple qui ne distrait pas.', 'A simple background that doesn’t distract.'],
+      ['Garde la même photo sur tous tes réseaux pour qu’on te reconnaisse.', 'Use the same photo everywhere so people recognise you.']], ['igc']],
+    ['im-filmer', 'image', 'camera', ['Filmer avec ton téléphone', 'Filming with your phone'], [
+      ['Nettoie l’objectif avant de filmer.', 'Clean the lens before filming.'],
+      ['Place-toi face à une fenêtre pour une lumière douce.', 'Face a window for soft light.'],
+      ['Filme à la verticale pour les stories et les vidéos courtes.', 'Film vertically for stories and short videos.']], ['igc']],
+    ['im-bio', 'image', 'spark', ['Une bio qui donne envie', 'A bio that draws people in'], [
+      ['Dis qui tu es en une phrase.', 'Say who you are in one sentence.'],
+      ['Dis ce qu’on trouve chez toi.', 'Say what people will find with you.'],
+      ['Termine par l’endroit où te retrouver.', 'End with where to find you.']], ['ig']],
+    ['im-style', 'image', 'spark', ['Garde un style reconnaissable', 'Keep a recognisable style'], [
+      ['Choisis deux ou trois couleurs et garde-les.', 'Pick two or three colours and stick to them.'],
+      ['Même ton, même énergie d’un post à l’autre.', 'Same tone, same energy from post to post.'],
+      ['Ton univers devient ta signature.', 'Your world becomes your signature.']], ['igc']],
+    ['cm-fonde', 'communaute', 'users', ['Fonde ta communauté', 'Build your community'], [
+      ['Donne un nom à ta communauté.', 'Give your community a name.'],
+      ['Crée des rituels : le live du dimanche, la question du jour.', 'Create rituals: the Sunday live, the question of the day.'],
+      ['Réponds aux messages, même brièvement.', 'Reply to messages, even briefly.']], ['igc']],
+    ['cm-salon', 'communaute', 'users', ['Anime ton salon des fans', 'Host your fan lounge'], [
+      ['Annonce l’heure de ton passage dans le salon.', 'Announce when you will drop into the lounge.'],
+      ['Pose une question pour lancer la discussion.', 'Ask a question to get the chat going.'],
+      ['Choisis le décor de ton salon dans ton tableau de bord.', 'Choose your lounge decor in your dashboard.']], ['hc']],
+    ['cm-respect', 'communaute', 'shield', ['Fixe des règles de respect', 'Set respect rules'], [
+      ['Écris tes règles en quelques lignes et épingle-les.', 'Write your rules in a few lines and pin them.'],
+      ['Supprime les messages insultants sans débat.', 'Delete insulting messages without debate.'],
+      ['Sur HoneymoonCherry, le bouton « Signaler » est là pour ça.', 'On HoneymoonCherry, the "Report" button is there for that.']], ['hcr']],
+    ['cm-merci', 'communaute', 'heart', ['Remercie tes fans', 'Thank your fans'], [
+      ['Cite les nouveaux abonnés en story.', 'Shout out new followers in your stories.'],
+      ['Réponds aux commentaires les plus gentils.', 'Reply to the kindest comments.'],
+      ['Un merci sincère vaut plus qu’une promo.', 'A sincere thank-you is worth more than a promo.']], ['hc']],
+    ['co-plusieurs', 'comptes', 'shuffle', ['Gère plusieurs comptes', 'Manage several accounts'], [
+      ['Instagram permet d’ajouter plusieurs comptes et de passer de l’un à l’autre.', 'Instagram lets you add several accounts and switch between them.'],
+      ['Garde un nom proche sur chaque réseau.', 'Keep a similar name on every network.'],
+      ['Range tes identifiants dans un gestionnaire de mots de passe.', 'Keep your logins in a password manager.']], ['ig']],
+    ['co-planning', 'comptes', 'clock', ['Programme tes publications', 'Schedule your posts'], [
+      ['Prépare plusieurs contenus d’un coup.', 'Prepare several pieces of content at once.'],
+      ['Programme-les avec Meta Business Suite pour Instagram et Facebook.', 'Schedule them with Meta Business Suite for Instagram and Facebook.'],
+      ['Garde du temps pour répondre en direct.', 'Keep time to reply live.']], ['mbs']],
+    ['co-pro', 'comptes', 'trend', ['Passe en compte professionnel', 'Switch to a professional account'], [
+      ['Un compte professionnel Instagram donne accès aux statistiques.', 'An Instagram professional account gives you insights.'],
+      ['Tu vois qui te suit et ce qui marche.', 'You see who follows you and what works.'],
+      ['Le changement se fait gratuitement dans les paramètres.', 'You can switch for free in settings.']], ['ig']],
+    ['se-image', 'securite', 'shield', ['Protège ton image', 'Protect your image'], [
+      ['Ajoute un petit filigrane avec ton nom.', 'Add a small watermark with your name.'],
+      ['Signale à la plateforme tout contenu volé ou republié.', 'Report stolen or reposted content to the platform.'],
+      ['Pour un contenu illégal, tu peux aussi le signaler sur PHAROS.', 'For illegal content, you can also report it on PHAROS.']], ['ph', 'cnil']],
+    ['se-bans', 'securite', 'shield', ['Évite les bannissements', 'Avoid getting banned'], [
+      ['Lis les règles d’Instagram et de TikTok : la nudité y est interdite.', 'Read Instagram’s and TikTok’s rules: nudity is forbidden there.'],
+      ['Lingerie, danse et twerk restent soumis aux règles de chaque plateforme.', 'Lingerie, dance and twerk are still subject to each platform’s rules.'],
+      ['Évite les liens douteux dans ta bio.', 'Avoid dodgy links in your bio.']], ['igr', 'ttr']],
+    ['se-pirate', 'securite', 'lock', ['Compte piraté : que faire', 'Hacked account: what to do'], [
+      ['Change ton mot de passe et déconnecte les autres appareils.', 'Change your password and log out other devices.'],
+      ['Active la double authentification.', 'Turn on two-factor authentication.'],
+      ['Cybermalveillance.gouv.fr t’aide pas à pas.', 'Cybermalveillance.gouv.fr helps you step by step.']], ['cy']],
+    ['se-2fa', 'securite', 'lock', ['Active la double authentification', 'Turn on two-factor authentication'], [
+      ['Instagram, TikTok et Telegram proposent une protection en deux étapes.', 'Instagram, TikTok and Telegram all offer two-step protection.'],
+      ['Utilise un mot de passe différent pour chaque compte.', 'Use a different password for each account.'],
+      ['Ne donne jamais un code reçu par SMS.', 'Never share a code you receive by text.']], ['cy']],
+    ['hc-apporte', 'honey', 'star', ['Ce que HoneymoonCherry t’apporte', 'What HoneymoonCherry gives you'], [
+      ['Un profil vérifié 18+, tes feeds, ton salon des fans et le chat.', 'A verified 18+ profile, your feeds, your fan lounge and chat.'],
+      ['Le bouton « Son abonnement » vers ton canal Telegram.', 'The "Her subscription" button to your Telegram channel.'],
+      ['Aucune commission, et aucune promesse de revenus.', 'No commission, and no income promises.']], ['hcg']],
+    ['hc-regles', 'honey', 'star', ['Ce qui est autorisé sur HoneymoonCherry', 'What is allowed on HoneymoonCherry'], [
+      ['Lingerie, tenue sexy, danse, twerk et wine sont autorisés.', 'Lingerie, sexy outfits, dance, twerk and wine are allowed.'],
+      ['La nudité et les actes sexuels sont interdits.', 'Nudity and sexual acts are forbidden.'],
+      ['Dans le doute, demande à l’équipe avant de publier.', 'If in doubt, ask the team before posting.']], ['hcr']]
+  ];
+
+  var CR_I = { clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>', lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', thumb: '<path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/>', copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', prev: '<path d="m15 18-6-6 6-6"/>', next: '<path d="m9 18 6-6-6-6"/>', pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>', playf: '<path d="m7 4 13 8-13 8z"/>' };
+  function crSvg(k) { return '<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">' + (CR_I[k] || CS_I[k] || '') + '</svg>'; }
+  var CR_ARW = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M32 14A18 18 0 1 1 14.9 26.4" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-linecap="round"/><path d="M11.4 31.6 14.9 26.4 20.4 29.4" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CR = { cat: 'all', q: '', list: [], cur: 0, step: 0, playing: true, tok: 0, off: 0, anim: false, box: null, wide: false };
+  function crL() { return LANG_FR() ? 0 : 1; }
+  function crNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function crCatName(c) { var x = CR_CATS.filter(function (k) { return k[0] === c; })[0]; return x ? x[crL() + 1] : c; }
+  function crFilter() {
+    var L = crL(), q = crNorm(CR.q).trim();
+    CR.list = CR_T.filter(function (t) {
+      if (CR.cat !== 'all' && t[1] !== CR.cat) return false;
+      if (!q) return true;
+      var hay = crNorm(t[3][L] + ' ' + t[4].map(function (s) { return s[L]; }).join(' ') + ' ' + crCatName(t[1]));
+      return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    if (CR.cur >= CR.list.length) CR.cur = 0;
+  }
+  function crSrcTxt(t) { var L = crL(); return t[5].map(function (k) { return CR_SRC[k] ? CR_SRC[k][L] : k; }).join(' · '); }
+  function crVis() { return Math.min(CR.wide ? 12 : 6, CR.list.length); }
+  function crBuild() {
+    var box = CR.box, F = LANG_FR(), L = crL();
+    var cnt = {}; CR_T.forEach(function (t) { cnt[t[1]] = (cnt[t[1]] || 0) + 1; }); cnt.all = CR_T.length;
+    box.innerHTML = '<div class="cr-sr">' + crSvg('search') + '<input type="search" enterkeyhint="search" aria-label="' + (F ? 'Chercher un sujet' : 'Search a topic') + '" placeholder="' + (F ? 'Chercher un sujet : Telegram, prix, photo…' : 'Search a topic: Telegram, price, photo…') + '"><button type="button" data-cr="go">' + (F ? 'Chercher' : 'Search') + '</button></div>' +
+      '<div class="cr-ch">' + CR_CATS.map(function (c) { return '<button type="button" data-cat="' + c[0] + '"' + (CR.cat === c[0] ? ' class="on"' : '') + '>' + c[L + 1] + '<small>' + (cnt[c[0]] || 0) + '</small></button>'; }).join('') + '</div>' +
+      '<div class="cr-ring"><div class="cr-orb"></div><div class="cr-cds"></div>' +
+      '<button type="button" class="cr-ar bl" data-cr="back" aria-label="' + (F ? 'Sujet précédent' : 'Previous topic') + '">' + CR_ARW + '</button><button type="button" class="cr-ar tr" data-cr="fwd" aria-label="' + (F ? 'Sujet suivant' : 'Next topic') + '">' + CR_ARW + '</button></div>' +
+      '<p class="cr-ct"></p>' +
+      '<div class="cr-wrap"><div class="cr-main"><div class="cr-pl"><span class="cr-lv"><i></i>STREAM</span><span class="cr-stp"></span>' +
+      '<div class="cr-tx"><div class="cr-kk"></div><div class="cr-ty" aria-live="polite"></div></div>' +
+      '<div class="cr-rl"><button type="button" class="cr-rb lk" data-cr="like"><i>' + crSvg('thumb') + '</i>' + (F ? 'J’aime' : 'Like') + '</button><button type="button" class="cr-rb" data-cr="copy"><i>' + crSvg('copy') + '</i>' + (F ? 'Copier' : 'Copy') + '</button><button type="button" class="cr-rb" data-cr="share"><i>' + crSvg('share') + '</i>' + (F ? 'Partager' : 'Share') + '</button></div>' +
+      '<div class="cr-bt"><button type="button" class="cr-cb" data-cr="prev" aria-label="' + (F ? 'Étape précédente' : 'Previous step') + '">' + crSvg('prev') + '</button><button type="button" class="cr-cb p" data-cr="pp" aria-label="Pause">' + crSvg('pause') + '</button><button type="button" class="cr-cb" data-cr="next" aria-label="' + (F ? 'Étape suivante' : 'Next step') + '">' + crSvg('next') + '</button><div class="cr-bar"><u></u></div></div></div>' +
+      '<h3 class="cr-ti"></h3><p class="cr-so"></p></div>' +
+      '<div class="cr-side"><h4></h4><div class="cr-ls"></div></div></div>';
+    var inp = box.querySelector('.cr-sr input'); inp.value = CR.q;
+    inp.addEventListener('input', function () { CR.q = inp.value; crReset(); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    crSwipe(box.querySelector('.cr-ring'));
+    crReset();
+  }
+  function crReset() { crFilter(); CR.off = 0; crCards(); crListRender(); crStart(); }
+  function crCards() {
+    var wrap = CR.box.querySelector('.cr-cds'), n = CR.list.length, L = crL(), ring = CR.box.querySelector('.cr-ring');
+    if (!n) { wrap.innerHTML = '<div class="cr-empty">' + (LANG_FR() ? 'Aucun sujet trouvé. Essaie un autre mot.' : 'No topic found. Try another word.') + '</div>'; crCount(); return; }
+    var V = crVis(), h = '';
+    for (var p = -1; p <= V; p++) {
+      var t = CR.list[(((CR.cur + p) % n) + n) % n];
+      h += '<button type="button" class="cr-cd" data-p="' + p + '"><svg class="sl" viewBox="0 0 142 94" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hmxCrG' + (p + 1) + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect x="1.5" y="1.5" width="139" height="91" rx="17" fill="none" stroke="url(#hmxCrG' + (p + 1) + ')" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/></svg>' + crSvg(t[2]) + '<em>' + esc(t[3][L]) + '</em><small>' + esc(crCatName(t[1])) + ' · ' + (L ? 'sources' : 'sources') + '</small></button>';
+    }
+    wrap.innerHTML = h; crPlace(); crCount();
+  }
+  function crPlace() {
+    var ring = CR.box && CR.box.querySelector('.cr-ring'); if (!ring) return;
+    var W = ring.clientWidth, H = ring.clientHeight, cw = CR.wide ? 132 : 116, ch = CR.wide ? 84 : 76;
+    var rx = Math.max(80, W / 2 - cw / 2 - (CR.wide ? 30 : 4)), ry = CR.wide ? 82 : 62, cx = W / 2, cy = H / 2, rot = -10 * Math.PI / 180;
+    var orb = ring.querySelector('.cr-orb'); if (orb) { orb.style.width = (rx * 2) + 'px'; orb.style.height = (ry * 2) + 'px'; }
+    var V = crVis();
+    ring.querySelectorAll('.cr-cd').forEach(function (el) {
+      var p = +el.getAttribute('data-p') - CR.off;
+      var a = (p / Math.max(V, 1)) * Math.PI * 2 + Math.PI / 2, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+      var X = cx + x * Math.cos(rot) - y * Math.sin(rot), Y = cy + x * Math.sin(rot) + y * Math.cos(rot);
+      var d = (Math.sin(a) + 1) / 2, sc = .55 + .5 * d, op = .3 + .7 * d;
+      if (p < 0) op *= Math.max(0, 1 + p); if (p > V - 1) op *= Math.max(0, V - p);
+      el.style.transform = 'translate(' + (X - cw / 2).toFixed(1) + 'px,' + (Y - ch / 2).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+      el.style.opacity = op.toFixed(3); el.style.zIndex = Math.round(d * 40);
+      el.style.pointerEvents = op < .15 ? 'none' : '';
+      el.classList.toggle('f', Math.abs(p) < .5);
+    });
+  }
+  function crCount() {
+    var c = CR.box.querySelector('.cr-ct'), n = CR.list.length, F = LANG_FR();
+    c.textContent = n ? ((CR.cur + 1) + ' / ' + n + (F ? ' sujets · touche la flèche pour faire tourner' : ' topics · tap the arrow to spin')) : '';
+  }
+  function crRotate(steps, then) {
+    var n = CR.list.length; if (!n || CR.anim || !steps) { if (then) then(); return; }
+    CR.anim = true; var t0 = performance.now(), dur = Math.min(1300, 450 + 170 * Math.abs(steps));
+    var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var arr = CR.box.querySelector(steps > 0 ? '.cr-ar.tr' : '.cr-ar.bl'); if (arr) { arr.classList.remove('spin'); void arr.offsetWidth; arr.classList.add('spin'); setTimeout(function () { arr.classList.remove('spin'); }, 650); }
+    function fr(now) {
+      var k = red ? 1 : Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      CR.off = steps * e; crPlace();
+      if (k < 1) { requestAnimationFrame(fr); return; }
+      CR.cur = (((CR.cur + steps) % n) + n) % n; CR.off = 0; CR.anim = false; crCards(); if (then) then();
+    }
+    requestAnimationFrame(fr);
+  }
+  function crSel() {
+    var f = CR.box.querySelector('.cr-cd.f'); if (!f) return;
+    f.classList.add('sel'); clearTimeout(CR.selT); CR.selT = setTimeout(function () { f.classList.remove('sel'); }, 3000);
+  }
+  function crListRender() {
+    var side = CR.box.querySelector('.cr-side'), ls = side.querySelector('.cr-ls'), L = crL(), F = !L;
+    side.querySelector('h4').innerHTML = esc(CR.cat === 'all' ? (F ? 'Tous les sujets' : 'All topics') : (F ? 'Sujets ' : '') + crCatName(CR.cat) + (F ? '' : ' topics')) + ' <small>· ' + CR.list.length + (F ? ' sujets, défilent tout seuls' : ' topics, play on their own') + '</small>';
+    ls.innerHTML = CR.list.map(function (t, i) {
+      return '<button type="button" class="cr-it" data-i="' + i + '"><span class="cr-th">' + crSvg(t[2]) + '<em>' + esc(t[3][L]) + '</em><small>' + t[4].length + (F ? ' étapes' : ' steps') + '</small></span><span class="cr-tt">' + esc(t[3][L]) + '<small>' + (F ? 'Source HoneymoonCherry : ' : 'HoneymoonCherry source: ') + esc(crSrcTxt(t)) + '</small><i></i></span></button>';
+    }).join('');
+    crListMark();
+  }
+  function crListMark() {
+    var ls = CR.box.querySelector('.cr-ls'), F = LANG_FR(); if (!ls) return;
+    ls.querySelectorAll('.cr-it').forEach(function (b) {
+      var on = +b.getAttribute('data-i') === CR.cur; b.classList.toggle('now', on);
+      b.querySelector('i').textContent = on ? (F ? '▶ En cours' : '▶ Playing') : 'HoneymoonCherry · Coach';
+    });
+    var cur = ls.querySelector('.cr-it.now');
+    if (cur) { var top = cur.offsetTop - ls.offsetTop; if (top < ls.scrollTop || top > ls.scrollTop + ls.clientHeight - cur.offsetHeight) { try { ls.scrollTo({ top: Math.max(0, top - 8), behavior: 'smooth' }); } catch (e) { ls.scrollTop = top; } } }
+  }
+  function crStart() { CR.step = 0; crTopic(); crSel(); }
+  function crTopic() {
+    var t = CR.list[CR.cur], b = CR.box, L = crL(), F = !L;
+    var kk = b.querySelector('.cr-kk'), ti = b.querySelector('.cr-ti'), so = b.querySelector('.cr-so'), lk = b.querySelector('.cr-rb.lk');
+    if (!t) { kk.textContent = ''; b.querySelector('.cr-ty').textContent = ''; ti.textContent = ''; so.textContent = ''; b.querySelector('.cr-stp').textContent = ''; CR.tok++; return; }
+    kk.textContent = t[3][L]; ti.textContent = t[3][L];
+    so.textContent = (F ? 'Sources HoneymoonCherry : ' : 'HoneymoonCherry sources: ') + crSrcTxt(t);
+    var likes = crStore('like'); lk.classList.toggle('on', !!likes[t[0]]);
+    crListMark(); crCount(); crType();
+  }
+  function crType() {
+    var t = CR.list[CR.cur]; if (!t) return;
+    var b = CR.box, L = crL(), tok = ++CR.tok, steps = t[4], st = CR.step, words = steps[st][L].split(' '), w = 0;
+    var ty = b.querySelector('.cr-ty'), bar = b.querySelector('.cr-bar u');
+    b.querySelector('.cr-stp').textContent = (L ? 'Step ' : 'Étape ') + (st + 1) + ' / ' + steps.length;
+    var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show() { ty.innerHTML = esc(words.slice(0, w).join(' ')) + '<i class="cr-cur"></i>'; bar.style.width = (((st + w / words.length) / steps.length) * 100).toFixed(1) + '%'; }
+    function tick() {
+      if (tok !== CR.tok) return;
+      if (!CR.playing || document.hidden || !b.isConnected || b.offsetParent === null) { setTimeout(tick, 400); return; }
+      if (red) w = words.length; else w++;
+      show();
+      if (w < words.length) {
+        var last = words[w - 1], d = 150 + Math.random() * 120;
+        if (/[,;:]$/.test(last)) d += 260; else if (/[.!?»]$/.test(last)) d += 480;
+        if (last.length > 8) d += 60;
+        setTimeout(tick, d);
+      } else setTimeout(function nx() { if (tok !== CR.tok) return; if (!CR.playing || document.hidden || b.offsetParent === null) { setTimeout(nx, 400); return; } crNextStep(); }, red ? 6000 : 2400);
+    }
+    ty.innerHTML = '<i class="cr-cur"></i>'; setTimeout(tick, 350);
+  }
+  function crNextStep() {
+    var t = CR.list[CR.cur]; if (!t) return;
+    if (CR.step < t[4].length - 1) { CR.step++; crType(); }
+    else { CR.tok++; crRotate(1, crStart); }
+  }
+  function crPrevStep() {
+    if (CR.step > 0) { CR.step--; crType(); }
+    else { CR.tok++; crRotate(-1, crStart); }
+  }
+  function crStore(k) { try { return JSON.parse(localStorage.getItem('hmx_cr_' + k) || '{}'); } catch (e) { return {}; } }
+  function crSave(k, v) { try { localStorage.setItem('hmx_cr_' + k, JSON.stringify(v)); } catch (e) {} }
+  function crSwipe(el) {
+    var x0 = null, y0 = null;
+    el.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { CR.tok++; crRotate(dx < 0 ? 1 : -1, crStart); }
+    }, { passive: true });
+  }
+  function crClick(e) {
+    var b = CR.box; if (!b) return;
+    var cat = e.target.closest('[data-cat]'); if (cat) { CR.cat = cat.getAttribute('data-cat'); b.querySelectorAll('.cr-ch button').forEach(function (x) { x.classList.toggle('on', x === cat); }); CR.cur = 0; crReset(); return; }
+    var cd = e.target.closest('.cr-cd'); if (cd) { var p = +cd.getAttribute('data-p'); if (p !== 0) { CR.tok++; crRotate(p, crStart); } else crSel(); return; }
+    var it = e.target.closest('.cr-it'); if (it) { CR.tok++; CR.cur = +it.getAttribute('data-i'); CR.off = 0; crCards(); crStart(); return; }
+    var k = e.target.closest('[data-cr]'); if (!k) return; k = k.getAttribute('data-cr');
+    var t = CR.list[CR.cur], L = crL(), F = !L;
+    if (k === 'go') { var inp = b.querySelector('.cr-sr input'); CR.q = inp.value; crReset(); inp.blur(); return; }
+    if (k === 'fwd' || k === 'back') { CR.tok++; crRotate(k === 'fwd' ? 1 : -1, crStart); return; }
+    if (k === 'pp') { CR.playing = !CR.playing; var pp = b.querySelector('[data-cr="pp"]'); pp.innerHTML = crSvg(CR.playing ? 'pause' : 'playf'); pp.setAttribute('aria-label', CR.playing ? 'Pause' : (F ? 'Lecture' : 'Play')); return; }
+    if (k === 'next') { CR.tok++; crNextStep(); return; }
+    if (k === 'prev') { CR.tok++; crPrevStep(); return; }
+    if (!t) return;
+    if (k === 'like') {
+      var m = crStore('like'), el = b.querySelector('.cr-rb.lk');
+      if (m[t[0]]) { delete m[t[0]]; el.classList.remove('on'); }
+      else { m[t[0]] = 1; el.classList.add('on', 'pp'); var s = document.createElement('span'); s.className = 'cr-pop'; s.textContent = '+1'; el.appendChild(s); setTimeout(function () { el.classList.remove('pp'); s.remove(); }, 900); }
+      crSave('like', m); return;
+    }
+    var txt = t[3][L] + '\n' + t[4].map(function (s, i) { return (i + 1) + '. ' + s[L]; }).join('\n') + '\n' + (F ? 'Sources HoneymoonCherry : ' : 'HoneymoonCherry sources: ') + crSrcTxt(t) + '\nhttps://honeymooncherry.com';
+    if (k === 'copy') { crCopy(txt); return; }
+    if (k === 'share') {
+      if (navigator.share) navigator.share({ title: t[3][L], text: t[3][L] + ' — HoneymoonCherry', url: 'https://honeymooncherry.com' }).catch(function () {});
+      else crCopy(txt);
+    }
+  }
+  function crCopy(txt) {
+    function ok() { dfToast('Copié', 'Copied'); }
+    try { navigator.clipboard.writeText(txt).then(ok, function () { crCopyOld(txt); ok(); }); } catch (e) { crCopyOld(txt); ok(); }
+  }
+  function crCopyOld(txt) { try { var a = document.createElement('textarea'); a.value = txt; a.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } catch (e) {} }
+  function coachRing() {
+    var onR = on('coachRing'); document.documentElement.classList.toggle('hmx-cr', onR);
+    if (!onR) return;
+    var P = document.getElementById('my-tab-panel-coach'); if (!P) return;
+    var box = document.getElementById('hmx-cr');
+    if (!box || box.parentNode !== P) {
+      if (box) box.remove(); box = document.createElement('div'); box.id = 'hmx-cr'; P.insertBefore(box, P.firstChild);
+      box.addEventListener('click', crClick); CR.box = box;
+      if (window.ResizeObserver) new ResizeObserver(function () { var w = box.clientWidth >= 820; if (w !== CR.wide) { CR.wide = w; box.classList.toggle('wide', w); if (box.getAttribute('data-k')) crCards(); } else crPlace(); }).observe(box);
+    }
+    CR.box = box;
+    var wide = box.clientWidth >= 820; if (wide !== CR.wide || !box.getAttribute('data-k')) { CR.wide = wide; box.classList.toggle('wide', wide); }
+    var key = LANG_FR() ? 'fr' : 'en';
+    if (box.getAttribute('data-k') !== key) { box.setAttribute('data-k', key); crBuild(); }
+  }
+
   function decorate() {
     try { chatDesign(); } catch (e) { console.error('chantier chat', e); }
     try { memberSpace(); } catch (e) { console.error('chantier membre', e); }
@@ -7529,7 +7956,8 @@
     try { document.documentElement.classList.toggle('hmx-pv', on('profilViolet')); } catch (e) {}
     try { jaugesSocial(); } catch (e) { console.error('chantier jauges v82c', e); }
     try { legalCaches(); } catch (e) { console.error('chantier legal v82c', e); }
-    try { coachStream(); } catch (e) { console.error('chantier coach v82c', e); } /* v82b profil aux couleurs de l'accueil */
+    try { coachStream(); } catch (e) { console.error('chantier coach v82c', e); }
+    try { coachRing(); } catch (e) { console.error('chantier coach v82d', e); } /* v82b profil aux couleurs de l'accueil */
     try { feedsDecor(); } catch (e) { console.error('chantier feeds v81zz', e); } /* après accueilHero : les vignettes existent */
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

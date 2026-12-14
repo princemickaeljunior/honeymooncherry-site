@@ -263,6 +263,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
     cherryViolet: { bloque: true, nom: 'Accueil v81zy (ordi + mobile) : logo HoneymoonCherry dans l\'en-tête à gauche, « Cherry » en violet dans le grand titre et la pastille de bienvenue (maquette 62)' },
@@ -2587,6 +2588,19 @@
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-intro{color:#e6dcec !important;font:400 13px/1.55 Inter,system-ui,sans-serif}',
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-h{font:700 10px/1 Inter,system-ui,sans-serif !important;color:#e3c27a !important;letter-spacing:.2em !important;margin:16px 0 8px !important}',
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-law{border-left:3px solid #e3c27a !important;background:rgba(227,194,122,.07) !important;border-radius:0 12px 12px 0 !important}',
+      /* v82b profilViolet : profil de la modèle aux couleurs de l'accueil (seules les couleurs changent) */
+      'html.hmx-pv #vitrine-room{background:linear-gradient(180deg,#2a1d3c 0%,#241932 30%,#1a1125 62%,#0e0914 100%) !important}',
+      'html.hmx-pv #vitrine-room .fullpage-header{background:#1b1320 !important;border-bottom-color:rgba(160,120,200,.18) !important}',
+      'html.hmx-pv #vitrine-room .fullpage-back-btn{background:#2a1d3a !important;border-color:rgba(160,120,200,.3) !important}',
+      'html.hmx-pv #vitrine-room .fullpage-body,html.hmx-pv #vitrine-room-body{background:transparent !important}',
+      'html.hmx-pv #vitrine-room .hmx-ig-av i{border-color:#1f1530}',
+      'html.hmx-pv #vitrine-room .hmx-ig-bm{color:#bba9cc}',
+      'html.hmx-pv #vitrine-room .hmx-ig-ch button{border-color:#4a3660}',
+      'html.hmx-pv #vitrine-room .hmx-ig-bn button:not(.f),html.hmx-pv #vitrine-room .hmx-ig-bn button.f.on{background:#2e1f40 !important;border:1px solid #4a3660 !important}',
+      'html.hmx-pv #vitrine-room .hmx-ab-cd{background:#24172f !important;border-color:rgba(182,131,65,.55) !important}',
+      'html.hmx-pv #vitrine-room .hmx-ab-cd.ovf:not(.open) .hmx-ab-cb:after{background:linear-gradient(rgba(36,23,47,0),#24172f) !important}',
+      'html.hmx-pv #vitrine-room .hmx-ab-tg span{background:#2e1f40 !important;border-color:#45325a !important}',
+      'html.hmx-pv #vitrine-room .hmx-ab-ph{border-color:#2a1d36 !important;background:radial-gradient(120% 80% at 50% 20%,rgba(255,92,150,.22),rgba(18,8,20,.97) 75%) !important}',
       'html.hmx-q1 #hm-legal-page .hm-legal .lg-foot{color:#b9aac2}',
     ].join('\n');
     document.head.appendChild(s);
@@ -7222,6 +7236,7 @@
     try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
+    try { document.documentElement.classList.toggle('hmx-pv', on('profilViolet')); } catch (e) {} /* v82b profil aux couleurs de l'accueil */
     try { feedsDecor(); } catch (e) { console.error('chantier feeds v81zz', e); } /* après accueilHero : les vignettes existent */
     try { tzWrap(); if (on('teaserAccueil')) { var _r = document.getElementById('vitrine-teaser-row'); if (_r && !_r.querySelector('.hmx-tz-name') && typeof roster !== 'undefined' && roster && roster.some(function (m) { return m && m.filled; })) window.renderVitrineTeaserRow(); } } catch (e) {}
     if (on('sansFlou') && document.documentElement.classList.contains('hm-age-locked')) noBlur();

@@ -43,6 +43,7 @@
    v81x : accueil — vignettes 3 par rangée (même taille, alignées), boutons Join / créateurs actifs agrandis et empilés, textes de taille moyenne, bandeau Bienvenue au style de la page, un seul bouton de langue (celui de l'app : le déplacement du sélecteur est retiré). Débloquer : SW.accueilHero.bloque = false.
    v81y : accueil — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites, complétées par des vignettes « Voir plus » vers la page des teasers) et Notre créatrice (carte compacte à la taille des autres + vignettes « Teaser bientôt ») ; rangée « Test Name » en double cachée ; anciennes cartes cachées, pas supprimées (cœur, ⋮ signaler, description : visibles dans le profil). Débloquer : SW.accueilHero.bloque = false.
    v81z : menu public (burger) au design de l'accueil — fond prune + lueurs, cartes à contour doré, tuiles d'icônes (nouvelle icône Postuler), bouton Devenir membre doré ; textes, ordre, liens et survol inchangés. Débloquer : SW.menuBurger.bloque = false.
+   v82a (14/12/2026) : salon des fans — décor au choix de la créatrice : 3 bonshommes rouges brillants (par défaut) ou cerises ; bouton flèche à côté de la lune (créatrice seulement) + rubrique « Décor du salon » du tableau de bord ; choix enregistré dans profiles/{id}.loungeDecor (maquettes 69-70). Fichier hmx-salon-bonshommes.webp à la racine. Retour arrière : SW.decorSalon.bloque = false.
    v81zz2 (14/12/2026) : logo de l'en-tête de l'accueil plus grand, 34 → 50 px (maquette 65).
    v81zz (14/12/2026) : accueil — « Reels » devient « Feeds », vignettes Feeds et Our creators +30 %, motifs façon WhatsApp, icônes dorées, « Profile coming soon », boutons transparents, nom du modèle sans la ligne du pays (masquée), page créatrice « Coming soon » (maquettes 63-64). Retour arrière : SW.feedsDecor.bloque = false.
    v81zy (14/12/2026) : accueil — logo dans l'en-tête à gauche, « Cherry » en violet dans le grand titre et dans la pastille de bienvenue (maquette 62). Retour arrière : SW.cherryViolet.bloque = false.
@@ -262,6 +263,7 @@
     profilCadre:   { bloque: true, nom: 'Profil v69 (ordi + mobile) : présentation dans un cadre noir et or, titres or avec icônes, photo en haut ou « Photo à venir »' },
     accueilEpure:  { bloque: true, nom: 'Accueil v67 (ordi + mobile) : sans grand titre ni texte, bienvenue centrée (ordi), trait Reels / Nos créatrices (ordi), icônes alignées' },
     accueilHero:   { bloque: true, nom: 'Accueil v81w (ordi + mobile) : titre HoneymoonCherry, téléphone + 5 vignettes HoneymoonCherry, rangée du bas Catalogue / Reels / Chat / Fan lounge, sans logo en haut ni bloc Universe (cachés, pas supprimés)' },
+    decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
     cherryViolet: { bloque: true, nom: 'Accueil v81zy (ordi + mobile) : logo HoneymoonCherry dans l\'en-tête à gauche, « Cherry » en violet dans le grand titre et la pastille de bienvenue (maquette 62)' },
     chargementHC: { bloque: true, nom: 'Chargement v81zw (ordi + mobile) : nouveau logo + lumière qui tourne sur le cercle autour de la flèche ; pas de chargement à l\'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60) — ancien logo masqué, pas supprimé' },
@@ -2537,6 +2539,29 @@
       '#hmx-cs .stats{display:flex;justify-content:center;gap:26px;margin-top:18px}',
       '#hmx-cs .stats div{font-size:11px;color:#cdbfd4}#hmx-cs .stats b{display:block;font-size:17px;color:#fff}',
       '#hmx-cs .go{margin-top:20px;border:0;border-radius:16px;padding:14px 26px;background:linear-gradient(145deg,#f6e0a4,#c9963c);color:#2a1a0c;font:800 14px/1 Inter,system-ui,sans-serif;cursor:pointer}',
+      '/* v82a (maquettes 69-70) : décor du salon (bonshommes / cerises). Retour arrière : SW.decorSalon.bloque = false */',
+      '#hmx-lounge.lg-dc-p:before{background-image:url(hmx-salon-bonshommes.webp?v=1) !important;background-position:center bottom !important;background-size:contain !important;-webkit-mask-image:none !important;mask-image:none !important}',
+      '.lg-hero.lg-dc-p .lg-hch{background-image:url(hmx-salon-bonshommes.webp?v=1) !important;background-position:center 30% !important;-webkit-mask-image:none !important;mask-image:none !important}',
+      '#hmx-lounge .lg-bar{position:relative}',
+      '#hmx-lounge .lg-top.dc-open{z-index:30 !important}',
+      '#hmx-lounge .lg-dcb svg{width:19px;height:19px}',
+      '#hmx-lounge .lg-dcb.on,#hmx-lounge .lg-dcb:focus-visible{box-shadow:0 0 0 3px rgba(232,38,74,.22)}',
+      '#hmx-lounge .lg-dcm{position:absolute;right:12px;top:calc(100% + 6px);z-index:40;width:min(270px,calc(100vw - 24px));padding:10px;border-radius:18px;background:#fff;border:1px solid #eadfcf;box-shadow:0 18px 40px rgba(60,20,40,.25);color:#2a1120;text-align:left}',
+      '#hmx-lounge .lg-dcm[hidden]{display:none !important}',
+      '#hmx-lounge .lg-dcm .h{margin:2px 4px 8px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8c7a6a}',
+      '#hmx-lounge .lg-dcm p{margin:4px 4px 0;font:400 10.5px/1.4 Inter,system-ui,sans-serif;color:#7a6870}',
+      '#hmx-lounge .lg-dcm [data-dcv],#hmx-lg-dash .lg-dcg [data-dcv]{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:8px;border-radius:12px;border:1.5px solid transparent;background:none;color:inherit;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif}',
+      '#hmx-lounge .lg-dcm [data-dcv] img{width:62px;height:44px;object-fit:contain;border-radius:8px;background:#f6f1ea;flex:0 0 auto}',
+      '#hmx-lounge .lg-dcm [data-dcv] b,#hmx-lg-dash .lg-dcg [data-dcv] b{display:block;font:700 13px/1.2 Inter,system-ui,sans-serif}',
+      '#hmx-lounge .lg-dcm [data-dcv] small,#hmx-lg-dash .lg-dcg [data-dcv] small{display:block;margin-top:2px;font:400 10.5px/1.2 Inter,system-ui,sans-serif;opacity:.7}',
+      '#hmx-lounge .lg-dcm [data-dcv] i{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid #d8c7a4;flex:0 0 auto;box-sizing:border-box}',
+      '#hmx-lounge .lg-dcm [data-dcv].sel{border-color:#e8264a;background:#fff3f5}',
+      '#hmx-lounge .lg-dcm [data-dcv].sel i{border-color:#e8264a;background:radial-gradient(#e8264a 42%,transparent 48%)}',
+      '#hmx-lg-dash .lg-dcg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}',
+      '#hmx-lg-dash .lg-dcg [data-dcv]{flex-direction:column;align-items:center;text-align:center;margin:0;padding:10px 8px;background:#f6f1ea;color:#2a1120;border-color:rgba(255,255,255,.15);position:relative}',
+      '#hmx-lg-dash .lg-dcg [data-dcv] img{width:100%;height:78px;object-fit:contain}',
+      '#hmx-lg-dash .lg-dcg [data-dcv] i{display:none}',
+      '#hmx-lg-dash .lg-dcg [data-dcv].sel{border-color:#e8264a;box-shadow:0 0 0 3px rgba(232,38,74,.25)}',
       '/* v81zb — page « Cadre légal & pratiques interdites » */',
       'html.hmx-q1 #hm-legal-page{background:#09020c !important;color:#f4efe6}',
       'html.hmx-q1 #hm-legal-page > div:has(#hm-legal-page-close){position:sticky;top:0;z-index:30;display:block !important;max-width:470px;margin:0 auto;box-sizing:border-box;padding:16px 19px 14px !important;background:#12031a !important;border-bottom:1px solid rgba(201,161,90,.4) !important;box-shadow:0 8px 18px rgba(0,0,0,.5)}',
@@ -3092,7 +3117,7 @@
     var o = document.createElement('div'); o.id = 'hmx-lounge'; o.className = 'lg-th-' + lgTheme();
     document.body.appendChild(o); document.documentElement.classList.add('hmx-lg-open');
     lgFrame();
-    LG.unsubP = db.collection('profiles').doc(id).onSnapshot(function (d) { LG.prof = (d && d.exists && d.data()) || {}; lgPin(); lgMsgs(); }, function () {});
+    LG.unsubP = db.collection('profiles').doc(id).onSnapshot(function (d) { LG.prof = (d && d.exists && d.data()) || {}; lgPin(); lgMsgs(); try { lgDecorApply(); } catch (e2) {} }, function () {});
     LG.unsub = db.collection('profiles').doc(id).collection('comments').orderBy('createdAt', 'desc').limit(80).onSnapshot(function (s) {
       var a = []; s.forEach(function (d) { var x = d.data() || {}; a.push({ id: d.id, name: x.name || '', text: x.text || '', at: x.createdAt, isCreator: !!x.isCreator }); });
       LG.msgs = a.reverse(); lgMsgs(true);
@@ -3141,6 +3166,7 @@
     o.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { try { openLightbox(b.getAttribute('data-open'), 'image'); } catch (e) {} }; });
     o.querySelectorAll('[data-fav]').forEach(function (b) { b.onclick = function () { try { toggleMediaFavorite(LG.id, b.getAttribute('data-fav'), b); } catch (e) {} }; });
     o.querySelectorAll('input[data-up]').forEach(function (inp) { inp.onchange = async function () { var f = Array.prototype.slice.call(inp.files || []); inp.value = ''; if (!f.length || !dfM) return; await dfAct(inp.getAttribute('data-up'), null, f); lgFrame(); lgPin(); lgMsgs(true); lgInput(); }; });
+    try { lgDecorBar(o); lgDecorApply(); } catch (e) { console.error('chantier décor salon v82a', e); }
     lgPin(); lgMsgs(true); lgInput();
   }
   function lgPin() {
@@ -3161,6 +3187,47 @@
     w.querySelector('[data-del]').onclick = function () { lgPinSave(''); };
     w.querySelector('[data-ok]').onclick = function () { lgPinSave(ta.value); };
   }
+  /* v82a — décor du salon des fans au choix de la créatrice (maquette 70 validée) : 3 bonshommes rouges (PAR DÉFAUT) ou cerises
+     (ancien décor, gardé). Choix enregistré dans profiles/{id}.loungeDecor ('people' | 'cherry'), comme l'annonce épinglée.
+     Bouton flèche (celle du logo) à côté de la lune, visible seulement par la créatrice + rubrique « Décor du salon » du tableau de bord.
+     Retour arrière : SW.decorSalon.bloque = false (les cerises reviennent partout) */
+  var LG_PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.5L21 3.5l-6.2 17-3.4-6.4z" fill="#e8264a"/><path d="M21 3.5l-9.6 10.6.5 6.1z" fill="#fff" opacity=".9"/><path d="M11.4 14.1l.5 6.1 2.9-5.4z" fill="#8a0c26"/></svg>';
+  var DC_IMG = { p: 'hmx-salon-bonshommes.webp?v=1', c: 'hmx-salon-cerises.webp' };
+  function lgDecorOf(prof) { return prof && prof.loungeDecor === 'cherry' ? 'c' : 'p'; }
+  function lgDecorApply() {
+    var o = document.getElementById('hmx-lounge'); if (!o) return;
+    var d = lgDecorOf(LG.prof);
+    o.classList.toggle('lg-dc-p', on('decorSalon') && d === 'p');
+    Array.prototype.forEach.call(o.querySelectorAll('.lg-dcm [data-dcv]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-dcv') === d); });
+  }
+  function lgDecorSave(v, id) {
+    id = id || LG.id; if (!id) return;
+    var val = v === 'c' ? 'cherry' : 'people';
+    return db.collection('profiles').doc(id).set({ loungeDecor: val }, { merge: true }).then(function () {
+      if (LG.id === id) { LG.prof = LG.prof || {}; LG.prof.loungeDecor = val; lgDecorApply(); }
+      Array.prototype.forEach.call(document.querySelectorAll('#hmx-lg-dash [data-dcv]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-dcv') === v); });
+      dfToast('Décor du salon enregistré.', 'Lounge decor saved.');
+    }).catch(function () { dfToast('Une erreur est survenue, réessaie.', 'Something went wrong, please try again.'); });
+  }
+  function lgDecorChoices() {
+    return '<button type="button" data-dcv="p"><img src="' + DC_IMG.p + '" alt=""><span><b>' + lgT('Bonshommes', 'People') + '</b><small>' + lgT('Par défaut', 'Default') + '</small></span><i></i></button>' +
+      '<button type="button" data-dcv="c"><img src="' + DC_IMG.c + '" alt=""><span><b>' + lgT('Cerises', 'Cherries') + '</b><small>' + lgT('Ancien décor', 'Previous decor') + '</small></span><i></i></button>';
+  }
+  /* bouton flèche + petit menu dans la barre du salon (créatrice seulement) */
+  function lgDecorBar(o) {
+    if (!on('decorSalon') || !LG.creator) return;
+    var bar = o.querySelector('.lg-bar'), th = bar && bar.querySelector('[data-th]'); if (!th || bar.querySelector('.lg-dcb')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lg-rb lg-dcb'; b.setAttribute('aria-label', lgT('Décor de mon salon', 'My lounge decor')); b.innerHTML = LG_PLANE;
+    var m = document.createElement('div'); m.className = 'lg-dcm'; m.hidden = true;
+    m.innerHTML = '<div class="h">' + lgT('Décor de mon salon', 'My lounge decor') + '</div>' + lgDecorChoices() + '<p>' + lgT('Visible par tous tes fans. Toi seule vois ce bouton.', 'Visible to all your fans. Only you see this button.') + '</p>';
+    var tp = o.querySelector('.lg-top');
+    var show = function (v) { m.hidden = !v; b.classList.toggle('on', v); if (tp) tp.classList.toggle('dc-open', v); }; /* le menu passe au-dessus du chat */
+    b.onclick = function (e) { e.stopPropagation(); show(m.hidden); };
+    m.addEventListener('click', function (e) { e.stopPropagation(); var x = e.target.closest('[data-dcv]'); if (!x) return; lgDecorSave(x.getAttribute('data-dcv')); show(false); });
+    o.addEventListener('click', function () { if (!m.hidden) show(false); });
+    th.parentNode.insertBefore(b, th); bar.appendChild(m);
+  }
+
   function lgPinSave(v, id) {
     v = String(v || '').trim().slice(0, 280); id = id || LG.id;
     if (v && lgBlocked(v)) { dfToast('Annonce bloquée : pas de numéros, d’e-mails, de liens ni d’insultes.', 'Announcement blocked: no numbers, emails, links or insults.'); return Promise.resolve(false); }
@@ -3285,7 +3352,7 @@
         var m = (roster || []).find(function (x) { return x && x.id === pid; }) || {};
         var thH = lgTheme(), nmH = esc(m.name || '');
         var RL = [['\u2713', lgT('Sois respectueux : on est l\u00e0 pour se faire plaisir.', 'Be respectful: we\u2019re here to have a good time.')], ['\u2715', lgT('Pas de num\u00e9ros de t\u00e9l\u00e9phone, d\u2019e-mails ni de liens.', 'No phone numbers, emails or links.')], ['\u2715', lgT('Pas d\u2019insultes, dans aucune langue.', 'No insults, in any language.')], ['\u2713', fr ? 'Chaque message est mod\u00e9r\u00e9 automatiquement ; ' + nmH + ' peut retirer un message.' : 'Every message is moderated automatically; ' + nmH + ' can remove a message.']];
-        pv.innerHTML = '<div class="lg-hero lg-th-' + thH + '"><span class="lg-hch"></span><div class="lg-hin"><span class="lg-hk">\u2661 ' + lgT('Salon des fans', 'Fan lounge') + '</span><h3>' + (fr ? 'Le salon des fans de ' + nmH : nmH + '\u2019s fan lounge') + '</h3><p class="lg-hs">' + lgT('Tous ses fans r\u00e9unis ici. Parle, partage, fais connaissance.', 'All her fans in one place. Chat, share, get to know each other.') + '</p></div>' +
+        pv.innerHTML = '<div class="lg-hero lg-th-' + thH + (on('decorSalon') ? ' lg-dc-p' : '') + '"><span class="lg-hch"></span><div class="lg-hin"><span class="lg-hk">\u2661 ' + lgT('Salon des fans', 'Fan lounge') + '</span><h3>' + (fr ? 'Le salon des fans de ' + nmH : nmH + '\u2019s fan lounge') + '</h3><p class="lg-hs">' + lgT('Tous ses fans r\u00e9unis ici. Parle, partage, fais connaissance.', 'All her fans in one place. Chat, share, get to know each other.') + '</p></div>' +
           '<div class="lg-hrt">' + lgT('Les r\u00e8gles du salon', 'Lounge rules') + '</div><ul class="lg-hul">' + RL.map(function (r) { return '<li class="' + (r[0] === '\u2715' ? 'no' : '') + '"><i>' + r[0] + '</i><span>' + r[1] + '</span></li>'; }).join('') + '</ul>' +
           '<div class="lg-hbadge" hidden>\u2728 ' + (fr ? 'Le salon vient d\u2019ouvrir : sois le premier \u00e0 discuter avec ' + nmH + '.' : 'The lounge just opened: be the first to chat with ' + nmH + '.') + '</div><button type="button" class="lg-enter">' + lgT('Entrer dans le salon', 'Enter the lounge') + '</button><p class="lg-hpm">' + lgT('Envie d\u2019un moment rien qu\u2019\u00e0 vous ? \u00ab Viens lui parler \u00bb : elle te r\u00e9pond en priv\u00e9.', 'Want a moment just between you two? \u201cTalk to her\u201d: she replies in private.') + '</p></div>';
         var eb = pv.querySelector('.lg-enter'), lastGo = 0;
@@ -3293,6 +3360,7 @@
         eb.addEventListener('pointerup', goIn); eb.addEventListener('click', goIn);
         Promise.all([db.collection('profiles').doc(pid).get(), db.collection('profiles').doc(pid).collection('comments').orderBy('createdAt', 'desc').limit(30).get()]).then(function (r) {
           var crIds = (r[0] && r[0].exists && r[0].data().loungeCreatorIds) || [], n = 0;
+          try { var hro = pv.querySelector('.lg-hero'); if (hro) hro.classList.toggle('lg-dc-p', on('decorSalon') && lgDecorOf(r[0] && r[0].exists && r[0].data()) === 'p'); } catch (e3) {}
           r[1].forEach(function (d) { var x = d.data() || {}; if (lgShow({ id: d.id, text: x.text, at: x.createdAt }, crIds)) n++; });
           var bd = pv.querySelector('.lg-hbadge'); if (bd) bd.hidden = n > 0;
         }).catch(function () { var bd = pv.querySelector('.lg-hbadge'); if (bd) bd.hidden = false; });
@@ -3317,9 +3385,12 @@
           '<label class="lg-dl">' + lgT('Mon annonce épinglée', 'My pinned announcement') + '</label><textarea class="lg-dta" maxlength="280" placeholder="' + esc(lgT('Ex. : « Live ce soir à 21h, venez nombreux ! »', 'E.g. “Live tonight at 9pm, see you there!”')) + '"></textarea>' +
           '<div class="lg-drow"><button type="button" class="lg-dgh" data-del>' + lgT('Retirer l’annonce', 'Remove announcement') + '</button><button type="button" class="lg-dpr" data-ok>' + lgT('Épingler', 'Pin') + '</button></div>' +
           '<p class="lg-dnote">' + lgT('Ton annonce reste en haut du salon jusqu’à ce que tu la changes ou la retires.', 'Your announcement stays at the top of the lounge until you change or remove it.') + '</p>' +
+          (on('decorSalon') ? '<label class="lg-dl">' + lgT('Décor du salon', 'Lounge decor') + '</label><p class="lg-dnote" style="margin-top:0">' + lgT('Choisis l’image qui décore ton salon. Tu peux changer quand tu veux.', 'Choose the picture that decorates your lounge. You can change it anytime.') + '</p><div class="lg-dcg">' + lgDecorChoices() + '</div>' : '') +
           '<button type="button" class="lg-dopen">' + lgT('Ouvrir mon salon', 'Open my lounge') + '</button>';
         var ta = dsh.querySelector('.lg-dta');
-        db.collection('profiles').doc(myId).get().then(function (d) { var p = d && d.exists && d.data().loungePin; if (p && p.text && !ta.value) ta.value = p.text; }).catch(function () {});
+        db.collection('profiles').doc(myId).get().then(function (d) { var p = d && d.exists && d.data().loungePin; if (p && p.text && !ta.value) ta.value = p.text;
+          var dv = lgDecorOf(d && d.exists && d.data()); Array.prototype.forEach.call(dsh.querySelectorAll('[data-dcv]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-dcv') === dv); }); }).catch(function () {});
+        Array.prototype.forEach.call(dsh.querySelectorAll('[data-dcv]'), function (b) { b.onclick = function () { lgDecorSave(b.getAttribute('data-dcv'), myId); }; });
         dsh.querySelector('[data-ok]').onclick = function () { lgPinSave(ta.value, myId); };
         dsh.querySelector('[data-del]').onclick = function () { ta.value = ''; lgPinSave('', myId); };
         dsh.querySelector('.lg-dopen').onclick = function () { if (!dfM || dfM.id !== myId) dfM = dfFindM(); lgOpen(myId, true); };

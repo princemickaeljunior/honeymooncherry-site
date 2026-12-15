@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    pagesIg: { bloque: true, nom: 'v83j : ORDI + MOBILE — membre : menu façon Instagram (icônes au trait), Mon Spot à la connexion, Studio, Ma Vibe (80 questions, 1 par jour et par thème), Cadre légal ; Our Creators ouvre le site (maquettes 202-205 v2)' },
     monSpot: { bloque: true, nom: 'v83i : ORDI + MOBILE — membre : « Mon Spot », profil façon réseau social avec la même tête que la page créatrice (maquette 201 v2)' },
     menuMembreV2: { bloque: true, nom: 'v83h : ORDI + MOBILE — menu membre : 8 titres retirés (Popularity, Favorites, Profile, My public profile, My points, Collection, My complaints, Amicable), Seducer Profile → My personality, menu violet transparent, casque retiré de la barre (maquettes 199-200)' },
     menuSeulMembre: { bloque: true, nom: 'v83g (corrigé : le formulaire de connexion/inscription n’est plus touché) : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
@@ -8952,7 +8953,7 @@
       var mb = document.getElementById('member-modal-body'); if (!mb || !document.getElementById('member-tab-body') || !mb.contains(document.getElementById('member-tab-body'))) return false;
       Array.prototype.slice.call(mb.children).forEach(function (c) { if (c.id === 'member-tab-body' || c.classList.contains('member-tabs') || c.querySelector('.member-tabs, #member-tab-body, #member-lang-select, #member-home-logout')) return; c.remove(); });
       var tb = document.getElementById('member-tab-body'); if (tb && tb.firstChild) tb.innerHTML = '';
-      var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null;
+      if (!on('pagesIg')) { var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null; }
       var de = document.documentElement; if (!de.classList.contains('hmx-mvx')) de.classList.add('hmx-mvx');
       var sh = document.getElementById('member-shell'), bg = document.getElementById('hmx-mbg');
       if (sh && (!bg || bg.parentNode !== sh)) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
@@ -8963,7 +8964,7 @@
     ['renderMemberHome', 'switchMemberTab', 'renderMemberProfileTab'].forEach(function (fn) {
       var o = window[fn];
       if (typeof o !== 'function' || o.__hmxMpt) return;
-      var w = function (u, d, tab) { if (u && d) { cur.user = u; cur.data = d; } if (fn !== 'renderMemberHome' && SEUL()) return; var r = o.apply(this, arguments); if (fn === 'renderMemberHome' && SEUL()) { purge(); return r; } if (fn === 'renderMemberHome' && (!tab || tab === 'profile')) setTimeout(function () { try { if (MOB() && on('pointsMembre')) open('set'); } catch (e) {} }, 0); return r; };
+      var w = function (u, d, tab) { if (u && d) { cur.user = u; cur.data = d; } if (fn !== 'renderMemberHome' && SEUL()) return; var r = o.apply(this, arguments); if (fn === 'renderMemberHome' && SEUL()) { purge(); if ((!tab || tab === 'profile') && on('monSpot') && on('pagesIg')) setTimeout(function () { try { open('spot'); } catch (e) {} }, 0); return r; } if (fn === 'renderMemberHome' && (!tab || tab === 'profile')) setTimeout(function () { try { if (on('monSpot') && on('pagesIg')) open('spot'); else if (MOB() && on('pointsMembre')) open('set'); } catch (e) {} }, 0); return r; };
       w.__hmxMpt = true;
       try { window[fn] = w; } catch (e) {}
     });
@@ -9044,6 +9045,21 @@
       '#hmx-mpt .stb{display:flex;margin-top:16px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}#hmx-mpt .stb button{flex:1;background:none;border:0;padding:14px 0;color:#a99db5;display:flex;justify-content:center}#hmx-mpt .stb button.on{color:#ecd39a;box-shadow:inset 0 -3px 0 #ecd39a}',
       '#hmx-mpt .sab{margin:18px 0;border:1px solid rgba(214,169,78,.45);border-radius:22px;padding:18px;background:rgba(40,28,60,.5)}#hmx-mpt .sab h3{margin:0 0 14px;font:800 19px Inter,system-ui,sans-serif}#hmx-mpt .sab .row{display:flex;gap:14px;margin-bottom:14px}#hmx-mpt .sab .row p{margin:0;font:500 13px Inter,system-ui,sans-serif;color:#a99db5}#hmx-mpt .sab .row b{display:block;font:600 15px Inter,system-ui,sans-serif;margin-top:4px}#hmx-mpt .pl{display:inline-block;padding:6px 13px;border-radius:999px;background:#2e2350;border:1px solid rgba(255,255,255,.14);font:600 13.5px Inter,system-ui,sans-serif;margin:6px 6px 0 0}',
       '#hmx-mpt .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}#hmx-mpt .sg div{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#4a1c3a,#7a2a55)}#hmx-mpt .sg img{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .se{font:500 14px Inter,system-ui,sans-serif;color:#a99db5;text-align:center;padding:30px 0}',
+      '#hmx-mpt.hmx-ig .fr{left:0 !important;right:0 !important;bottom:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}#hmx-mpt.hmx-ig .sc{padding:0 0 30px !important}',
+      '@media (min-width:1024px){#hmx-mpt.hmx-ig .fr{left:50% !important;width:min(560px,100vw) !important;transform:translateX(-50%)}}',
+      '#hmx-mpt .igt{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 12px;font:800 22px Inter,system-ui,sans-serif}#hmx-mpt .igt button{background:none;border:0;color:#e9d5ff;font:600 14px Inter,system-ui,sans-serif}#hmx-mpt .igt .cnt{font:600 13px Inter,system-ui,sans-serif;color:#cbb9e6}',
+      '#hmx-mpt .igsep{height:1px;background:rgba(255,255,255,.1);margin:4px 18px}#hmx-mpt .igc{font:600 13px Inter,system-ui,sans-serif;color:#cbb9e6;padding:14px 18px 4px}',
+      '#hmx-mpt .igav{text-align:center;margin-bottom:12px}#hmx-mpt .igav label{position:relative;display:inline-block}#hmx-mpt .igav input{position:absolute;inset:0;opacity:0}#hmx-mpt .igav .r{display:block;width:88px;height:88px;margin:0 auto;border-radius:50%;padding:3px;background:conic-gradient(#f472b6,#c084fc,#60a5fa,#f59e0b,#f472b6)}#hmx-mpt .igav .r>span{display:flex;width:100%;height:100%;border-radius:50%;border:3px solid #2e1d55;background:#5a2338;align-items:center;justify-content:center;font:700 34px Georgia,serif;color:#ecd39a;overflow:hidden}#hmx-mpt .igav img{width:100%;height:100%;object-fit:cover}#hmx-mpt .igav .l{display:block;font:600 14px Inter,system-ui,sans-serif;color:#c4b5fd;margin-top:8px}',
+      '#hmx-mpt .igbio{display:flex;gap:12px;align-items:flex-start;padding:8px 18px}#hmx-mpt .igbio .k{width:46px;flex:none;font:500 14px Inter,system-ui,sans-serif;color:#cbb9e6;padding-top:6px}#hmx-mpt .igbio textarea{flex:1;min-width:0;background:transparent;border:0;outline:none;resize:none;color:#fff;font:500 14.5px/1.45 Inter,system-ui,sans-serif;padding:4px 0}#hmx-mpt .igbio textarea::placeholder{color:rgba(233,213,255,.55)}#hmx-mpt .igbio .ptg{margin-top:5px}',
+      '#hmx-mpt .igpub{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px}#hmx-mpt .igpub button,#hmx-mpt .igpub label{position:relative;height:46px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px Inter,system-ui,sans-serif;overflow:hidden}#hmx-mpt .igpub input{position:absolute;inset:0;opacity:0}',
+      '#hmx-mpt .igtabs{display:flex;border-top:1px solid rgba(255,255,255,.12)}#hmx-mpt .igtabs button{flex:1;background:none;border:0;color:#bfa9df;display:flex;justify-content:center;padding:10px 0}#hmx-mpt .igtabs button.on{color:#fff;box-shadow:inset 0 -2px 0 #fff}',
+      '#hmx-mpt .iggr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}#hmx-mpt .iggr div{aspect-ratio:1;overflow:hidden;background:linear-gradient(135deg,#3b2363,#7c3aed 70%,#ec489955)}#hmx-mpt .iggr img{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .ige{text-align:center;color:#cbb9e6;font:500 14px Inter,system-ui,sans-serif;padding:28px 0}',
+      '#hmx-mpt .vrs{display:flex;gap:8px;padding:4px 14px 12px;overflow-x:auto;scrollbar-width:none}#hmx-mpt .vrs::-webkit-scrollbar{display:none}#hmx-mpt .vr{flex:none;width:72px;background:none;border:0;color:#cbb9e6;text-align:center;padding:0}#hmx-mpt .vr .rr{position:relative;display:block;width:68px;height:68px;margin:0 auto}#hmx-mpt .vr svg{position:absolute;inset:0;transform:rotate(-90deg)}#hmx-mpt .vr .ri{position:absolute;inset:6px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:#fff}#hmx-mpt .vr.on .ri{background:rgba(255,255,255,.2)}#hmx-mpt .vr small{display:block;font:500 12px Inter,system-ui,sans-serif;margin-top:5px}#hmx-mpt .vr.on small{color:#fff}',
+      '#hmx-mpt .vq{margin:4px 18px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:18px}#hmx-mpt .vh{display:flex;align-items:center;gap:8px;font:600 12.5px Inter,system-ui,sans-serif;color:#e9d5ff}#hmx-mpt .vt{font:700 19px/1.35 Inter,system-ui,sans-serif;margin:10px 0 14px}#hmx-mpt .va{width:100%;border-radius:14px;background:rgba(10,4,30,.3);border:1px solid rgba(255,255,255,.16);padding:12px 14px;color:#fff;font:500 14px Inter,system-ui,sans-serif;resize:none;outline:none}#hmx-mpt .va::placeholder{color:rgba(233,213,255,.6)}#hmx-mpt .vb2{width:100%;height:44px;border:0;border-radius:14px;background:#fff;color:#4c2a85;display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px Inter,system-ui,sans-serif;margin-top:12px}',
+      '#hmx-mpt .vrow{display:flex;gap:14px;align-items:center;padding:9px 18px}#hmx-mpt .vrow small{display:block;color:#cbb9e6;font:500 12.5px Inter,system-ui,sans-serif}#hmx-mpt .vrow b{font:500 14.5px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .igrow{display:flex;width:100%;align-items:center;gap:16px;padding:13px 18px;background:none;border:0;color:#fff;text-align:left}#hmx-mpt .igrow b{flex:1;font:500 16px Inter,system-ui,sans-serif}#hmx-mpt .igrow .c{color:#bfa9df}',
+      'html.hmx-mpo #legal-modal,html.hmx-mpo #lightbox{z-index:400 !important}',
+      'html.hmx-igm #hm-mmenu .hm-cat-title{display:none !important}html.hmx-igm #hm-mmenu .hm-cat+.hm-cat{border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:6px}html.hmx-igm #hm-mmenu .member-tab .hm-tab-ico{background:transparent !important;border:0 !important;width:30px !important;height:30px !important;color:#fff !important}',
       '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
       'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
       'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
@@ -9099,7 +9115,8 @@
         [hasBio ? 1 : 0, '📝', T('Bio remplie', 'Bio filled in'), hasBio ? 10 : 0],
         [ph, '📸', T(ph + ' photo' + (ph > 1 ? 's' : '') + ' publiée' + (ph > 1 ? 's' : ''), ph + ' photo' + (ph > 1 ? 's' : '') + ' posted'), ph * 2],
         [qa, '❓', T(qa + ' question' + (qa > 1 ? 's' : '') + ' du jour', qa + ' question' + (qa > 1 ? 's' : '') + ' of the day'), qa * 2],
-        [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3]
+        [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3],
+        [vibeCount(d), '✨', T(vibeCount(d) + ' réponse' + (vibeCount(d) > 1 ? 's' : '') + ' Ma Vibe', vibeCount(d) + ' My Vibe answer' + (vibeCount(d) > 1 ? 's' : '')), vibeCount(d) * 2]
       ];
       var tot = g.reduce(function (s, x) { return s + x[3]; }, 0);
       return { tot: tot, g: g, fav: fav, ph: ph, fol: fol, hasPh: hasPh, hasBio: hasBio };
@@ -9248,7 +9265,7 @@
         '<div class="sw"><div class="stb"><button type="button" class="on" data-hmx-st="about" aria-label="' + T('Profil', 'Profile') + '">' + SVG_U + '</button><button type="button" data-hmx-st="feed" aria-label="' + T('Fil d’actu', 'News feed') + '">' + SVG_G + '</button></div>' +
         '<div data-hmx-sp="about"><div class="sab"><h3>' + T('À propos de lui', 'About him') + '</h3>' +
         '<div class="row"><span>📍</span><div><p>' + T('L’essentiel', 'Basics') + '</p><b>' + (esc(d.location || '') || T('Pas encore renseigné', 'Not filled in yet')) + '</b></div></div>' +
-        '<div class="row"><span>✨</span><div><p>' + T('Passions', 'Passions') + '</p>' + (tags.length ? tags.map(function (x) { return '<span class="pl">' + esc(x) + '</span>'; }).join('') : '<b>' + T('Pas encore renseigné', 'Not filled in yet') + '</b>') + '</div></div></div></div>' +
+        (vibeCount(d) ? VIBE.map(function (t2) { return ((vibeOf(d)[t2[0]] || {}).a || []).slice(-2).map(function (x) { var q = t2[4][x.q] || ['', '']; return '<div class="row"><span>✨</span><div><p>' + esc(q[FR() ? 0 : 1]) + '</p><b>' + esc(x.t) + '</b></div></div>'; }).join(''); }).join('') : '') + '<div class="row"><span>✨</span><div><p>' + T('Passions', 'Passions') + '</p>' + (tags.length ? tags.map(function (x) { return '<span class="pl">' + esc(x) + '</span>'; }).join('') : '<b>' + T('Pas encore renseigné', 'Not filled in yet') + '</b>') + '</div></div></div></div>' +
         '<div data-hmx-sp="feed" style="display:none"><div class="sg" data-hmx-sk2="ph">' + ph + '</div>' + (ph ? '' : '<div class="se" data-hmx-sk2="ph">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') +
         '<div class="se" data-hmx-sk2="vd" style="display:none">' + T('Pas encore de reel.', 'No reel yet.') + '</div></div></div>';
     }
@@ -9268,6 +9285,213 @@
         var b = el.querySelector('[data-hmx-bio]'); if (b) b.classList.add('open'); bm.remove();
       }
     });
+    var VIBE = [
+      ['perso', 'Personnalité', 'Personality', 'smile', [
+        ['Tes amis te décrivent en un mot : lequel ?', 'Your friends describe you in one word: which one?'],
+        ['Ta plus grande qualité ?', 'Your best quality?'],
+        ['Ton petit défaut que tu assumes ?', 'A small flaw you own?'],
+        ['Plutôt calme ou plutôt explosif ?', 'Calm or fiery?'],
+        ['Matin ou soir ?', 'Morning or night person?'],
+        ['Ce qui te fait rire à coup sûr ?', 'What always makes you laugh?'],
+        ['Ce qui t’agace le plus chez les gens ?', 'What annoys you most in people?'],
+        ['Introverti ou extraverti ?', 'Introvert or extrovert?'],
+        ['Ta devise en une phrase ?', 'Your motto in one sentence?'],
+        ['Un mot pour décrire ta journée idéale ?', 'One word for your perfect day?']]],
+      ['passions', 'Passions', 'Passions', 'flame', [
+        ['Ta passion numéro 1 ?', 'Your number one passion?'],
+        ['La musique que tu écoutes en boucle ?', 'The music you play on repeat?'],
+        ['Ton film ou ta série préférée ?', 'Your favourite film or series?'],
+        ['Un sport que tu aimes regarder ou pratiquer ?', 'A sport you love to watch or play?'],
+        ['Ton plat préféré ?', 'Your favourite dish?'],
+        ['Un artiste que tu admires ?', 'An artist you admire?'],
+        ['Ce que tu pourrais faire pendant des heures ?', 'Something you could do for hours?'],
+        ['Ta dernière découverte coup de cœur ?', 'Your latest favourite discovery?'],
+        ['Un livre ou un podcast à conseiller ?', 'A book or podcast you recommend?'],
+        ['La passion que tu aimerais commencer ?', 'A passion you’d like to start?']]],
+      ['univers', 'Mon univers', 'My world', 'planet', [
+        ['Ta ville en trois mots ?', 'Your city in three words?'],
+        ['Ton endroit préféré pour te poser ?', 'Your favourite place to chill?'],
+        ['Ton style vestimentaire ?', 'Your clothing style?'],
+        ['Ta saison préférée et pourquoi ?', 'Your favourite season and why?'],
+        ['Un objet dont tu ne te sépares jamais ?', 'An object you never go without?'],
+        ['Thé, café ou autre chose ?', 'Tea, coffee or something else?'],
+        ['La couleur qui te ressemble ?', 'The colour that suits you?'],
+        ['Ton ambiance du week-end ?', 'Your weekend vibe?'],
+        ['Un parfum ou une odeur que tu adores ?', 'A scent you love?'],
+        ['Ton emoji préféré ?', 'Your favourite emoji?']]],
+      ['loisirs', 'Loisirs', 'Hobbies', 'game', [
+        ['Ta sortie idéale ?', 'Your ideal night out?'],
+        ['Jeux vidéo, jeux de société ou aucun ?', 'Video games, board games or none?'],
+        ['Ton dernier voyage ?', 'Your last trip?'],
+        ['Cuisine : chef ou livraison ?', 'Cooking: chef or delivery?'],
+        ['Une activité que tu fais chaque semaine ?', 'Something you do every week?'],
+        ['Concert, cinéma ou soirée posée ?', 'Concert, cinema or quiet night?'],
+        ['Ton activité pour te détendre ?', 'How do you relax?'],
+        ['Mer ou montagne ?', 'Sea or mountains?'],
+        ['Un talent caché ?', 'A hidden talent?'],
+        ['Ce que tu ferais d’un dimanche libre ?', 'What would you do with a free Sunday?']]],
+      ['cherche', 'Ce que je cherche ici', 'What I’m looking for', 'target', [
+        ['Pourquoi tu es sur HoneymoonCherry ?', 'Why are you on HoneymoonCherry?'],
+        ['Le genre de créatrice que tu aimes suivre ?', 'What kind of creator do you like to follow?'],
+        ['Ce qui te donne envie de suivre quelqu’un ?', 'What makes you want to follow someone?'],
+        ['Tu préfères discuter ou regarder ?', 'Do you prefer chatting or watching?'],
+        ['Le contenu que tu préfères : photos, reels ou lives ?', 'Favourite content: photos, reels or lives?'],
+        ['Ce qui te fait revenir sur un profil ?', 'What makes you come back to a profile?'],
+        ['Un compliment que tu aimes recevoir ?', 'A compliment you like to receive?'],
+        ['Le sujet de discussion qui te parle le plus ?', 'The topic you enjoy talking about most?'],
+        ['Ce que tu ne supportes pas dans une discussion ?', 'What you can’t stand in a conversation?'],
+        ['Ce que tu apportes à une communauté ?', 'What do you bring to a community?']]],
+      ['ambitions', 'Ambitions', 'Ambitions', 'rocket', [
+        ['Ton objectif de cette année ?', 'Your goal this year?'],
+        ['Le métier de tes rêves ?', 'Your dream job?'],
+        ['Une compétence que tu veux apprendre ?', 'A skill you want to learn?'],
+        ['Où te vois-tu dans 5 ans ?', 'Where do you see yourself in 5 years?'],
+        ['Un projet qui te tient à cœur ?', 'A project close to your heart?'],
+        ['La personne qui t’inspire ?', 'Who inspires you?'],
+        ['Ce qui te motive le matin ?', 'What motivates you in the morning?'],
+        ['Un défi que tu veux relever ?', 'A challenge you want to take on?'],
+        ['Le pays où tu aimerais vivre ?', 'The country you’d love to live in?'],
+        ['Ton conseil à ton toi d’il y a 10 ans ?', 'Your advice to yourself 10 years ago?']]],
+      ['reves', 'Rêves', 'Dreams', 'moon', [
+        ['Le voyage de tes rêves ?', 'Your dream trip?'],
+        ['Si tu gagnais au loto, ta première folie ?', 'If you won the lottery, your first treat?'],
+        ['Un rêve d’enfant que tu as toujours ?', 'A childhood dream you still have?'],
+        ['La maison de tes rêves ?', 'Your dream home?'],
+        ['La voiture de tes rêves ?', 'Your dream car?'],
+        ['Une rencontre de rêve avec une célébrité ?', 'A dream meeting with a celebrity?'],
+        ['Un super-pouvoir que tu choisirais ?', 'A superpower you’d pick?'],
+        ['Ta soirée de rêve ?', 'Your dream evening?'],
+        ['Un endroit à voir avant de mourir ?', 'A place to see before you die?'],
+        ['Ton rêve le plus fou ?', 'Your wildest dream?']]],
+      ['victoires', 'Victoires', 'Wins', 'trophy', [
+        ['Ta plus grande fierté ?', 'Your proudest moment?'],
+        ['Un obstacle que tu as surmonté ?', 'An obstacle you overcame?'],
+        ['Ta meilleure décision ?', 'Your best decision?'],
+        ['Une victoire de cette semaine ?', 'A win from this week?'],
+        ['Un compliment qui t’a marqué ?', 'A compliment that stayed with you?'],
+        ['Une chose que tu as apprise seul ?', 'Something you learned on your own?'],
+        ['Ton plus beau souvenir ?', 'Your best memory?'],
+        ['Un moment où tu as aidé quelqu’un ?', 'A time you helped someone?'],
+        ['Une peur que tu as vaincue ?', 'A fear you beat?'],
+        ['Ce que tu fêterais ce soir ?', 'What would you celebrate tonight?']]]
+    ];
+    /* v83j : pages façon Instagram — Studio (203 v2), Ma Vibe (204 v2), Cadre légal (205 v2) + menu (202 v2) */
+    var IP = {
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+      studio: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+      vibe: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+      msg: '<path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
+      shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+      doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+      cap: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+      chev: '<path d="M9 6l6 6-6 6"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      reel: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z"/>',
+      cam: '<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
+      lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      cookie: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="15" r=".8"/><circle cx="15" cy="9" r=".8"/>',
+      building: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+      flag: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+      smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+      flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3-3z"/>',
+      planet: '<circle cx="12" cy="12" r="5"/><path d="M3 15c2 2 16-4 18-8"/>',
+      game: '<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+      rocket: '<path d="M5 15c-1 2-1 4-1 4s2 0 4-1M9 15l-3-3c1-4 5-8 12-9-1 7-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/>',
+      moon: '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+      trophy: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'
+    };
+    function IC(n, s) { s = s || 24; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IP[n] || '') + '</svg>'; }
+    function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function vibeOf(d) { return (d && typeof d.vibe === 'object' && d.vibe) || {}; }
+    function vibeCount(d) { var v = vibeOf(d), n = 0; Object.keys(v).forEach(function (k) { n += ((v[k] && v[k].a) || []).length; }); return n; }
+    function studioHtml(d) {
+      var ini = esc(String(d.username || '?').charAt(0).toUpperCase());
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : ini;
+      var ph = (d.photos || []).map(function (x, i) { var u = typeof x === 'string' ? x : (x && x.url) || ''; return u ? '<div data-hmx-ph="' + i + '"><img src="' + esc(u) + '" alt="" loading="lazy"></div>' : ''; }).join('');
+      return '<div class="igt">' + T('Studio', 'Studio') + '<button type="button" data-hmx-save>' + T('Enregistrer', 'Save') + '</button></div>' +
+        '<div class="igav"><label><span class="r"><span>' + av + '</span></span><input type="file" accept="image/*" data-hmx-av></label><label class="l">' + T('Modifier la photo', 'Change photo') + ' <span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av2></label></div>' +
+        '<div class="igsep"></div><div class="igbio"><span class="k">Bio</span><textarea class="bio" rows="2" maxlength="400" placeholder="' + T('Écris ta bio (50 mots max)', 'Write your bio (50 words max)') + '"></textarea><span class="ptg">+10</span></div><div class="igsep"></div>' +
+        '<div class="igpub"><button type="button" data-hmx-reel>' + IC('reel', 20) + ' Reel <span class="ptg">+3</span></button><label>' + IC('cam', 20) + ' Photo <span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label></div>' +
+        '<div class="igtabs"><button type="button" class="on" data-hmx-it="ph">' + IC('grid', 22) + '</button><button type="button" data-hmx-it="rl">' + IC('reel', 22) + '</button></div>' +
+        '<div class="iggr" data-hmx-ip="ph">' + ph + '</div>' + (ph ? '' : '<div class="ige" data-hmx-ip="ph">' + T('Publie ta première photo.', 'Post your first photo.') + '</div>') +
+        '<div class="ige" data-hmx-ip="rl" style="display:none">' + T('Les reels arrivent bientôt.', 'Reels are coming soon.') + '</div>';
+    }
+    function vibeHtml(d) {
+      var v = vibeOf(d), td = today(), cur0 = null;
+      var C = 2 * Math.PI * 31;
+      var rings = VIBE.map(function (th, k) {
+        var st = v[th[0]] || {}, n = (st.a || []).length, done = st.last === td || n >= 10;
+        if (!done && cur0 === null) cur0 = k;
+        return '<button type="button" class="vr' + (k === (vsel === null ? -1 : vsel) ? ' on' : '') + '" data-hmx-vt="' + k + '"><span class="rr"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="31" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/><circle cx="34" cy="34" r="31" fill="none" stroke="url(#hmxvg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + (C * n / 10).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><span class="ri">' + IC(th[3], 24) + '</span></span><small>' + (FR() ? ['Perso', 'Passions', 'Univers', 'Loisirs', 'Je cherche', 'Ambitions', 'Rêves', 'Victoires'] : ['Me', 'Passions', 'World', 'Hobbies', 'Looking for', 'Goals', 'Dreams', 'Wins'])[k] + '</small></button>';
+      }).join('');
+      var k = vsel !== null ? vsel : (cur0 !== null ? cur0 : 0), th = VIBE[k], st = v[th[0]] || {}, n = (st.a || []).length;
+      var card;
+      if (n >= 10) card = '<div class="vq"><div class="vh">' + IC(th[3], 16) + ' ' + esc(FR() ? th[1] : th[2]) + '</div><div class="vt">' + T('Thème terminé, bravo !', 'Theme complete, well done!') + '</div></div>';
+      else if (st.last === td) card = '<div class="vq"><div class="vh">' + IC(th[3], 16) + ' ' + esc(FR() ? th[1] : th[2]) + ' · ' + n + ' / 10</div><div class="vt">' + T('Tu as déjà répondu aujourd’hui. Prochaine question demain.', 'You already answered today. Next question tomorrow.') + '</div></div>';
+      else card = '<div class="vq"><div class="vh">' + IC(th[3], 16) + ' ' + esc(FR() ? th[1] : th[2]) + ' · question ' + (n + 1) + ' / 10</div><div class="vt">' + esc(th[4][n][FR() ? 0 : 1]) + '</div><textarea class="va" rows="2" maxlength="160" placeholder="' + T('Ta réponse…', 'Your answer…') + '"></textarea><button type="button" class="vb2" data-hmx-vsend="' + k + '">' + T('Publier ma réponse', 'Post my answer') + ' <span class="ptg">+2</span></button></div>';
+      var ans = [];
+      VIBE.forEach(function (t2) { ((v[t2[0]] || {}).a || []).forEach(function (x) { ans.push([t2, x]); }); });
+      ans = ans.slice(-12).reverse();
+      return '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hmxvg"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg>' +
+        '<div class="igt">' + T('Ma Vibe', 'My Vibe') + '<span class="cnt">' + vibeCount(d) + ' / 80</span></div><div class="vrs">' + rings + '</div>' + card +
+        (ans.length ? '<div class="igc">' + T('Déjà sur ton Spot', 'Already on your Spot') + '</div>' + ans.map(function (x) { var q = x[0][4][x[1].q] || ['', '']; return '<div class="vrow">' + IC(x[0][3], 20) + '<div><small>' + esc(q[FR() ? 0 : 1]) + '</small><b>' + esc(x[1].t) + '</b></div></div>'; }).join('') : '');
+    }
+    var vsel = null;
+    function legalHtml() {
+      var L = [['terms', 'doc', 'Conditions d’utilisation', 'Terms of use'], ['privacy', 'lock', 'Confidentialité', 'Privacy'], ['cookies', 'cookie', 'Cookies', 'Cookies'], ['imprint', 'building', 'Mentions légales', 'Legal notice'], ['removal', 'flag', 'Retrait de contenu et contestation', 'Content removal & appeals']];
+      return '<div class="igt">' + T('Cadre légal', 'Legal framework') + '</div><div class="igc" style="padding-top:0">' + T('Les textes officiels du site', 'The site’s official texts') + '</div>' +
+        L.map(function (x, i) { return '<button type="button" class="igrow" data-hmx-doc="' + x[0] + '">' + IC(x[1]) + '<b>' + (FR() ? x[2] : x[3]) + '</b><span class="c">' + IC('chev', 18) + '</span></button>' + (i < L.length - 1 ? '<div class="igsep"></div>' : ''); }).join('');
+    }
+    function wireStudio(el) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      var ta = el.querySelector('textarea.bio');
+      var a2 = el.querySelector('[data-hmx-av2]'); if (a2) a2.onclick = function (ev) { ev.preventDefault(); var a1 = el.querySelector('[data-hmx-av]'); if (a1) a1.click(); };
+      wireSet(el);
+      var rl = el.querySelector('[data-hmx-reel]');
+      if (rl) rl.onclick = function () { say(T('Les reels arrivent bientôt', 'Reels are coming soon')); };
+      el.querySelectorAll('[data-hmx-it]').forEach(function (b) {
+        b.onclick = function () { var k = b.getAttribute('data-hmx-it'); el.querySelectorAll('[data-hmx-it]').forEach(function (x) { x.classList.toggle('on', x === b); }); el.querySelectorAll('[data-hmx-ip]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-ip') === k ? '' : 'none'; }); };
+      });
+      var sv = el.querySelector('[data-hmx-save]');
+      if (sv) sv.onclick = function () {
+        var bio = ((ta.value || '').trim().match(/\S+/g) || []).slice(0, 50).join(' ');
+        sv.disabled = true;
+        memberDb.collection('members').doc(u.uid).set({ bio: bio }, { merge: true }).then(function () { d.bio = bio; ta.__hmxDirty = false; say(T('Enregistré', 'Saved')); })
+          .catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }).then(function () { sv.disabled = false; });
+      };
+    }
+    function wireVibe(el) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      el.querySelectorAll('[data-hmx-vt]').forEach(function (b) { b.onclick = function () { vsel = +b.getAttribute('data-hmx-vt'); render(false); }; });
+      var bt = el.querySelector('[data-hmx-vsend]');
+      if (bt) bt.onclick = function () {
+        var k = +bt.getAttribute('data-hmx-vsend'), th = VIBE[k], txt = (el.querySelector('textarea.va').value || '').trim().slice(0, 160);
+        if (!txt) { say(T('Écris ta réponse', 'Write your answer')); return; }
+        try { if (typeof lgBlocked === 'function' && lgBlocked(txt)) { say(T('Pas de lien, de numéro ni d’e-mail', 'No links, numbers or e-mails')); return; } } catch (x) {}
+        var v = JSON.parse(JSON.stringify(vibeOf(d))), st = v[th[0]] || { a: [] };
+        if (st.last === today() || (st.a || []).length >= 10) { render(false); return; }
+        st.a = st.a || []; st.a.push({ q: st.a.length, t: txt }); st.last = today(); v[th[0]] = st;
+        bt.disabled = true;
+        memberDb.collection('members').doc(u.uid).set({ vibe: v }, { merge: true }).then(function () { d.vibe = v; say(T('Publié sur ton Spot', 'Posted on your Spot')); vsel = null; })
+          .catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }).then(function () { render(false); });
+      };
+    }
+    function wireLegal(el) {
+      el.querySelectorAll('[data-hmx-doc]').forEach(function (b) { b.onclick = function () { try { openLegalDoc(b.getAttribute('data-hmx-doc')); } catch (x) {} }; });
+    }
+    var MICO = { 'member-tab-discover': 'compass', 'hmx-mt-spot': 'user', 'hmx-mt-studio': 'studio', 'member-tab-seducer': 'vibe', 'member-tab-messages': 'msg', 'hmx-mt-rules': 'shield', 'member-tab-legal': 'doc', 'member-tab-tools': 'cap' };
+    function menuIg() {
+      if (!document.documentElement.classList.contains('hmx-igm')) document.documentElement.classList.add('hmx-igm');
+      Object.keys(MICO).forEach(function (id) {
+        var b = document.getElementById(id); if (!b) return;
+        var ic = b.querySelector('.hm-tab-ico');
+        if (ic && ic.getAttribute('data-hmx-ig') !== MICO[id]) { ic.innerHTML = IC(MICO[id], 24); ic.setAttribute('data-hmx-ig', MICO[id]); }
+      });
+      var lb = { 'member-tab-discover': T('Our Creators', 'Our Creators'), 'member-tab-seducer': T('Ma Vibe', 'My Vibe'), 'member-tab-legal': T('Cadre légal', 'Legal framework') };
+      Object.keys(lb).forEach(function (id) { var s = document.querySelector('#' + id + ' .hm-tab-lbl'); if (s && s.textContent !== lb[id]) s.textContent = lb[id]; });
+    }
     function rulesHtml() {
       var L = FR() ? [
         ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
@@ -9290,12 +9514,16 @@
       if (pts > best) ls('hmx_pts_best_' + uid(), pts);
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
-      var ota = page === 'set' ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : rulesHtml();
+      var ota = (page === 'set' || page === 'studio') ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
+      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
       el.classList.toggle('hmx-spot', page === 'spot');
+      el.classList.toggle('hmx-ig', page === 'studio' || page === 'vibe' || page === 'legal');
       el.innerHTML = '<div class="fr"><div class="sc">' + body + '</div></div>';
       el.querySelector('.fr').style.top = (y + 6) + 'px';
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
+      if (page === 'studio') { var sta = el.querySelector('textarea.bio'); sta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) sta.__hmxDirty = true; sta.addEventListener('input', function () { sta.__hmxDirty = true; }); wireStudio(el); }
+      if (page === 'vibe') wireVibe(el);
+      if (page === 'legal') wireLegal(el);
       if (page === 'set') { var nta = el.querySelector('textarea.bio'); nta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) nta.__hmxDirty = true; nta.addEventListener('input', function () { nta.__hmxDirty = true; }); wireSet(el); }
       if (page !== 'pts') return;
       var seen = ls('hmx_pts_seen_' + uid()), from = anim && seen && seen < pts ? seen : (anim ? 0 : pts);
@@ -9308,12 +9536,12 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
-    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot' };
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      var spot = which === 'spot' && on('monSpot');
+      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules)$/.test(which));
       if (SEUL() && !spot) return;
       if (!MOB() && !spot && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
@@ -9349,17 +9577,18 @@
       page = null;
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
-      var spx = document.getElementById('hmx-mpt'); if (spx) spx.classList.remove('hmx-spot');
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      var spx = document.getElementById('hmx-mpt'); if (spx) { spx.classList.remove('hmx-spot'); spx.classList.remove('hmx-ig'); }
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
     function addBtns() {
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
-      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot') };
+      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot'), 'hmx-mt-studio': T('Studio', 'Studio') };
       var sdc = document.getElementById('member-tab-seducer');
-      [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+      [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-studio', sdc, 'before', 'profile'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
         if (a[0] === 'hmx-mt-spot' && !on('monSpot')) return;
-        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules' && a[0] !== 'hmx-mt-spot') return;
+        if (a[0] === 'hmx-mt-studio' && !on('pagesIg')) return;
+        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules' && a[0] !== 'hmx-mt-spot' && a[0] !== 'hmx-mt-studio') return;
         if (a[0] === 'hmx-mt-pts') a[1] = document.getElementById('hmx-mt-pub') || pr;
         var b = document.getElementById(a[0]);
         if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
@@ -9375,6 +9604,10 @@
       if (!b) return;
       if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
       if (b.id === 'hmx-mt-spot') { open('spot'); return; }
+      if (on('pagesIg')) {
+        var pg2 = b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
+        if (pg2) { e.stopPropagation(); e.preventDefault(); vsel = null; open(pg2); var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } return; }
+      }
       if (b.id === 'hmx-mt-pub') open('pub');
       else if (b.id === 'hmx-mt-pts') open('pts');
       else if (b.id === 'hmx-mt-rules') open('rules');
@@ -9430,21 +9663,22 @@
       q = 0;
       try {
         if (on('menuMembreV2')) menuV2();
+        if (on('pagesIg')) menuIg();
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
-        if (done) { if (page && page !== 'spot') close(); }
+        if (done) { if (page && !/^(rules|spot|studio|vibe|legal)$/.test(page)) close(); }
         else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if ((!MOB() && page !== 'rules' && page !== 'spot') || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && !/^(rules|spot|studio|vibe|legal)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && page !== 'rules' && page !== 'spot') close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal)$/.test(page)) close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -9462,5 +9696,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83i' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83j' };
 })();

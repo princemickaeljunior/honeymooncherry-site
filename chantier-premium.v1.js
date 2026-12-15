@@ -283,7 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
-    menuSeulMembre: { bloque: true, nom: 'v83f : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
+    menuSeulMembre: { bloque: true, nom: 'v83g (corrigé : le formulaire de connexion/inscription n’est plus touché) : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
     pointsMembre: { bloque: true, nom: 'v83e : 4 pages à l’identique des maquettes 185-188, plus de bloc en haut, ancienne page Mon profil cachée derrière la 186 ; + page Mon profil habillée (maquette 186) + Mon profil public (185) ; MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
     mobileViolet: { bloque: true, nom: 'v82y : MOBILE seulement — espace créatrice (Live et profil, Fil d’actualité, Reel principal, Messages) : fond violet de l’ordi, haut fixe, page dans un cadre violet transparent qui défile seul avec sa barre, boutons transparents (maquettes 132-135)' },
@@ -8947,13 +8947,14 @@
     var SEUL = function () { return on('menuSeulMembre') && MOB(); };
     /* v83f : on retire du DOM toutes les pages du membre ; seul le menu (.member-tabs, déplacé dans le menu ≡) est gardé */
     function purge() {
-      var mb = document.getElementById('member-modal-body'); if (!mb) return;
+      var mb = document.getElementById('member-modal-body'); if (!mb || !document.getElementById('member-tab-body') || !mb.contains(document.getElementById('member-tab-body'))) return false;
       Array.prototype.slice.call(mb.children).forEach(function (c) { if (c.id === 'member-tab-body' || c.classList.contains('member-tabs') || c.querySelector('.member-tabs, #member-tab-body, #member-lang-select, #member-home-logout')) return; c.remove(); });
       var tb = document.getElementById('member-tab-body'); if (tb && tb.firstChild) tb.innerHTML = '';
       var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null;
       var de = document.documentElement; if (!de.classList.contains('hmx-mvx')) de.classList.add('hmx-mvx');
       var sh = document.getElementById('member-shell'), bg = document.getElementById('hmx-mbg');
       if (sh && (!bg || bg.parentNode !== sh)) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
+      return true;
     }
 
     /* on garde le membre et ses données à chaque ouverture d'onglet */
@@ -9341,8 +9342,9 @@
       try {
         addBtns();
         var shx = document.getElementById('member-shell');
-        if (SEUL() && shx && getComputedStyle(shx).display !== 'none') { if (page) close(); purge(); }
-        else if (document.documentElement.classList.contains('hmx-mvx')) document.documentElement.classList.remove('hmx-mvx');
+        var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
+        if (done) { if (page) close(); }
+        else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
@@ -9370,5 +9372,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83f' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83g' };
 })();

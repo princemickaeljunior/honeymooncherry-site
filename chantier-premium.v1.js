@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV3: { bloque: true, nom: 'v83k : ORDI + MOBILE — membre : Spot affiné (Profil/Reels/Catalogue), Studio (Bio, Présentation, Hobbies, Reels, Photos), Ma Vibe (10 thèmes, 100 questions), Score (badges), Cadre légal, Règles — bloc profil en haut (maquettes 206-211)' },
     pagesIg: { bloque: true, nom: 'v83j : ORDI + MOBILE — membre : menu façon Instagram (icônes au trait), Mon Spot à la connexion, Studio, Ma Vibe (80 questions, 1 par jour et par thème), Cadre légal ; Our Creators ouvre le site (maquettes 202-205 v2)' },
     monSpot: { bloque: true, nom: 'v83i : ORDI + MOBILE — membre : « Mon Spot », profil façon réseau social avec la même tête que la page créatrice (maquette 201 v2)' },
@@ -9093,6 +9094,13 @@
       '#hmx-mpt .s2tb{display:flex;margin:12px 0 0;border-top:1px solid rgba(255,255,255,.08)}#hmx-mpt .s2tb button{flex:1;background:none;border:0;display:flex;justify-content:center;padding:10px 0;color:#8f82a0}#hmx-mpt .s2tb button.on{color:#ecd39a;box-shadow:inset 0 -2px 0 #ecd39a}',
       '#hmx-mpt .s2lb{padding:12px 18px 8px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.14em;color:#ecd39a;text-transform:uppercase}#hmx-mpt .s2main{margin:0 18px;height:220px;border-radius:16px;background:linear-gradient(160deg,#5b2a6e,#2a1440 60%,#7a2a55);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:500 13px Inter,system-ui,sans-serif;color:#d8cfe0}',
       '#hmx-mpt .s2g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}#hmx-mpt .s2g div{aspect-ratio:3/4;overflow:hidden;background:linear-gradient(135deg,#4a1c3a,#7a2a55)}#hmx-mpt .s2g img{width:100%;height:100%;object-fit:cover;display:block}',
+      'html.hmx-cats #hm-mmenu .hmx-cat-t{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.16em;color:#e9d5ff;padding:12px 14px 2px}html.hmx-cats #hm-mmenu .hmx-cat+.hmx-cat{border-top:1px solid rgba(255,255,255,.08);margin-top:4px}html.hmx-cats #hm-mmenu .hm-cat+.hm-cat{border-top:0 !important;margin:0 !important;padding:0 !important}',
+      '#hmx-mpt .sav2{position:relative}#hmx-mpt .sav2 .r{width:64px !important;height:64px !important}#hmx-mpt .camb{position:absolute;left:44px;top:42px;width:26px;height:26px;border-radius:50%;background:#fff;color:#4c2a85;display:flex;align-items:center;justify-content:center;border:2px solid #3a2468;pointer-events:none}#hmx-mpt .sav2 .tap{font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:#d9c8f2}',
+      '#hmx-mpt .rmain>span.v{padding:0;overflow:hidden;position:relative}#hmx-mpt .rmain video,#hmx-mpt .rt2 video{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .rt2{position:relative;aspect-ratio:9/14;border-radius:8px;overflow:hidden;background:#2a1440}#hmx-mpt .rt2 .mn{position:absolute;left:5px;top:3px;color:#fcd34d;font-size:14px}#hmx-mpt .rt2 .ra{position:absolute;right:3px;top:3px;display:flex;gap:3px}#hmx-mpt .rt2 .ra button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(10,4,30,.65);color:#fff;font:700 12px Inter}#hmx-mpt .rhint{font:500 11.5px Inter,system-ui,sans-serif;color:#bfa9df;margin-top:8px}',
+      '#hmx-mpt [data-hmx-s2p]{min-height:78vh}',
+      '#hmx-mpt .rg2{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}#hmx-mpt .rg2 .rt2{border-radius:0}#hmx-mpt .s2main.v{padding:0;height:auto;background:#000;overflow:hidden}#hmx-mpt .s2main video{width:100%;max-height:520px;display:block}',
+      '#hmx-mpt .fv{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}#hmx-mpt .fv .fa{width:52px;height:52px;border-radius:50%;padding:2px;background:conic-gradient(#ecd39a,#e86a8a,#ecd39a);flex:none}#hmx-mpt .fv .fa img,#hmx-mpt .fv .fa i{display:flex;width:100%;height:100%;border-radius:50%;border:2px solid #2e1d55;object-fit:cover;align-items:center;justify-content:center;font:700 20px Georgia,serif;font-style:normal;background:#5a2338;color:#ecd39a}#hmx-mpt .fv div{flex:1;min-width:0}#hmx-mpt .fv b{display:block;font:700 15px Inter,system-ui,sans-serif}#hmx-mpt .fv small{font:500 12px Inter,system-ui,sans-serif;color:#cbb9e6}#hmx-mpt .fv button{padding:7px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 12.5px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .emp{text-align:center;padding:36px 10px;color:#e9d5ff}#hmx-mpt .emp svg{display:block;margin:0 auto 12px;width:76px;height:76px;padding:20px;border-radius:50%;border:1.5px dashed rgba(233,213,255,.5);box-sizing:border-box}#hmx-mpt .emp b{display:block;color:#fff;font:700 16px Inter,system-ui,sans-serif}#hmx-mpt .emp span{display:block;font:500 13px/1.5 Inter,system-ui,sans-serif;color:#d9c8f2;margin-top:6px}',
       '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
       'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
       'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
@@ -9151,6 +9159,8 @@
         [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3],
         [String(d.presentation || '').trim() ? 1 : 0, '💬', T('Présentation', 'About me'), String(d.presentation || '').trim() ? 5 : 0],
         [hobbiesOf(d).length ? 1 : 0, '🎯', 'Hobbies', hobbiesOf(d).length ? 5 : 0],
+        [reelsOf(d).length, '🎬', reelsOf(d).length + ' reel' + (reelsOf(d).length > 1 ? 's' : ''), reelsOf(d).length * 3],
+        [d.mainReel ? 1 : 0, '⭐', T('Reel principal', 'Main reel'), d.mainReel ? 5 : 0],
         [vibeCount(d), '✨', T(vibeCount(d) + ' réponse' + (vibeCount(d) > 1 ? 's' : '') + ' Ma Vibe', vibeCount(d) + ' My Vibe answer' + (vibeCount(d) > 1 ? 's' : '')), vibeCount(d) * 2]
       ];
       var tot = g.reduce(function (s, x) { return s + x[3]; }, 0);
@@ -9670,7 +9680,7 @@
       VIBE2.forEach(function (t2) { ((vibeOf(d)[t2[0]] || {}).a || []).slice(-1).forEach(function (x) { ans.push([t2, x]); }); });
       var grid = ph.map(function (x) { return '<div><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
       return '<div class="s2h"><b>' + esc(d.username || '') + '</b><span class="vb">● ' + (FR() ? t[1] : t[2]) + '</span></div>' +
-        '<div class="s2r"><div class="sav"><span>' + av + '</span></div><div class="s2st"><div><b>' + c.ph + '</b><span>posts</span></div><div><b>' + c.fol + '</b><span>followers</span></div><div><b>' + pts + '</b><span>points</span></div></div></div>' +
+        '<div class="s2r"><div class="sav"><span>' + av + '</span></div><div class="s2st"><div><b>' + (c.ph + reelsOf(d).length) + '</b><span>posts</span></div><div><b>' + c.fol + '</b><span>followers</span></div><div><b>' + pts + '</b><span>points</span></div></div></div>' +
         '<div class="s2who">' + esc(d.username || '') + '<small>' + T('Membre', 'Member') + (d.location ? ' · ' + esc(d.location) : '') + '</small></div>' +
         (bio ? '<div class="s2bio">' + esc(bio) + '</div>' : '') +
         (hb.length ? '<div class="s2chips">' + hb.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
@@ -9678,12 +9688,12 @@
         '<div class="s2hl"><button type="button" data-hmx-s2="pro"><span>' + IC('user', 24) + '</span>' + T('Profil', 'Profile') + '</button><button type="button" data-hmx-s2="rl"><span>' + IC('reel', 24) + '</span>Reels</button><button type="button" data-hmx-s2="ph"><span>' + IC('grid', 24) + '</span>Catalogue</button></div>' +
         '<div class="s2lk">' + IC('link', 16) + '<em>' + esc(lk.replace(/^https:\/\//, '')) + '</em><button type="button" data-hmx-copy>' + T('Copier', 'Copy') + '</button></div>' +
         '<div class="s2tb"><button type="button" class="on" data-hmx-s2="pro">' + IC('user') + '</button><button type="button" data-hmx-s2="rl">' + IC('reel') + '</button><button type="button" data-hmx-s2="ph">' + IC('grid') + '</button></div>' +
-        '<div data-hmx-s2p="pro"><div class="s2lb">' + T('Reel principal', 'Main reel') + '</div><div class="s2main"><span>' + T('Bientôt : ton reel principal s’affichera ici', 'Soon: your main reel will show here') + '</span></div>' +
+        '<div data-hmx-s2p="pro"><div class="s2lb">' + T('Reel principal', 'Main reel') + '</div>' + (d.mainReel ? '<div class="s2main v"><video src="' + esc(d.mainReel) + '" controls playsinline preload="metadata"></video></div>' : '<div class="s2main"><span>' + T('Pas encore de reel principal. Ajoute-le dans le Studio.', 'No main reel yet. Add it in the Studio.') + '</span></div>') +
         '<div class="sab" style="margin:16px 18px"><h3>' + T('À propos de lui', 'About him') + '</h3>' +
         (pre ? '<div class="row"><span>💬</span><div><p>' + T('Présentation', 'About') + '</p><b>' + esc(pre) + '</b></div></div>' : '') +
         '<div class="row"><span>📍</span><div><p>' + T('L’essentiel', 'Basics') + '</p><b>' + (esc(d.location || '') || T('Pas encore renseigné', 'Not filled in yet')) + '</b></div></div>' +
         ans.map(function (x) { var q = x[0][5][x[1].q] || ['', '']; return '<div class="row"><span>✨</span><div><p>' + esc(q[FR() ? 0 : 1]) + '</p><b>' + esc(x[1].t) + '</b></div></div>'; }).join('') + '</div></div>' +
-        '<div data-hmx-s2p="rl" style="display:none"><div class="se">' + T('Pas encore de reel.', 'No reel yet.') + '</div></div>' +
+        '<div data-hmx-s2p="rl" style="display:none">' + (reelsOf(d).length ? '<div class="rg2">' + reelsGridHtml(d, false) + '</div>' : '<div class="se">' + T('Pas encore de reel.', 'No reel yet.') + '</div>') + '</div>' +
         '<div data-hmx-s2p="ph" style="display:none">' + (grid ? '<div class="s2g">' + grid + '</div>' : '<div class="se">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') + '</div>';
     }
     function studio2Html(d) {
@@ -9693,13 +9703,13 @@
       var grid = ph.map(function (x) { return '<div data-hmx-ph="' + x.i + '"><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
       return '<div class="h1"><span class="ic">' + IC('studio') + '</span>Studio<button type="button" class="hsv" data-hmx-save>' + T('Enregistrer', 'Save') + '</button></div>' +
         '<div class="ttabs"><button type="button" data-hmx-st2="pro" class="' + (tab === 'pro' ? 'on' : '') + '">' + IC('user') + '</button><button type="button" data-hmx-st2="rl" class="' + (tab === 'rl' ? 'on' : '') + '">' + IC('reel') + '</button><button type="button" data-hmx-st2="ph" class="' + (tab === 'ph' ? 'on' : '') + '">' + IC('pic') + '</button></div>' +
-        '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><label class="gbt">' + IC('cam', 17) + ' ' + T('Changer ma photo', 'Change my photo') + ' <span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av2></label></div>' +
-        '<div class="fl"><p>Bio <span class="ptg">+10</span><small data-hmx-bc>0 / 150</small></p><textarea class="bio" rows="2" maxlength="150"></textarea></div>' +
+        '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><b class="camb">' + IC('cam', 13) + '</b><span class="tap">' + T('Touche ta photo pour la changer', 'Tap your photo to change it') + ' <span class="ptg">+10</span></span></div>' +
+        '<div class="fl"><p>Bio <span class="ptg">+10</span><small data-hmx-bc>0 / 150</small></p><textarea class="bio" rows="3" maxlength="150"></textarea></div>' +
         '<div class="fl"><p>' + T('Présentation', 'About me') + ' <span class="ptg">+5</span></p><textarea class="pre" rows="3" maxlength="500"></textarea></div>' +
         '<div class="fl"><p>Hobbies <span class="ptg">+5</span></p></div><div class="hbs">' + hb.map(function (x, i) { return '<span class="hb">' + esc(x) + ' <button type="button" data-hmx-hbx="' + i + '">✕</button></span>'; }).join('') + '<span class="hb add"><input type="text" maxlength="24" placeholder="＋ ' + T('Ajouter', 'Add') + '" data-hmx-hbin></span></div></div>' +
-        '<div data-hmx-st2p="rl"' + (tab === 'rl' ? '' : ' style="display:none"') + '><div class="fl"><p>' + T('Reel principal', 'Main reel') + ' <span class="ptg">+5</span><small>' + T('affiché en grand sur ton Spot', 'shown big on your Spot') + '</small></p></div><div class="rmain"><span>' + IC('reel', 26) + '</span><button type="button" class="gbt" data-hmx-reel>' + T('Choisir', 'Choose') + '</button></div>' +
-        '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+3</span><small>0 / 15</small></p></div><div class="rgr"><button type="button" class="ad" data-hmx-reel>' + IC('plus', 24) + T('Ajouter', 'Add') + '</button></div></div>' +
-        '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>0</b><span>Reels</span></div><div><b>' + ph.length + '</b><span>Total</span></div></div></div>' +
+        '<div data-hmx-st2p="rl"' + (tab === 'rl' ? '' : ' style="display:none"') + '><div class="fl"><p>' + T('Reel principal', 'Main reel') + ' <span class="ptg">+5</span><small>' + T('affiché en grand sur ton Spot', 'shown big on your Spot') + '</small></p></div><div class="rmain">' + (d.mainReel ? '<span class="v">' + vidTile(d.mainReel) + '</span>' : '<span>' + IC('reel', 26) + '</span>') + '<button type="button" class="gbt" data-hmx-reel="main">' + (d.mainReel ? T('Changer', 'Change') : T('Choisir une vidéo', 'Pick a video')) + '</button></div>' +
+        '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+3</span><small>' + reelsOf(d).length + ' / 15</small></p></div><div class="rgr">' + (reelsOf(d).length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 24) + T('Ajouter', 'Add') + '</button>' : '') + reelsGridHtml(d, true) + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div></div>' +
+        '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + reelsOf(d).length + '</b><span>Reels</span></div><div><b>' + (ph.length + reelsOf(d).length) + '</b><span>Total</span></div></div></div>' +
         '<div class="pg3"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + '</div></div>';
     }
     var sTab = null;
@@ -9764,12 +9774,17 @@
       var u = cur.user, d = cur.data; if (!u || !d) return;
       wireSet(el);
       var a2 = el.querySelector('[data-hmx-av2]'); if (a2) a2.onclick = function (ev) { ev.preventDefault(); var a1 = el.querySelector('[data-hmx-av]'); if (a1) a1.click(); };
-      el.querySelectorAll('[data-hmx-reel]').forEach(function (b) { b.onclick = function () { say(T('Les reels arrivent bientôt', 'Reels are coming soon')); }; });
+      wireReels(el);
       el.querySelectorAll('[data-hmx-st2]').forEach(function (b) { b.onclick = function () { sTab = b.getAttribute('data-hmx-st2'); el.querySelectorAll('[data-hmx-st2]').forEach(function (x) { x.classList.toggle('on', x === b); }); el.querySelectorAll('[data-hmx-st2p]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-st2p') === sTab ? '' : 'none'; }); }; });
       var bio = el.querySelector('textarea.bio'), pre = el.querySelector('textarea.pre'), bc = el.querySelector('[data-hmx-bc]');
       var hb = hobbiesOf(d), dirty = el.__hmxDraft || null;
       if (dirty) { bio.value = dirty.bio; pre.value = dirty.pre; hb = dirty.hb; }
-      else { bio.value = String(d.bio || '').slice(0, 150); pre.value = String(d.presentation || ''); }
+      else {
+        var fb = String(d.bio || ''), fp = String(d.presentation || '');
+        if (fb.length > 150) { var cut = fb.lastIndexOf(' ', 150); if (cut < 80) cut = 150; var rest = fb.slice(cut).trim(); fb = fb.slice(0, cut).trim(); if (!fp) fp = rest; else if (fp.indexOf(rest) < 0) fp = rest + '\n' + fp; }
+        bio.value = fb; pre.value = fp;
+      }
+      autoGrow(bio); autoGrow(pre);
       var cnt = function () { if (bc) bc.textContent = bio.value.length + ' / 150'; }; cnt();
       var draft = function () { el.__hmxDraft = { bio: bio.value, pre: pre.value, hb: hb }; };
       bio.addEventListener('input', function () { cnt(); draft(); }); pre.addEventListener('input', draft);
@@ -9816,8 +9831,92 @@
       var k = b.getAttribute('data-hmx-s2');
       el.querySelectorAll('.s2tb [data-hmx-s2]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-hmx-s2') === k); });
       el.querySelectorAll('[data-hmx-s2p]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-s2p') === k ? '' : 'none'; });
-      if (b.closest('.s2hl')) { var tb = el.querySelector('.s2tb'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
+    /* v83l : menu en catégories (212), Studio photo + bio sans coupure (213), reels branchés, Mes créatrices (214), Mes membres (215) */
+    Object.assign(IP, { crown: '<path d="M3 18h18M4 8l4 5 4-8 4 8 4-5-2 10H6z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' });
+    function reelsOf(d) { return (Array.isArray(d.reels) ? d.reels : []).filter(function (x) { return x && x.url; }).slice(0, 15); }
+    function vidTile(u, extra) { return '<video src="' + esc(u) + '#t=0.5" muted playsinline preload="metadata"></video>' + (extra || ''); }
+    function reelsGridHtml(d, edit) {
+      var rs = reelsOf(d), main = d.mainReel || '';
+      return rs.map(function (r, i) {
+        return '<div class="rt2" data-hmx-rv="' + i + '">' + vidTile(r.url) + (r.url === main ? '<b class="mn">★</b>' : '') + (edit ? '<span class="ra"><button type="button" data-hmx-rmain="' + i + '">★</button><button type="button" data-hmx-rdel="' + i + '">✕</button></span>' : '') + '</div>';
+      }).join('');
+    }
+    function favHtml(d) {
+      var ids = d.favorites || [], R = (typeof roster !== 'undefined' && Array.isArray(roster)) ? roster : [];
+      var ms = ids.map(function (id) { return R.find(function (m) { return m.id === id; }) || { id: id }; });
+      return '<div class="h1"><span class="ic">' + IC('crown') + '</span>' + T('Mes créatrices', 'My creators') + '<span class="cnt2">' + ids.length + '</span></div>' +
+        (ms.length ? ms.map(function (m) { var nm = m.name || T('Créatrice', 'Creator'); return '<div class="fv"><span class="fa">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<i>' + esc(nm.charAt(0)) + '</i>') + '</span><div><b>' + esc(nm) + '</b><small>' + T('Créatrice', 'Creator') + '</small></div><button type="button" data-hmx-fv="' + esc(m.id) + '">' + T('Voir', 'View') + '</button></div>'; }).join('')
+          : '<div class="emp">' + IC('crown', 34) + '<b>' + T('Tu ne suis encore aucune créatrice', 'You don’t follow any creator yet') + '</b><span>' + T('Ouvre « Our Creators » et ajoute tes préférées.', 'Open “Our Creators” and add your favourites.') + '</span></div>');
+    }
+    function fmbHtml() {
+      return '<div class="h1"><span class="ic">' + IC('users') + '</span>' + T('Mes membres', 'My members') + '<span class="cnt2">0</span></div><div class="emp">' + IC('users', 34) + '<b>' + T('Tu ne suis encore aucun membre', 'You don’t follow any member yet') + '</b><span>' + T('Bientôt, tu pourras suivre d’autres membres depuis leur Spot. Ils apparaîtront ici.', 'Soon you’ll be able to follow other members from their Spot. They’ll show up here.') + '</span></div>';
+    }
+    function pickVideo(cb) {
+      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*';
+      inp.onchange = function () {
+        var f = inp.files && inp.files[0]; if (!f) return;
+        if (!/^video\//.test(f.type || '')) { say(T('Choisis une vidéo', 'Pick a video')); return; }
+        if (f.size > 60 * 1024 * 1024) { say(T('Vidéo trop lourde (60 Mo max)', 'Video too large (60 MB max)')); return; }
+        var v = document.createElement('video'); v.preload = 'metadata'; var url = URL.createObjectURL(f);
+        v.onloadedmetadata = function () { var dur = v.duration || 0; URL.revokeObjectURL(url); if (dur > 61) { say(T('60 secondes maximum', '60 seconds maximum')); return; } cb(f, Math.round(dur)); };
+        v.onerror = function () { URL.revokeObjectURL(url); cb(f, 0); };
+        v.src = url;
+      };
+      inp.click();
+    }
+    function uploadReel(asMain) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      if (reelsOf(d).length >= 15) { say(T('15 reels maximum', '15 reels maximum')); return; }
+      pickVideo(function (f, dur) {
+        busy(true); say(T('Envoi en cours…', 'Uploading…'));
+        uploadToR2(memberAuth, f, 'member_photos/' + u.uid).then(function (url) {
+          var rs = reelsOf(d).concat([{ url: url, dur: dur }]), pay = { reels: rs };
+          if (asMain || !d.mainReel) pay.mainReel = url;
+          return memberDb.collection('members').doc(u.uid).set(pay, { merge: true }).then(function () { Object.assign(d, pay); say(T('Reel publié', 'Reel posted')); });
+        }).catch(function () { say(T('Envoi refusé par le serveur — règle à ajouter', 'Upload refused by the server — rule needed')); }).then(function () { busy(false); render(false); });
+      });
+    }
+    function wireReels(el) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      el.querySelectorAll('[data-hmx-reel]').forEach(function (b) { b.onclick = function () { uploadReel(b.getAttribute('data-hmx-reel') === 'main'); }; });
+      el.querySelectorAll('[data-hmx-rmain]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); var r = reelsOf(d)[+b.getAttribute('data-hmx-rmain')]; if (!r) return; memberDb.collection('members').doc(u.uid).set({ mainReel: r.url }, { merge: true }).then(function () { d.mainReel = r.url; say(T('Reel principal choisi', 'Main reel set')); render(false); }).catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }); }; });
+      el.querySelectorAll('[data-hmx-rdel]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); if (!window.confirm(T('Supprimer ce reel ?', 'Delete this reel?'))) return; var rs = reelsOf(d).slice(), r = rs.splice(+b.getAttribute('data-hmx-rdel'), 1)[0], pay = { reels: rs }; if (r && d.mainReel === r.url) pay.mainReel = rs[0] ? rs[0].url : ''; memberDb.collection('members').doc(u.uid).set(pay, { merge: true }).then(function () { Object.assign(d, pay); render(false); }).catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }); }; });
+      el.querySelectorAll('[data-hmx-rv]').forEach(function (b) { b.onclick = function () { var r = reelsOf(d)[+b.getAttribute('data-hmx-rv')]; if (r && typeof openLightbox === 'function') openLightbox(r.url, 'video'); }; });
+    }
+    function wireFav(el) {
+      el.querySelectorAll('[data-hmx-fv]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-hmx-fv'); close(); try { window.location.hash = 'vitrine/' + id; if (typeof openVitrine === 'function') openVitrine(id); } catch (x) {} }; });
+    }
+    function autoGrow(t) { if (!t) return; var f = function () { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 360) + 'px'; }; t.addEventListener('input', f); setTimeout(f, 0); }
+    var CATS = [
+      ['EXPLORER', 'EXPLORE', ['member-tab-discover', 'hmx-mt-spot']],
+      ['ABONNEMENTS', 'FOLLOWING', ['hmx-mt-fcr', 'hmx-mt-fmb']],
+      ['CRÉER', 'CREATE', ['hmx-mt-studio']],
+      ['FUN', 'FUN', ['member-tab-seducer', 'hmx-mt-score']],
+      ['INBOX', 'INBOX', ['member-tab-messages']],
+      ['SAFETY', 'SAFETY', ['hmx-mt-rules', 'member-tab-legal']],
+      ['BOOST', 'BOOST', ['member-tab-tools']]
+    ];
+    function menuCats() {
+      var wrap = document.querySelector('#hm-mmenu .member-tabs') || document.querySelector('.member-tabs'); if (!wrap) return;
+      ['hmx-mt-fcr', 'hmx-mt-fmb'].forEach(function (id) {
+        if (document.getElementById(id)) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'member-tab'; b.id = id;
+        b.innerHTML = '<span class="hm-tab-ico"></span><span class="hm-tab-lbl"></span>'; wrap.appendChild(b);
+      });
+      var L = { 'hmx-mt-fcr': T('Mes créatrices', 'My creators'), 'hmx-mt-fmb': T('Mes membres', 'My members') };
+      Object.keys(L).forEach(function (id) { var s = document.querySelector('#' + id + ' .hm-tab-lbl'); if (s && s.textContent !== L[id]) s.textContent = L[id]; var ic = document.querySelector('#' + id + ' .hm-tab-ico'); var n = id === 'hmx-mt-fcr' ? 'crown' : 'users'; if (ic && ic.getAttribute('data-hmx-ig') !== n) { ic.innerHTML = IC(n, 24); ic.setAttribute('data-hmx-ig', n); } });
+      CATS.forEach(function (c, k) {
+        var g = wrap.querySelector('.hmx-cat[data-k="' + k + '"]');
+        if (!g) { g = document.createElement('div'); g.className = 'hmx-cat'; g.setAttribute('data-k', k); g.innerHTML = '<div class="hmx-cat-t"></div><div class="hmx-cat-g"></div>'; wrap.appendChild(g); }
+        var tt = g.querySelector('.hmx-cat-t'), nm = FR() ? c[0] : c[1]; if (tt.textContent !== nm) tt.textContent = nm;
+        var gg = g.querySelector('.hmx-cat-g');
+        c[2].forEach(function (id) { var b = document.getElementById(id); if (b && b.parentNode !== gg) gg.appendChild(b); });
+        if (g !== wrap.lastElementChild && k === CATS.length - 1) wrap.appendChild(g);
+      });
+      wrap.querySelectorAll('.hm-cat').forEach(function (c) { if (!c.querySelector('.member-tab')) c.style.display = 'none'; });
+      var cs = wrap.querySelectorAll('.hmx-cat'); for (var i = 0; i < cs.length; i++) wrap.appendChild(cs[i]);
+    }
     function rulesHtml() {
       var L = FR() ? [
         ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
@@ -9841,8 +9940,8 @@
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
       var ota = (page === 'set' || (page === 'studio' && !on('pagesV3'))) ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules)$/.test(page);
-      var body = V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
+      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules|fcr|fmb)$/.test(page);
+      var body = page === 'fcr' ? favHtml(d) : page === 'fmb' ? fmbHtml() : V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
         page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
       el.classList.toggle('hmx-spot', page === 'spot');
       el.classList.toggle('hmx-ig', !V3 && (page === 'studio' || page === 'vibe' || page === 'legal'));
@@ -9852,6 +9951,8 @@
       el.querySelector('.fr').style.top = (HF ? y + 120 : y + 6) + 'px';
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
       if (V3 && page === 'studio') wireStudio2(el);
+      if (page === 'spot') wireReels(el);
+      if (page === 'fcr') wireFav(el);
       if (V3 && page === 'vibe') wireVibe2(el);
       if (V3 && page === 'legal') wireLegal(el);
       if (page === 'score') { var sbi2 = el.querySelector('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { if (sbi2) sbi2.style.width = sbi2.getAttribute('data-w') + '%'; }); }); }
@@ -9870,12 +9971,12 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
-    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal', score: 'hmx-mt-score' };
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal', score: 'hmx-mt-score', fcr: 'hmx-mt-fcr', fmb: 'hmx-mt-fmb' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules|score)$/.test(which));
+      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules|score|fcr|fmb)$/.test(which));
       if (SEUL() && !spot) return;
       if (!MOB() && !spot && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
@@ -9911,7 +10012,7 @@
       page = null;
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal', 'hmx-mt-score'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal', 'hmx-mt-score', 'hmx-mt-fcr', 'hmx-mt-fmb'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
       var spx = document.getElementById('hmx-mpt'); if (spx) { spx.classList.remove('hmx-spot'); spx.classList.remove('hmx-ig'); }
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
@@ -9941,7 +10042,7 @@
       if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
       if (b.id === 'hmx-mt-spot') { open('spot'); return; }
       if (on('pagesIg')) {
-        var pg2 = b.id === 'hmx-mt-score' ? 'score' : b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
+        var pg2 = b.id === 'hmx-mt-fcr' ? 'fcr' : b.id === 'hmx-mt-fmb' ? 'fmb' : b.id === 'hmx-mt-score' ? 'score' : b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
         if (pg2) { e.stopPropagation(); e.preventDefault(); vsel = null; sTab = null; var o0 = document.getElementById('hmx-mpt'); if (o0) o0.__hmxDraft = null; open(pg2); var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } return; }
       }
       if (b.id === 'hmx-mt-pub') open('pub');
@@ -10000,21 +10101,22 @@
       try {
         if (on('menuMembreV2')) menuV2();
         if (on('pagesIg')) menuIg();
+        if (on('pagesV4')) { menuCats(); document.documentElement.classList.add('hmx-cats'); }
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
-        if (done) { if (page && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) close(); }
+        if (done) { if (page && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) close(); }
         else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if ((!MOB() && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -10032,5 +10134,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83k' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83l' };
 })();

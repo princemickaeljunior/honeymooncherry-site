@@ -283,7 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
-    pointsMembre: { bloque: true, nom: 'v83b : MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
+    pointsMembre: { bloque: true, nom: 'v83c : MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
     mobileViolet: { bloque: true, nom: 'v82y : MOBILE seulement — espace créatrice (Live et profil, Fil d’actualité, Reel principal, Messages) : fond violet de l’ordi, haut fixe, page dans un cadre violet transparent qui défile seul avec sa barre, boutons transparents (maquettes 132-135)' },
     langueDouce: { bloque: true, nom: 'v82x : changement de langue : on reste sur la même page + voile et cercle jaune 2 secondes, plus de clignotement (maquette 131, ordi + mobile)' },
@@ -9076,9 +9076,21 @@
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      if (!MOB() || !cur.data) return;
+      if (!MOB()) return;
+      if (!cur.data) {
+        /* données pas encore reçues : on prend le membre connecté et on lit sa fiche (lecture seule) */
+        try {
+          var au = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser) || null;
+          if (au && typeof memberDb !== 'undefined' && memberDb) {
+            memberDb.collection('members').doc(au.uid).get().then(function (s) {
+              if (s && s.exists && typeof s.data === 'function') { cur.user = au; cur.data = s.data() || {}; open(which); }
+            }).catch(function () {});
+          }
+        } catch (e) {}
+        return;
+      }
       var sh = document.getElementById('member-shell');
-      if (!sh || sh.style.display === 'none') return;
+      if (!sh || getComputedStyle(sh).display === 'none') return;
       page = which;
       var el = document.getElementById('hmx-mpt');
       if (!el) { el = document.createElement('div'); el.id = 'hmx-mpt'; document.body.appendChild(el); }
@@ -9128,7 +9140,7 @@
         addBtns();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if (!MOB() || !sh || sh.style.display === 'none' || !document.getElementById('member-tab-body')) close();
+          if (!MOB() || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
@@ -9152,5 +9164,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83c' };
 })();

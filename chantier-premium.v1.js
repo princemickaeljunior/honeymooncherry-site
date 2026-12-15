@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    pagesV3: { bloque: true, nom: 'v83k : ORDI + MOBILE — membre : Spot affiné (Profil/Reels/Catalogue), Studio (Bio, Présentation, Hobbies, Reels, Photos), Ma Vibe (10 thèmes, 100 questions), Score (badges), Cadre légal, Règles — bloc profil en haut (maquettes 206-211)' },
     pagesIg: { bloque: true, nom: 'v83j : ORDI + MOBILE — membre : menu façon Instagram (icônes au trait), Mon Spot à la connexion, Studio, Ma Vibe (80 questions, 1 par jour et par thème), Cadre légal ; Our Creators ouvre le site (maquettes 202-205 v2)' },
     monSpot: { bloque: true, nom: 'v83i : ORDI + MOBILE — membre : « Mon Spot », profil façon réseau social avec la même tête que la page créatrice (maquette 201 v2)' },
     menuMembreV2: { bloque: true, nom: 'v83h : ORDI + MOBILE — menu membre : 8 titres retirés (Popularity, Favorites, Profile, My public profile, My points, Collection, My complaints, Amicable), Seducer Profile → My personality, menu violet transparent, casque retiré de la barre (maquettes 199-200)' },
@@ -9060,6 +9061,38 @@
       '#hmx-mpt .igrow{display:flex;width:100%;align-items:center;gap:16px;padding:13px 18px;background:none;border:0;color:#fff;text-align:left}#hmx-mpt .igrow b{flex:1;font:500 16px Inter,system-ui,sans-serif}#hmx-mpt .igrow .c{color:#bfa9df}',
       'html.hmx-mpo #legal-modal,html.hmx-mpo #lightbox{z-index:400 !important}',
       'html.hmx-igm #hm-mmenu .hm-cat-title{display:none !important}html.hmx-igm #hm-mmenu .hm-cat+.hm-cat{border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:6px}html.hmx-igm #hm-mmenu .member-tab .hm-tab-ico{background:transparent !important;border:0 !important;width:30px !important;height:30px !important;color:#fff !important}',
+      '#hmx-mpt.hmx-hf .fr{border-radius:26px !important}@media (min-width:1024px){#hmx-mpt.hmx-hf .fr,#hmx-mpt.hmx-hf .hd{left:50% !important;right:auto !important;width:min(620px,calc(100vw - 48px)) !important;transform:translateX(-50%)}}',
+      '#hmx-mpt .h1 .hsv{margin-left:auto;background:none;border:0;color:#e9d5ff;font:600 14px Inter,system-ui,sans-serif}#hmx-mpt .h1 .cnt2{margin-left:auto;font:600 13px Inter,system-ui,sans-serif;color:#cbb9e6}',
+      '#hmx-mpt .ttabs{display:flex;border-bottom:1px solid rgba(255,255,255,.14);margin:0 0 12px}#hmx-mpt .ttabs button{flex:1;background:none;border:0;color:#bfa9df;display:flex;justify-content:center;padding:9px 0}#hmx-mpt .ttabs button.on{color:#fff;box-shadow:inset 0 -3px 0 #e9d5ff}',
+      '#hmx-mpt .sav2{display:flex;align-items:center;gap:12px;margin-bottom:12px}#hmx-mpt .sav2 .r{position:relative;width:54px;height:54px;border-radius:50%;border:2px solid rgba(233,213,255,.7);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;background:#5a2338}#hmx-mpt .sav2 .r span{font:700 22px Georgia,serif;color:#ecd39a;display:flex;width:100%;height:100%;align-items:center;justify-content:center}#hmx-mpt .sav2 img{width:100%;height:100%;object-fit:cover}#hmx-mpt .sav2 input,#hmx-mpt .gbt input,#hmx-mpt .pg3 input{position:absolute;inset:0;opacity:0}',
+      '#hmx-mpt .gbt{position:relative;flex:1;height:42px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font:700 13.5px Inter,system-ui,sans-serif;overflow:hidden}',
+      '#hmx-mpt .fl{margin-bottom:10px}#hmx-mpt .fl p{margin:0 0 5px;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e9d5ff;display:flex;gap:8px;align-items:center}#hmx-mpt .fl small{margin-left:auto;color:#bfa9df;font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}#hmx-mpt .fl textarea{width:100%;border-radius:14px;background:rgba(10,4,30,.3);border:1px solid rgba(255,255,255,.16);padding:10px 12px;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;resize:vertical;outline:none}',
+      '#hmx-mpt .hbs{display:flex;flex-wrap:wrap;gap:6px}#hmx-mpt .hb{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font:600 12.5px Inter,system-ui,sans-serif}#hmx-mpt .hb button{background:none;border:0;color:#e9d5ff;padding:0;font:700 12px Inter}#hmx-mpt .hb.add{border-style:dashed}#hmx-mpt .hb.add input{background:transparent;border:0;outline:none;color:#fff;width:110px;font:600 12.5px Inter,system-ui,sans-serif}#hmx-mpt .hb.add input::placeholder{color:#e9d5ff}',
+      '#hmx-mpt .rmain{display:flex;align-items:center;gap:10px}#hmx-mpt .rmain>span{width:96px;height:150px;border-radius:14px;background:linear-gradient(160deg,#5b2a6e,#2a1440 60%,#7a2a55);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}#hmx-mpt .rgr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#hmx-mpt .rgr .ad{aspect-ratio:9/14;border:1.5px dashed rgba(233,213,255,.55);border-radius:8px;background:rgba(255,255,255,.05);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .card2{border-radius:18px;background:rgba(139,92,246,.18);border:1px solid rgba(255,255,255,.18);padding:12px}#hmx-mpt .lb3{margin:0 0 8px;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;color:#e9d5ff;text-transform:uppercase}#hmx-mpt .cnt3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#hmx-mpt .cnt3 div{border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-align:center;padding:8px 0}#hmx-mpt .cnt3 b{display:block;font:800 22px Inter,system-ui,sans-serif}#hmx-mpt .cnt3 span{font:500 11.5px Inter,system-ui,sans-serif;color:#d9c8f2}',
+      '#hmx-mpt .pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}#hmx-mpt .pg3>*{aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(135deg,#3b2363,#7c3aed 70%,#ec489955)}#hmx-mpt .pg3 img{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .pg3 .ad{border:1.5px dashed rgba(233,213,255,.55);background:rgba(255,255,255,.05);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .vc2{border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:12px 14px;margin-bottom:8px}#hmx-mpt .vc2 .t{display:flex;align-items:center;gap:12px;cursor:pointer}#hmx-mpt .vc2 b{flex:1;font:700 16px Inter,system-ui,sans-serif}#hmx-mpt .vc2 em{font-style:normal;font:800 15px Inter,system-ui,sans-serif;color:#f0abfc}',
+      '#hmx-mpt .gl{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}#hmx-mpt .gl:before{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:13px 13px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}#hmx-mpt .gl svg{position:relative}',
+      '#hmx-mpt .vbar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:10px 0 0;overflow:hidden}#hmx-mpt .vbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8b5cf6,#ec4899)}',
+      '#hmx-mpt .vq2{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}#hmx-mpt .vq2 .k{font:600 11.5px Inter,system-ui,sans-serif;color:#e9d5ff}#hmx-mpt .vq2 .q{font:700 15px/1.35 Inter,system-ui,sans-serif;margin-top:4px}#hmx-mpt .vq2 .va{width:100%;border-radius:12px;background:rgba(10,4,30,.3);border:1px solid rgba(255,255,255,.16);padding:9px 12px;color:#fff;font:500 13.5px Inter,system-ui,sans-serif;margin-top:8px;resize:none;outline:none}#hmx-mpt .vq2 .vs{width:100%;height:40px;border:0;border-radius:12px;background:#fff;color:#4c2a85;display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px Inter,system-ui,sans-serif;margin-top:8px}',
+      '#hmx-mpt .seal{position:relative;display:inline-block;flex:none}#hmx-mpt .seal i{position:absolute;right:-2px;bottom:0;width:18px;height:18px;border-radius:50%;background:#2a1f3a;display:flex;align-items:center;justify-content:center;color:#cbb9e6}',
+      '#hmx-mpt .sc1{display:flex;gap:14px;align-items:center}#hmx-mpt .sc1 b{display:block;font:800 19px Inter,system-ui,sans-serif}#hmx-mpt .sc1 span{font:500 13px/1.4 Inter,system-ui,sans-serif;color:#d9c8f2}',
+      '#hmx-mpt .sgr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}#hmx-mpt .sgr>div{text-align:center;padding:8px 2px;border-radius:16px}#hmx-mpt .sgr>div.on{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08)}#hmx-mpt .sgr b{display:block;font:800 13.5px Inter,system-ui,sans-serif;margin-top:4px}#hmx-mpt .sgr span{font:500 11.5px Inter,system-ui,sans-serif;color:#cbb9e6}',
+      '#hmx-mpt .srow{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.08);font:500 13px Inter,system-ui,sans-serif}#hmx-mpt .srow b{color:#a7f3d0}',
+      '#hmx-mpt .lg1{font:700 25px/1.2 Georgia,serif;margin:2px 0 6px}#hmx-mpt .lg2{font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#d9c8f2}#hmx-mpt .lgw{margin:12px 0;border-radius:16px;border:1px solid rgba(248,113,113,.5);background:rgba(127,29,29,.2);padding:12px;display:flex;gap:10px;color:#fca5a5;font:600 13px/1.45 Inter,system-ui,sans-serif}#hmx-mpt .lgw svg{flex:none}',
+      '#hmx-mpt .lgs{border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);margin-bottom:6px}#hmx-mpt .lgs summary{display:flex;align-items:center;gap:10px;padding:10px 12px;font:500 13.5px Inter,system-ui,sans-serif;list-style:none;cursor:pointer}#hmx-mpt .lgs summary::-webkit-details-marker{display:none}#hmx-mpt .lgs .n{font:600 12px monospace;color:#cbb9e6}#hmx-mpt .lgs .i{color:#ecd39a;display:flex}#hmx-mpt .lgs .t{flex:1}#hmx-mpt .lgs .c{color:#cbb9e6}#hmx-mpt .lgs p{margin:0;padding:0 12px 12px 12px;font:500 13px/1.5 Inter,system-ui,sans-serif;color:#d9c8f2}',
+      '#hmx-mpt .lgd{margin-top:12px;font:500 12px/1.8 Inter,system-ui,sans-serif;color:#cbb9e6}#hmx-mpt .lgd button{background:none;border:0;padding:0;color:#e9d5ff;text-decoration:underline;font:inherit}',
+      '#hmx-mpt .rt{display:flex;gap:8px;align-items:center;font:800 14.5px Inter,system-ui,sans-serif}#hmx-mpt .rd{font:500 12.5px/1.45 Inter,system-ui,sans-serif;color:#d9c8f2;margin-top:4px}',
+      '#hmx-mpt.hmx-spot .s2h{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.07)}#hmx-mpt .s2h b{font:800 18px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .s2r{display:flex;gap:18px;align-items:center;padding:16px 18px 0}#hmx-mpt .s2r .sav{width:84px;height:84px}#hmx-mpt .s2r .sav span{font-size:34px;border-width:3px}#hmx-mpt .s2st{display:flex;flex:1;justify-content:space-around}#hmx-mpt .s2st div{text-align:center}#hmx-mpt .s2st b{display:block;font:700 17px Inter,system-ui,sans-serif}#hmx-mpt .s2st span{font:400 12px Inter,system-ui,sans-serif;color:#cfc3d6}',
+      '#hmx-mpt .s2who{padding:10px 18px 0;font:600 14px Inter,system-ui,sans-serif}#hmx-mpt .s2who small{display:block;font:400 12.5px Inter,system-ui,sans-serif;color:#a99db5;margin-top:1px}#hmx-mpt .s2bio{padding:4px 18px 0;font:400 13.5px/1.45 Inter,system-ui,sans-serif;color:#eee6f4}',
+      '#hmx-mpt .s2chips{display:flex;gap:6px;padding:8px 18px 0;flex-wrap:wrap}#hmx-mpt .s2chips span{font:500 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#e9d5ff}',
+      '#hmx-mpt .s2btn{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;padding:12px 18px 0}#hmx-mpt .s2btn div{height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13.5px Inter,system-ui,sans-serif;background:rgba(255,255,255,.09);color:#fff}#hmx-mpt .s2btn .f{background:linear-gradient(180deg,#f0d79a,#c9a35e);color:#2a1a10}',
+      '#hmx-mpt .s2hl{display:flex;gap:18px;padding:14px 18px 0}#hmx-mpt .s2hl button{background:none;border:0;padding:0;text-align:center;font:500 11.5px Inter,system-ui,sans-serif;color:#d8cfe0;width:64px}#hmx-mpt .s2hl span{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#7a2048,#4a1430);border:2px solid #2a1f3a;box-shadow:0 0 0 1.5px rgba(236,72,153,.55);margin-bottom:5px;color:#ecd39a}',
+      '#hmx-mpt .s2lk{margin:14px 18px 0;height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;font:600 12.5px Inter,system-ui,sans-serif;color:#d8cfe0}#hmx-mpt .s2lk em{flex:1;min-width:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hmx-mpt .s2lk button{flex:none;background:#fff;color:#3a2470;border:0;border-radius:9px;padding:7px 11px;font:700 12.5px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .s2tb{display:flex;margin:12px 0 0;border-top:1px solid rgba(255,255,255,.08)}#hmx-mpt .s2tb button{flex:1;background:none;border:0;display:flex;justify-content:center;padding:10px 0;color:#8f82a0}#hmx-mpt .s2tb button.on{color:#ecd39a;box-shadow:inset 0 -2px 0 #ecd39a}',
+      '#hmx-mpt .s2lb{padding:12px 18px 8px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.14em;color:#ecd39a;text-transform:uppercase}#hmx-mpt .s2main{margin:0 18px;height:220px;border-radius:16px;background:linear-gradient(160deg,#5b2a6e,#2a1440 60%,#7a2a55);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:500 13px Inter,system-ui,sans-serif;color:#d8cfe0}',
+      '#hmx-mpt .s2g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}#hmx-mpt .s2g div{aspect-ratio:3/4;overflow:hidden;background:linear-gradient(135deg,#4a1c3a,#7a2a55)}#hmx-mpt .s2g img{width:100%;height:100%;object-fit:cover;display:block}',
       '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
       'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
       'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
@@ -9116,6 +9149,8 @@
         [ph, '📸', T(ph + ' photo' + (ph > 1 ? 's' : '') + ' publiée' + (ph > 1 ? 's' : ''), ph + ' photo' + (ph > 1 ? 's' : '') + ' posted'), ph * 2],
         [qa, '❓', T(qa + ' question' + (qa > 1 ? 's' : '') + ' du jour', qa + ' question' + (qa > 1 ? 's' : '') + ' of the day'), qa * 2],
         [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3],
+        [String(d.presentation || '').trim() ? 1 : 0, '💬', T('Présentation', 'About me'), String(d.presentation || '').trim() ? 5 : 0],
+        [hobbiesOf(d).length ? 1 : 0, '🎯', 'Hobbies', hobbiesOf(d).length ? 5 : 0],
         [vibeCount(d), '✨', T(vibeCount(d) + ' réponse' + (vibeCount(d) > 1 ? 's' : '') + ' Ma Vibe', vibeCount(d) + ' My Vibe answer' + (vibeCount(d) > 1 ? 's' : '')), vibeCount(d) * 2]
       ];
       var tot = g.reduce(function (s, x) { return s + x[3]; }, 0);
@@ -9481,7 +9516,7 @@
     function wireLegal(el) {
       el.querySelectorAll('[data-hmx-doc]').forEach(function (b) { b.onclick = function () { try { openLegalDoc(b.getAttribute('data-hmx-doc')); } catch (x) {} }; });
     }
-    var MICO = { 'member-tab-discover': 'compass', 'hmx-mt-spot': 'user', 'hmx-mt-studio': 'studio', 'member-tab-seducer': 'vibe', 'member-tab-messages': 'msg', 'hmx-mt-rules': 'shield', 'member-tab-legal': 'doc', 'member-tab-tools': 'cap' };
+    var MICO = { 'member-tab-discover': 'compass', 'hmx-mt-spot': 'user', 'hmx-mt-studio': 'studio', 'member-tab-seducer': 'vibe', 'hmx-mt-score': 'trophy', 'member-tab-messages': 'msg', 'hmx-mt-rules': 'shield', 'member-tab-legal': 'doc', 'member-tab-tools': 'cap' };
     function menuIg() {
       if (!document.documentElement.classList.contains('hmx-igm')) document.documentElement.classList.add('hmx-igm');
       Object.keys(MICO).forEach(function (id) {
@@ -9492,6 +9527,297 @@
       var lb = { 'member-tab-discover': T('Our Creators', 'Our Creators'), 'member-tab-seducer': T('Ma Vibe', 'My Vibe'), 'member-tab-legal': T('Cadre légal', 'Legal framework') };
       Object.keys(lb).forEach(function (id) { var s = document.querySelector('#' + id + ' .hm-tab-lbl'); if (s && s.textContent !== lb[id]) s.textContent = lb[id]; });
     }
+    var VIBE2 = [
+      ['relations', 'Relations', 'Relationships', 'heart', '#f472b6,#be123c', [
+        ['Ton premier rendez-vous idéal, ce serait où ?', 'Your ideal first date would be where?'],
+        ['Ce qui te fait craquer chez quelqu’un ?', 'What makes you fall for someone?'],
+        ['Plutôt texto ou appel ?', 'Texting or calling?'],
+        ['La qualité la plus importante chez un partenaire ?', 'The most important quality in a partner?'],
+        ['Un geste attentionné qui te touche ?', 'A thoughtful gesture that touches you?'],
+        ['Coup de foudre ou ça se construit ?', 'Love at first sight or it builds up?'],
+        ['Ta façon de montrer que tu tiens à quelqu’un ?', 'How do you show you care?'],
+        ['Le compliment que tu préfères recevoir ?', 'Your favourite compliment to receive?'],
+        ['Ce qui te fait fuir dès le début ?', 'A red flag that makes you run?'],
+        ['Une soirée parfaite à deux ?', 'A perfect evening for two?']]],
+      ['joueur', 'Joueur', 'Playful', 'balloon', '#fcd34d,#d97706', [
+        ['Ton jeu de société préféré ?', 'Your favourite board game?'],
+        ['Mauvais perdant ou beau joueur ?', 'Sore loser or good sport?'],
+        ['La dernière fois que tu as fait une blague ?', 'The last joke you played?'],
+        ['Un défi que tu relèverais tout de suite ?', 'A challenge you’d take on right now?'],
+        ['Action ou vérité ?', 'Truth or dare?'],
+        ['Ton jeu vidéo du moment ?', 'Your video game of the moment?'],
+        ['Tu préfères gagner ou t’amuser ?', 'Winning or having fun?'],
+        ['Un talent un peu inutile ?', 'A slightly useless talent?'],
+        ['Ton souvenir d’enfance le plus drôle ?', 'Your funniest childhood memory?'],
+        ['Si tu étais un personnage de jeu, lequel ?', 'If you were a game character, who?']]],
+      ['bavard', 'Bavard', 'Talkative', 'chat', '#a78bfa,#6d28d9', [
+        ['Le sujet dont tu pourrais parler des heures ?', 'A topic you could talk about for hours?'],
+        ['Plutôt écouter ou parler ?', 'Listening or talking?'],
+        ['La meilleure conversation de ta vie ?', 'The best conversation of your life?'],
+        ['Messages vocaux : oui ou non ?', 'Voice messages: yes or no?'],
+        ['Ta question préférée pour briser la glace ?', 'Your favourite ice-breaker?'],
+        ['Un sujet que tu évites ?', 'A topic you avoid?'],
+        ['Emoji ou mots ?', 'Emojis or words?'],
+        ['Tu réponds vite ou tu prends ton temps ?', 'Quick reply or take your time?'],
+        ['Le dernier débat que tu as gagné ?', 'The last debate you won?'],
+        ['Ton expression préférée ?', 'Your favourite expression?']]],
+      ['sociab', 'Sociabilité', 'Sociability', 'users', '#e879f9,#a21caf', [
+        ['Grande fête ou petit groupe d’amis ?', 'Big party or small group?'],
+        ['Tu parles facilement aux inconnus ?', 'Do you talk easily to strangers?'],
+        ['Le rôle que tu as dans ta bande ?', 'Your role in your group of friends?'],
+        ['Ta sortie préférée entre amis ?', 'Your favourite outing with friends?'],
+        ['Plutôt organisateur ou invité ?', 'Organiser or guest?'],
+        ['Combien de vrais amis te faut-il ?', 'How many true friends do you need?'],
+        ['Ce qui fait un bon ami ?', 'What makes a good friend?'],
+        ['Tu préfères recevoir chez toi ou sortir ?', 'Hosting at home or going out?'],
+        ['Un moment de partage inoubliable ?', 'An unforgettable shared moment?'],
+        ['Ce que tes amis apprécient chez toi ?', 'What your friends like about you?']]],
+      ['humour', 'Humour', 'Humor', 'laugh', '#fdba74,#ea580c', [
+        ['Ce qui te fait rire à coup sûr ?', 'What always makes you laugh?'],
+        ['Ton humoriste préféré ?', 'Your favourite comedian?'],
+        ['Second degré : fan ou pas ?', 'Sarcasm: fan or not?'],
+        ['La meilleure blague que tu connais ?', 'The best joke you know?'],
+        ['Tu ris de toi-même facilement ?', 'Do you laugh at yourself easily?'],
+        ['Le film qui te fait le plus rire ?', 'The film that makes you laugh most?'],
+        ['Un fou rire mémorable ?', 'A memorable fit of laughter?'],
+        ['Les mèmes : tu en envoies beaucoup ?', 'Memes: do you send a lot?'],
+        ['L’humour qui ne passe pas avec toi ?', 'Humour that doesn’t work on you?'],
+        ['Ta réplique culte préférée ?', 'Your favourite cult line?']]],
+      ['voyages', 'Voyages', 'Travel', 'plane', '#818cf8,#4338ca', [
+        ['Le plus beau pays que tu as visité ?', 'The most beautiful country you’ve visited?'],
+        ['Ta prochaine destination ?', 'Your next destination?'],
+        ['Valise légère ou tout emporter ?', 'Pack light or take everything?'],
+        ['Plage, ville ou nature ?', 'Beach, city or nature?'],
+        ['Voyager seul ou accompagné ?', 'Travel alone or with others?'],
+        ['Le plat découvert en voyage ?', 'A dish you discovered while travelling?'],
+        ['Avion, train ou route ?', 'Plane, train or road trip?'],
+        ['Un souvenir de voyage inoubliable ?', 'An unforgettable travel memory?'],
+        ['Hôtel, camping ou chez l’habitant ?', 'Hotel, camping or homestay?'],
+        ['Le pays de tes rêves ?', 'Your dream country?']]],
+      ['musique', 'Musique', 'Music', 'music', '#f472b6,#be185d', [
+        ['La chanson que tu écoutes en boucle ?', 'The song you play on repeat?'],
+        ['Ton artiste préféré ?', 'Your favourite artist?'],
+        ['Le style de musique qui te ressemble ?', 'The music style that suits you?'],
+        ['Ton premier concert ?', 'Your first concert?'],
+        ['Tu chantes sous la douche ?', 'Do you sing in the shower?'],
+        ['La chanson qui te met de bonne humeur ?', 'A song that cheers you up?'],
+        ['Tu joues d’un instrument ?', 'Do you play an instrument?'],
+        ['La musique pour une soirée réussie ?', 'The music for a great party?'],
+        ['Un album qui a marqué ta vie ?', 'An album that marked your life?'],
+        ['Le concert de tes rêves ?', 'Your dream concert?']]],
+      ['restos', 'Restaurants', 'Restaurants', 'fork', '#f87171,#b91c1c', [
+        ['Ton type de resto préféré ?', 'Your favourite type of restaurant?'],
+        ['Brunch ou dîner ?', 'Brunch or dinner?'],
+        ['Le meilleur resto de ta ville ?', 'The best restaurant in your city?'],
+        ['Tu goûtes toujours des nouveautés ?', 'Do you always try new things?'],
+        ['Entrée ou dessert ?', 'Starter or dessert?'],
+        ['Terrasse ou salle cosy ?', 'Terrace or cosy room?'],
+        ['La cuisine du monde que tu préfères ?', 'Your favourite world cuisine?'],
+        ['Fast-food ou gastronomique ?', 'Fast food or fine dining?'],
+        ['Le plat que tu commandes toujours ?', 'The dish you always order?'],
+        ['Un resto où tu inviterais quelqu’un ?', 'A restaurant where you’d invite someone?']]],
+      ['cinema', 'Cinéma', 'Movies', 'film', '#38bdf8,#0369a1', [
+        ['Ton film préféré de tous les temps ?', 'Your all-time favourite film?'],
+        ['Cinéma ou canapé ?', 'Cinema or sofa?'],
+        ['La série que tu conseilles ?', 'The series you recommend?'],
+        ['Action, comédie ou romance ?', 'Action, comedy or romance?'],
+        ['Le film qui t’a fait pleurer ?', 'The film that made you cry?'],
+        ['Ton acteur ou actrice préféré ?', 'Your favourite actor or actress?'],
+        ['Pop-corn sucré ou salé ?', 'Sweet or salty popcorn?'],
+        ['Un film que tu peux revoir à l’infini ?', 'A film you can watch forever?'],
+        ['VO ou VF ?', 'Original or dubbed?'],
+        ['La saga que tu préfères ?', 'Your favourite saga?']]],
+      ['cuisine', 'Cuisine', 'Food', 'food', '#fb7185,#c2410c', [
+        ['Ton plat préféré ?', 'Your favourite dish?'],
+        ['Tu sais cuisiner quoi ?', 'What can you cook?'],
+        ['Sucré ou salé ?', 'Sweet or savoury?'],
+        ['Le plat de ton enfance ?', 'Your childhood dish?'],
+        ['Épicé : fan ou pas ?', 'Spicy food: fan or not?'],
+        ['Ton petit-déjeuner idéal ?', 'Your ideal breakfast?'],
+        ['Le dessert que tu ne refuses jamais ?', 'A dessert you never refuse?'],
+        ['Tu cuisines pour les autres ?', 'Do you cook for others?'],
+        ['Un aliment que tu détestes ?', 'A food you hate?'],
+        ['Ta recette signature ?', 'Your signature recipe?']]]
+    ];
+    /* v83k : maquettes 206 v2 (Spot), 207 v3 (Studio), 208 v2 (Ma Vibe), 209 (Cadre légal), 210 (Règles), 211 (Score) */
+    Object.assign(IP, {
+      heart: '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>',
+      balloon: '<path d="M12 3a6 6 0 0 1 6 6c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 6-6z"/><path d="M12 16l-1 2h2zM12 18c0 2 1 3 0 4"/>',
+      chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/>',
+      users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.5 2.2 3.5 5.2"/>',
+      laugh: '<circle cx="12" cy="12" r="9"/><path d="M7.5 13h9a4.5 4.5 0 0 1-9 0zM8.5 9.5l1.5-1 1.5 1M12.5 9.5l1.5-1 1.5 1"/>',
+      plane: '<path d="M10.5 3.5c0-1 3-1 3 0V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4z"/>',
+      music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',
+      film: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 7l3-4 4 4M10 3l4 4M14 3l4 4M3 11h18"/>',
+      food: '<path d="M12 21c-4 0-7-3-7-7 0-3 2-5 4-6l3 2 3-2c2 1 4 3 4 6 0 4-3 7-7 7z"/><path d="M12 10V6M10 4c1 0 2 1 2 2"/>',
+      pic: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+      layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+      warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+      scale: '<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+      star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>'
+    });
+    function vibe2Count(d) { var v = vibeOf(d), n = 0; VIBE2.forEach(function (t) { n += ((v[t[0]] || {}).a || []).length; }); return n; }
+    function hobbiesOf(d) { var bq = d.bioQuestions || {}; return String(bq.hobbies || '').split(/[,;·]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); }
+    function photosOf(d) { return (d.photos || []).map(function (x, i) { return { i: i, u: typeof x === 'string' ? x : (x && x.url) || '' }; }).filter(function (x) { return x.u; }); }
+    function spot2Html(d, c, pts) {
+      var t = TIERS[tierOf(pts)], ini = esc(String(d.username || '?').charAt(0).toUpperCase());
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : ini;
+      var bio = String(d.bio || '').trim(), pre = String(d.presentation || '').trim(), hb = hobbiesOf(d), ph = photosOf(d), lk = spotLink(d);
+      var ans = [];
+      VIBE2.forEach(function (t2) { ((vibeOf(d)[t2[0]] || {}).a || []).slice(-1).forEach(function (x) { ans.push([t2, x]); }); });
+      var grid = ph.map(function (x) { return '<div><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
+      return '<div class="s2h"><b>' + esc(d.username || '') + '</b><span class="vb">● ' + (FR() ? t[1] : t[2]) + '</span></div>' +
+        '<div class="s2r"><div class="sav"><span>' + av + '</span></div><div class="s2st"><div><b>' + c.ph + '</b><span>posts</span></div><div><b>' + c.fol + '</b><span>followers</span></div><div><b>' + pts + '</b><span>points</span></div></div></div>' +
+        '<div class="s2who">' + esc(d.username || '') + '<small>' + T('Membre', 'Member') + (d.location ? ' · ' + esc(d.location) : '') + '</small></div>' +
+        (bio ? '<div class="s2bio">' + esc(bio) + '</div>' : '') +
+        (hb.length ? '<div class="s2chips">' + hb.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="s2btn"><div class="f">' + T('Suivre', 'Follow') + '</div><div>' + IC('msg', 16) + ' Message</div><div>' + IC('heart', 16) + '</div></div>' +
+        '<div class="s2hl"><button type="button" data-hmx-s2="pro"><span>' + IC('user', 24) + '</span>' + T('Profil', 'Profile') + '</button><button type="button" data-hmx-s2="rl"><span>' + IC('reel', 24) + '</span>Reels</button><button type="button" data-hmx-s2="ph"><span>' + IC('grid', 24) + '</span>Catalogue</button></div>' +
+        '<div class="s2lk">' + IC('link', 16) + '<em>' + esc(lk.replace(/^https:\/\//, '')) + '</em><button type="button" data-hmx-copy>' + T('Copier', 'Copy') + '</button></div>' +
+        '<div class="s2tb"><button type="button" class="on" data-hmx-s2="pro">' + IC('user') + '</button><button type="button" data-hmx-s2="rl">' + IC('reel') + '</button><button type="button" data-hmx-s2="ph">' + IC('grid') + '</button></div>' +
+        '<div data-hmx-s2p="pro"><div class="s2lb">' + T('Reel principal', 'Main reel') + '</div><div class="s2main"><span>' + T('Bientôt : ton reel principal s’affichera ici', 'Soon: your main reel will show here') + '</span></div>' +
+        '<div class="sab" style="margin:16px 18px"><h3>' + T('À propos de lui', 'About him') + '</h3>' +
+        (pre ? '<div class="row"><span>💬</span><div><p>' + T('Présentation', 'About') + '</p><b>' + esc(pre) + '</b></div></div>' : '') +
+        '<div class="row"><span>📍</span><div><p>' + T('L’essentiel', 'Basics') + '</p><b>' + (esc(d.location || '') || T('Pas encore renseigné', 'Not filled in yet')) + '</b></div></div>' +
+        ans.map(function (x) { var q = x[0][5][x[1].q] || ['', '']; return '<div class="row"><span>✨</span><div><p>' + esc(q[FR() ? 0 : 1]) + '</p><b>' + esc(x[1].t) + '</b></div></div>'; }).join('') + '</div></div>' +
+        '<div data-hmx-s2p="rl" style="display:none"><div class="se">' + T('Pas encore de reel.', 'No reel yet.') + '</div></div>' +
+        '<div data-hmx-s2p="ph" style="display:none">' + (grid ? '<div class="s2g">' + grid + '</div>' : '<div class="se">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') + '</div>';
+    }
+    function studio2Html(d) {
+      var ini = esc(String(d.username || '?').charAt(0).toUpperCase());
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : ini, ph = photosOf(d), hb = hobbiesOf(d);
+      var tab = sTab || 'pro';
+      var grid = ph.map(function (x) { return '<div data-hmx-ph="' + x.i + '"><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
+      return '<div class="h1"><span class="ic">' + IC('studio') + '</span>Studio<button type="button" class="hsv" data-hmx-save>' + T('Enregistrer', 'Save') + '</button></div>' +
+        '<div class="ttabs"><button type="button" data-hmx-st2="pro" class="' + (tab === 'pro' ? 'on' : '') + '">' + IC('user') + '</button><button type="button" data-hmx-st2="rl" class="' + (tab === 'rl' ? 'on' : '') + '">' + IC('reel') + '</button><button type="button" data-hmx-st2="ph" class="' + (tab === 'ph' ? 'on' : '') + '">' + IC('pic') + '</button></div>' +
+        '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><label class="gbt">' + IC('cam', 17) + ' ' + T('Changer ma photo', 'Change my photo') + ' <span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av2></label></div>' +
+        '<div class="fl"><p>Bio <span class="ptg">+10</span><small data-hmx-bc>0 / 150</small></p><textarea class="bio" rows="2" maxlength="150"></textarea></div>' +
+        '<div class="fl"><p>' + T('Présentation', 'About me') + ' <span class="ptg">+5</span></p><textarea class="pre" rows="3" maxlength="500"></textarea></div>' +
+        '<div class="fl"><p>Hobbies <span class="ptg">+5</span></p></div><div class="hbs">' + hb.map(function (x, i) { return '<span class="hb">' + esc(x) + ' <button type="button" data-hmx-hbx="' + i + '">✕</button></span>'; }).join('') + '<span class="hb add"><input type="text" maxlength="24" placeholder="＋ ' + T('Ajouter', 'Add') + '" data-hmx-hbin></span></div></div>' +
+        '<div data-hmx-st2p="rl"' + (tab === 'rl' ? '' : ' style="display:none"') + '><div class="fl"><p>' + T('Reel principal', 'Main reel') + ' <span class="ptg">+5</span><small>' + T('affiché en grand sur ton Spot', 'shown big on your Spot') + '</small></p></div><div class="rmain"><span>' + IC('reel', 26) + '</span><button type="button" class="gbt" data-hmx-reel>' + T('Choisir', 'Choose') + '</button></div>' +
+        '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+3</span><small>0 / 15</small></p></div><div class="rgr"><button type="button" class="ad" data-hmx-reel>' + IC('plus', 24) + T('Ajouter', 'Add') + '</button></div></div>' +
+        '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>0</b><span>Reels</span></div><div><b>' + ph.length + '</b><span>Total</span></div></div></div>' +
+        '<div class="pg3"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + '</div></div>';
+    }
+    var sTab = null;
+    function vibe2Html(d) {
+      var v = vibeOf(d), td = today(), open1 = vsel;
+      if (open1 === null) VIBE2.some(function (t, k) { var st = v[t[0]] || {}; if (st.last !== td && (st.a || []).length < 10) { open1 = k; return true; } return false; });
+      return '<div class="h1"><span class="ic">' + IC('vibe') + '</span>' + T('Ma Vibe', 'My Vibe') + '<span class="cnt2">' + vibe2Count(d) + ' / 100</span></div>' +
+        VIBE2.map(function (t, k) {
+          var st = v[t[0]] || {}, n = (st.a || []).length, pc = n * 10;
+          var h = '<div class="vc2" data-hmx-v2="' + k + '"><div class="t"><span class="gl" style="background:linear-gradient(160deg,' + t[4] + ')">' + IC(t[3], 24) + '</span><b>' + esc(FR() ? t[1] : t[2]) + '</b><em>' + pc + ' %</em></div><div class="vbar"><i style="width:' + pc + '%"></i></div>';
+          if (k === open1) {
+            if (n >= 10) h += '<div class="vq2"><div class="q">' + T('Thème terminé, bravo !', 'Theme complete, well done!') + '</div></div>';
+            else if (st.last === td) h += '<div class="vq2"><div class="q">' + T('Déjà répondu aujourd’hui. Prochaine question demain.', 'Already answered today. Next question tomorrow.') + '</div></div>';
+            else h += '<div class="vq2"><div class="k">' + T('Question du jour', 'Question of the day') + ' · ' + (n + 1) + ' / 10</div><div class="q">' + esc(t[5][n][FR() ? 0 : 1]) + '</div><textarea class="va" rows="2" maxlength="160" placeholder="' + T('Ta réponse…', 'Your answer…') + '"></textarea><button type="button" class="vs" data-hmx-v2send="' + k + '">' + T('Publier ma réponse', 'Post my answer') + ' <span class="ptg">+2</span></button></div>';
+          }
+          return h + '</div>';
+        }).join('');
+    }
+    function seal(col, size, lock, dim) {
+      var p = []; for (var i = 0; i < 24; i++) { var r = i % 2 ? 43 : 50, a = Math.PI * 2 * i / 24; p.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1)); }
+      return '<span class="seal" style="width:' + size + 'px;height:' + size + 'px;' + (dim ? 'opacity:.45' : '') + '"><svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100"><polygon points="' + p.join(' ') + '" fill="' + col + '"/><path d="M30 52l13 13 27-29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>' + (lock ? '<i>' + IC('lock', 11) + '</i>' : '') + '</span>';
+    }
+    var SEALC = ['#9ca3af', '#b8794e', '#a3a3b8', '#c9a052', '#7c3aed', '#be3455'];
+    function scoreHtml(d, c, pts) {
+      var ti = tierOf(pts), t = TIERS[ti], nx = TIERS[ti + 1];
+      var bar = nx ? Math.round((pts - t[0]) / (nx[0] - t[0]) * 100) : 100;
+      var PH = [T('Bienvenue ! Chaque action te fait monter.', 'Welcome! Every action moves you up.'), T('Tu fais partie des membres actifs.', 'You are one of the active members.'), T('Un vrai pilier de la communauté.', 'A true pillar of the community.'), T('Tu brilles sur HoneymoonCherry.', 'You shine on HoneymoonCherry.'), T('Membre d’exception.', 'An exceptional member.'), T('Le sommet. Respect.', 'The top. Respect.')];
+      var rows = [[T('Suivre une créatrice', 'Follow a creator'), 5], [T('Photo de profil', 'Profile photo'), 10], ['Bio', 10], [T('Présentation', 'About me'), 5], ['Hobbies', 5], [T('Publier une photo', 'Post a photo'), 2], [T('Publier un reel', 'Post a reel'), 3], [T('Reel principal', 'Main reel'), 5], [T('Réponse Ma Vibe', 'My Vibe answer'), 2], [T('Chaque abonné', 'Each follower'), 3]];
+      return '<div class="h1"><span class="ic">' + IC('trophy') + '</span>Score<span class="cnt2" style="color:#f0abfc;font:800 18px Inter,system-ui,sans-serif">' + pts + ' pts</span></div>' +
+        '<div class="sc1">' + seal(SEALC[ti], 72) + '<div><b>' + (FR() ? t[1] : t[2]) + '</b><span>' + PH[ti] + '</span></div></div>' +
+        '<div class="bar"><i data-w="' + bar + '"></i></div><div class="tr"><span>' + pts + (nx ? ' / ' + nx[0] : '') + ' points</span><em>' + (nx ? (FR() ? nx[1] : nx[2]) : T('Palier maximum', 'Top level')) + '</em></div>' +
+        '<div class="sgr">' + TIERS.map(function (x, i) { return '<div class="' + (i === ti ? 'on' : '') + '">' + seal(SEALC[i], 54, i > ti, i > ti) + '<b>' + (FR() ? x[1] : x[2]) + '</b><span>' + x[0].toLocaleString('fr-FR') + '+</span></div>'; }).join('') + '</div>' +
+        '<p class="lb">' + T('Ce que rapporte chaque action', 'What each action earns') + '</p>' + rows.map(function (r) { return '<div class="srow"><span>' + r[0] + '</span><b>+' + r[1] + '</b></div>'; }).join('');
+    }
+    function legal2Html() {
+      var S = FR() ? [
+        ['layers', 'Ce qui est permis — et ce qui ne l’est pas', 'Tu peux publier des photos, des reels et des réponses sans nudité. Interdit : nudité, contenu sexuel, violence, haine, harcèlement, contenu impliquant une personne de moins de 18 ans, publicité, liens, numéros et e-mails.'],
+        ['shield', 'Tes données et ta vie privée', 'Tes données sont protégées par le RGPD. Tu peux les voir, les corriger ou les supprimer à tout moment, et choisir qui voit tes photos. Ne publie jamais de données personnelles (adresse, téléphone) ni celles des autres.'],
+        ['heart', 'Respect des créatrices et des membres', 'Pas d’insulte, de menace, de chantage ni d’insistance. Ne publie jamais la photo de quelqu’un sans son accord : le droit à l’image s’applique à tous.'],
+        ['warn', 'Signaler un abus', 'Signale toute publication ou tout message qui te semble interdit. L’équipe répond sous 7 jours. En cas de danger, contacte aussi les autorités.'],
+        ['scale', 'Ce que risque une infraction', 'Suppression du contenu, suspension ou fermeture du compte. Les faits graves (harcèlement, menace, contenu illégal) peuvent être signalés à la police et entraîner des poursuites.']
+      ] : [
+        ['layers', 'What is allowed — and what is not', 'You can post photos, reels and answers without nudity. Forbidden: nudity, sexual content, violence, hate, harassment, any content involving a person under 18, advertising, links, numbers and e-mails.'],
+        ['shield', 'Your data and privacy', 'Your data is protected under the GDPR. You can see, correct or delete it at any time and choose who sees your photos. Never post personal details (address, phone), yours or others’.'],
+        ['heart', 'Respect for creators and members', 'No insults, threats, blackmail or pestering. Never post someone’s photo without their consent: image rights apply to everyone.'],
+        ['warn', 'Report abuse', 'Report any post or message that seems forbidden. The team answers within 7 days. If someone is in danger, also contact the authorities.'],
+        ['scale', 'What a breach can lead to', 'Content removal, account suspension or closure. Serious acts (harassment, threats, illegal content) may be reported to the police and prosecuted.']
+      ];
+      var D = [['terms', T('Conditions d’utilisation', 'Terms of use')], ['privacy', T('Confidentialité', 'Privacy')], ['cookies', 'Cookies'], ['imprint', T('Mentions légales', 'Legal notice')], ['removal', T('Retrait de contenu', 'Content removal')]];
+      return '<div class="h1"><span class="ic">' + IC('scale') + '</span>' + T('Cadre légal', 'Legal framework') + '</div>' +
+        '<div class="lg1">' + T('Cadre légal &amp; pratiques interdites', 'Legal framework &amp; prohibited practices') + '</div><div class="lg2">' + T('Lois françaises, européennes et internationales applicables aux membres · v2026-12-15', 'French, European and international laws applicable to members · v2026-12-15') + '</div>' +
+        '<div class="lgw">' + IC('warn', 20) + '<span><b>' + T('Lis attentivement.', 'Read carefully.') + '</b> ' + T('Tu es membre : ces règles s’appliquent à tout ce que tu publies, écris ou montres — photos, reels, Ma Vibe et messages.', 'You are a member: these rules apply to everything you post, write or show — photos, reels, My Vibe and messages.') + '</span></div>' +
+        S.map(function (x, i) { return '<details class="lgs"><summary><span class="n">0' + (i + 1) + '</span><span class="i">' + IC(x[0], 18) + '</span><span class="t">' + x[1] + '</span><span class="c">⌄</span></summary><p>' + x[2] + '</p></details>'; }).join('') +
+        '<div class="lgd">' + T('Textes officiels', 'Official texts') + ' : ' + D.map(function (x) { return '<button type="button" data-hmx-doc="' + x[0] + '">' + x[1] + '</button>'; }).join(' · ') + '</div>';
+    }
+    function rules2Html() {
+      var L = FR() ? [['layers', 'Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte.'], ['shield', 'Tes droits', 'Voir, corriger ou supprimer tes données. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'], ['warn', 'Si ça se passe mal', 'Signale une publication ou un message. Réponse sous 7 jours.'], ['star', 'Comment marchent les points', 'Suivre +5, photo et bio +10, présentation et hobbies +5, photo +2, reel +3, Ma Vibe +2, abonné +3. Bronze 100, Argent 500, Or 1 000.']]
+        : [['layers', 'Site rules', '18+ only. No nudity in your posts, no numbers, no links, no insults.'], ['shield', 'Your rights', 'See, correct or delete your data. Choose who sees your photos. Delete your account whenever you want.'], ['warn', 'If something goes wrong', 'Report a post or a message. Answer within 7 days.'], ['star', 'How points work', 'Follow +5, photo and bio +10, about and hobbies +5, photo +2, reel +3, My Vibe +2, follower +3. Bronze 100, Silver 500, Gold 1,000.']];
+      return '<div class="h1"><span class="ic">' + IC('shield') + '</span>' + T('Règles &amp; droits', 'Rules &amp; rights') + '</div>' + L.map(function (x) { return '<div class="card" style="margin-bottom:8px"><div class="rt">' + IC(x[0], 18) + ' ' + x[1] + '</div><div class="rd">' + x[2] + '</div></div>'; }).join('');
+    }
+    function wireStudio2(el) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      wireSet(el);
+      var a2 = el.querySelector('[data-hmx-av2]'); if (a2) a2.onclick = function (ev) { ev.preventDefault(); var a1 = el.querySelector('[data-hmx-av]'); if (a1) a1.click(); };
+      el.querySelectorAll('[data-hmx-reel]').forEach(function (b) { b.onclick = function () { say(T('Les reels arrivent bientôt', 'Reels are coming soon')); }; });
+      el.querySelectorAll('[data-hmx-st2]').forEach(function (b) { b.onclick = function () { sTab = b.getAttribute('data-hmx-st2'); el.querySelectorAll('[data-hmx-st2]').forEach(function (x) { x.classList.toggle('on', x === b); }); el.querySelectorAll('[data-hmx-st2p]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-st2p') === sTab ? '' : 'none'; }); }; });
+      var bio = el.querySelector('textarea.bio'), pre = el.querySelector('textarea.pre'), bc = el.querySelector('[data-hmx-bc]');
+      var hb = hobbiesOf(d), dirty = el.__hmxDraft || null;
+      if (dirty) { bio.value = dirty.bio; pre.value = dirty.pre; hb = dirty.hb; }
+      else { bio.value = String(d.bio || '').slice(0, 150); pre.value = String(d.presentation || ''); }
+      var cnt = function () { if (bc) bc.textContent = bio.value.length + ' / 150'; }; cnt();
+      var draft = function () { el.__hmxDraft = { bio: bio.value, pre: pre.value, hb: hb }; };
+      bio.addEventListener('input', function () { cnt(); draft(); }); pre.addEventListener('input', draft);
+      var hbBox = el.querySelector('.hbs');
+      var drawHb = function () {
+        Array.prototype.slice.call(hbBox.querySelectorAll('.hb:not(.add)')).forEach(function (x) { x.remove(); });
+        var addEl = hbBox.querySelector('.hb.add');
+        hb.forEach(function (x, i) { var s = document.createElement('span'); s.className = 'hb'; s.innerHTML = esc(x) + ' <button type="button">✕</button>'; s.querySelector('button').onclick = function () { hb.splice(i, 1); draft(); drawHb(); }; hbBox.insertBefore(s, addEl); });
+      };
+      drawHb();
+      var hin = el.querySelector('[data-hmx-hbin]');
+      if (hin) hin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ',') { ev.preventDefault(); var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } } });
+      if (hin) hin.addEventListener('blur', function () { var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } });
+      var sv = el.querySelector('[data-hmx-save]');
+      if (sv) sv.onclick = function () {
+        var b = bio.value.trim().slice(0, 150), p = pre.value.trim().slice(0, 500);
+        try { if (typeof lgBlocked === 'function' && (lgBlocked(b) || lgBlocked(p) || lgBlocked(hb.join(' ')))) { say(T('Pas de lien, de numéro ni d’e-mail', 'No links, numbers or e-mails')); return; } } catch (x) {}
+        var bq = Object.assign({}, d.bioQuestions || {}, { hobbies: hb.join(', ') });
+        var pay = { bio: b, presentation: p, bioQuestions: bq };
+        sv.disabled = true;
+        memberDb.collection('members').doc(u.uid).set(pay, { merge: true }).then(function () { Object.assign(d, pay); el.__hmxDraft = null; say(T('Enregistré', 'Saved')); })
+          .catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }).then(function () { sv.disabled = false; render(false); });
+      };
+    }
+    function wireVibe2(el) {
+      var u = cur.user, d = cur.data; if (!u || !d) return;
+      el.querySelectorAll('[data-hmx-v2]').forEach(function (c2) { c2.querySelector('.t').onclick = function () { vsel = +c2.getAttribute('data-hmx-v2'); render(false); }; });
+      var bt = el.querySelector('[data-hmx-v2send]');
+      if (bt) bt.onclick = function () {
+        var k = +bt.getAttribute('data-hmx-v2send'), th = VIBE2[k], txt = (el.querySelector('textarea.va').value || '').trim().slice(0, 160);
+        if (!txt) { say(T('Écris ta réponse', 'Write your answer')); return; }
+        try { if (typeof lgBlocked === 'function' && lgBlocked(txt)) { say(T('Pas de lien, de numéro ni d’e-mail', 'No links, numbers or e-mails')); return; } } catch (x) {}
+        var v = JSON.parse(JSON.stringify(vibeOf(d))), st = v[th[0]] || { a: [] };
+        if (st.last === today() || (st.a || []).length >= 10) { render(false); return; }
+        st.a = st.a || []; st.a.push({ q: st.a.length, t: txt }); st.last = today(); v[th[0]] = st;
+        bt.disabled = true;
+        memberDb.collection('members').doc(u.uid).set({ vibe: v }, { merge: true }).then(function () { d.vibe = v; say(T('Publié sur ton Spot', 'Posted on your Spot')); vsel = null; })
+          .catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }).then(function () { render(false); });
+      };
+    }
+    document.addEventListener('click', function (e) {
+      var el = document.getElementById('hmx-mpt'); if (!el || page !== 'spot' || !e.target || !e.target.closest) return;
+      var b = e.target.closest('[data-hmx-s2]'); if (!b) return;
+      var k = b.getAttribute('data-hmx-s2');
+      el.querySelectorAll('.s2tb [data-hmx-s2]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-hmx-s2') === k); });
+      el.querySelectorAll('[data-hmx-s2p]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-s2p') === k ? '' : 'none'; });
+      if (b.closest('.s2hl')) { var tb = el.querySelector('.s2tb'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
     function rulesHtml() {
       var L = FR() ? [
         ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
@@ -9514,16 +9840,24 @@
       if (pts > best) ls('hmx_pts_best_' + uid(), pts);
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
-      var ota = (page === 'set' || page === 'studio') ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
+      var ota = (page === 'set' || (page === 'studio' && !on('pagesV3'))) ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
+      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules)$/.test(page);
+      var body = V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
+        page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
       el.classList.toggle('hmx-spot', page === 'spot');
-      el.classList.toggle('hmx-ig', page === 'studio' || page === 'vibe' || page === 'legal');
-      el.innerHTML = '<div class="fr"><div class="sc">' + body + '</div></div>';
-      el.querySelector('.fr').style.top = (y + 6) + 'px';
+      el.classList.toggle('hmx-ig', !V3 && (page === 'studio' || page === 'vibe' || page === 'legal'));
+      el.classList.toggle('hmx-hf', !!HF);
+      el.innerHTML = (HF ? head(d, pts) : '') + '<div class="fr"><div class="sc">' + body + '</div></div>';
+      if (HF) el.querySelector('.hd').style.top = (y + 4) + 'px';
+      el.querySelector('.fr').style.top = (HF ? y + 120 : y + 6) + 'px';
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
-      if (page === 'studio') { var sta = el.querySelector('textarea.bio'); sta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) sta.__hmxDirty = true; sta.addEventListener('input', function () { sta.__hmxDirty = true; }); wireStudio(el); }
-      if (page === 'vibe') wireVibe(el);
-      if (page === 'legal') wireLegal(el);
+      if (V3 && page === 'studio') wireStudio2(el);
+      if (V3 && page === 'vibe') wireVibe2(el);
+      if (V3 && page === 'legal') wireLegal(el);
+      if (page === 'score') { var sbi2 = el.querySelector('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { if (sbi2) sbi2.style.width = sbi2.getAttribute('data-w') + '%'; }); }); }
+      if (!V3 && page === 'studio') { var sta = el.querySelector('textarea.bio'); sta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) sta.__hmxDirty = true; sta.addEventListener('input', function () { sta.__hmxDirty = true; }); wireStudio(el); }
+      if (!V3 && page === 'vibe') wireVibe(el);
+      if (!V3 && page === 'legal') wireLegal(el);
       if (page === 'set') { var nta = el.querySelector('textarea.bio'); nta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) nta.__hmxDirty = true; nta.addEventListener('input', function () { nta.__hmxDirty = true; }); wireSet(el); }
       if (page !== 'pts') return;
       var seen = ls('hmx_pts_seen_' + uid()), from = anim && seen && seen < pts ? seen : (anim ? 0 : pts);
@@ -9536,12 +9870,12 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
-    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal' };
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal', score: 'hmx-mt-score' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules)$/.test(which));
+      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules|score)$/.test(which));
       if (SEUL() && !spot) return;
       if (!MOB() && !spot && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
@@ -9577,18 +9911,20 @@
       page = null;
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal', 'hmx-mt-score'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
       var spx = document.getElementById('hmx-mpt'); if (spx) { spx.classList.remove('hmx-spot'); spx.classList.remove('hmx-ig'); }
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
     function addBtns() {
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
-      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot'), 'hmx-mt-studio': T('Studio', 'Studio') };
+      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot'), 'hmx-mt-studio': T('Studio', 'Studio'), 'hmx-mt-score': 'Score' };
       var sdc = document.getElementById('member-tab-seducer');
-      [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-studio', sdc, 'before', 'profile'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+      var msg0 = document.getElementById('member-tab-messages');
+      [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-studio', sdc, 'before', 'profile'], ['hmx-mt-score', msg0, 'before', 'popularity'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
         if (a[0] === 'hmx-mt-spot' && !on('monSpot')) return;
         if (a[0] === 'hmx-mt-studio' && !on('pagesIg')) return;
-        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules' && a[0] !== 'hmx-mt-spot' && a[0] !== 'hmx-mt-studio') return;
+        if (a[0] === 'hmx-mt-score' && !on('pagesV3')) return;
+        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules' && a[0] !== 'hmx-mt-spot' && a[0] !== 'hmx-mt-studio' && a[0] !== 'hmx-mt-score') return;
         if (a[0] === 'hmx-mt-pts') a[1] = document.getElementById('hmx-mt-pub') || pr;
         var b = document.getElementById(a[0]);
         if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
@@ -9605,8 +9941,8 @@
       if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
       if (b.id === 'hmx-mt-spot') { open('spot'); return; }
       if (on('pagesIg')) {
-        var pg2 = b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
-        if (pg2) { e.stopPropagation(); e.preventDefault(); vsel = null; open(pg2); var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } return; }
+        var pg2 = b.id === 'hmx-mt-score' ? 'score' : b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
+        if (pg2) { e.stopPropagation(); e.preventDefault(); vsel = null; sTab = null; var o0 = document.getElementById('hmx-mpt'); if (o0) o0.__hmxDraft = null; open(pg2); var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } return; }
       }
       if (b.id === 'hmx-mt-pub') open('pub');
       else if (b.id === 'hmx-mt-pts') open('pts');
@@ -9667,18 +10003,18 @@
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
-        if (done) { if (page && !/^(rules|spot|studio|vibe|legal)$/.test(page)) close(); }
+        if (done) { if (page && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) close(); }
         else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if ((!MOB() && !/^(rules|spot|studio|vibe|legal)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal)$/.test(page)) close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal|score)$/.test(page)) close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -9696,5 +10032,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83j' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83k' };
 })();

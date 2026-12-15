@@ -285,6 +285,8 @@
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
+    coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    coachMembreV6: { bloque: true, nom: 'v83o : ORDI + MOBILE — Coach HoneymoonCherry pour les membres : 32 sujets, 8 thèmes, même lecteur que les créatrices (maquettes 222-223)' },
     pagesV3: { bloque: true, nom: 'v83k : ORDI + MOBILE — membre : Spot affiné (Profil/Reels/Catalogue), Studio (Bio, Présentation, Hobbies, Reels, Photos), Ma Vibe (10 thèmes, 100 questions), Score (badges), Cadre légal, Règles — bloc profil en haut (maquettes 206-211)' },
     pagesIg: { bloque: true, nom: 'v83j : ORDI + MOBILE — membre : menu façon Instagram (icônes au trait), Mon Spot à la connexion, Studio, Ma Vibe (80 questions, 1 par jour et par thème), Cadre légal ; Our Creators ouvre le site (maquettes 202-205 v2)' },
     monSpot: { bloque: true, nom: 'v83i : ORDI + MOBILE — membre : « Mon Spot », profil façon réseau social avec la même tête que la page créatrice (maquette 201 v2)' },
@@ -8026,6 +8028,179 @@
   /* v82x : titre court d'une étape (case du spot, sans « … ») */
   var CR_SH = {"tr-fans": [["Lien sur Instagram", "Link on Instagram"], ["Salon en story", "Lounge in story"], ["Post épinglé", "Pinned post"]], "cm-fonde": [["Nom de communauté", "Community name"], ["Des rituels", "Rituals"], ["Réponds aux messages", "Reply to messages"]], "hc-apporte": [["Profil vérifié 18+", "Verified 18+ profile"], ["Bouton abonnement", "Subscription button"], ["Pas de promesse", "No promises"]], "hc-regles": [["Ce qui est autorisé", "What is allowed"], ["Ce qui est interdit", "What is forbidden"], ["Dans le doute", "If in doubt"]], "ln-trouve": [["Ton lien à ton nom", "Your named link"], ["Épinglé au salon", "Pinned in the lounge"], ["Copie-le", "Copy it"], ["Direct sur ta page", "Straight to your page"]], "ln-bios": [["Sur Instagram", "On Instagram"], ["Sur TikTok", "On TikTok"], ["Sur Telegram", "On Telegram"], ["Un seul lien", "One link"]], "ln-story": [["Autocollant Lien", "Link sticker"], ["Colle ton lien", "Paste your link"], ["Une phrase d’accroche", "A catchy line"], ["Story à la une", "Highlight"]], "tr-tiktok": [["Lien dans la bio", "Link in bio"], ["Le nom du site", "The site name"], ["Parle du salon", "Talk about the lounge"]], "tg-abo": [["Canal privé", "Private channel"], ["Lien d’invitation", "Invite link"], ["Frais mensuels", "Monthly fee"], ["Bouton abonnement", "Subscription button"]], "tg-captive": [["Programme épinglé", "Pinned schedule"], ["Jours fixes", "Fixed days"], ["Des sondages", "Polls"]], "tg-prix": [["Compare les prix", "Compare prices"], ["Prix accessible", "Affordable price"], ["Ce qui est inclus", "What’s included"]], "tg-bienvenue": [["Merci et présentation", "Thanks and intro"], ["Ce qu’on trouve", "What’s inside"], ["Règles de respect", "Respect rules"]], "tg-stars": [["Réactions en Stars", "Star reactions"], ["Active-les", "Turn them on"], ["Remercie", "Say thanks"]], "tg-protege": [["Vérification 2 étapes", "2-step verification"], ["Droits d’admin", "Admin rights"], ["Limite les transferts", "Limit forwarding"]], "tg-regles": [["Où mettre le lien", "Where to put the link"], ["Entre toi et eux", "Between you and them"], ["Liens interdits", "Forbidden links"]], "tt-live": [["Qui peut faire un LIVE", "Who can go LIVE"], ["Lancer le LIVE", "Start the LIVE"], ["Cadeaux et Diamants", "Gifts and Diamonds"], ["Annonce ton live", "Announce your live"]], "tr-accroche": [["Commence fort", "Start strong"], ["Texte à l’écran", "On-screen text"], ["Où te retrouver", "Where to find you"]], "tr-moment": [["Tes statistiques", "Your stats"], ["Publie avant", "Post just before"], ["Compare", "Compare"]], "tr-collab": [["Choisis tes duos", "Pick partners"], ["Contenu à deux", "Content together"], ["Post en collab", "Collab post"]], "co-planning": [["Prépare à l’avance", "Prepare ahead"], ["Programme", "Schedule"], ["Réponds en direct", "Reply live"]], "co-pro": [["Compte pro", "Pro account"], ["Qui te suit", "Who follows you"], ["Gratuit", "Free"]], "lv-annonce": [["Ouvre ton salon", "Open your lounge"], ["Écris ton annonce", "Write your post"], ["Colle tes liens", "Paste your links"], ["Épingle", "Pin it"]], "lv-cam": [["Lien de ta cam", "Your cam link"], ["Tes horaires", "Your schedule"], ["Remercie", "Say thanks"]], "cm-salon": [["Annonce ton passage", "Announce your visit"], ["Lance la discussion", "Start the chat"], ["Épingle tes lives", "Pin your lives"]], "cm-merci": [["Cite les nouveaux", "Shout out newcomers"], ["Réponds aux gentils", "Reply to kind ones"], ["Un vrai merci", "A real thank you"]], "rv-calcul": [["Ce que tu encaisses", "What you receive"], ["Retire les frais", "Remove fees"], ["Mets de côté", "Set aside"]], "rv-declare": [["Déclaration Urssaf", "Urssaf return"], ["Même à zéro", "Even at zero"], ["Ton taux", "Your rate"]], "rv-compte": [["Compte dédié", "Dedicated account"], ["Quand c’est obligé", "When it’s required"], ["Comptes clairs", "Clear accounts"]], "rv-suivi": [["Note chaque mois", "Monthly notes"], ["Compare-toi à toi", "Compare to yourself"], ["Garde ce qui marche", "Keep what works"]], "im-photo": [["Visage net", "Clear face"], ["Fond simple", "Simple background"], ["Même photo partout", "Same photo everywhere"]], "im-filmer": [["Objectif propre", "Clean lens"], ["Lumière douce", "Soft light"], ["Filme vertical", "Film vertically"]], "im-bio": [["Qui tu es", "Who you are"], ["Ce qu’on trouve", "What’s inside"], ["Où te retrouver", "Where to find you"]], "im-style": [["Tes couleurs", "Your colours"], ["Même énergie", "Same energy"], ["Ta signature", "Your signature"]], "cm-respect": [["Tes règles", "Your rules"], ["Supprime les insultes", "Delete insults"], ["Bouton Signaler", "Report button"]], "co-plusieurs": [["Plusieurs comptes", "Several accounts"], ["Même nom partout", "Same name everywhere"], ["Mots de passe", "Passwords"]], "se-image": [["Filigrane", "Watermark"], ["Signale les vols", "Report theft"], ["Contenu illégal", "Illegal content"]], "se-bans": [["Règles des réseaux", "Platform rules"], ["Lingerie et danse", "Lingerie and dance"], ["Liens douteux", "Dodgy links"]], "se-pirate": [["Change ton mot de passe", "Change your password"], ["Double authentification", "Two-factor login"], ["Fais-toi aider", "Get help"]], "se-2fa": [["Protection 2 étapes", "2-step protection"], ["Un mot de passe par compte", "One password each"], ["Code SMS secret", "Keep SMS codes secret"]]};
   var CR_SHL = ['Ajoute ton lien', 'Add your link'];
+  /* v83o : Coach MEMBRE — 32 sujets, 8 thèmes (maquettes 222-223) */
+  var CRM_CATS = [['all', 'Tout', 'All'], ['honey', 'HoneymoonCherry', 'HoneymoonCherry'], ['spot', 'Mon Spot', 'My Spot'], ['abo', 'Abonnements', 'Following'], ['score', 'Score', 'Score'], ['msg', 'Messages', 'Messages'], ['soutien', 'Soutenir', 'Support'], ['live', 'Live', 'Live'], ['secu', 'Sécurité', 'Safety']];
+  CR_SRC.hcm = ['Guide membre HoneymoonCherry', 'HoneymoonCherry member guide'];
+  var CRM_T = [
+    ['m-apporte', 'honey', 'spark', ['Ce que HoneymoonCherry t’apporte', 'What HoneymoonCherry gives you'], [
+      ['Suis tes créatrices préférées au même endroit.', 'Follow your favourite creators in one place.'],
+      ['Crée ton Spot et montre ta vibe.', 'Create your Spot and show your vibe.'],
+      ['Gagne des points et monte de palier.', 'Earn points and move up a tier.']], ['hcm']],
+    ['m-regles', 'honey', 'shield', ['Les règles en 1 minute', 'The rules in 1 minute'], [
+      ['18 ans minimum pour être sur HoneymoonCherry.', 'You must be 18 or over to be on HoneymoonCherry.'],
+      ['Pas de nudité, pas de lien, pas de numéro, pas d’insulte.', 'No nudity, no links, no phone numbers, no insults.'],
+      ['Respect des créatrices et des membres, toujours.', 'Respect creators and members, always.']], ['hcr']],
+    ['m-menu', 'honey', 'all', ['Ton menu, rubrique par rubrique', 'Your menu, section by section'], [
+      ['Explore : Our Creators et ton Spot.', 'Explore: Our Creators and your Spot.'],
+      ['Abonnements : tes créatrices et tes membres.', 'Following: your creators and your members.'],
+      ['Puis Studio, Ma Vibe, Score, Messages, Règles et Coach.', 'Then Studio, My Vibe, Score, Messages, Rules and Coach.']], ['hcm']],
+    ['m-langue', 'honey', 'shuffle', ['Choisir ta langue', 'Choose your language'], [
+      ['Touche FR / EN en haut de l’écran.', 'Tap FR / EN at the top of the screen.'],
+      ['Tout le site change de langue.', 'The whole site switches language.'],
+      ['Ton choix est gardé pour la prochaine fois.', 'Your choice is kept for next time.']], ['hcm']],
+    ['m-spot', 'spot', 'camera', ['Ton premier Spot', 'Your first Spot'], [
+      ['Ajoute ta photo de profil : c’est la première chose que voient les créatrices, et elle te rapporte +10 points.', 'Add your profile photo: it’s the first thing creators see, and it earns you +10 points.'],
+      ['Écris ta bio : elle te rapporte +10 points.', 'Write your bio: it earns you +10 points.'],
+      ['Ton Spot est ta page d’accueil à chaque connexion.', 'Your Spot is your home page every time you log in.']], ['hcm']],
+    ['m-bio', 'spot', 'book', ['Une bio qui donne envie', 'A bio that stands out'], [
+      ['Ta bio fait 150 caractères maximum.', 'Your bio is 150 characters maximum.'],
+      ['Dis qui tu es et ce que tu aimes.', 'Say who you are and what you like.'],
+      ['Le reste va dans « Présentation » : +5 points.', 'The rest goes into “About”: +5 points.']], ['hcm']],
+    ['m-reel', 'spot', 'play', ['Ton premier reel', 'Your first reel'], [
+      ['Va dans Studio, puis Reels, puis +.', 'Go to Studio, then Reels, then +.'],
+      ['60 secondes et 60 Mo maximum, 15 reels au total.', '60 seconds and 60 MB maximum, 15 reels in total.'],
+      ['L’étoile choisit ton reel principal : +5 points.', 'The star picks your main reel: +5 points.']], ['hcm']],
+    ['m-photos', 'spot', 'lock', ['Tes photos : qui les voit', 'Your photos: who sees them'], [
+      ['Ajoute tes photos dans Studio, puis Photos.', 'Add your photos in Studio, then Photos.'],
+      ['Chaque photo te rapporte +2 points.', 'Each photo earns you +2 points.'],
+      ['Tu choisis qui peut les voir.', 'You choose who can see them.']], ['hcm']],
+    ['m-vibe', 'spot', 'heart', ['Ma Vibe : une question par jour', 'My Vibe: one question a day'], [
+      ['10 thèmes : relations, humour, voyages, musique…', '10 themes: relationships, humour, travel, music…'],
+      ['Une question par jour et par thème.', 'One question a day for each theme.'],
+      ['Chaque réponse te rapporte +2 points.', 'Each answer earns you +2 points.']], ['hcm']],
+    ['m-suivre', 'abo', 'heart', ['Suivre une créatrice', 'Follow a creator'], [
+      ['Ouvre sa page depuis Our Creators.', 'Open her page from Our Creators.'],
+      ['Touche « Suivre » : +5 points.', 'Tap “Follow”: +5 points.'],
+      ['Elle apparaît dans « Mes créatrices ».', 'She shows up in “My creators”.']], ['hcm']],
+    ['m-retrouver', 'abo', 'search', ['Retrouver tes créatrices', 'Find your creators'], [
+      ['Ouvre le menu, puis « Mes créatrices ».', 'Open the menu, then “My creators”.'],
+      ['Cherche-la par son nom.', 'Search for her by name.'],
+      ['Touche-la pour ouvrir sa page.', 'Tap her to open her page.']], ['hcm']],
+    ['m-decouvrir', 'abo', 'trend', ['Découvrir de nouvelles créatrices', 'Discover new creators'], [
+      ['Ouvre le menu, puis Our Creators.', 'Open the menu, then Our Creators.'],
+      ['Regarde leurs reels et leur vitrine.', 'Watch their reels and their showcase.'],
+      ['Suis celles qui te plaisent.', 'Follow the ones you like.']], ['hcm']],
+    ['m-membres', 'abo', 'users', ['Suivre des membres (bientôt)', 'Follow members (soon)'], [
+      ['Bientôt, tu pourras suivre un membre depuis son Spot.', 'Soon, you’ll be able to follow a member from their Spot.'],
+      ['Il apparaîtra dans « Mes membres ».', 'They’ll show up in “My members”.'],
+      ['Chaque abonné te rapporte +3 points.', 'Each follower earns you +3 points.']], ['hcm']],
+    ['m-points', 'score', 'spark', ['Comment gagner des points', 'How to earn points'], [
+      ['Suivre une créatrice +5, photo de profil +10, bio +10.', 'Follow a creator +5, profile photo +10, bio +10.'],
+      ['Reel +3, reel principal +5, photo +2, réponse Vibe +2.', 'Reel +3, main reel +5, photo +2, Vibe answer +2.'],
+      ['Tes points ne se perdent jamais.', 'Your points never go away.']], ['hcm']],
+    ['m-paliers', 'score', 'trend', ['Les paliers', 'The tiers'], [
+      ['Bronze 100 · Argent 500 · Or 1 000.', 'Bronze 100 · Silver 500 · Gold 1,000.'],
+      ['Violet 2 000 · Top membre 5 000.', 'Violet 2,000 · Top member 5,000.'],
+      ['Ton palier s’affiche à côté de ton pseudo.', 'Your tier shows next to your username.']], ['hcm']],
+    ['m-badges', 'score', 'shield', ['Les badges', 'The badges'], [
+      ['Ouvre le menu, puis Score.', 'Open the menu, then Score.'],
+      ['Chaque palier débloque un badge.', 'Each tier unlocks a badge.'],
+      ['Ce sont les mêmes badges que ceux des créatrices.', 'They’re the same badges as the creators’.']], ['hcm']],
+    ['m-premier', 'msg', 'msg', ['Ton premier message à une créatrice', 'Your first message to a creator'], [
+      ['Présente-toi simplement.', 'Introduce yourself simply.'],
+      ['Parle de son contenu, pas de son physique.', 'Talk about her content, not her looks.'],
+      ['Sois patient : elle répond quand elle peut.', 'Be patient: she replies when she can.']], ['hcm']],
+    ['m-bloque', 'msg', 'lock', ['Ce qui est bloqué dans les messages', 'What’s blocked in messages'], [
+      ['Les liens, les numéros et les e-mails sont bloqués.', 'Links, phone numbers and emails are blocked.'],
+      ['Pas de demande de contenu sexuel.', 'No requests for sexual content.'],
+      ['Pas d’insulte ni de harcèlement.', 'No insults or harassment.']], ['hcr']],
+    ['m-mal', 'msg', 'shield', ['Si ça se passe mal', 'If things go wrong'], [
+      ['Signale le message.', 'Report the message.'],
+      ['L’équipe regarde sous 7 jours.', 'The team looks into it within 7 days.'],
+      ['Tu peux arrêter de répondre à tout moment.', 'You can stop replying at any time.']], ['hcr']],
+    ['m-abonner', 'soutien', 'heart', ['S’abonner à une créatrice', 'Subscribe to a creator'], [
+      ['Ouvre sa page.', 'Open her page.'],
+      ['Regarde ce que contient son abonnement.', 'Check what her subscription includes.'],
+      ['Le paiement se fait seulement sur le site.', 'Payment only happens on the site.']], ['hcg']],
+    ['m-packs', 'soutien', 'all', ['Les packs de contenus', 'Content packs'], [
+      ['Certaines créatrices proposent des packs.', 'Some creators offer packs.'],
+      ['Lis bien la description avant d’acheter.', 'Read the description carefully before buying.'],
+      ['Tu les retrouves après l’achat.', 'You’ll find them after buying.']], ['hcg']],
+    ['m-tips', 'soutien', 'euro', ['Le menu des pourboires', 'The tip menu'], [
+      ['Un petit geste pour la remercier.', 'A small gesture to thank her.'],
+      ['Chaque pourboire a un prix affiché.', 'Each tip has a price shown.'],
+      ['C’est toujours payé sur le site.', 'It’s always paid on the site.']], ['hcg']],
+    ['m-commande', 'soutien', 'spark', ['La commande personnalisée', 'Custom orders'], [
+      ['Demande-la depuis sa page.', 'Ask for it from her page.'],
+      ['Elle accepte ou elle refuse.', 'She accepts or declines.'],
+      ['Tout reste dans les règles du site.', 'Everything stays within the site rules.']], ['hcg', 'hcr']],
+    ['m-live', 'live', 'play', ['Rejoindre un live', 'Join a live'], [
+      ['Le badge LIVE montre qui est en direct.', 'The LIVE badge shows who’s live.'],
+      ['Touche-le pour entrer.', 'Tap it to join.'],
+      ['Arrive à l’heure annoncée.', 'Show up at the announced time.']], ['hcm']],
+    ['m-salon', 'live', 'users', ['Le salon des fans', 'The fan lounge'], [
+      ['C’est le rendez-vous de la créatrice avec ses fans.', 'It’s the creator’s meeting point with her fans.'],
+      ['Elle l’annonce en story.', 'She announces it in her stories.'],
+      ['Viens discuter avec les autres membres.', 'Come and chat with the other members.']], ['hcm']],
+    ['m-chat', 'live', 'msg', ['Bien se comporter dans le chat', 'Good manners in the chat'], [
+      ['Reste poli, même dans l’humour.', 'Stay polite, even when joking.'],
+      ['Pas de spam ni de lien.', 'No spam and no links.'],
+      ['Ceux qui ne respectent pas les règles peuvent être signalés.', 'People who break the rules can be reported.']], ['hcr']],
+    ['m-compte', 'secu', 'lock', ['Protège ton compte', 'Protect your account'], [
+      ['Choisis un mot de passe long et unique.', 'Pick a long, unique password.'],
+      ['Ne le donne jamais, même à l’équipe.', 'Never share it, not even with the team.'],
+      ['Déconnecte-toi sur un appareil partagé.', 'Log out on a shared device.']], ['cy']],
+    ['m-arnaque', 'secu', 'euro', ['Ne paie jamais en dehors du site', 'Never pay outside the site'], [
+      ['Personne ne doit te demander de payer ailleurs.', 'Nobody should ask you to pay elsewhere.'],
+      ['Méfie-toi des faux comptes.', 'Watch out for fake accounts.'],
+      ['Signale toute demande d’argent hors du site.', 'Report any request for money outside the site.']], ['hcr', 'cy']],
+    ['m-signaler', 'secu', 'shield', ['Signaler un problème', 'Report a problem'], [
+      ['Ouvre le menu, puis Règles & droits.', 'Open the menu, then Rules & rights.'],
+      ['Décris ce qui s’est passé.', 'Describe what happened.'],
+      ['Tu as une réponse sous 7 jours.', 'You get an answer within 7 days.']], ['hcr']],
+    ['m-donnees', 'secu', 'lock', ['Tes données et tes droits', 'Your data and your rights'], [
+      ['Tu peux voir, corriger ou supprimer tes données.', 'You can see, correct or delete your data.'],
+      ['Ouvre le menu, puis Cadre légal, puis Confidentialité.', 'Open the menu, then Legal framework, then Privacy.'],
+      ['Tu choisis qui voit tes photos.', 'You choose who sees your photos.']], ['cnil', 'hcg']],
+    ['m-plaintes', 'secu', 'book', ['Mes plaintes et l’amiable', 'Complaints and amicable settlement'], [
+      ['Une plainte : réponse sous 7 jours.', 'A complaint: answer within 7 days.'],
+      ['Un désaccord : on cherche une solution à l’amiable.', 'A disagreement: we look for an amicable solution.'],
+      ['Tu peux suivre ta demande.', 'You can follow your request.']], ['hcg']],
+    ['m-supprimer', 'secu', 'lock', ['Supprimer ton compte', 'Delete your account'], [
+      ['C’est possible à tout moment.', 'You can do it at any time.'],
+      ['Tes données sont effacées.', 'Your data is erased.'],
+      ['Cette action est définitive.', 'This action is permanent.']], ['hcg']]
+  ];
+  var CRM_SH = {
+    'm-apporte': [['Tes créatrices', 'Your creators'], ['Ton Spot', 'Your Spot'], ['Tes points', 'Your points']],
+    'm-regles': [['18 ans minimum', '18 and over'], ['Ce qui est interdit', 'What’s forbidden'], ['Le respect', 'Respect']],
+    'm-menu': [['Explore', 'Explore'], ['Abonnements', 'Following'], ['Le reste', 'The rest']],
+    'm-langue': [['FR / EN', 'FR / EN'], ['Tout le site', 'Whole site'], ['Choix gardé', 'Choice kept']],
+    'm-spot': [['Photo de profil', 'Profile photo'], ['Ta bio', 'Your bio'], ['Ton accueil', 'Your home']],
+    'm-bio': [['150 caractères', '150 characters'], ['Qui tu es', 'Who you are'], ['Présentation', 'About']],
+    'm-reel': [['Studio → Reels', 'Studio → Reels'], ['60 s maximum', '60 s maximum'], ['Reel principal', 'Main reel']],
+    'm-photos': [['Studio → Photos', 'Studio → Photos'], ['+2 points', '+2 points'], ['Qui les voit', 'Who sees them']],
+    'm-vibe': [['10 thèmes', '10 themes'], ['1 question par jour', '1 question a day'], ['+2 points', '+2 points']],
+    'm-suivre': [['Sa page', 'Her page'], ['Suivre', 'Follow'], ['Mes créatrices', 'My creators']],
+    'm-retrouver': [['Mes créatrices', 'My creators'], ['Cherche', 'Search'], ['Ouvre sa page', 'Open her page']],
+    'm-decouvrir': [['Our Creators', 'Our Creators'], ['Reels et vitrine', 'Reels and showcase'], ['Suis-les', 'Follow them']],
+    'm-membres': [['Bientôt', 'Soon'], ['Mes membres', 'My members'], ['+3 points', '+3 points']],
+    'm-points': [['Bien démarrer', 'Getting started'], ['Reels et Vibe', 'Reels and Vibe'], ['Jamais perdus', 'Never lost']],
+    'm-paliers': [['Bronze à Or', 'Bronze to Gold'], ['Violet et Top', 'Violet and Top'], ['Ton palier', 'Your tier']],
+    'm-badges': [['Menu Score', 'Score menu'], ['Un badge par palier', 'A badge per tier'], ['Mêmes badges', 'Same badges']],
+    'm-premier': [['Présente-toi', 'Introduce yourself'], ['Son contenu', 'Her content'], ['Patience', 'Patience']],
+    'm-bloque': [['Liens et numéros', 'Links and numbers'], ['Pas de sexe', 'Nothing sexual'], ['Pas d’insulte', 'No insults']],
+    'm-mal': [['Signale', 'Report'], ['Sous 7 jours', 'Within 7 days'], ['Arrête-toi', 'Stop replying']],
+    'm-abonner': [['Sa page', 'Her page'], ['Ce qui est inclus', 'What’s included'], ['Sur le site', 'On the site']],
+    'm-packs': [['Les packs', 'Packs'], ['Lis la description', 'Read the description'], ['Après l’achat', 'After buying']],
+    'm-tips': [['Un merci', 'A thank you'], ['Prix affiché', 'Price shown'], ['Sur le site', 'On the site']],
+    'm-commande': [['Demande-la', 'Ask for it'], ['Elle décide', 'She decides'], ['Les règles', 'The rules']],
+    'm-live': [['Badge LIVE', 'LIVE badge'], ['Entre', 'Join'], ['À l’heure', 'On time']],
+    'm-salon': [['Le rendez-vous', 'The meeting point'], ['En story', 'In stories'], ['Discute', 'Chat']],
+    'm-chat': [['Reste poli', 'Stay polite'], ['Pas de spam', 'No spam'], ['Signalement', 'Reporting']],
+    'm-compte': [['Mot de passe', 'Password'], ['Ne le donne pas', 'Never share it'], ['Déconnecte-toi', 'Log out']],
+    'm-arnaque': [['Paie sur le site', 'Pay on the site'], ['Faux comptes', 'Fake accounts'], ['Signale', 'Report']],
+    'm-signaler': [['Règles & droits', 'Rules & rights'], ['Décris', 'Describe'], ['Sous 7 jours', 'Within 7 days']],
+    'm-donnees': [['Tes données', 'Your data'], ['Confidentialité', 'Privacy'], ['Tes photos', 'Your photos']],
+    'm-plaintes': [['Une plainte', 'A complaint'], ['L’amiable', 'Amicable'], ['Suis ta demande', 'Track your request']],
+    'm-supprimer': [['À tout moment', 'At any time'], ['Données effacées', 'Data erased'], ['Définitif', 'Permanent']]
+  };
+  var CRM = { on: false, mob: false, desk: false, sv: null };
+  function crLp() { return document.documentElement.classList.contains('hmx-lpc') || CRM.desk; }
+  function crUse(m) {
+    if (m && !CRM.sv) { CRM.sv = { t: CR_T, c: CR_CATS, s: CR_SH, cat: CR.cat, q: CR.q, cur: CR.cur }; CR_T = CRM_T; CR_CATS = CRM_CATS; CR_SH = CRM_SH; CR.cat = 'all'; CR.q = ''; CR.cur = 0; CR.step = 0; }
+    if (!m && CRM.sv) { CR_T = CRM.sv.t; CR_CATS = CRM.sv.c; CR_SH = CRM.sv.s; CR.cat = CRM.sv.cat; CR.q = CRM.sv.q; CR.cur = CRM.sv.cur; CRM.sv = null; CR.tok++; CR.box = null; var cb = document.querySelector('#my-tab-panel-coach > #hmx-cr'); if (cb) cb.removeAttribute('data-k'); }
+  }
   var CR_STOP = /^(dans|sur|à|a|au|aux|pour|de|du|des|d’|d'|avec|et|puis|qui|que|quand|si|en|par|ou|:|,|in|on|to|for|of|with|and|then|that|when|if|by|or|the)$/i;
   function crShort(t) {
     var w = String(t || '').replace(/[«»"“”()]/g, '').split(/\s+/).filter(Boolean), o = [];
@@ -8033,9 +8208,9 @@
     while (o.length > 1 && (CR_STOP.test(o[o.length - 1]) || /^(un|une|le|la|les|l’|ton|ta|tes|ce|cet|cette|son|sa|ses|a|an|your|the)$/i.test(o[o.length - 1]))) o.pop();
     var r = o.join(' '); while (r.length > 24 && o.length > 1) { o.pop(); r = o.join(' '); } return r;
   }
-  function crMk() { return on('coachMobile') && document.documentElement.classList.contains('hmx-mcc'); }
-  function crDk() { return on('coachUnePage') && document.documentElement.classList.contains('hmx-cu1'); }
-  function crVis() { return Math.min(document.documentElement.classList.contains('hmx-lpc') ? 6 : (CR.wide ? 12 : 6), CR.list.length); }
+  function crMk() { return (on('coachMobile') && document.documentElement.classList.contains('hmx-mcc')) || CRM.mob; }
+  function crDk() { return (on('coachUnePage') && document.documentElement.classList.contains('hmx-cu1')) || CRM.desk; }
+  function crVis() { return Math.min(crLp() ? 6 : (CR.wide ? 12 : 6), CR.list.length); }
   function crBuild() {
     var box = CR.box, F = LANG_FR(), L = crL();
     var cnt = {}; CR_T.forEach(function (t) { cnt[t[1]] = (cnt[t[1]] || 0) + 1; }); cnt.all = CR_T.length;
@@ -8091,7 +8266,7 @@
   }
   function crCount() {
     var c = CR.box.querySelector('.cr-ct'), n = CR.list.length, F = LANG_FR();
-    var dk = document.documentElement.classList.contains('hmx-lpc');
+    var dk = crLp();
     c.textContent = n ? (dk ? (F ? 'Les sujets tournent tout seuls · tape une lettre, la file se met à jour' : 'Topics spin on their own · type a letter, the queue updates') : ((CR.cur + 1) + ' / ' + n + (F ? ' sujets · touche la flèche pour faire tourner' : ' topics · tap the arrow to spin'))) : '';
     var kc = CR.box.querySelector('.cr-k'); if (kc) kc.textContent = n + (F ? (n > 1 ? ' sujets trouvés' : ' sujet trouvé') : (n > 1 ? ' topics found' : ' topic found'));
   }
@@ -8114,7 +8289,7 @@
   }
   function crListRender() {
     var side = CR.box.querySelector('.cr-side'), ls = side.querySelector('.cr-ls'), L = crL(), F = !L;
-    if (document.documentElement.classList.contains('hmx-lpc')) side.querySelector('h4').innerHTML = (F ? 'À suivre' : 'Up next') + ' <small>· ' + (CR.cat === 'all' ? (F ? 'tous les sujets' : 'all topics') : (F ? 'sujets liés à « ' : 'topics about “') + esc(crCatName(CR.cat)) + (F ? ' »' : '”')) + ' · ' + CR.list.length + '</small>'; else
+    if (crLp()) side.querySelector('h4').innerHTML = (F ? 'À suivre' : 'Up next') + ' <small>· ' + (CR.cat === 'all' ? (F ? 'tous les sujets' : 'all topics') : (F ? 'sujets liés à « ' : 'topics about “') + esc(crCatName(CR.cat)) + (F ? ' »' : '”')) + ' · ' + CR.list.length + '</small>'; else
     side.querySelector('h4').innerHTML = esc(CR.cat === 'all' ? (F ? 'Tous les sujets' : 'All topics') : (F ? 'Sujets ' : '') + crCatName(CR.cat) + (F ? '' : ' topics')) + ' <small>· ' + CR.list.length + (F ? ' sujets, défilent tout seuls' : ' topics, play on their own') + '</small>';
     var it8 = function (t, at, v) { return '<button type="button" class="cr-it" ' + at + ' data-v="' + v + '"><span class="cr-th">' + crSvg(t[2]) + '<em>' + esc(t[3][L]) + '</em><small>' + t[4].length + (F ? ' étapes' : ' steps') + '</small></span><span class="cr-tt">' + esc(t[3][L]) + '<small>' + esc(crCatName(t[1])) + ' · ' + (F ? 'Source : ' : 'Source: ') + esc(crSrcTxt(t)) + '</small><i></i></span></button>'; };
     if (crDk() || crMk()) {
@@ -8132,7 +8307,7 @@
   }
   /* v82w : sur ordi, les vignettes « À suivre » montrent un extrait des vraies vidéos de la créatrice (reels + teasers) */
   function crThumbs(ls) {
-    if (!((document.documentElement.classList.contains('hmx-lpc') && on('coachOrdi')) || crMk())) return;
+    if (!((crLp() && on('coachOrdi')) || crMk())) return;
     var m = dfFindM(); if (!m) return;
     var vids = [].concat(Array.isArray(m.stories) ? m.stories : [], Array.isArray(m.galleryVideos) ? m.galleryVideos : []).map(function (x) { return x && x.url; }).filter(function (u) { return u && /^https?:/.test(u); });
     if (!vids.length) return;
@@ -8173,7 +8348,7 @@
     if (dsx) dsx.textContent = (L ? 'Step ' : 'Étape ') + (st + 1) + ' / ' + steps.length;
     var sb8 = b.querySelector('.cr-sbars'); if (sb8) sb8.innerHTML = steps.map(function (x, i) { return '<i class="' + (i < st ? 'd' : (i === st ? 'c' : '')) + '"></i>'; }).join('');
     if (dsp) dsp.innerHTML = steps.map(function (x, i) { return '<div class="' + (i === st ? 'on' : (i < st ? 'dn' : '')) + '"><small>' + (i + 1) + '</small>' + ((crDk() || crMk()) ? '<span class="cr-dsx">' + esc(CR_SH[t[0]] && CR_SH[t[0]][i] ? CR_SH[t[0]][i][L] : (/HoneymoonCherry dans tes bios/.test(x[0]) ? CR_SHL[L] : crShort(x[L]))) + '</span>' : esc(x[L].length > 46 ? x[L].slice(0, 44).replace(/\s+\S*$/, '') + '…' : x[L])) + '</div>'; }).join('');
-    var chars = document.documentElement.classList.contains('hmx-lpc') || crMk();
+    var chars = crLp() || crMk();
     if (chars) { words = steps[st][L].split(''); }
     var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function show() { ty.innerHTML = esc(words.slice(0, w).join(chars ? '' : ' ')) + '<i class="cr-cur"></i>'; bar.style.width = (((st + w / words.length) / steps.length) * 100).toFixed(1) + '%'; }
@@ -8246,8 +8421,9 @@
   function coachRing() {
     var onR = on('coachRing'); document.documentElement.classList.toggle('hmx-cr', onR);
     if (!onR) return;
+    if (CRM.on) return;
     var P = document.getElementById('my-tab-panel-coach'); if (!P) return;
-    var box = document.getElementById('hmx-cr');
+    var box = on('coachMembreV6') ? P.querySelector(':scope > #hmx-cr') : document.getElementById('hmx-cr');
     if (!box || box.parentNode !== P) {
       if (box) box.remove(); box = document.createElement('div'); box.id = 'hmx-cr'; P.insertBefore(box, P.firstChild);
       box.addEventListener('click', crClick); CR.box = box;
@@ -9942,8 +10118,8 @@
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
       var ota = (page === 'set' || (page === 'studio' && !on('pagesV3'))) ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules|fcr|fmb)$/.test(page);
-      var body = page === 'fcr' ? (on('pagesV5') ? fol5Html(d, 'fcr') : favHtml(d)) : page === 'fmb' ? (on('pagesV5') ? fol5Html(d, 'fmb') : fmbHtml()) : V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
+      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules|fcr|fmb|coach)$/.test(page);
+      var body = page === 'coach' ? coachMHtml() : page === 'fcr' ? (on('pagesV5') ? fol5Html(d, 'fcr') : favHtml(d)) : page === 'fmb' ? (on('pagesV5') ? fol5Html(d, 'fmb') : fmbHtml()) : V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
         page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
       el.classList.toggle('hmx-spot', page === 'spot');
       el.classList.toggle('hmx-ig', !V3 && (page === 'studio' || page === 'vibe' || page === 'legal'));
@@ -9954,6 +10130,7 @@
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
       if (V3 && page === 'studio') wireStudio2(el);
       if (page === 'spot') wireReels(el);
+      if (page === 'coach') coachMount(el); else if (CRM.on) coachUnmount();
       if (page === 'fcr') wireFav(el);
       if (on('pagesV5') && (page === 'fcr' || page === 'fmb')) wireFol5(el);
       if (V3 && page === 'vibe') wireVibe2(el);
@@ -9979,7 +10156,7 @@
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules|score|fcr|fmb)$/.test(which));
+      var spot = (which === 'spot' && on('monSpot')) || (on('pagesIg') && /^(studio|vibe|legal|rules|score|fcr|fmb|coach)$/.test(which));
       if (SEUL() && !spot) return;
       if (!MOB() && !spot && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
@@ -10013,9 +10190,10 @@
     }
     function close() {
       page = null;
+      if (CRM.on) coachUnmount();
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal', 'hmx-mt-score', 'hmx-mt-fcr', 'hmx-mt-fmb'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot', 'hmx-mt-studio', 'member-tab-seducer', 'member-tab-legal', 'hmx-mt-score', 'hmx-mt-fcr', 'hmx-mt-fmb', 'member-tab-tools'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
       var spx = document.getElementById('hmx-mpt'); if (spx) { spx.classList.remove('hmx-spot'); spx.classList.remove('hmx-ig'); }
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
@@ -10045,7 +10223,7 @@
       if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
       if (b.id === 'hmx-mt-spot') { open('spot'); return; }
       if (on('pagesIg')) {
-        var pg2 = b.id === 'hmx-mt-fcr' ? 'fcr' : b.id === 'hmx-mt-fmb' ? 'fmb' : b.id === 'hmx-mt-score' ? 'score' : b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
+        var pg2 = (b.id === 'member-tab-tools' && on('coachMembreV6')) ? 'coach' : b.id === 'hmx-mt-fcr' ? 'fcr' : b.id === 'hmx-mt-fmb' ? 'fmb' : b.id === 'hmx-mt-score' ? 'score' : b.id === 'hmx-mt-studio' ? 'studio' : b.id === 'member-tab-seducer' ? 'vibe' : b.id === 'member-tab-legal' ? 'legal' : null;
         if (pg2) { e.stopPropagation(); e.preventDefault(); vsel = null; sTab = null; var o0 = document.getElementById('hmx-mpt'); if (o0) o0.__hmxDraft = null; open(pg2); var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } return; }
       }
       if (b.id === 'hmx-mt-pub') open('pub');
@@ -10184,6 +10362,93 @@
       dg.classList.add('hmx-mdlg');
       var lg = dg.querySelector('.hm-dialog-logo'); if (lg) lg.src = '/logo-honeymooncherry-hc.webp';
     }
+    /* v83o : Coach HoneymoonCherry pour les membres (maquettes 222-223) — même lecteur que les créatrices, sujets membres */
+    IP.m6thumb = '<path d="M7 10v11H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 20H7"/>';
+    IP.m6copy = '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>';
+    IP.m6share = '<path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>';
+    function coachMHtml() {
+      return '<div class="mco"><div class="mch"><span class="ic">' + IC('cap', 20) + '</span><b>Coach HoneymoonCherry</b>' +
+        '<button type="button" data-mcp="like" aria-label="' + T('J’aime', 'Like') + '">' + IC('m6thumb', 17) + '</button><button type="button" data-mcp="copy" aria-label="' + T('Copier', 'Copy') + '">' + IC('m6copy', 17) + '</button><button type="button" data-mcp="share" aria-label="' + T('Partager', 'Share') + '">' + IC('m6share', 17) + '</button></div><div id="hmx-cr"></div></div>';
+    }
+    function crmCss() {
+      if (document.getElementById('hmx-crm-css')) return;
+      var MAP = [['html.hmx-ccp.hmx-mcc #my-profile-shell #my-tab-panel-coach #hmx-cr', 'html.hmx-mcm.hmx-mcm #hmx-mpt #hmx-cr'], ['html.hmx-mcc #my-profile-shell #my-tab-panel-coach #hmx-cr', 'html.hmx-mcm #hmx-mpt #hmx-cr'], ['html.hmx-lpc.hmx-cu1 #my-profile-body #hmx-cr', 'html.hmx-mcd.hmx-mcd #hmx-mpt #hmx-cr'], ['html.hmx-lpc #my-profile-body #hmx-cr', 'html.hmx-mcd #hmx-mpt #hmx-cr']];
+      var out = [];
+      function walk(rules, wrap) {
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i];
+          if (r.media && r.cssRules) { walk(r.cssRules, '@media ' + r.media.mediaText); continue; }
+          var sel = r.selectorText; if (!sel || sel.indexOf('#hmx-cr') < 0) continue;
+          var np = [];
+          sel.split(/,(?![^(]*\))/).forEach(function (pp) { for (var k = 0; k < MAP.length; k++) { if (pp.indexOf(MAP[k][0]) >= 0) { np.push(pp.split(MAP[k][0]).join(MAP[k][1])); break; } } });
+          if (!np.length) continue;
+          var tx = np.join(',') + '{' + r.style.cssText + '}';
+          out.push(wrap ? wrap + '{' + tx + '}' : tx);
+        }
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('style'), function (st0) { try { if (st0.sheet && st0.id !== 'hmx-crm-css') walk(st0.sheet.cssRules, ''); } catch (e) {} });
+      var M = '#hmx-mpt .mco', MD = 'html.hmx-mcd #hmx-mpt';
+      out.push(
+        M + '{display:flex;flex-direction:column;gap:10px;height:100%}',
+        M + ' .mch{display:flex;align-items:center;gap:8px;flex:none}' + M + ' .mch .ic{width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex:none}' + M + ' .mch b{flex:1;min-width:0;font:800 16px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+        M + ' .mch button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;padding:0;cursor:pointer}' + M + ' .mch button.on{background:rgba(244,114,182,.3);border-color:#f9a8d4}',
+        '#hmx-mpt.hmx-mco-on .fr .sc{overflow:hidden !important}',
+        '#hmx-mpt #hmx-cr{flex:1 1 auto;min-height:0}',
+        /* ordinateur : ta carte à gauche, le Coach à droite (maquette 223) */
+        MD + '.hmx-mco-on .hd{left:max(24px,calc(50% - 619px)) !important;right:auto !important;transform:none !important;width:380px !important;height:auto !important;grid-template-columns:78px 1fr !important;padding:22px !important;row-gap:10px !important}',
+        MD + '.hmx-mco-on .hd .ss{grid-column:1/3;grid-row:3;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}' + MD + '.hmx-mco-on .hd .rg{grid-row:1 !important;grid-column:1;width:74px;height:74px}' + MD + '.hmx-mco-on .hd .nm{flex-direction:column;align-items:flex-start;font-size:22px}',
+        MD + '.hmx-mco-on .hd .mbio{grid-column:1/3;grid-row:2;color:#e2d6f5;font:400 14.5px/1.5 Inter,system-ui,sans-serif;margin:2px 0 0}',
+        MD + '.hmx-mco-on .fr{left:calc(max(24px,calc(50% - 619px)) + 416px) !important;right:max(24px,calc(50% - 619px)) !important;width:auto !important;max-width:none !important;transform:none !important;background:transparent !important;border:0 !important;box-shadow:none !important}',
+        MD + '.hmx-mco-on .fr .sc{padding:0 !important}',
+        MD + '.hmx-mco-on .mch{gap:14px}' + MD + '.hmx-mco-on .mch .ic{width:44px;height:44px;border-radius:13px}' + MD + '.hmx-mco-on .mch b{font-size:30px}' + MD + '.hmx-mco-on .mch button{display:none}',
+        MD + ' #hmx-cr .cr-ring{display:none !important}',
+        'html.hmx-mcd.hmx-mcd #hmx-mpt #hmx-cr .cr-dsp{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important}',
+        'html.hmx-mcd.hmx-mcd #hmx-mpt #hmx-cr .cr-ty{font-size:22px !important;line-height:1.35 !important}'
+      );
+      var cs = document.createElement('style'); cs.id = 'hmx-crm-css'; cs.textContent = out.join('\n'); document.head.appendChild(cs);
+    }
+    function coachMount(el) {
+      var box = el.querySelector('#hmx-cr'); if (!box) return;
+      var dk = !MOB(), de = document.documentElement;
+      crmCss();
+      de.classList.toggle('hmx-mcm', !dk); de.classList.toggle('hmx-mcd', dk); el.classList.add('hmx-mco-on');
+      CRM.on = true; CRM.mob = !dk; CRM.desk = dk;
+      crUse(true);
+      CR.tok++; CR.box = box; CR.wide = dk; box.classList.toggle('wide', dk);
+      box.addEventListener('click', crClick);
+      box.setAttribute('data-k', FR() ? 'fr' : 'en');
+      if (dk) { var hd = el.querySelector('.hd'); if (hd && cur.data && cur.data.bio && !hd.querySelector('.mbio')) { var bi = document.createElement('div'); bi.className = 'mbio'; bi.textContent = String(cur.data.bio).slice(0, 150); hd.appendChild(bi); } var fr0 = el.querySelector('.fr'); if (hd && fr0) fr0.style.top = hd.style.top; }
+      var fit = function () { var sc = el.querySelector('.fr .sc'), mch = el.querySelector('.mch'); if (!sc || !mch || !box.isConnected) return; var cs = getComputedStyle(sc); var h = Math.round(sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - mch.offsetHeight - 10); if (h > 200) box.style.height = h + 'px'; };
+      fit();
+      crBuild();
+      requestAnimationFrame(fit);
+      el.querySelectorAll('[data-mcp]').forEach(function (bt) {
+        bt.onclick = function () { var k = bt.getAttribute('data-mcp'), t = box.querySelector('.cr-rl [data-cr="' + k + '"]'); if (t) t.click(); if (k === 'like') { var lk = box.querySelector('.cr-rb.lk'); bt.classList.toggle('on', !!(lk && lk.classList.contains('on'))); } };
+      });
+      var syncLk = function () { var lk = box.querySelector('.cr-rb.lk'), me = el.querySelector('[data-mcp=like]'); if (lk && me) me.classList.toggle('on', lk.classList.contains('on')); };
+      syncLk(); box.addEventListener('click', function () { setTimeout(syncLk, 0); });
+    }
+    function coachUnmount() {
+      CRM.on = false; CRM.mob = false; CRM.desk = false;
+      var de = document.documentElement; de.classList.remove('hmx-mcm'); de.classList.remove('hmx-mcd');
+      var el = document.getElementById('hmx-mpt'); if (el) el.classList.remove('hmx-mco-on');
+      crUse(false);
+    }
+    if (on('coachCompact')) {
+      document.documentElement.classList.add('hmx-ccp');
+      var CC = 'html.hmx-ccp.hmx-mcc #my-profile-shell #my-tab-panel-coach #hmx-cr';
+      var stc = document.createElement('style'); stc.id = 'hmx-ccp-css';
+      stc.textContent = [
+        CC + ' .cr-ch button{height:22px !important;padding:0 8px !important;font-size:10px !important}' + CC + ' .cr-ch button small{font-size:9px !important;margin-left:2px}',
+        CC + ' .cr-dhs{font-size:8.5px !important;line-height:1.3 !important;opacity:.6 !important;margin-top:2px !important}',
+        CC + ' .cr-ty{max-height:8.7em !important}',
+        CC + ' .cr-bt{flex-wrap:nowrap !important;justify-content:flex-start !important;gap:8px !important}',
+        CC + ' .cr-cb{width:24px !important;height:24px !important;min-width:24px !important;padding:0 !important;flex:none !important}' + CC + ' .cr-cb svg.ci{width:12px !important;height:12px !important}',
+        CC + ' .cr-cb.p{width:28px !important;height:28px !important;min-width:28px !important}' + CC + ' .cr-cb.p svg.ci{width:13px !important;height:13px !important}',
+        CC + ' .cr-bar{flex:1 1 auto !important;width:auto !important;margin-left:4px !important}'
+      ].join('\n');
+      document.head.appendChild(stc);
+    }
     var q = 0;
     function tick() {
       q = 0;
@@ -10195,18 +10460,18 @@
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
-        if (done) { if (page && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) close(); }
+        if (done) { if (page && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb|coach)$/.test(page)) close(); }
         else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if ((!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb|coach)$/.test(page)) || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb)$/.test(page)) close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && !/^(rules|spot|studio|vibe|legal|score|fcr|fmb|coach)$/.test(page)) close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -10224,5 +10489,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83n' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83o' };
 })();

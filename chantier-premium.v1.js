@@ -286,6 +286,9 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    boutonsV12: { bloque: true, nom: 'v83t : Mon Spot — les boutons marchent : Modifier (ouvre le Studio), Message (ouvre tes Messages), ♡ (ouvre Mes créatrices), photos du catalogue qui s’ouvrent en grand' },
+    bullesV11: { bloque: true, nom: 'v83t : MP — bulles blanc transparent + lavande, sans bord ni lueur rouge, sans la carte « entre toi et » (maquette 234 B)' },
+    badgeFanV10: { bloque: true, nom: 'v83s : ORDI + MOBILE — badge Fan rosette or crémeux (3 bonshommes : milieu rouge crémeux, côtés or cassé), seul, à la place de la coupe et du mot Fan ; aussi sur la page de la créatrice à côté de « Vérifiée 18+ » (maquette 233 v4)' },
     mpV9: { bloque: true, nom: 'v83r : ORDI + MOBILE — MP au style du salon : clair violet→blanc, sombre indigo→noir, sans chariot ni ?, ⋯ à la place du 🛡️, vieux boucliers remplacés par les badges, réactions en bas ; anti-déconnexion par erreur ; barre membre qui revient après un MP (maquettes 229-230)' },
     ordiMembreV8: { bloque: true, nom: 'v83q : ORDI — toutes les pages membre (Messages, Studio, Ma Vibe, Score, Mes créatrices, Mes membres, Règles, Cadre légal) : ta carte à gauche, la page à droite (maquettes 227-228)' },
     messagesV7: { bloque: true, nom: 'v83p : ORDI + MOBILE — MP : fans d’abord (règle créatrice), message à tous les fans, vrais badges de niveau, chat sans menu ≡ / sujets / cadeau, page Messages du membre (maquettes 224-226)' },
@@ -10064,6 +10067,13 @@
       el.querySelectorAll('[data-hmx-rdel]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); if (!window.confirm(T('Supprimer ce reel ?', 'Delete this reel?'))) return; var rs = reelsOf(d).slice(), r = rs.splice(+b.getAttribute('data-hmx-rdel'), 1)[0], pay = { reels: rs }; if (r && d.mainReel === r.url) pay.mainReel = rs[0] ? rs[0].url : ''; memberDb.collection('members').doc(u.uid).set(pay, { merge: true }).then(function () { Object.assign(d, pay); render(false); }).catch(function () { say(T('Erreur, réessaie', 'Error, try again')); }); }; });
       el.querySelectorAll('[data-hmx-rv]').forEach(function (b) { b.onclick = function () { var r = reelsOf(d)[+b.getAttribute('data-hmx-rv')]; if (r && typeof openLightbox === 'function') openLightbox(r.url, 'video'); }; });
     }
+    function spotBtns(el) {
+      var bs = el.querySelectorAll('.s2btn > div');
+      if (bs[0]) { bs[0].innerHTML = IC('studio', 16) + ' ' + T('Modifier', 'Edit'); bs[0].setAttribute('role', 'button'); bs[0].style.cursor = 'pointer'; bs[0].onclick = function () { open('studio'); }; }
+      if (bs[1]) { bs[1].setAttribute('role', 'button'); bs[1].style.cursor = 'pointer'; bs[1].onclick = function () { open(on('messagesV7') ? 'msg' : 'fcr'); }; }
+      if (bs[2]) { bs[2].setAttribute('role', 'button'); bs[2].setAttribute('aria-label', T('Mes créatrices', 'My creators')); bs[2].style.cursor = 'pointer'; bs[2].onclick = function () { open('fcr'); }; }
+      el.querySelectorAll('.s2g > div').forEach(function (g) { var im = g.querySelector('img'); if (!im) return; g.style.cursor = 'pointer'; g.onclick = function () { try { if (typeof openLightbox === 'function') openLightbox(im.getAttribute('src'), 'photo'); } catch (e) {} }; });
+    }
     function wireFav(el) {
       el.querySelectorAll('[data-hmx-fv]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-hmx-fv'); close(); try { window.location.hash = 'vitrine/' + id; if (typeof openVitrine === 'function') openVitrine(id); } catch (x) {} }; });
     }
@@ -10133,6 +10143,7 @@
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
       if (V3 && page === 'studio') wireStudio2(el);
       if (page === 'spot') wireReels(el);
+      if (page === 'spot' && on('boutonsV12')) spotBtns(el);
       if (page === 'coach') coachMount(el); else if (CRM.on) coachUnmount();
       if (page === 'msg') msgLoad(el);
       el.classList.toggle('hmx-dl', !!(HF && on('ordiMembreV8') && !MOB()));
@@ -10469,6 +10480,9 @@
     function mTier(uxd) { try { return getUxdTier(uxd || 0).color; } catch (e) { return '#9a9a9a'; } }
     function cTier(n) { try { return getFollowerTier(n || 0).color; } catch (e) { return '#8a8a8a'; } }
     var FAN7 = '<span class="hmx-fan7"><svg width="13" height="13" viewBox="0 0 24 24" fill="#f2c14e" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a3 3 0 0 0 3 3M19 4h2v2a3 3 0 0 1-3 3" fill="none" stroke="#f2c14e" stroke-width="1.8"/><rect x="11" y="12" width="2" height="5"/><rect x="8" y="17" width="8" height="3" rx="1"/></svg>Fan</span>';
+    function ROS(sz) { return '<svg class="hmx-ros" width="' + sz + '" height="' + sz + '" viewBox="0 0 100 100" role="img" aria-label="' + T('Fan prioritaire', 'Priority fan') + '"><title>' + T('Fan prioritaire', 'Priority fan') + '</title><path d="M30 68 L20 98 L31 92 L37 100 L46 72 Z" fill="url(#hmxRr)" stroke="#ecd29a" stroke-opacity=".8" stroke-width="1.2"/><path d="M70 68 L80 98 L69 92 L63 100 L54 72 Z" fill="url(#hmxRr)" stroke="#ecd29a" stroke-opacity=".8" stroke-width="1.2"/><polygon points="92.0,42.0 87.3,49.4 88.8,58.1 81.6,63.1 79.7,71.7 71.1,73.6 66.1,80.8 57.4,79.3 50.0,84.0 42.6,79.3 33.9,80.8 28.9,73.6 20.3,71.7 18.4,63.1 11.2,58.1 12.7,49.4 8.0,42.0 12.7,34.6 11.2,25.9 18.4,20.9 20.3,12.3 28.9,10.4 33.9,3.2 42.6,4.7 50.0,0.0 57.4,4.7 66.1,3.2 71.1,10.4 79.7,12.3 81.6,20.9 88.8,25.9 87.3,34.6" fill="url(#hmxRa)"/><circle cx="50" cy="42" r="33" fill="url(#hmxRv)" stroke="#c9a35c" stroke-opacity=".6" stroke-width="1"/><g transform="translate(9 -12) scale(.82)" stroke="#7a5a2a" stroke-opacity=".35" stroke-width="1.1"><g fill="url(#hmxRk)"><circle cx="30" cy="44" r="7"/><path d="M17 68c0-9 6-14 13-14s13 5 13 14z"/><circle cx="70" cy="44" r="7"/><path d="M57 68c0-9 6-14 13-14s13 5 13 14z"/></g><g fill="url(#hmxRm)" stroke="#7c2d3a" stroke-opacity=".5" stroke-width="1.4"><circle cx="50" cy="37" r="9.5"/><path d="M33 70c0-12 7.5-18 17-18s17 6 17 18z"/></g></g><ellipse cx="50" cy="26" rx="26" ry="14" fill="url(#hmxRl)"/></svg>'; }
+    if (on('badgeFanV10')) { FAN7 = '<span class="hmx-fan7 hmx-fan10">' + ROS(55) + '</span>'; TRO7_10 = true; }
+
     if (on('ordiMembreV8')) {
       var s8 = document.createElement('style'); s8.id = 'hmx-dl-css';
       var D8 = '@media (min-width:1024px){html #hmx-mpt.hmx-hf.hmx-dl';
@@ -10516,6 +10530,7 @@
       ].join('\n');
       document.head.appendChild(s7);
     }
+    var TRO7_10 = false;
     var TRO7 = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#f2c14e" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a3 3 0 0 0 3 3M19 4h2v2a3 3 0 0 1-3 3" fill="none" stroke="#f2c14e" stroke-width="1.8"/><rect x="11" y="12" width="2" height="5"/><rect x="8" y="17" width="8" height="3" rx="1"/></svg>';
     function msg7Chat() {
       var L = FR() ? 'fr' : 'en';
@@ -10607,7 +10622,7 @@
     }
     function msgHtml() {
       return '<div class="h1"><span class="ic">' + IC('msg') + '</span>Messages</div>' +
-        '<div class="m7i">' + TRO7 + '<span><b>' + T('Les fans passent en premier.', 'Fans come first.') + '</b> ' + T('Les créatrices répondent d’abord à leurs fans abonnés sur Telegram. Abonne-toi pour être prioritaire dans ses MP.', 'Creators reply to their Telegram subscribers first. Subscribe to be a priority in her DMs.') + '</span></div>' +
+        '<div class="m7i">' + (on('badgeFanV10') ? ROS(55) : TRO7) + '<span><b>' + T('Les fans passent en premier.', 'Fans come first.') + '</b> ' + T('Les créatrices répondent d’abord à leurs fans abonnés sur Telegram. Abonne-toi pour être prioritaire dans ses MP.', 'Creators reply to their Telegram subscribers first. Subscribe to be a priority in her DMs.') + '</span></div>' +
         '<label class="m7s">' + IC('search', 18) + '<input type="search" data-m7q placeholder="' + T('Rechercher', 'Search') + '"></label><div data-m7l><div class="m7e">' + T('Chargement…', 'Loading…') + '</div></div>';
     }
     function when7(ts) {
@@ -10709,6 +10724,13 @@
         B9 + ' #chat-send-btn{width:52px !important;height:52px !important;min-width:52px !important;border-radius:50% !important;border:0 !important;color:#fff !important}' + A9 + ' #chat-send-btn{background:linear-gradient(180deg,#9d6bff,#5b21b6) !important;box-shadow:0 6px 16px rgba(109,40,217,.35) !important}' + K9 + ' #chat-send-btn{background:linear-gradient(180deg,#818cf8,#4338ca) !important;box-shadow:0 6px 16px rgba(67,56,202,.4) !important}',
         B9 + ' #chat-emoji-btn{width:44px !important;height:44px !important;min-width:44px !important;border-radius:50% !important;box-shadow:none !important}' + A9 + ' #chat-emoji-btn{background:#fff !important;border:1.5px solid #cdbdf3 !important}' + K9 + ' #chat-emoji-btn{background:rgba(255,255,255,.06) !important;border:1.5px solid rgba(165,180,252,.35) !important}',
         K9 + ' .hmx-lvb{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.2) !important;color:#e5e7eb !important}',
+        /* v83t : bulles 234 B — blanc transparent + lavande, sans bord ni lueur, sans carte « entre toi et » */
+        B9 + ' #hmx-mp9pin{display:none !important}',
+        A9 + ' #chat-messages .dm-bubble-row .dm-bubble,' + K9 + ' #chat-messages .dm-bubble-row .dm-bubble{border:0 !important;box-shadow:none !important;outline:0 !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}',
+        A9 + ' #chat-messages .dm-bubble-row .dm-bubble::before,' + A9 + ' #chat-messages .dm-bubble-row .dm-bubble::after,' + K9 + ' #chat-messages .dm-bubble-row .dm-bubble::before,' + K9 + ' #chat-messages .dm-bubble-row .dm-bubble::after{display:none !important}',
+        A9 + ' #chat-messages .dm-bubble-row.theirs .dm-bubble,' + K9 + ' #chat-messages .dm-bubble-row.theirs .dm-bubble{background:rgba(255,255,255,.88) !important;color:#1c1530 !important}',
+        A9 + ' #chat-messages .dm-bubble-row.mine .dm-bubble{background:rgba(124,58,237,.14) !important;color:#2e1065 !important}',
+        K9 + ' #chat-messages .dm-bubble-row.mine .dm-bubble{background:rgba(196,181,253,.24) !important;color:#f3efff !important}',
         /* ordinateur : une colonne comme le salon */
         '@media (min-width:1024px){' + B9 + ' .chat-header,' + B9 + ' #hmx-mp9lab,' + B9 + ' #hmx-mp9pin,' + B9 + ' .chat-body-wrap,' + B9 + ' .chat-input-row{width:min(820px,calc(100% - 128px)) !important;max-width:none !important;margin-left:64px !important;margin-right:auto !important;box-sizing:border-box !important}' + B9 + ' .chat-header{padding:12px 0 10px !important}' + B9 + ' #hmx-mp9pin{margin-bottom:4px !important}' + B9 + ' .chat-input-row{padding:8px 0 16px !important}' + B9 + ' #chat-scroll-arrows{display:none !important}}'
       ].join('\n');
@@ -10788,6 +10810,34 @@
     }
     if (on('mpV9')) setInterval(function () { try { bar9(); } catch (e) {} }, 500);
     function mp9Tick() { try { mp9(); } catch (e) {} try { oldShields(); } catch (e) {} try { bar9(); } catch (e) {} }
+    /* v83s : badge Fan rosette (maquette 233 v4) */
+    if (on('badgeFanV10')) {
+      if (!document.getElementById('hmx-ros-defs')) { var dw = document.createElement('div'); dw.innerHTML = '<svg id="hmx-ros-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="hmxRa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d8" stop-opacity=".97"/><stop offset=".5" stop-color="#ecd29a" stop-opacity=".85"/><stop offset="1" stop-color="#c9a35c" stop-opacity=".7"/></linearGradient><linearGradient id="hmxRv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".6" stop-color="#f5e4bc" stop-opacity=".85"/><stop offset="1" stop-color="#e2c385" stop-opacity=".75"/></linearGradient><linearGradient id="hmxRr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".85"/><stop offset="1" stop-color="#5b21b6" stop-opacity=".35"/></linearGradient><linearGradient id="hmxRk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d6a6"/><stop offset="1" stop-color="#b89a5e"/></linearGradient><linearGradient id="hmxRm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98c8c"/><stop offset=".55" stop-color="#c9464f"/><stop offset="1" stop-color="#9e2f3a"/></linearGradient><linearGradient id="hmxRl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>'; document.body.appendChild(dw.firstChild); }
+      var s10 = document.createElement('style'); s10.id = 'hmx-ros-css';
+      s10.textContent = [
+        'html .hmx-fan7.hmx-fan10{display:inline-flex !important;align-items:center;background:none !important;border:0 !important;padding:0 !important;margin-left:6px;box-shadow:none !important;vertical-align:middle;line-height:0}',
+        'html .hmx-ros{flex:none;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1.5px 2px rgba(76,29,149,.35))}',
+        'html #hmx-mpt .m7i svg.hmx-ros{margin-top:-2px}',
+        'html #vitrine-room .hmx-ig-tt .hmx-ros{margin-left:8px}'
+      ].join('\n');
+      document.head.appendChild(s10);
+    }
+    var FANC = {};
+    function fanVitrine() {
+      var tt = document.querySelector('#vitrine-room .fullpage-header .hmx-ig-tt'); if (!tt) return;
+      var mm = /#vitrine\/([^/?&]+)/.exec(location.hash || ''), id = mm && decodeURIComponent(mm[1]);
+      var au = null; try { au = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser) || null; } catch (e) {}
+      var has = tt.querySelector('.hmx-ros');
+      if (!id || !au || au.isAnonymous) { if (has) has.remove(); return; }
+      var k = id + '|' + au.uid;
+      if (FANC[k] === undefined) {
+        FANC[k] = 'wait';
+        try { memberDb.collection('profiles').doc(id).collection('subscribers').doc(au.uid).get().then(function (d) { FANC[k] = !!(d && d.exists); fanVitrine(); }).catch(function () { FANC[k] = false; }); } catch (e) { FANC[k] = false; }
+        return;
+      }
+      if (FANC[k] === true && !has) { var w = document.createElement('span'); w.innerHTML = ROS(55); tt.appendChild(w.firstChild); }
+      else if (FANC[k] !== true && has) has.remove();
+    }
     var q = 0;
     function tick() {
       q = 0;
@@ -10798,6 +10848,7 @@
         if (on('pagesV5')) dlg5();
         if (on('messagesV7')) msg7Tick();
         if (on('mpV9')) mp9Tick();
+        if (on('badgeFanV10')) { try { fanVitrine(); } catch (e) {} }
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
@@ -10830,5 +10881,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83r' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83t' };
 })();

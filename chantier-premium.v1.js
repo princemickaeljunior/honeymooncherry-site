@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    pointsMembre: { bloque: true, nom: 'v83b : MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
     mobileViolet: { bloque: true, nom: 'v82y : MOBILE seulement — espace créatrice (Live et profil, Fil d’actualité, Reel principal, Messages) : fond violet de l’ordi, haut fixe, page dans un cadre violet transparent qui défile seul avec sa barre, boutons transparents (maquettes 132-135)' },
     langueDouce: { bloque: true, nom: 'v82x : changement de langue : on reste sur la même page + voile et cercle jaune 2 secondes, plus de clignotement (maquette 131, ordi + mobile)' },
@@ -8929,11 +8930,221 @@
     } catch (e) {}
   }
 
+  /* =====================================================================
+     v83b pointsMembre (maquettes 195 Mes points + 196 Règles & droits) — MOBILE seulement.
+     Deux entrées ajoutées au menu membre. Chaque page s'ouvre par-dessus l'espace membre
+     (calque fixe, sous la barre du haut et sous le menu). Rien n'est écrit dans Firebase :
+     les points sont calculés avec ce que le site garde déjà. Retour arrière : bloque:false.
+     ===================================================================== */
+  function mptInit() {
+    if (!on('pointsMembre')) return;
+    var MOB = function () { return window.innerWidth < 1024; };
+    var FR = function () { try { return (typeof LANG === 'undefined' ? 'fr' : LANG) !== 'en'; } catch (e) { return true; } };
+    var T = function (f, e) { return FR() ? f : e; };
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var cur = { user: null, data: null }, page = null;
+
+    /* on garde le membre et ses données à chaque ouverture d'onglet */
+    ['renderMemberHome', 'switchMemberTab'].forEach(function (fn) {
+      var o = window[fn];
+      if (typeof o !== 'function' || o.__hmxMpt) return;
+      var w = function (u, d) { if (u && d) { cur.user = u; cur.data = d; } return o.apply(this, arguments); };
+      w.__hmxMpt = true;
+      try { window[fn] = w; } catch (e) {}
+    });
+
+    var st = document.createElement('style');
+    st.id = 'hmx-mpt-css';
+    var R = '#hmx-mpt';
+    st.textContent = [
+      '@media (min-width:1024px){#hmx-mt-pts,#hmx-mt-rules{display:none !important}}',
+      R + '{position:fixed;inset:0;z-index:204;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif;background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%)}',
+      R + ' *{box-sizing:border-box}',
+      'html.hmx-mpo,html.hmx-mpo body{overflow:hidden !important}',
+      'html.hmx-mpo #hm-mmenu-bar{background:transparent !important;box-shadow:none !important;border-color:transparent !important}',
+      R + ' .hd{position:absolute;left:12px;right:12px;height:106px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:12px 14px;display:grid;grid-template-columns:72px 1fr;column-gap:12px;row-gap:6px;align-items:center}',
+      R + ' .rg{grid-row:1/3;width:68px;height:68px;padding:3px;border-radius:50%;background:conic-gradient(#f472b6,#c084fc,#60a5fa,#f59e0b,#f472b6)}',
+      R + ' .rg>span{display:flex;width:100%;height:100%;border-radius:50%;border:2px solid #2a1a4e;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a5a3a,#2a1d40);overflow:hidden;font-size:26px}',
+      R + ' .rg img{width:100%;height:100%;object-fit:cover}',
+      R + ' .nm{font:800 17px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;min-width:0}',
+      R + ' .nm>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}',
+      R + ' .tc{flex:none;font:700 11px Inter,system-ui,sans-serif;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}',
+      R + ' .ss{display:flex;justify-content:space-between}' + R + ' .ss div{text-align:center}' + R + ' .ss b{display:block;font:800 16px Inter,system-ui,sans-serif}' + R + ' .ss span{font:500 11px Inter,system-ui,sans-serif;color:#d9c8f2}',
+      R + ' .fr{position:absolute;left:12px;right:12px;bottom:12px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(10,4,30,.4);overflow:hidden}',
+      R + ' .sc{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 12px 24px 16px;scrollbar-width:thin;scrollbar-color:#e9d5ff rgba(255,255,255,.1)}',
+      R + ' .sc::-webkit-scrollbar{width:5px}' + R + ' .sc::-webkit-scrollbar-track{background:rgba(255,255,255,.1);border-radius:6px;margin:16px 0}' + R + ' .sc::-webkit-scrollbar-thumb{background:#e9d5ff;border-radius:6px}',
+      R + ' .h1{display:flex;align-items:center;gap:12px;font:800 19px Inter,system-ui,sans-serif;margin:0 0 12px}',
+      R + ' .ic{width:40px;height:40px;border-radius:14px;background:rgba(139,92,246,.3);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}',
+      R + ' .card{border-radius:20px;background:rgba(139,92,246,.16);border:1px solid rgba(255,255,255,.18);padding:14px}',
+      R + ' .lb{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;color:#e9d5ff;text-transform:uppercase;margin:14px 0 6px}',
+      R + ' .gg{position:relative;width:200px;height:200px;margin:4px auto 0}' + R + ' .gg svg{width:200px;height:200px;transform:rotate(-90deg)}',
+      R + ' .gg .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}' + R + ' .gg .c b{font:800 40px Inter,system-ui,sans-serif}' + R + ' .gg .c span{font:600 12px Inter,system-ui,sans-serif;color:#cbb9e6}',
+      R + ' .pop{position:absolute;right:-34px;top:8px;font:800 15px Inter,system-ui,sans-serif;color:#a7f3d0;background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:3px 10px;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .6s ease}',
+      R + ' .pop.on{opacity:1;transform:none}',
+      R + ' .tr{display:flex;justify-content:space-between;font:700 13px Inter,system-ui,sans-serif}' + R + ' .tr em{font-style:normal;color:#cbb9e6}',
+      R + ' .bar{height:10px;border-radius:10px;background:rgba(10,4,30,.4);margin:10px 0 6px;overflow:hidden}' + R + ' .bar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#c084fc,#f472b6);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}',
+      R + ' .bd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}' + R + ' .bd>div{border-radius:16px;padding:10px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);text-align:center}',
+      R + ' .bd>div.off{opacity:.45}' + R + ' .bd span{font-size:22px}' + R + ' .bd b{display:block;font:800 12px/1.25 Inter,system-ui,sans-serif;margin-top:4px}' + R + ' .bd small{display:block;font:500 11px Inter,system-ui,sans-serif;color:#cbb9e6;margin-top:2px}',
+      R + ' .hi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font:600 13px Inter,system-ui,sans-serif}' + R + ' .hi b{margin-left:auto;color:#a7f3d0}',
+      R + ' .lw{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-top:8px}' + R + ' .lw b{font:800 14px Inter,system-ui,sans-serif}' + R + ' .lw p{font:500 12.5px/1.45 Inter,system-ui,sans-serif;color:#d9c8f2;margin:4px 0 0}'
+    ].join('\n');
+    document.head.appendChild(st);
+
+    var TIERS = [[0, 'Débutant', 'Beginner', 'linear-gradient(135deg,#34d399,#059669)'], [100, 'Bronze', 'Bronze', 'linear-gradient(135deg,#e0a46b,#a8642c)'], [500, 'Argent', 'Silver', 'linear-gradient(135deg,#d8d8e0,#8a8a98)'], [1000, 'Or', 'Gold', 'linear-gradient(135deg,#f3d08a,#c9a052)'], [2000, 'Violet', 'Violet', 'linear-gradient(135deg,#c084fc,#7c3aed)'], [5000, 'Top membre', 'Top member', 'linear-gradient(135deg,#f472b6,#db2777)']];
+    function bioOk(d) {
+      if (String(d.bio || '').trim()) return true;
+      var q = d.bioQuestions || {};
+      return Object.keys(q).some(function (k) { return String(q[k] || '').trim(); });
+    }
+    function calc(d) {
+      var fav = (d.favorites || []).length, ph = (d.photos || []).length, fol = +d.followersCount || 0;
+      var dp = d.desireProfile || {}, qa = +dp.points || 0;
+      var hasPh = !!d.photoURL, hasBio = bioOk(d);
+      var g = [
+        [fav, '⭐', T(fav + ' créatrice' + (fav > 1 ? 's' : '') + ' suivie' + (fav > 1 ? 's' : ''), fav + ' creator' + (fav > 1 ? 's' : '') + ' followed'), fav * 5],
+        [hasPh ? 1 : 0, '🖼', T('Photo de profil', 'Profile photo'), hasPh ? 10 : 0],
+        [hasBio ? 1 : 0, '📝', T('Bio remplie', 'Bio filled in'), hasBio ? 10 : 0],
+        [ph, '📸', T(ph + ' photo' + (ph > 1 ? 's' : '') + ' publiée' + (ph > 1 ? 's' : ''), ph + ' photo' + (ph > 1 ? 's' : '') + ' posted'), ph * 2],
+        [qa, '❓', T(qa + ' question' + (qa > 1 ? 's' : '') + ' du jour', qa + ' question' + (qa > 1 ? 's' : '') + ' of the day'), qa * 2],
+        [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3]
+      ];
+      var tot = g.reduce(function (s, x) { return s + x[3]; }, 0);
+      return { tot: tot, g: g, fav: fav, ph: ph, fol: fol, hasPh: hasPh, hasBio: hasBio };
+    }
+    function tierOf(p) { var i = 0; TIERS.forEach(function (t, k) { if (p >= t[0]) i = k; }); return i; }
+    function uid() { return (cur.user && cur.user.uid) || 'x'; }
+    function ls(k, v) { try { if (v === undefined) return +localStorage.getItem(k) || 0; localStorage.setItem(k, String(v)); } catch (e) { return 0; } }
+
+    function head(d, pts) {
+      var ti = tierOf(pts), t = TIERS[ti];
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : '👤';
+      return '<div class="hd"><div class="rg"><span>' + av + '</span></div><div class="nm"><b>' + esc(d.username || '') + '</b><span class="tc" style="background:' + t[3] + '">● ' + (FR() ? t[1] : t[2]) + '</span></div>' +
+        '<div class="ss"><div><b>' + (d.favorites || []).length + '</b><span>' + T('Abonnements', 'Following') + '</span></div><div><b>' + (+d.followersCount || 0) + '</b><span>' + T('Abonnés', 'Followers') + '</span></div><div><b class="hmx-pv">' + pts + '</b><span>Points</span></div></div></div>';
+    }
+    function pointsHtml(d, c, pts) {
+      var ti = tierOf(pts), t = TIERS[ti], nx = TIERS[ti + 1];
+      var bar = nx ? Math.round((pts - t[0]) / (nx[0] - t[0]) * 100) : 100;
+      var ring = nx ? Math.min(1, pts / nx[0]) : 1;
+      var C = 2 * Math.PI * 84;
+      var bdg = [['📝', T('Profil complet', 'Full profile'), c.hasPh && c.hasBio, (c.hasPh ? 1 : 0) + (c.hasBio ? 1 : 0) + ' / 2'], ['📸', T('1re publication', '1st post'), c.ph >= 1, '0 / 1'], ['⭐', T('5 créatrices', '5 creators'), c.fav >= 5, c.fav + ' / 5'], ['👥', T('10 abonnés', '10 followers'), c.fol >= 10, c.fol + ' / 10']];
+      var hist = c.g.filter(function (x) { return x[3] > 0; }).map(function (x) { return '<div class="hi">' + x[1] + ' ' + esc(x[2]) + '<b>+' + x[3] + '</b></div>'; }).join('') ||
+        '<div class="hi" style="color:#cbb9e6">' + T('Suis une créatrice pour gagner tes premiers points.', 'Follow a creator to earn your first points.') + '</div>';
+      return '<div class="h1"><span class="ic">⭐</span>' + T('Mes points', 'My points') + '</div>' +
+        '<div class="gg"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle class="hmx-arc" cx="100" cy="100" r="84" fill="none" stroke="url(#hmxg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 ' + C.toFixed(1) + '" data-to="' + (C * ring).toFixed(1) + '" style="transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="hmxg" x1="0" x2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs></svg>' +
+        '<div class="c"><b class="hmx-pn">0</b><span>points</span></div><span class="pop"></span></div>' +
+        '<div class="card" style="margin-top:8px"><div class="tr"><span>● ' + (FR() ? t[1] : t[2]) + '</span><em>' + (nx ? T('encore ', '') + (nx[0] - pts) + ' pts' + T('', ' to go') : T('Palier maximum', 'Top level')) + '</em><span>' + (nx ? '● ' + (FR() ? nx[1] : nx[2]) : '') + '</span></div><div class="bar"><i data-w="' + bar + '"></i></div></div>' +
+        '<p class="lb">' + T('Mes badges', 'My badges') + '</p><div class="bd">' + bdg.map(function (b) { return '<div class="' + (b[2] ? '' : 'off') + '"><span>' + b[0] + '</span><b>' + b[1] + '</b><small>' + (b[2] ? T('Fait', 'Done') : b[3]) + '</small></div>'; }).join('') + '</div>' +
+        '<p class="lb">' + T('Mes gains', 'My earnings') + '</p>' + hist;
+    }
+    function rulesHtml() {
+      var L = FR() ? [
+        ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
+        ['🛡 Tes droits', 'Voir, corriger ou supprimer tes données à tout moment. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'],
+        ['📨 Si ça se passe mal', 'Signale une publication ou un message. Mes plaintes : réponse sous 7 jours. À l’amiable pour régler un désaccord.'],
+        ['⭐ Comment marchent les points', 'Chaque action te rapporte des points : suivre une créatrice +5, photo et bio +10, publier +2, question du jour +2, chaque abonné +3. Tes points font monter ton palier : Bronze 100, Argent 500, Or 1 000, Violet 2 000, Top membre 5 000.']
+      ] : [
+        ['📜 Site rules', '18+ only. No nudity in your posts, no phone numbers, no links, no insults. Respect creators and members.'],
+        ['🛡 Your rights', 'See, correct or delete your data at any time. Choose who sees your photos. Delete your account whenever you want.'],
+        ['📨 If something goes wrong', 'Report a post or a message. My complaints: answer within 7 days. Amicable: to settle a disagreement.'],
+        ['⭐ How points work', 'Every action earns points: follow a creator +5, photo and bio +10, post +2, question of the day +2, each follower +3. Points raise your level: Bronze 100, Silver 500, Gold 1,000, Violet 2,000, Top member 5,000.']
+      ];
+      return '<div class="h1"><span class="ic">⚖</span>' + T('Règles &amp; droits', 'Rules &amp; rights') + '</div>' + L.map(function (x) { return '<div class="lw"><b>' + x[0] + '</b><p>' + x[1] + '</p></div>'; }).join('');
+    }
+    function topY() { var b = document.getElementById('hm-mmenu-bar'); var y = b ? Math.round(b.getBoundingClientRect().bottom) : 64; return Math.max(56, Math.min(90, y)) + 2; }
+    function render(anim) {
+      var el = document.getElementById('hmx-mpt'); if (!el || !cur.data) return;
+      var d = cur.data, c = calc(d);
+      var best = ls('hmx_pts_best_' + uid()), pts = Math.max(c.tot, best);
+      if (pts > best) ls('hmx_pts_best_' + uid(), pts);
+      var y = topY();
+      el.dataset.lang = FR() ? 'fr' : 'en';
+      el.innerHTML = head(d, pts) + '<div class="fr"><div class="sc">' + (page === 'pts' ? pointsHtml(d, c, pts) : rulesHtml()) + '</div></div>';
+      el.querySelector('.hd').style.top = y + 'px';
+      el.querySelector('.fr').style.top = (y + 116) + 'px';
+      if (page !== 'pts') return;
+      var seen = ls('hmx_pts_seen_' + uid()), from = anim && seen && seen < pts ? seen : (anim ? 0 : pts);
+      var pn = el.querySelector('.hmx-pn'), arc = el.querySelector('.hmx-arc'), bi = el.querySelector('.bar i'), pop = el.querySelector('.pop');
+      var C = 2 * Math.PI * 84;
+      if (seen && seen < pts) { pop.textContent = '+' + (pts - seen); setTimeout(function () { pop.classList.add('on'); }, 300); }
+      ls('hmx_pts_seen_' + uid(), pts);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { arc.setAttribute('stroke-dasharray', arc.getAttribute('data-to') + ' ' + C.toFixed(1)); bi.style.width = bi.getAttribute('data-w') + '%'; }); });
+      if (from === pts) { pn.textContent = pts; return; }
+      var t0 = null, dur = 1200;
+      (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
+    }
+    function setActive(id) {
+      document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
+    }
+    function open(which) {
+      if (!MOB() || !cur.data) return;
+      var sh = document.getElementById('member-shell');
+      if (!sh || sh.style.display === 'none') return;
+      page = which;
+      var el = document.getElementById('hmx-mpt');
+      if (!el) { el = document.createElement('div'); el.id = 'hmx-mpt'; document.body.appendChild(el); }
+      document.documentElement.classList.add('hmx-mpo');
+      setActive(which === 'pts' ? 'hmx-mt-pts' : 'hmx-mt-rules');
+      render(true);
+      /* données fraîches (lecture seule) */
+      try {
+        if (typeof memberDb !== 'undefined' && memberDb && cur.user && cur.user.uid) {
+          memberDb.collection('members').doc(cur.user.uid).get().then(function (s) {
+            if (s && s.exists && typeof s.data === 'function') { var x = s.data(); if (x && typeof x === 'object') { cur.data = Object.assign({}, cur.data, x); if (page) render(false); } }
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+    function close() {
+      page = null;
+      var el = document.getElementById('hmx-mpt'); if (el) el.remove();
+      document.documentElement.classList.remove('hmx-mpo');
+      ['hmx-mt-pts', 'hmx-mt-rules'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+    }
+    function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
+    function addBtns() {
+      var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
+      var lbl = { 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights') };
+      [['hmx-mt-pts', pr, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+        var b = document.getElementById(a[0]);
+        if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
+        if (!a[1] || !a[1].parentNode) return;
+        b = document.createElement('button'); b.type = 'button'; b.className = 'member-tab'; b.id = a[0];
+        b.innerHTML = ico(a[3]) + '<span class="hm-tab-lbl">' + esc(lbl[a[0]]) + '</span>';
+        a[1].parentNode.insertBefore(b, a[2] === 'after' ? a[1].nextSibling : a[1]);
+        if (page && a[0] === (page === 'pts' ? 'hmx-mt-pts' : 'hmx-mt-rules')) b.classList.add('active');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.member-tab');
+      if (!b) return;
+      if (b.id === 'hmx-mt-pts') open('pts');
+      else if (b.id === 'hmx-mt-rules') open('rules');
+      else if (page) close();
+    }, true);
+    var q = 0;
+    function tick() {
+      q = 0;
+      try {
+        addBtns();
+        if (page) {
+          var sh = document.getElementById('member-shell');
+          if (!MOB() || !sh || sh.style.display === 'none' || !document.getElementById('member-tab-body')) close();
+          else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
+        }
+      } catch (e) {}
+    }
+    if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { if (page) { if (!MOB()) close(); else render(false); } });
+    tick();
+    window.hmxMemberPoints = { open: open, close: close };
+  }
+
   function start() {
     css();
     unlockSignup();
     decorate();
     try { tkWrapSummary(); } catch (e) {}
+    try { mptInit(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
     document.addEventListener('click', function (e) { if (!on('titreAnim')) return; var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);

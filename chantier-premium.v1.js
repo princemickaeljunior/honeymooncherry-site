@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    menuMembreV2: { bloque: true, nom: 'v83h : ORDI + MOBILE — menu membre : 8 titres retirés (Popularity, Favorites, Profile, My public profile, My points, Collection, My complaints, Amicable), Seducer Profile → My personality, menu violet transparent, casque retiré de la barre (maquettes 199-200)' },
     menuSeulMembre: { bloque: true, nom: 'v83g (corrigé : le formulaire de connexion/inscription n’est plus touché) : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
     pointsMembre: { bloque: true, nom: 'v83e : 4 pages à l’identique des maquettes 185-188, plus de bloc en haut, ancienne page Mon profil cachée derrière la 186 ; + page Mon profil habillée (maquette 186) + Mon profil public (185) ; MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
@@ -8970,7 +8971,7 @@
     st.id = 'hmx-mpt-css';
     var R = '#hmx-mpt';
     st.textContent = [
-      '@media (min-width:1024px){#hmx-mt-pts,#hmx-mt-rules{display:none !important}}',
+      '@media (min-width:1024px){#hmx-mt-pts,#hmx-mt-pub{display:none !important}html:not(.hmx-mv2m) #hmx-mt-rules{display:none !important}}',
       R + '{position:fixed;inset:0;z-index:204;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif;background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%)}',
       R + ' *{box-sizing:border-box}',
       'html.hmx-mpo,html.hmx-mpo body{overflow:hidden !important}',
@@ -9019,6 +9020,16 @@
       '#hmx-mpt .sv{width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font:800 16px Inter,system-ui,sans-serif;margin-top:12px}#hmx-mpt .sv[disabled]{opacity:.6}',
       '#hmx-mpt .mo{display:block;width:100%;margin-top:14px;background:none;border:0;color:#cbb9e6;font:600 13px Inter,system-ui,sans-serif;text-decoration:underline}',
       '#hmx-mpt .pg s{position:absolute;left:7px;bottom:5px;text-decoration:none;font:700 12px Inter,system-ui,sans-serif;color:#fff}#hmx-mpt .pg div{position:relative}',
+      'html.hmx-mv2m #hm-mmenu{background:rgba(58,36,104,.55) !important;-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-color:rgba(255,255,255,.16) !important;box-shadow:0 20px 50px rgba(10,4,30,.35) !important}',
+      'html.hmx-mv2m #hm-mmenu .hm-smenu-head{border-color:rgba(255,255,255,.14) !important;background:transparent !important}html.hmx-mv2m #hm-mmenu .hm-smenu-title{color:#fff !important}html.hmx-mv2m #hm-mmenu .hm-smenu-sub{color:#d9c8f2 !important}',
+      'html.hmx-mv2m #hm-mmenu .hm-cat-title,html.hmx-mv2m #hm-mmenu .hm-cat-title *{color:#e9d5ff !important}html.hmx-mv2m #hm-mmenu .member-tab{color:#fff !important;background:transparent !important}html.hmx-mv2m #hm-mmenu .member-tab.active{background:rgba(255,255,255,.12) !important}',
+      'html.hmx-mv2m #hm-mmenu .member-tab .hm-tab-ico{background:rgba(139,92,246,.3) !important;border:1px solid rgba(255,255,255,.22) !important;color:#fff !important;box-shadow:none !important}html.hmx-mv2m #hm-mmenu .member-tab::after,html.hmx-mv2m #hm-mmenu .member-tab .hm-chev{color:#cbb9e6 !important;border-color:#cbb9e6 !important}',
+      'html.hmx-mv2m #hm-mmenu .hmcn-badge{display:none !important}',
+      'html.hmx-mv2m #hm-mmenu .member-tab .hm-tab-lbl{color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:none !important;background:none !important;animation:none !important}',
+      'html.hmx-mv2m #hm-mmenu-bar{background:rgba(58,36,104,.55) !important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:rgba(255,255,255,.12) !important;box-shadow:none !important}',
+      'html.hmx-mv2m #hm-mmenu-open,html.hmx-mv2m #hm-mmenu-bar .hm-mbar-msg,html.hmx-mv2m #member-home-logout,html.hmx-mv2m #hm-mmenu-bar :has(> #member-lang-select){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}',
+      'html.hmx-mv2m #hm-mmenu-bar .hm-smenu-ico{background:rgba(196,168,245,.35) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important;box-shadow:none !important}html.hmx-mv2m #hm-mmenu-bar .hm-lang-globe,html.hmx-mv2m #hm-mmenu-bar .hm-mbar-msg *,html.hmx-mv2m #hm-mmenu-bar #hm-mmenu-open *{color:#fff !important}',
+      '@media (min-width:1024px){#hmx-mpt .fr{left:50% !important;right:auto !important;width:min(760px,calc(100vw - 48px));transform:translateX(-50%)}}',
       '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
       'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
       'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
@@ -9242,7 +9253,8 @@
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      if (!MOB() || SEUL()) return;
+      if (SEUL()) return;
+      if (!MOB() && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
         /* données pas encore reçues : on prend le membre connecté et on lit sa fiche (lecture seule) */
         try {
@@ -9283,6 +9295,7 @@
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
       var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights') };
       [['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules') return;
         if (a[0] === 'hmx-mt-pts') a[1] = document.getElementById('hmx-mt-pub') || pr;
         var b = document.getElementById(a[0]);
         if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
@@ -9336,10 +9349,22 @@
       de.style.setProperty('--hmx-mtop', (y + 6) + 'px');
       if (hd) hd.remove();
     }
+    /* v83h : menu membre réduit (maquettes 199-200), sur ordinateur et téléphone */
+    var V2OFF = ['member-tab-popularity', 'member-tab-favorites', 'member-tab-profile', 'hmx-mt-pub', 'hmx-mt-pts', 'member-tab-purchases', 'member-tab-tickets', 'member-tab-amicable'];
+    function menuV2() {
+      var de = document.documentElement;
+      if (!de.classList.contains('hmx-mv2m')) de.classList.add('hmx-mv2m');
+      V2OFF.forEach(function (id) { var b = document.getElementById(id); if (b) b.remove(); });
+      var sd = document.querySelector('#member-tab-seducer .hm-tab-lbl'), nm = T('Ma personnalité', 'My personality');
+      if (sd && sd.textContent !== nm) sd.textContent = nm;
+      document.querySelectorAll('#hm-mmenu-bar .hm-mbar-tok').forEach(function (x) { x.remove(); });
+      document.querySelectorAll('#hm-mmenu .hm-cat').forEach(function (c) { if (!c.querySelector('.member-tab')) c.remove(); });
+    }
     var q = 0;
     function tick() {
       q = 0;
       try {
+        if (on('menuMembreV2')) menuV2();
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
@@ -9348,13 +9373,13 @@
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if (!MOB() || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && page !== 'rules') || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB()) close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && page !== 'rules') close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -9372,5 +9397,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83g' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83h' };
 })();

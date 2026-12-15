@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    menuSeulMembre: { bloque: true, nom: 'v83f : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
     pointsMembre: { bloque: true, nom: 'v83e : 4 pages à l’identique des maquettes 185-188, plus de bloc en haut, ancienne page Mon profil cachée derrière la 186 ; + page Mon profil habillée (maquette 186) + Mon profil public (185) ; MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
     mobileViolet: { bloque: true, nom: 'v82y : MOBILE seulement — espace créatrice (Live et profil, Fil d’actualité, Reel principal, Messages) : fond violet de l’ordi, haut fixe, page dans un cadre violet transparent qui défile seul avec sa barre, boutons transparents (maquettes 132-135)' },
@@ -8943,12 +8944,23 @@
     var T = function (f, e) { return FR() ? f : e; };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var cur = { user: null, data: null }, page = null;
+    var SEUL = function () { return on('menuSeulMembre') && MOB(); };
+    /* v83f : on retire du DOM toutes les pages du membre ; seul le menu (.member-tabs, déplacé dans le menu ≡) est gardé */
+    function purge() {
+      var mb = document.getElementById('member-modal-body'); if (!mb) return;
+      Array.prototype.slice.call(mb.children).forEach(function (c) { if (c.id === 'member-tab-body' || c.classList.contains('member-tabs') || c.querySelector('.member-tabs, #member-tab-body, #member-lang-select, #member-home-logout')) return; c.remove(); });
+      var tb = document.getElementById('member-tab-body'); if (tb && tb.firstChild) tb.innerHTML = '';
+      var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null;
+      var de = document.documentElement; if (!de.classList.contains('hmx-mvx')) de.classList.add('hmx-mvx');
+      var sh = document.getElementById('member-shell'), bg = document.getElementById('hmx-mbg');
+      if (sh && (!bg || bg.parentNode !== sh)) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
+    }
 
     /* on garde le membre et ses données à chaque ouverture d'onglet */
     ['renderMemberHome', 'switchMemberTab', 'renderMemberProfileTab'].forEach(function (fn) {
       var o = window[fn];
       if (typeof o !== 'function' || o.__hmxMpt) return;
-      var w = function (u, d, tab) { if (u && d) { cur.user = u; cur.data = d; } var r = o.apply(this, arguments); if (fn === 'renderMemberHome' && (!tab || tab === 'profile')) setTimeout(function () { try { if (MOB() && on('pointsMembre')) open('set'); } catch (e) {} }, 0); return r; };
+      var w = function (u, d, tab) { if (u && d) { cur.user = u; cur.data = d; } if (fn !== 'renderMemberHome' && SEUL()) return; var r = o.apply(this, arguments); if (fn === 'renderMemberHome' && SEUL()) { purge(); return r; } if (fn === 'renderMemberHome' && (!tab || tab === 'profile')) setTimeout(function () { try { if (MOB() && on('pointsMembre')) open('set'); } catch (e) {} }, 0); return r; };
       w.__hmxMpt = true;
       try { window[fn] = w; } catch (e) {}
     });
@@ -8989,7 +9001,10 @@
       R + ' .lw{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-top:8px}' + R + ' .lw b{font:800 14px Inter,system-ui,sans-serif}' + R + ' .lw p{font:500 12.5px/1.45 Inter,system-ui,sans-serif;color:#d9c8f2;margin:4px 0 0}',
       '#hmx-mbg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%)}',
       'html.hmx-mvs #hm-mem-scroller{z-index:2 !important}',
-      'html.hmx-mpo #hm-mmenu-bar .hm-mbar-logo,html.hmx-mvs #hm-mmenu-bar .hm-mbar-logo{visibility:hidden !important}',
+      'html.hmx-mpo #hm-mmenu-bar .hm-mbar-logo,html.hmx-mvs #hm-mmenu-bar .hm-mbar-logo,html.hmx-mvx #hm-mmenu-bar .hm-mbar-logo{visibility:hidden !important}',
+      'html.hmx-mvx #hm-mmenu-bar{background:transparent !important;box-shadow:none !important;border-color:transparent !important}html.hmx-mvx #hm-mem-scroller{visibility:hidden !important}html.hmx-mvx,html.hmx-mvx body{overflow:hidden !important;background:#2a1a4e !important}',
+      'html.hmx-mvx #hm-mmenu-open,html.hmx-mvx #hm-mmenu-bar .hm-mbar-msg,html.hmx-mvx #member-home-logout,html.hmx-mvx #hm-mmenu-bar :has(> #member-lang-select){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}',
+      'html.hmx-mvx #hm-mmenu-bar .hm-smenu-ico{background:rgba(196,168,245,.35) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important;box-shadow:none !important}html.hmx-mvx #hm-mmenu-bar .hm-lang-globe,html.hmx-mvx #hm-mmenu-bar .hm-mbar-msg *{color:#fff !important}',
       'html.hmx-mpo #hm-mmenu-open,html.hmx-mvs #hm-mmenu-open,html.hmx-mpo #hm-mmenu-bar .hm-mbar-msg,html.hmx-mvs #hm-mmenu-bar .hm-mbar-msg,html.hmx-mpo #member-home-logout,html.hmx-mvs #member-home-logout,html.hmx-mpo #hm-mmenu-bar :has(> #member-lang-select),html.hmx-mvs #hm-mmenu-bar :has(> #member-lang-select){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}',
       'html.hmx-mpo #hm-mmenu-bar .hm-smenu-ico,html.hmx-mvs #hm-mmenu-bar .hm-smenu-ico{background:rgba(196,168,245,.35) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important;box-shadow:none !important}',
       'html.hmx-mpo #hm-mmenu-bar .hm-lang-globe,html.hmx-mvs #hm-mmenu-bar .hm-lang-globe,html.hmx-mpo #hm-mmenu-bar .hm-mbar-msg *,html.hmx-mvs #hm-mmenu-bar .hm-mbar-msg *{color:#fff !important}',
@@ -9226,7 +9241,7 @@
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      if (!MOB()) return;
+      if (!MOB() || SEUL()) return;
       if (!cur.data) {
         /* données pas encore reçues : on prend le membre connecté et on lit sa fiche (lecture seule) */
         try {
@@ -9325,7 +9340,10 @@
       q = 0;
       try {
         addBtns();
-        skin();
+        var shx = document.getElementById('member-shell');
+        if (SEUL() && shx && getComputedStyle(shx).display !== 'none') { if (page) close(); purge(); }
+        else if (document.documentElement.classList.contains('hmx-mvx')) document.documentElement.classList.remove('hmx-mvx');
+        if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
           if (!MOB() || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
@@ -9352,5 +9370,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83e' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83f' };
 })();

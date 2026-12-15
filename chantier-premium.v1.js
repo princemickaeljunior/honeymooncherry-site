@@ -283,7 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
-    pointsMembre: { bloque: true, nom: 'v83c : MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
+    pointsMembre: { bloque: true, nom: 'v83e : 4 pages à l’identique des maquettes 185-188, plus de bloc en haut, ancienne page Mon profil cachée derrière la 186 ; + page Mon profil habillée (maquette 186) + Mon profil public (185) ; MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
     mobileVioletPlus: { bloque: true, nom: 'v82z : MOBILE — bloc profil fixe (photo, nom, niveau, chiffres), toutes les pages du menu en violet, espaces entre blocs, carte Reel principal rangée, grande case de légende, icône centrée, menu en violet (couleur seule), plus de noir au toucher (maquettes 136-141)' },
     mobileViolet: { bloque: true, nom: 'v82y : MOBILE seulement — espace créatrice (Live et profil, Fil d’actualité, Reel principal, Messages) : fond violet de l’ordi, haut fixe, page dans un cadre violet transparent qui défile seul avec sa barre, boutons transparents (maquettes 132-135)' },
     langueDouce: { bloque: true, nom: 'v82x : changement de langue : on reste sur la même page + voile et cercle jaune 2 secondes, plus de clignotement (maquette 131, ordi + mobile)' },
@@ -8945,10 +8945,10 @@
     var cur = { user: null, data: null }, page = null;
 
     /* on garde le membre et ses données à chaque ouverture d'onglet */
-    ['renderMemberHome', 'switchMemberTab'].forEach(function (fn) {
+    ['renderMemberHome', 'switchMemberTab', 'renderMemberProfileTab'].forEach(function (fn) {
       var o = window[fn];
       if (typeof o !== 'function' || o.__hmxMpt) return;
-      var w = function (u, d) { if (u && d) { cur.user = u; cur.data = d; } return o.apply(this, arguments); };
+      var w = function (u, d, tab) { if (u && d) { cur.user = u; cur.data = d; } var r = o.apply(this, arguments); if (fn === 'renderMemberHome' && (!tab || tab === 'profile')) setTimeout(function () { try { if (MOB() && on('pointsMembre')) open('set'); } catch (e) {} }, 0); return r; };
       w.__hmxMpt = true;
       try { window[fn] = w; } catch (e) {}
     });
@@ -8962,14 +8962,14 @@
       R + ' *{box-sizing:border-box}',
       'html.hmx-mpo,html.hmx-mpo body{overflow:hidden !important}',
       'html.hmx-mpo #hm-mmenu-bar{background:transparent !important;box-shadow:none !important;border-color:transparent !important}',
-      R + ' .hd{position:absolute;left:12px;right:12px;height:106px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:12px 14px;display:grid;grid-template-columns:72px 1fr;column-gap:12px;row-gap:6px;align-items:center}',
-      R + ' .rg{grid-row:1/3;width:68px;height:68px;padding:3px;border-radius:50%;background:conic-gradient(#f472b6,#c084fc,#60a5fa,#f59e0b,#f472b6)}',
-      R + ' .rg>span{display:flex;width:100%;height:100%;border-radius:50%;border:2px solid #2a1a4e;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a5a3a,#2a1d40);overflow:hidden;font-size:26px}',
-      R + ' .rg img{width:100%;height:100%;object-fit:cover}',
-      R + ' .nm{font:800 17px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;min-width:0}',
-      R + ' .nm>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}',
-      R + ' .tc{flex:none;font:700 11px Inter,system-ui,sans-serif;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}',
-      R + ' .ss{display:flex;justify-content:space-between}' + R + ' .ss div{text-align:center}' + R + ' .ss b{display:block;font:800 16px Inter,system-ui,sans-serif}' + R + ' .ss span{font:500 11px Inter,system-ui,sans-serif;color:#d9c8f2}',
+      R + ' .hd,#hmx-mhd .hd{position:absolute;left:12px;right:12px;height:106px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:12px 14px;display:grid;grid-template-columns:72px 1fr;column-gap:12px;row-gap:6px;align-items:center}',
+      R + ' .rg,#hmx-mhd .rg{grid-row:1/3;width:68px;height:68px;padding:3px;border-radius:50%;background:conic-gradient(#f472b6,#c084fc,#60a5fa,#f59e0b,#f472b6)}',
+      R + ' .rg>span,#hmx-mhd .rg>span{display:flex;width:100%;height:100%;border-radius:50%;border:2px solid #2a1a4e;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a5a3a,#2a1d40);overflow:hidden;font-size:26px}',
+      R + ' .rg img,#hmx-mhd .rg img{width:100%;height:100%;object-fit:cover}',
+      R + ' .nm,#hmx-mhd .nm{font:800 17px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;min-width:0}',
+      R + ' .nm>b,#hmx-mhd .nm>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800}',
+      R + ' .tc,#hmx-mhd .tc{flex:none;font:700 11px Inter,system-ui,sans-serif;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}',
+      '#hmx-mpt .ss,#hmx-mhd .ss{display:flex;justify-content:space-between}#hmx-mpt .ss div,#hmx-mhd .ss div{text-align:center}#hmx-mpt .ss b,#hmx-mhd .ss b{display:block;font:800 16px Inter,system-ui,sans-serif}#hmx-mpt .ss span,#hmx-mhd .ss span{font:500 11px Inter,system-ui,sans-serif;color:#d9c8f2}',
       R + ' .fr{position:absolute;left:12px;right:12px;bottom:12px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(10,4,30,.4);overflow:hidden}',
       R + ' .sc{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 12px 24px 16px;scrollbar-width:thin;scrollbar-color:#e9d5ff rgba(255,255,255,.1)}',
       R + ' .sc::-webkit-scrollbar{width:5px}' + R + ' .sc::-webkit-scrollbar-track{background:rgba(255,255,255,.1);border-radius:6px;margin:16px 0}' + R + ' .sc::-webkit-scrollbar-thumb{background:#e9d5ff;border-radius:6px}',
@@ -8986,7 +8986,59 @@
       R + ' .bd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}' + R + ' .bd>div{border-radius:16px;padding:10px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);text-align:center}',
       R + ' .bd>div.off{opacity:.45}' + R + ' .bd span{font-size:22px}' + R + ' .bd b{display:block;font:800 12px/1.25 Inter,system-ui,sans-serif;margin-top:4px}' + R + ' .bd small{display:block;font:500 11px Inter,system-ui,sans-serif;color:#cbb9e6;margin-top:2px}',
       R + ' .hi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font:600 13px Inter,system-ui,sans-serif}' + R + ' .hi b{margin-left:auto;color:#a7f3d0}',
-      R + ' .lw{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-top:8px}' + R + ' .lw b{font:800 14px Inter,system-ui,sans-serif}' + R + ' .lw p{font:500 12.5px/1.45 Inter,system-ui,sans-serif;color:#d9c8f2;margin:4px 0 0}'
+      R + ' .lw{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-top:8px}' + R + ' .lw b{font:800 14px Inter,system-ui,sans-serif}' + R + ' .lw p{font:500 12.5px/1.45 Inter,system-ui,sans-serif;color:#d9c8f2;margin:4px 0 0}',
+      '#hmx-mbg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%)}',
+      'html.hmx-mvs #hm-mem-scroller{z-index:2 !important}',
+      'html.hmx-mpo #hm-mmenu-bar .hm-mbar-logo,html.hmx-mvs #hm-mmenu-bar .hm-mbar-logo{visibility:hidden !important}',
+      'html.hmx-mpo #hm-mmenu-open,html.hmx-mvs #hm-mmenu-open,html.hmx-mpo #hm-mmenu-bar .hm-mbar-msg,html.hmx-mvs #hm-mmenu-bar .hm-mbar-msg,html.hmx-mpo #member-home-logout,html.hmx-mvs #member-home-logout,html.hmx-mpo #hm-mmenu-bar :has(> #member-lang-select),html.hmx-mvs #hm-mmenu-bar :has(> #member-lang-select){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}',
+      'html.hmx-mpo #hm-mmenu-bar .hm-smenu-ico,html.hmx-mvs #hm-mmenu-bar .hm-smenu-ico{background:rgba(196,168,245,.35) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important;box-shadow:none !important}',
+      'html.hmx-mpo #hm-mmenu-bar .hm-lang-globe,html.hmx-mvs #hm-mmenu-bar .hm-lang-globe,html.hmx-mpo #hm-mmenu-bar .hm-mbar-msg *,html.hmx-mvs #hm-mmenu-bar .hm-mbar-msg *{color:#fff !important}',
+      '#hmx-mpt .av2{display:flex;align-items:center;gap:14px;margin-top:4px}#hmx-mpt .av2 .rg{width:76px;height:76px;flex:none}#hmx-mpt .gb{flex:1;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font:700 14px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}',
+      '#hmx-mpt .gb input{position:absolute;inset:0;opacity:0}#hmx-mpt .ptg{font:800 11px Inter,system-ui,sans-serif;color:#a7f3d0;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:2px 8px;letter-spacing:0}',
+      '#hmx-mpt .lb2{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e9d5ff;margin:18px 0 8px;display:flex;align-items:center;gap:8px}',
+      '#hmx-mpt textarea.bio{width:100%;min-height:84px;border-radius:16px;background:rgba(10,4,30,.3);border:1px solid rgba(255,255,255,.16);color:#fff;font:500 15px/1.45 Inter,system-ui,sans-serif;padding:12px 14px;resize:vertical;outline:none}#hmx-mpt textarea.bio::placeholder{color:rgba(233,213,255,.6)}',
+      '#hmx-mpt .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#hmx-mpt .g3>div{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3b2363,#7c3aed 70%,#ec489955)}#hmx-mpt .g3 img{width:100%;height:100%;object-fit:cover;display:block}',
+      '#hmx-mpt .g3 .x{position:absolute;right:6px;top:4px;color:#fff;font:700 15px Inter,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6)}#hmx-mpt .g3 .ad{border:1.5px dashed rgba(233,213,255,.55);background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 13px Inter,system-ui,sans-serif}#hmx-mpt .g3 .ad input{position:absolute;inset:0;opacity:0}',
+      '#hmx-mpt .vch{display:inline-flex;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:700 13.5px Inter,system-ui,sans-serif;margin:0 6px 8px 0}#hmx-mpt .vch.on{background:#fff;color:#4c2a85;border-color:#fff}',
+      '#hmx-mpt .sv{width:100%;height:50px;border:0;border-radius:16px;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font:800 16px Inter,system-ui,sans-serif;margin-top:12px}#hmx-mpt .sv[disabled]{opacity:.6}',
+      '#hmx-mpt .mo{display:block;width:100%;margin-top:14px;background:none;border:0;color:#cbb9e6;font:600 13px Inter,system-ui,sans-serif;text-decoration:underline}',
+      '#hmx-mpt .pg s{position:absolute;left:7px;bottom:5px;text-decoration:none;font:700 12px Inter,system-ui,sans-serif;color:#fff}#hmx-mpt .pg div{position:relative}',
+      '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
+      'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
+      'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
+      'html.hmx-mvs #hm-mmenu-bar{background:transparent !important;box-shadow:none !important;border-color:transparent !important}',
+      'html.hmx-mvs #hm-mem-scroller{position:fixed !important;top:var(--hmx-mtop,190px) !important;left:12px !important;right:12px !important;bottom:12px !important;width:auto !important;height:auto !important;max-height:none !important;margin:0 !important;border-radius:24px !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.16) !important;box-shadow:0 20px 50px rgba(10,4,30,.4) !important;overflow-y:auto !important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e9d5ff rgba(255,255,255,.1);padding:0 !important}',
+      'html.hmx-mvs #hm-mem-scroller::-webkit-scrollbar{width:5px}html.hmx-mvs #hm-mem-scroller::-webkit-scrollbar-thumb{background:#e9d5ff;border-radius:6px}',
+      'html.hmx-mvs #hm-mem-scroller>main{padding:16px 14px 24px !important;margin:0 !important;width:auto !important;max-width:none !important;background:transparent !important}',
+      'html.hmx-mvs #member-modal-body{width:auto !important;max-width:none !important;margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;color:#fff !important}',
+      'html.hmx-mvs #member-modal-body .member-badge,html.hmx-mvs #member-modal-body .hmx-mhero,html.hmx-mvs #member-modal-body .member-presentation-name{display:none !important}',
+      'html.hmx-mvs #member-modal-body #member-tab-body{padding:0 !important;margin:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important}',
+      'html.hmx-mvs #member-modal-body #hmx-mh1{display:flex;align-items:center;gap:12px;font:800 19px Inter,system-ui,sans-serif;color:#fff;margin:0 0 12px}html.hmx-mvs #member-modal-body #hmx-mh1 span{width:40px;height:40px;border-radius:14px;background:rgba(139,92,246,.3);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}',
+      'html.hmx-mvs #member-modal-body .member-subtabs{display:flex !important;gap:6px !important;width:auto !important;padding:4px !important;border-radius:16px !important;background:rgba(10,4,30,.3) !important;border:1px solid rgba(255,255,255,.14) !important;margin:0 0 14px !important}',
+      'html.hmx-mvs #member-modal-body .member-subtab{flex:1 !important;border-radius:12px !important;background:transparent !important;color:#d9c8f2 !important;border:0 !important;box-shadow:none !important;font:700 13px Inter,system-ui,sans-serif !important;padding:9px 0 !important}html.hmx-mvs #member-modal-body .member-subtab.active{background:#fff !important;color:#4c2a85 !important}',
+      'html.hmx-mvs #member-modal-body #member-subtab-body{width:auto !important;padding:0 !important;background:transparent !important}',
+      'html.hmx-mvs #member-modal-body label,html.hmx-mvs #member-modal-body .member-section-title{font:700 11.5px Inter,system-ui,sans-serif !important;letter-spacing:.08em !important;text-transform:uppercase !important;color:#e9d5ff !important}',
+      'html.hmx-mvs #member-modal-body label.member-avatar-upload,html.hmx-mvs #member-modal-body label:has(> #member-pf-hide-tip-amount){text-transform:none !important;letter-spacing:0 !important}',
+      'html.hmx-mvs #member-modal-body .member-note,html.hmx-mvs #member-modal-body .member-welcome-line,html.hmx-mvs #member-modal-body .hm-tip-state{color:#cbb9e6 !important}html.hmx-mvs #member-modal-body .field-icon{color:#e9d5ff !important;opacity:.85}',
+      'html.hmx-mvs #member-modal-body input:not([type=checkbox]):not([type=file]),html.hmx-mvs #member-modal-body textarea,html.hmx-mvs #member-modal-body select,html.hmx-mvs #member-modal-body .member-bio-readview{background:rgba(10,4,30,.3) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:14px !important;color:#fff !important;box-shadow:none !important}',
+      'html.hmx-mvs #member-modal-body input::placeholder,html.hmx-mvs #member-modal-body textarea::placeholder{color:rgba(233,213,255,.62) !important}',
+      'html.hmx-mvs #member-modal-body .bio-narrative-divider{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.12) !important}',
+      'html.hmx-mvs #member-modal-body .member-avatar{border-radius:50% !important;padding:3px !important;background:conic-gradient(#f472b6,#c084fc,#60a5fa,#f59e0b,#f472b6) !important;border:0 !important}html.hmx-mvs #member-modal-body .member-avatar img{border-radius:50% !important;border:2px solid #2a1a4e !important}',
+      'html.hmx-mvs #member-modal-body .btn-ghost,html.hmx-mvs #member-modal-body .member-bio-icon-btn{background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;border-radius:14px !important;box-shadow:none !important}',
+      'html.hmx-mvs #member-modal-body .member-avatar-upload::after{content:"+10";margin-left:8px;font:800 11px Inter,system-ui,sans-serif;color:#a7f3d0;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:2px 8px}',
+      'html.hmx-mvs #member-modal-body #member-bio-label-wrap::after{content:"+10";margin-left:8px;font:800 11px Inter,system-ui,sans-serif;letter-spacing:0;color:#a7f3d0;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:2px 8px}',
+      'html.hmx-mvs #member-modal-body .visibility-group{gap:6px !important}html.hmx-mvs #member-modal-body .visibility-opt{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important;border-radius:16px !important;box-shadow:none !important}html.hmx-mvs #member-modal-body .visibility-opt.active{background:#fff !important;color:#4c2a85 !important;border-color:#fff !important}html.hmx-mvs #member-modal-body .visibility-opt *{color:inherit !important}',
+      'html.hmx-mvs #member-modal-body .btn-primary{background:linear-gradient(135deg,#a855f7,#ec4899) !important;border:0 !important;color:#fff !important;border-radius:16px !important;min-height:46px !important;font:800 15px Inter,system-ui,sans-serif !important;box-shadow:none !important}',
+      'html.hmx-mvs #member-modal-body .member-media-grid{gap:6px !important}html.hmx-mvs #member-modal-body .member-media-thumb{border-radius:12px !important;overflow:hidden;border:0 !important}',
+      'html.hmx-mvs #member-modal-body [class*=upload-zone],html.hmx-mvs #member-modal-body [class*=dual-upload]{background:rgba(255,255,255,.05) !important;border:1.5px dashed rgba(233,213,255,.55) !important;border-radius:14px !important;color:#fff !important}',
+      'html.hmx-mvs #member-modal-body .member-err{color:#fecaca !important}',
+      '#hmx-mpt .pb{display:flex;align-items:center;gap:16px;margin-top:12px}#hmx-mpt .pb .rg{width:84px;height:84px;flex:none}#hmx-mpt .pb .rg>span{font-size:30px}',
+      '#hmx-mpt .st3{flex:1;display:flex;justify-content:space-around}#hmx-mpt .st3 div{text-align:center}#hmx-mpt .st3 b{display:block;font:800 20px Inter,system-ui,sans-serif}#hmx-mpt .st3 span{font:500 12px Inter,system-ui,sans-serif;color:#d9c8f2}',
+      '#hmx-mpt .pn{display:flex;align-items:center;gap:8px;margin-top:12px;font:800 18px Inter,system-ui,sans-serif}#hmx-mpt .pbio{font:500 14px/1.45 Inter,system-ui,sans-serif;margin-top:4px}#hmx-mpt .pmut{font:500 12.5px Inter,system-ui,sans-serif;color:#cbb9e6;margin-top:2px}',
+      '#hmx-mpt .chp{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);font:700 12px Inter,system-ui,sans-serif;margin:8px 6px 0 0}',
+      '#hmx-mpt .pbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#hmx-mpt .pbt div{height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 14px Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1)}#hmx-mpt .pbt .f{background:linear-gradient(135deg,#a855f7,#ec4899);border:0}',
+      '#hmx-mpt .ptb{display:flex;margin-top:16px;border-bottom:1px solid rgba(255,255,255,.14)}#hmx-mpt .ptb button{flex:1;background:none;border:0;color:#cbb9e6;font:700 14px Inter,system-ui,sans-serif;padding:10px 0}#hmx-mpt .ptb button.on{color:#fff;border-bottom:3px solid #e9d5ff}',
+      '#hmx-mpt .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}#hmx-mpt .pg div{aspect-ratio:1;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3b2363,#7c3aed 70%,#ec489955)}#hmx-mpt .pg img{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .pe{font:500 13px Inter,system-ui,sans-serif;color:#cbb9e6;text-align:center;padding:24px 0}',
     ].join('\n');
     document.head.appendChild(st);
 
@@ -9026,27 +9078,122 @@
       var bar = nx ? Math.round((pts - t[0]) / (nx[0] - t[0]) * 100) : 100;
       var ring = nx ? Math.min(1, pts / nx[0]) : 1;
       var C = 2 * Math.PI * 84;
-      var bdg = [['📝', T('Profil complet', 'Full profile'), c.hasPh && c.hasBio, (c.hasPh ? 1 : 0) + (c.hasBio ? 1 : 0) + ' / 2'], ['📸', T('1re publication', '1st post'), c.ph >= 1, '0 / 1'], ['⭐', T('5 créatrices', '5 creators'), c.fav >= 5, c.fav + ' / 5'], ['👥', T('10 abonnés', '10 followers'), c.fol >= 10, c.fol + ' / 10']];
+      var bdg = [['📝', T('Profil complet', 'Full profile'), c.hasPh && c.hasBio, (c.hasPh ? 1 : 0) + (c.hasBio ? 1 : 0) + ' / 2', 1], ['📸', T('1re publication', '1st post'), c.ph >= 1, '0 / 1', 1], ['⭐', T('5 créatrices', '5 creators'), c.fav >= 5, c.fav + ' / 5', 0], ['👥', T('10 abonnés', '10 followers'), c.fol >= 10, c.fol + ' / 10', 0]];
       var hist = c.g.filter(function (x) { return x[3] > 0; }).map(function (x) { return '<div class="hi">' + x[1] + ' ' + esc(x[2]) + '<b>+' + x[3] + '</b></div>'; }).join('') ||
         '<div class="hi" style="color:#cbb9e6">' + T('Suis une créatrice pour gagner tes premiers points.', 'Follow a creator to earn your first points.') + '</div>';
       return '<div class="h1"><span class="ic">⭐</span>' + T('Mes points', 'My points') + '</div>' +
         '<div class="gg"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle class="hmx-arc" cx="100" cy="100" r="84" fill="none" stroke="url(#hmxg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 ' + C.toFixed(1) + '" data-to="' + (C * ring).toFixed(1) + '" style="transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="hmxg" x1="0" x2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs></svg>' +
-        '<div class="c"><b class="hmx-pn">0</b><span>points</span></div><span class="pop"></span></div>' +
+        '<div class="c"><b class="hmx-pn">0</b><span style="font-size:11px">points' + (nx ? ' · ' + T('palier ', '') + (FR() ? nx[1] : nx[2]) + T(' à ', ' at ') + nx[0] : '') + '</span></div><span class="pop"></span></div>' +
         '<div class="card" style="margin-top:8px"><div class="tr"><span>● ' + (FR() ? t[1] : t[2]) + '</span><em>' + (nx ? T('encore ', '') + (nx[0] - pts) + ' pts' + T('', ' to go') : T('Palier maximum', 'Top level')) + '</em><span>' + (nx ? '● ' + (FR() ? nx[1] : nx[2]) : '') + '</span></div><div class="bar"><i data-w="' + bar + '"></i></div></div>' +
-        '<p class="lb">' + T('Mes badges', 'My badges') + '</p><div class="bd">' + bdg.map(function (b) { return '<div class="' + (b[2] ? '' : 'off') + '"><span>' + b[0] + '</span><b>' + b[1] + '</b><small>' + (b[2] ? T('Fait', 'Done') : b[3]) + '</small></div>'; }).join('') + '</div>' +
-        '<p class="lb">' + T('Mes gains', 'My earnings') + '</p>' + hist;
+        '<p class="lb">' + T('Mes badges', 'My badges') + '</p><div class="bd">' + bdg.map(function (b) { return '<div class="' + (b[2] ? '' : 'off') + '"><span>' + b[0] + '</span><b>' + b[1] + '</b><small>' + (b[2] && b[4] ? T('Fait', 'Done') : b[3]) + '</small></div>'; }).join('') + '</div>' +
+        '<p class="lb">' + T('Derniers gains', 'Latest earnings') + '</p>' + hist;
+    }
+    function pubHtml(d, c, pts) {
+      var ti = tierOf(pts), t = TIERS[ti], bq = d.bioQuestions || {};
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : '👤';
+      var bio = String(d.bio || '').trim() || String(bq.hobbies || bq.passions || '').trim();
+      var mut = [];
+      if (bq.passions) mut.push(T('Passions : ', 'Passions: ') + esc(bq.passions));
+      if (d.location) mut.push(esc(d.location));
+      mut.push(T('Suit ', 'Follows ') + c.fav + T(' créatrice' + (c.fav > 1 ? 's' : ''), ' creator' + (c.fav > 1 ? 's' : '')));
+      var chips = [];
+      if (c.hasPh && c.hasBio) chips.push('📝 ' + T('Profil complet', 'Full profile'));
+      if (c.ph >= 1) chips.push('📸 ' + T('Première publication', 'First post'));
+      if (c.fav >= 5) chips.push('⭐ ' + T('5 créatrices suivies', '5 creators followed'));
+      if (c.fol >= 10) chips.push('👥 ' + T('10 abonnés', '10 followers'));
+      var ph = (d.photos || []).map(function (x) { var u = typeof x === 'string' ? x : (x && x.url) || ''; return u ? '<div><img src="' + esc(u) + '" alt="" loading="lazy"><s>♡ ' + (+(x && x.likes) || 0) + '</s></div>' : ''; }).join('');
+      return '<div class="card" style="text-align:center;font:600 13px Inter,system-ui,sans-serif;padding:10px">🌍 ' + T('Ton profil tel que le public le voit', 'Your profile as the public sees it') + '</div>' +
+        '<div class="pb"><div class="rg"><span>' + av + '</span></div><div class="st3"><div><b>' + c.fol + '</b><span>' + T('Abonnés', 'Followers') + '</span></div><div><b>' + (+d.likesReceived || 0) + '</b><span>' + T('J’aime reçus', 'Likes received') + '</span></div><div><b>' + pts + '</b><span>Points</span></div></div></div>' +
+        '<div class="pn">' + esc(d.username || '') + '<span class="tc" style="background:' + t[3] + '">● ' + (FR() ? t[1] : t[2]) + '</span></div>' +
+        (bio ? '<div class="pbio">' + esc(bio) + '</div>' : '') + '<div class="pmut">' + mut.join(' · ') + '</div>' +
+        (chips.length ? '<div>' + chips.map(function (x) { return '<span class="chp">' + x + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="pbt"><div class="f">' + T('Suivre', 'Follow') + '</div><div>Message</div></div>' +
+        '<div class="ptb"><button type="button" class="on" data-hmx-pt="ph">▦ Photos</button><button type="button" data-hmx-pt="vd">▶ ' + T('Vidéos', 'Videos') + '</button></div>' +
+        '<div class="pg" data-hmx-pp="ph">' + ph + '</div>' + (ph ? '' : '<div class="pe" data-hmx-pp="ph">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') +
+        '<div class="pe" data-hmx-pp="vd" style="display:none">' + T('Pas encore de vidéo.', 'No video yet.') + '</div>';
+    }
+    var VIS = [['everyone', 'Toutes les créatrices', 'All creators'], ['favorites', 'Mes favorites', 'My favorites'], ['nobody', 'Personne', 'Nobody']];
+    function setHtml(d) {
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : '👤';
+      var vis = d.photosVisibility || (d.photosVisibleToCreator ? 'everyone' : 'nobody');
+      var ph = (d.photos || []).map(function (x, i) { var u = typeof x === 'string' ? x : (x && x.url) || ''; return '<div data-hmx-ph="' + i + '">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : '') + '<span class="x">✕</span></div>'; }).join('');
+      return '<div class="h1"><span class="ic">⚙️</span>' + T('Paramètres de mon profil', 'My profile settings') + '</div>' +
+        '<div class="av2"><div class="rg"><span>' + av + '</span></div><label class="gb">' + T('Changer ma photo', 'Change my photo') + ' <span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av></label></div>' +
+        '<div class="lb2">' + T('Ma bio', 'My bio') + ' <span class="ptg">+10</span></div><textarea class="bio" maxlength="400" placeholder="' + T('Parle un peu de toi (50 mots max)', 'Tell us about yourself (50 words max)') + '">' + esc(d.bio || '') + '</textarea>' +
+        '<div class="lb2">' + T('Mes photos et vidéos', 'My photos and videos') + '</div><div class="g3"><div class="ad">＋<br>' + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></div>' + ph + '</div>' +
+        '<div class="lb2">' + T('Qui voit mes photos', 'Who sees my photos') + '</div><div>' + VIS.map(function (v) { return '<button type="button" class="vch' + (v[0] === vis ? ' on' : '') + '" data-hmx-vis="' + v[0] + '">' + (FR() ? v[1] : v[2]) + '</button>'; }).join('') + '</div>' +
+        '<button type="button" class="sv" data-hmx-save>' + T('Enregistrer', 'Save') + '</button>' +
+        '<button type="button" class="mo" data-hmx-more>' + T('Pseudo, e-mail, lieu, mot de passe ›', 'Username, e-mail, location, password ›') + '</button>';
+    }
+    function say(m) { try { if (typeof toast === 'function') toast(m); } catch (e) {} }
+    function busy(v) { var el = document.getElementById('hmx-mpt'); if (el) el.style.opacity = v ? '.75' : ''; }
+    /* mêmes écritures que le site (app.v89.js) : photo de profil, photos, bio, visibilité des photos */
+    function wireSet(el) {
+      var u = cur.user, d = cur.data;
+      if (!u || !d) return;
+      var err = function () { say(T('Erreur, réessaie', 'Error, try again')); };
+      var av = el.querySelector('[data-hmx-av]');
+      if (av) av.onchange = function () {
+        var f = av.files && av.files[0]; if (!f || !/^image\//.test(f.type || '')) return;
+        busy(true);
+        uploadToR2(memberAuth, f, 'avatars').then(function (url) {
+          return memberDb.collection('members').doc(u.uid).set({ photoURL: url }, { merge: true }).then(function () { d.photoURL = url; say(T('Enregistré', 'Saved')); });
+        }).catch(err).then(function () { busy(false); render(false); });
+      };
+      var ad = el.querySelector('[data-hmx-add]');
+      if (ad) ad.onchange = function () {
+        var fs = Array.prototype.slice.call(ad.files || []); if (!fs.length) return;
+        busy(true);
+        var chain = Promise.resolve();
+        fs.forEach(function (f) {
+          chain = chain.then(function () {
+            return uploadToR2(memberAuth, f, 'member_photos/' + u.uid).then(function (url) {
+              d.photos = d.photos || []; d.photos.push({ url: url });
+              return memberDb.collection('members').doc(u.uid).set({ photos: d.photos }, { merge: true });
+            });
+          });
+        });
+        chain.then(function () { say(T('Ajouté', 'Added')); }).catch(err).then(function () { busy(false); render(false); });
+      };
+      el.querySelectorAll('[data-hmx-ph]').forEach(function (t) {
+        t.onclick = function () {
+          var i = +t.getAttribute('data-hmx-ph'), it = (d.photos || [])[i]; if (!it) return;
+          var del = function () {
+            busy(true);
+            var pr = it.path && typeof memberStorage !== 'undefined' ? memberStorage.ref().child(it.path).delete().catch(function () {}) : Promise.resolve();
+            pr.then(function () { d.photos.splice(i, 1); return memberDb.collection('members').doc(u.uid).set({ photos: d.photos }, { merge: true }); })
+              .catch(err).then(function () { busy(false); render(false); });
+          };
+          if (typeof openLightbox === 'function') openLightbox(it.url || it, 'image', del);
+          else if (window.confirm(T('Supprimer cette photo ?', 'Delete this photo?'))) del();
+        };
+      });
+      el.querySelectorAll('[data-hmx-vis]').forEach(function (b) {
+        b.onclick = function () { el.querySelectorAll('[data-hmx-vis]').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+      });
+      var sv = el.querySelector('[data-hmx-save]');
+      if (sv) sv.onclick = function () {
+        var bio = ((el.querySelector('textarea.bio').value || '').trim().match(/\S+/g) || []).slice(0, 50).join(' ');
+        var vb = el.querySelector('[data-hmx-vis].on'), vis = vb ? vb.getAttribute('data-hmx-vis') : 'nobody';
+        var pay = { bio: bio, photosVisibility: vis, photosVisibleToCreator: vis !== 'nobody' };
+        sv.disabled = true;
+        memberDb.collection('members').doc(u.uid).set(pay, { merge: true }).then(function () { Object.assign(d, pay); say(T('Enregistré', 'Saved')); })
+          .catch(err).then(function () { sv.disabled = false; render(false); });
+      };
+      var mo = el.querySelector('[data-hmx-more]');
+      if (mo) mo.onclick = function () { close(); };
     }
     function rulesHtml() {
       var L = FR() ? [
         ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
         ['🛡 Tes droits', 'Voir, corriger ou supprimer tes données à tout moment. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'],
         ['📨 Si ça se passe mal', 'Signale une publication ou un message. Mes plaintes : réponse sous 7 jours. À l’amiable pour régler un désaccord.'],
-        ['⭐ Comment marchent les points', 'Chaque action te rapporte des points : suivre une créatrice +5, photo et bio +10, publier +2, question du jour +2, chaque abonné +3. Tes points font monter ton palier : Bronze 100, Argent 500, Or 1 000, Violet 2 000, Top membre 5 000.']
+        ['⭐ Comment marchent les points', 'Chaque action te rapporte des points : suivre une créatrice +5, photo et bio +10, publier +2, chaque abonné +3. Tes points ne se perdent jamais. Ils font monter ton palier : Bronze 100, Argent 500, Or 1 000.']
       ] : [
         ['📜 Site rules', '18+ only. No nudity in your posts, no phone numbers, no links, no insults. Respect creators and members.'],
         ['🛡 Your rights', 'See, correct or delete your data at any time. Choose who sees your photos. Delete your account whenever you want.'],
         ['📨 If something goes wrong', 'Report a post or a message. My complaints: answer within 7 days. Amicable: to settle a disagreement.'],
-        ['⭐ How points work', 'Every action earns points: follow a creator +5, photo and bio +10, post +2, question of the day +2, each follower +3. Points raise your level: Bronze 100, Silver 500, Gold 1,000, Violet 2,000, Top member 5,000.']
+        ['⭐ How points work', 'Every action earns points: follow a creator +5, photo and bio +10, post +2, each follower +3. You never lose your points. They raise your level: Bronze 100, Silver 500, Gold 1,000.']
       ];
       return '<div class="h1"><span class="ic">⚖</span>' + T('Règles &amp; droits', 'Rules &amp; rights') + '</div>' + L.map(function (x) { return '<div class="lw"><b>' + x[0] + '</b><p>' + x[1] + '</p></div>'; }).join('');
     }
@@ -9058,9 +9205,11 @@
       if (pts > best) ls('hmx_pts_best_' + uid(), pts);
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
-      el.innerHTML = head(d, pts) + '<div class="fr"><div class="sc">' + (page === 'pts' ? pointsHtml(d, c, pts) : rulesHtml()) + '</div></div>';
-      el.querySelector('.hd').style.top = y + 'px';
-      el.querySelector('.fr').style.top = (y + 116) + 'px';
+      var ota = page === 'set' ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
+      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : rulesHtml();
+      el.innerHTML = '<div class="fr"><div class="sc">' + body + '</div></div>';
+      el.querySelector('.fr').style.top = (y + 6) + 'px';
+      if (page === 'set') { var nta = el.querySelector('textarea.bio'); nta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) nta.__hmxDirty = true; nta.addEventListener('input', function () { nta.__hmxDirty = true; }); wireSet(el); }
       if (page !== 'pts') return;
       var seen = ls('hmx_pts_seen_' + uid()), from = anim && seen && seen < pts ? seen : (anim ? 0 : pts);
       var pn = el.querySelector('.hmx-pn'), arc = el.querySelector('.hmx-arc'), bi = el.querySelector('.bar i'), pop = el.querySelector('.pop');
@@ -9072,6 +9221,7 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
@@ -9095,7 +9245,7 @@
       var el = document.getElementById('hmx-mpt');
       if (!el) { el = document.createElement('div'); el.id = 'hmx-mpt'; document.body.appendChild(el); }
       document.documentElement.classList.add('hmx-mpo');
-      setActive(which === 'pts' ? 'hmx-mt-pts' : 'hmx-mt-rules');
+      setActive(BID[which]);
       render(true);
       /* données fraîches (lecture seule) */
       try {
@@ -9110,34 +9260,72 @@
       page = null;
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pts', 'hmx-mt-rules'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
     function addBtns() {
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
-      var lbl = { 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights') };
-      [['hmx-mt-pts', pr, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights') };
+      [['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+        if (a[0] === 'hmx-mt-pts') a[1] = document.getElementById('hmx-mt-pub') || pr;
         var b = document.getElementById(a[0]);
         if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
         if (!a[1] || !a[1].parentNode) return;
         b = document.createElement('button'); b.type = 'button'; b.className = 'member-tab'; b.id = a[0];
         b.innerHTML = ico(a[3]) + '<span class="hm-tab-lbl">' + esc(lbl[a[0]]) + '</span>';
         a[1].parentNode.insertBefore(b, a[2] === 'after' ? a[1].nextSibling : a[1]);
-        if (page && a[0] === (page === 'pts' ? 'hmx-mt-pts' : 'hmx-mt-rules')) b.classList.add('active');
+        if (page && a[0] === BID[page]) b.classList.add('active');
       });
     }
     document.addEventListener('click', function (e) {
       var b = e.target && e.target.closest && e.target.closest('.member-tab');
       if (!b) return;
-      if (b.id === 'hmx-mt-pts') open('pts');
+      if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
+      if (b.id === 'hmx-mt-pub') open('pub');
+      else if (b.id === 'hmx-mt-pts') open('pts');
       else if (b.id === 'hmx-mt-rules') open('rules');
       else if (page) close();
     }, true);
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-hmx-pt]');
+      if (!t) return;
+      var k = t.getAttribute('data-hmx-pt'), el = document.getElementById('hmx-mpt'); if (!el) return;
+      el.querySelectorAll('[data-hmx-pt]').forEach(function (x) { x.classList.toggle('on', x === t); });
+      el.querySelectorAll('[data-hmx-pp]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-pp') === k ? '' : 'none'; });
+    });
+    /* maquette 186 : la vraie page « Mon profil » du membre habillée en violet, rien n'est déplacé ni effacé */
+    function skin() {
+      var de = document.documentElement, sh = document.getElementById('member-shell'), mb = document.getElementById('member-modal-body');
+      var okk = on('pointsMembre') && MOB() && sh && getComputedStyle(sh).display !== 'none' && mb && document.querySelector('#member-tab-body .member-subtabs');
+      var hd = document.getElementById('hmx-mhd');
+      var bg = document.getElementById('hmx-mbg');
+      if (!okk) {
+        if (de.classList.contains('hmx-mvs')) de.classList.remove('hmx-mvs');
+        if (hd) hd.remove();
+        if (bg) bg.remove();
+        return;
+      }
+      if (!bg || bg.parentNode !== sh) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
+      if (!de.classList.contains('hmx-mvs')) de.classList.add('hmx-mvs');
+      var hero = mb.querySelector('.home-photo-row');
+      if (hero && hero.parentElement && hero.parentElement !== mb && !hero.parentElement.classList.contains('hmx-mhero')) hero.parentElement.classList.add('hmx-mhero');
+      var tb = document.getElementById('member-tab-body');
+      if (tb && !document.getElementById('hmx-mh1')) {
+        var h = document.createElement('div'); h.id = 'hmx-mh1';
+        tb.insertBefore(h, tb.firstChild);
+      }
+      var h1 = document.getElementById('hmx-mh1'), t1 = '<span>⚙️</span>' + T('Paramètres de mon profil', 'My profile settings');
+      if (h1 && h1.innerHTML !== t1) h1.innerHTML = t1;
+      var y = topY();
+      de.style.setProperty('--hmx-mtop', (y + 6) + 'px');
+      if (hd) hd.remove();
+    }
     var q = 0;
     function tick() {
       q = 0;
       try {
         addBtns();
+        skin();
         if (page) {
           var sh = document.getElementById('member-shell');
           if (!MOB() || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
@@ -9146,7 +9334,7 @@
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { if (page) { if (!MOB()) close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB()) close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -9164,5 +9352,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83c' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83e' };
 })();

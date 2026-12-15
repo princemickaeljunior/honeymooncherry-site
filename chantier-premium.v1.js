@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    mpV9: { bloque: true, nom: 'v83r : ORDI + MOBILE — MP au style du salon : clair violet→blanc, sombre indigo→noir, sans chariot ni ?, ⋯ à la place du 🛡️, vieux boucliers remplacés par les badges, réactions en bas ; anti-déconnexion par erreur ; barre membre qui revient après un MP (maquettes 229-230)' },
     ordiMembreV8: { bloque: true, nom: 'v83q : ORDI — toutes les pages membre (Messages, Studio, Ma Vibe, Score, Mes créatrices, Mes membres, Règles, Cadre légal) : ta carte à gauche, la page à droite (maquettes 227-228)' },
     messagesV7: { bloque: true, nom: 'v83p : ORDI + MOBILE — MP : fans d’abord (règle créatrice), message à tous les fans, vrais badges de niveau, chat sans menu ≡ / sujets / cadeau, page Messages du membre (maquettes 224-226)' },
     coachMembreV6: { bloque: true, nom: 'v83o : ORDI + MOBILE — Coach HoneymoonCherry pour les membres : 32 sujets, 8 thèmes, même lecteur que les créatrices (maquettes 222-223)' },
@@ -10656,6 +10657,137 @@
       } catch (e) {}
     }
     function msg7Tick() { try { msg7Chat(); } catch (e) {} try { msg7List(); } catch (e) {} }
+    /* v83r : MP au style du salon (maquettes 229-230) */
+    if (on('mpV9')) {
+      document.documentElement.classList.add('hmx-mp9on');
+      var B9 = 'html body #chat-modal.hmcn-chat.hmx-mp9.hmx-mp9', A9 = B9 + '.hmx-th-a', K9 = B9 + '.hmx-th-b';
+      var s9 = document.createElement('style'); s9.id = 'hmx-mp9-css';
+      s9.textContent = [
+        A9 + '{background:linear-gradient(180deg,#ede4ff 0%,#f7f2ff 45%,#ffffff 100%) !important;color:#1e1238 !important}',
+        K9 + '{background:linear-gradient(180deg,#312e81 0%,#1e1b4b 40%,#0b0a1a 100%) !important;color:#eef0ff !important}',
+        B9 + ' #hmx-chat-deco,' + B9 + ' #hmx-chat-welcome,' + B9 + ' #hmx-chat-link,' + B9 + ' #chat-cart-btn,' + B9 + ' #chat-cart-help-btn,' + B9 + ' #chat-cart-help-panel,' + B9 + ' #hmcn-cm-free,' + B9 + ' .hmx-tpw,' + B9 + ' #chat-header-status{display:none !important}',
+        /* en-tête : retour, photo, nom + badges + « message privé », lune */
+        B9 + ' .chat-header{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:10px !important;height:auto !important;min-height:0 !important;padding:12px 14px 10px !important;background:transparent !important;box-shadow:none !important;position:relative !important}',
+        A9 + ' .chat-header{border-bottom:1px solid #ddd0f7 !important;background:rgba(237,228,255,.85) !important}' + K9 + ' .chat-header{border-bottom:1px solid rgba(165,180,252,.2) !important;background:rgba(30,27,75,.85) !important}',
+        B9 + ' #chat-back-btn,' + B9 + ' #hmx-chat-th{width:44px !important;height:44px !important;min-width:44px !important;border-radius:50% !important;flex:none !important;position:static !important;margin:0 !important;box-shadow:none !important;display:flex !important;align-items:center !important;justify-content:center !important}',
+        K9 + ' #chat-back-btn svg,' + K9 + ' #chat-back-btn svg path{stroke:#e0e7ff !important;color:#e0e7ff !important}',
+        B9 + ' #hmx-chat-th{margin-left:auto !important;order:4 !important}' + B9 + ' #chat-back-btn{order:1 !important}' + B9 + ' #chat-header-avatar{order:2 !important}' + B9 + ' .hmx-who{order:3 !important}',
+        A9 + ' #chat-back-btn,' + A9 + ' #hmx-chat-th{background:#fff !important;border:1.5px solid #cdbdf3 !important;color:#1e1238 !important}' + K9 + ' #chat-back-btn,' + K9 + ' #hmx-chat-th{background:rgba(255,255,255,.06) !important;border:1.5px solid rgba(165,180,252,.35) !important;color:#e0e7ff !important}',
+        B9 + ' #chat-header-avatar{width:52px !important;height:52px !important;min-width:52px !important;border-radius:50% !important;flex:none !important;position:static !important;margin:0 !important;overflow:hidden !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:24px !important}',
+        A9 + ' #chat-header-avatar{border:3px solid #a78bfa !important;background:#7a2338 !important}' + K9 + ' #chat-header-avatar{border:3px solid #818cf8 !important;background:#7a2338 !important}',
+        B9 + ' #chat-header-avatar img{width:100% !important;height:100% !important;object-fit:cover !important}',
+        B9 + ' .hmx-who{display:block !important;flex:1 1 auto !important;min-width:0 !important;width:auto !important;height:auto !important;position:static !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important}',
+        B9 + ' .hmx-who-name,' + B9 + ' .hmx-who > div{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:2px 4px !important;width:auto !important;height:auto !important;position:static !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important;justify-content:flex-start !important}',
+        B9 + ' #chat-header-name{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:2px !important;font:800 18px/1.2 Inter,system-ui,sans-serif !important;width:auto !important;max-width:100% !important;white-space:normal !important;overflow:visible !important;text-align:left !important;background:none !important;border:0 !important;padding:0 !important;margin:0 !important}',
+        A9 + ' #chat-header-name{color:#1e1238 !important}' + K9 + ' #chat-header-name{color:#fff !important}',
+        B9 + ' #chat-mod-actions-btn{font:900 18px/1 Inter,system-ui,sans-serif !important;letter-spacing:1px;margin-left:4px !important;padding:0 6px !important;opacity:.75}' + A9 + ' #chat-mod-actions-btn{color:#4c3a73 !important}' + K9 + ' #chat-mod-actions-btn{color:#c7d2fe !important}',
+        B9 + ' .hmx-mp9sub{flex-basis:100%;display:flex;align-items:center;gap:5px;font:500 13px Inter,system-ui,sans-serif;margin-top:2px}' + A9 + ' .hmx-mp9sub{color:#6d5a92}' + K9 + ' .hmx-mp9sub{color:#a5b4fc}',
+        /* titre + carte « entre toi et … » */
+        B9 + ' #hmx-mp9lab{text-align:center;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.22em;margin:14px 0 10px;flex:none}' + A9 + ' #hmx-mp9lab{color:#7c3aed}' + K9 + ' #hmx-mp9lab{color:#a5b4fc}',
+        B9 + ' #hmx-mp9pin{margin:0 14px 4px;border-radius:20px;padding:12px 14px;flex:none;font-family:Inter,system-ui,sans-serif}' + B9 + ' #hmx-mp9pin h4{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}' + B9 + ' #hmx-mp9pin p{margin:0;font:500 13.5px/1.45 Inter,system-ui,sans-serif}',
+        A9 + ' #hmx-mp9pin{background:linear-gradient(180deg,#ddd0fb,#c4b0f5);color:#2e1065;box-shadow:0 8px 20px rgba(124,58,237,.15)}' + K9 + ' #hmx-mp9pin{background:linear-gradient(180deg,rgba(99,102,241,.35),rgba(67,56,202,.25));color:#e0e7ff;border:1px solid rgba(165,180,252,.3)}',
+        /* bulles */
+        B9 + ' .chat-body-wrap{background:transparent !important}' + B9 + ' #chat-messages{background:transparent !important;padding-bottom:64px !important}',
+        B9 + ' .dm-bubble{font:500 15.5px/1.4 Inter,system-ui,sans-serif !important;padding:10px 14px !important;box-shadow:0 3px 10px rgba(76,29,149,.1) !important;background-image:none !important}',
+        B9 + ' .dm-bubble-row.theirs .dm-bubble{border-radius:20px 20px 20px 6px !important}' + B9 + ' .dm-bubble-row.mine .dm-bubble{border-radius:20px 20px 6px 20px !important}',
+        A9 + ' .dm-bubble-row.theirs .dm-bubble{background:#fff !important;border:1px solid #ddd0f7 !important;color:#1e1238 !important}' + A9 + ' .dm-bubble-row.mine .dm-bubble{background:linear-gradient(180deg,#9d6bff,#6d28d9) !important;border:0 !important;color:#fff !important}',
+        K9 + ' .dm-bubble-row.theirs .dm-bubble{background:rgba(255,255,255,.08) !important;border:1px solid rgba(165,180,252,.25) !important;color:#eef0ff !important}' + K9 + ' .dm-bubble-row.mine .dm-bubble{background:linear-gradient(180deg,#6366f1,#3730a3) !important;border:0 !important;color:#fff !important}',
+        B9 + ' .dm-sender-name{font:700 12.5px Inter,system-ui,sans-serif !important}' + A9 + ' .dm-sender-name{color:#4c3a73 !important}' + K9 + ' .dm-sender-name{color:#c7d2fe !important}',
+        B9 + ' .dm-sender-row .dm-avatar{width:26px !important;height:26px !important}',
+        B9 + ' .dm-bubble-time{font:500 11px Inter,system-ui,sans-serif !important}' + A9 + ' .dm-bubble-time{color:#8a7aaa !important}' + K9 + ' .dm-bubble-time{color:#8b93c9 !important}',
+        A9 + ' .dm-like-btn{color:#7c3aed !important}' + K9 + ' .dm-like-btn{color:#a5b4fc !important}' + A9 + ' .dm-menu-btn{color:#8a7aaa !important}' + K9 + ' .dm-menu-btn{color:#8b93c9 !important}',
+        /* réactions : en petit, au-dessus de la zone d'écriture */
+        B9 + ' #chat-reaction-rail{position:absolute !important;top:auto !important;right:auto !important;left:50% !important;bottom:10px !important;transform:translateX(-50%) !important;display:flex !important;flex-direction:row !important;gap:8px !important;width:auto !important;height:auto !important;z-index:5}',
+        B9 + ' #chat-reaction-rail .chat-reaction-btn{width:38px !important;height:38px !important;min-width:38px !important;border-radius:50% !important;margin:0 !important;box-shadow:0 3px 8px rgba(76,29,149,.12) !important}',
+        A9 + ' #chat-reaction-rail .chat-reaction-btn{background:#fff !important;border:1.5px solid #cdbdf3 !important;color:#7c3aed !important}' + K9 + ' #chat-reaction-rail .chat-reaction-btn{background:rgba(30,27,75,.9) !important;border:1.5px solid rgba(165,180,252,.35) !important;color:#a5b4fc !important}',
+        B9 + ' #chat-reaction-rail .chat-reaction-btn svg{width:18px !important;height:18px !important}',
+        /* zone d'écriture */
+        B9 + ' .chat-input-row{background:transparent !important;border-top:0 !important;padding:8px 14px 14px !important;gap:10px !important;align-items:center !important}',
+        B9 + ' #chat-input{min-height:50px !important;height:50px;border-radius:999px !important;padding:14px 18px !important;font:500 16px Inter,system-ui,sans-serif !important;resize:none !important;box-shadow:none !important}',
+        A9 + ' #chat-input{background:#fff !important;border:1.5px solid #cdbdf3 !important;color:#1e1238 !important}' + K9 + ' #chat-input{background:rgba(255,255,255,.06) !important;border:1.5px solid rgba(165,180,252,.35) !important;color:#eef0ff !important}',
+        A9 + ' #chat-input::placeholder{color:#8a7aaa !important}' + K9 + ' #chat-input::placeholder{color:#8b93c9 !important}',
+        B9 + ' #chat-send-btn{width:52px !important;height:52px !important;min-width:52px !important;border-radius:50% !important;border:0 !important;color:#fff !important}' + A9 + ' #chat-send-btn{background:linear-gradient(180deg,#9d6bff,#5b21b6) !important;box-shadow:0 6px 16px rgba(109,40,217,.35) !important}' + K9 + ' #chat-send-btn{background:linear-gradient(180deg,#818cf8,#4338ca) !important;box-shadow:0 6px 16px rgba(67,56,202,.4) !important}',
+        B9 + ' #chat-emoji-btn{width:44px !important;height:44px !important;min-width:44px !important;border-radius:50% !important;box-shadow:none !important}' + A9 + ' #chat-emoji-btn{background:#fff !important;border:1.5px solid #cdbdf3 !important}' + K9 + ' #chat-emoji-btn{background:rgba(255,255,255,.06) !important;border:1.5px solid rgba(165,180,252,.35) !important}',
+        K9 + ' .hmx-lvb{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.2) !important;color:#e5e7eb !important}',
+        /* ordinateur : une colonne comme le salon */
+        '@media (min-width:1024px){' + B9 + ' .chat-header,' + B9 + ' #hmx-mp9lab,' + B9 + ' #hmx-mp9pin,' + B9 + ' .chat-body-wrap,' + B9 + ' .chat-input-row{width:min(820px,calc(100% - 128px)) !important;max-width:none !important;margin-left:64px !important;margin-right:auto !important;box-sizing:border-box !important}' + B9 + ' .chat-header{padding:12px 0 10px !important}' + B9 + ' #hmx-mp9pin{margin-bottom:4px !important}' + B9 + ' .chat-input-row{padding:8px 0 16px !important}' + B9 + ' #chat-scroll-arrows{display:none !important}}'
+      ].join('\n');
+      document.head.appendChild(s9);
+    }
+    function mp9() {
+      var m = document.getElementById('chat-modal'); if (!m) return;
+      var openM = m.classList.contains('open');
+      if (!m.classList.contains('hmx-mp9')) m.classList.add('hmx-mp9');
+      var cx = null; try { cx = (typeof chatCtx !== 'undefined') ? chatCtx : null; } catch (e) { cx = null; }
+      var mb = document.getElementById('chat-mod-actions-btn'); if (mb && mb.textContent !== '⋯') { mb.textContent = '⋯'; mb.title = T('Bloquer / muter', 'Block / mute'); }
+      var inp = document.getElementById('chat-input'); if (inp) { var ph = T('Écris ton message…', 'Write your message…'); if (inp.getAttribute('placeholder') !== ph) inp.setAttribute('placeholder', ph); }
+      if (!openM || !cx) return;
+      var wrap = m.querySelector('.chat-body-wrap'); if (!wrap) return;
+      var L = FR() ? 'fr' : 'en', nm = cx.otherName || '', fan = !!cx.otherIsSubscriber, cr = cx.viewerType === 'creator';
+      var key = L + '|' + cx.profileId + '|' + cx.memberUid + '|' + fan;
+      var lab = document.getElementById('hmx-mp9lab');
+      if (!lab || lab.parentNode !== wrap.parentNode) { if (lab) lab.remove(); lab = document.createElement('div'); lab.id = 'hmx-mp9lab'; wrap.parentNode.insertBefore(lab, wrap); }
+      var pin = document.getElementById('hmx-mp9pin');
+      if (!pin || pin.parentNode !== wrap.parentNode) { if (pin) pin.remove(); pin = document.createElement('div'); pin.id = 'hmx-mp9pin'; wrap.parentNode.insertBefore(pin, wrap); }
+      if (pin.getAttribute('data-k') !== key) {
+        pin.setAttribute('data-k', key);
+        lab.textContent = T('MESSAGE PRIVÉ', 'PRIVATE MESSAGE');
+        var LK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        var tx = cr ? (fan ? T(nm + ' est ton fan : il passe en premier. Personne d’autre ne voit cette conversation.', nm + ' is your fan: reply to them first. Nobody else sees this conversation.') : T('Personne d’autre ne voit cette conversation. Réponds au moins un bonjour.', 'Nobody else sees this conversation. At least say hello.'))
+          : (fan ? T('Tu es fan de ' + nm + ' : tu passes en premier. Personne d’autre ne voit cette conversation.', 'You’re ' + nm + '’s fan: you come first. Nobody else sees this conversation.') : T('Personne d’autre ne voit cette conversation. Les fans abonnés passent en premier.', 'Nobody else sees this conversation. Subscribed fans come first.'));
+        pin.innerHTML = '<h4>' + LK + esc(T('Entre toi et ' + nm, 'Between you and ' + nm)) + '</h4><p>' + esc(tx) + '</p>';
+        var hn = m.querySelector('.hmx-who-name') || (document.getElementById('chat-header-name') || {}).parentNode;
+        if (hn) {
+          var sb = hn.querySelector(':scope > .hmx-mp9sub'); if (!sb) { sb = document.createElement('div'); sb.className = 'hmx-mp9sub'; hn.appendChild(sb); }
+          sb.innerHTML = LK.replace('width="14" height="14"', 'width="13" height="13"') + esc(fan ? (cr ? T('Message privé · fan prioritaire', 'Private message · priority fan') : T('Message privé · tu es fan', 'Private message · you’re a fan')) : T('Message privé', 'Private message'));
+        }
+      }
+    }
+    /* vieux boucliers (niveau) remplacés partout par les nouveaux badges */
+    function oldShields() {
+      var L = FR() ? 'fr' : 'en';
+      document.querySelectorAll('.chat-tier-shield:not([data-hmx-lv="' + L + '"])').forEach(function (el) {
+        var st = el.getAttribute('style') || '', mm = st.match(/#([0-9a-fA-F]{6})/), kind = /UXD/.test(el.getAttribute('title') || '') ? 'm' : 'c';
+        el.innerHTML = lv7(kind, mm ? mm[1] : '', 15); el.classList.add('hmx-lvh'); el.setAttribute('data-hmx-lv', L);
+        el.style.cssText = 'display:inline-flex;background:none;border:0;box-shadow:none;padding:0;width:auto;height:auto;color:inherit';
+      });
+      document.querySelectorAll('.uxd-stat-shield:not([data-hmx-lv="' + L + '"])').forEach(function (el) {
+        var n = parseFloat((el.textContent || '0').replace(',', '.')) || 0;
+        el.innerHTML = lv7('m', mTier(n), 15); el.setAttribute('data-hmx-lv', L);
+        el.style.cssText = 'display:inline-flex;background:none;border:0;box-shadow:none;padding:0;width:auto;height:auto';
+      });
+    }
+    /* anti « Log out » par erreur : un toucher qui ferme une page ne doit jamais déconnecter */
+    var NAV9 = 0;
+    var nav9 = function () { NAV9 = Date.now(); };
+    window.addEventListener('hashchange', nav9); window.addEventListener('popstate', nav9);
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('#vitrine-room-close, #chat-back-btn, .lg-back, [data-hmx-back], #chat-backdrop, .hmx-back');
+      if (t) nav9();
+    }, true);
+    ['click', 'pointerup', 'touchend'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (!on('mpV9')) return;
+        var t = e.target && e.target.closest && e.target.closest('#member-home-logout, #burger-logout-item');
+        if (t && Date.now() - NAV9 < 900) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    });
+    /* la barre du membre revient après un MP ouvert depuis ses pages */
+    var SH9 = null;
+    function bar9() {
+      var m = document.getElementById('chat-modal'), sh = document.getElementById('member-shell'); if (!m || !sh) return;
+      var o = m.classList.contains('open');
+      if (o && SH9 === null) SH9 = (getComputedStyle(sh).display !== 'none' && document.documentElement.classList.contains('hmx-mpo'));
+      if (!o && SH9 !== null) {
+        var was = SH9; SH9 = null;
+        if (was) {
+          if (sh.style.display === 'none') sh.style.display = 'block';
+          [30, 450].forEach(function (d) { setTimeout(function () { try { if (window.hmMenusEnhance) window.hmMenusEnhance(); var bb = document.getElementById('hm-mmenu-bar'); if (bb && bb.style.display === 'none' && document.getElementById('member-tab-body')) bb.style.display = ''; } catch (e) {} }, d); });
+        }
+      }
+    }
+    if (on('mpV9')) setInterval(function () { try { bar9(); } catch (e) {} }, 500);
+    function mp9Tick() { try { mp9(); } catch (e) {} try { oldShields(); } catch (e) {} try { bar9(); } catch (e) {} }
     var q = 0;
     function tick() {
       q = 0;
@@ -10665,6 +10797,7 @@
         if (on('pagesV4')) { menuCats(); document.documentElement.classList.add('hmx-cats'); }
         if (on('pagesV5')) dlg5();
         if (on('messagesV7')) msg7Tick();
+        if (on('mpV9')) mp9Tick();
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
@@ -10697,5 +10830,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83q' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83r' };
 })();

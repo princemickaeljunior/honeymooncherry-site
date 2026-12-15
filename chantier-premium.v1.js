@@ -283,6 +283,7 @@
     salonLiensLive: { bloque: true, nom: 'v82x : annonce épinglée du salon des fans avec liens de live (TikTok, YouTube, cam/autre) + lien HoneymoonCherry à copier (maquette 129, ordi + mobile)' },
     lienPerso: { bloque: true, nom: 'v82x : lien perso honeymooncherry.com/#@pseudo qui ouvre la page de la créatrice + lien à copier sur sa vitrine (maquette 130, ordi + mobile)' },
     coachMobile: { bloque: true, nom: 'v83a : MOBILE — Coach (maquette 144) : page fixe, thèmes qui glissent, spot léger (barres, titre, étapes en pastilles, texte au milieu, ‹ ❚❚ ›), J’aime/Copier/Partager à côté du titre, À suivre en ligne horizontale' },
+    monSpot: { bloque: true, nom: 'v83i : ORDI + MOBILE — membre : « Mon Spot », profil façon réseau social avec la même tête que la page créatrice (maquette 201 v2)' },
     menuMembreV2: { bloque: true, nom: 'v83h : ORDI + MOBILE — menu membre : 8 titres retirés (Popularity, Favorites, Profile, My public profile, My points, Collection, My complaints, Amicable), Seducer Profile → My personality, menu violet transparent, casque retiré de la barre (maquettes 199-200)' },
     menuSeulMembre: { bloque: true, nom: 'v83g (corrigé : le formulaire de connexion/inscription n’est plus touché) : MOBILE — membre : toutes les pages du menu membre supprimées, seul le menu ≡ et ses titres restent' },
     pointsMembre: { bloque: true, nom: 'v83e : 4 pages à l’identique des maquettes 185-188, plus de bloc en haut, ancienne page Mon profil cachée derrière la 186 ; + page Mon profil habillée (maquette 186) + Mon profil public (185) ; MOBILE — membre : pages Mes points (jauge, paliers, badges, gains) et Règles & droits (maquettes 195-196), 2 entrées ajoutées au menu membre, aucune écriture Firebase' },
@@ -9030,6 +9031,19 @@
       'html.hmx-mv2m #hm-mmenu-open,html.hmx-mv2m #hm-mmenu-bar .hm-mbar-msg,html.hmx-mv2m #member-home-logout,html.hmx-mv2m #hm-mmenu-bar :has(> #member-lang-select){background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}',
       'html.hmx-mv2m #hm-mmenu-bar .hm-smenu-ico{background:rgba(196,168,245,.35) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important;box-shadow:none !important}html.hmx-mv2m #hm-mmenu-bar .hm-lang-globe,html.hmx-mv2m #hm-mmenu-bar .hm-mbar-msg *,html.hmx-mv2m #hm-mmenu-bar #hm-mmenu-open *{color:#fff !important}',
       '@media (min-width:1024px){#hmx-mpt .fr{left:50% !important;right:auto !important;width:min(760px,calc(100vw - 48px));transform:translateX(-50%)}}',
+      '#hmx-mpt.hmx-spot{background:linear-gradient(180deg,#231a38 0%,#1d1530 50%,#140d1c 100%)}#hmx-mpt.hmx-spot .fr{left:0 !important;right:0 !important;bottom:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}#hmx-mpt.hmx-spot .sc{padding:0 0 30px !important}',
+      '@media (min-width:1024px){#hmx-mpt.hmx-spot .fr{left:50% !important;width:min(560px,100vw) !important;transform:translateX(-50%)}}',
+      '#hmx-mpt .sh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08)}#hmx-mpt .sh b{font:800 22px Inter,system-ui,sans-serif}#hmx-mpt .vb{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(214,169,78,.6);color:#ecd39a;font:600 13px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .sw{padding:0 18px}#hmx-mpt .r1{display:flex;gap:18px;align-items:center;margin-top:28px}#hmx-mpt .sav{width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(#ecd39a,#e86a8a,#ecd39a);flex:none}#hmx-mpt .sav span{display:flex;width:100%;height:100%;border-radius:50%;border:4px solid #231a38;background:radial-gradient(circle at 40% 35%,#7a2a48,#3a1628);align-items:center;justify-content:center;font:700 44px Georgia,serif;color:#ecd39a;overflow:hidden}#hmx-mpt .sav img{width:100%;height:100%;object-fit:cover}',
+      '#hmx-mpt .snm{display:flex;align-items:center;gap:10px;font:700 19px Inter,system-ui,sans-serif}#hmx-mpt .snm i{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-style:normal;color:#ecd39a;font-size:14px;background:rgba(255,255,255,.05)}',
+      '#hmx-mpt .sst{display:flex;gap:26px;margin-top:10px}#hmx-mpt .sst b{display:block;font:800 21px Inter,system-ui,sans-serif}#hmx-mpt .sst span{font:500 14px Inter,system-ui,sans-serif;color:#cfc3d6}',
+      '#hmx-mpt .who{margin-top:20px;font:500 15px Inter,system-ui,sans-serif;color:#a99db5}#hmx-mpt .sbio{font:500 15px/1.5 Inter,system-ui,sans-serif;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#hmx-mpt .sbio.open{display:block}#hmx-mpt .smore{background:none;border:0;padding:0;color:#a99db5;font:500 15px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .sbt{display:grid;grid-template-columns:1fr 52px;gap:10px;margin-top:18px}#hmx-mpt .sbt div{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 17px Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.14);background:rgba(60,40,90,.35);color:#fff}#hmx-mpt .sbt .f{background:linear-gradient(180deg,#f0d79a,#c9a35e);color:#2a1a10;border:0}',
+      '#hmx-mpt .shl{display:flex;gap:26px;margin-top:20px}#hmx-mpt .shl button{background:none;border:0;padding:0;text-align:center;font:500 14px Inter,system-ui,sans-serif;color:#d8cfe0}#hmx-mpt .shl span{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#7a2048,#4a1430);border:3px solid #2a1f3a;box-shadow:0 0 0 2px rgba(255,255,255,.1);font-size:24px;margin-bottom:8px;color:#ecd39a}',
+      '#hmx-mpt .slk{margin:20px 18px 0;height:60px;border-radius:18px;border:1.5px dashed rgba(255,255,255,.35);display:flex;align-items:center;padding:0 8px 0 16px;gap:10px;font:700 15px Inter,system-ui,sans-serif;background:#1a1328}#hmx-mpt .slk em{flex:1;min-width:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hmx-mpt .slk button{flex:none;background:#fff;color:#3a2470;border:0;border-radius:12px;padding:10px 14px;font:800 15px Inter,system-ui,sans-serif}',
+      '#hmx-mpt .stb{display:flex;margin-top:16px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}#hmx-mpt .stb button{flex:1;background:none;border:0;padding:14px 0;color:#a99db5;display:flex;justify-content:center}#hmx-mpt .stb button.on{color:#ecd39a;box-shadow:inset 0 -3px 0 #ecd39a}',
+      '#hmx-mpt .sab{margin:18px 0;border:1px solid rgba(214,169,78,.45);border-radius:22px;padding:18px;background:rgba(40,28,60,.5)}#hmx-mpt .sab h3{margin:0 0 14px;font:800 19px Inter,system-ui,sans-serif}#hmx-mpt .sab .row{display:flex;gap:14px;margin-bottom:14px}#hmx-mpt .sab .row p{margin:0;font:500 13px Inter,system-ui,sans-serif;color:#a99db5}#hmx-mpt .sab .row b{display:block;font:600 15px Inter,system-ui,sans-serif;margin-top:4px}#hmx-mpt .pl{display:inline-block;padding:6px 13px;border-radius:999px;background:#2e2350;border:1px solid rgba(255,255,255,.14);font:600 13.5px Inter,system-ui,sans-serif;margin:6px 6px 0 0}',
+      '#hmx-mpt .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}#hmx-mpt .sg div{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#4a1c3a,#7a2a55)}#hmx-mpt .sg img{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .se{font:500 14px Inter,system-ui,sans-serif;color:#a99db5;text-align:center;padding:30px 0}',
       '#hmx-mhd{position:fixed;left:0;right:0;z-index:203;color:#fff;font-family:Inter,system-ui,sans-serif;pointer-events:none}#hmx-mhd .hd{position:absolute;top:0;pointer-events:auto}',
       'html.hmx-mvs #member-shell{background:radial-gradient(60% 45% at 12% 6%,rgba(122,70,214,.8) 0%,transparent 70%),radial-gradient(55% 45% at 92% 20%,rgba(90,72,196,.7) 0%,transparent 70%),radial-gradient(60% 50% at 30% 96%,rgba(236,72,153,.3) 0%,transparent 70%),linear-gradient(180deg,#3a2468 0%,#2a1a4e 55%,#1e1338 100%) fixed !important}',
       'html.hmx-mvs,html.hmx-mvs body{overflow:hidden !important;background:#2a1a4e !important}',
@@ -9210,6 +9224,50 @@
       var mo = el.querySelector('[data-hmx-more]');
       if (mo) mo.onclick = function () { close(); };
     }
+    /* v83i : « Mon Spot » — profil du membre façon réseau social, même tête que la page créatrice (maquette 201 v2) */
+    var SVG_U = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+    var SVG_G = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+    function spotLink(d) { return 'https://honeymooncherry.com/#membre/' + encodeURIComponent(String(d.username || uid()).toLowerCase()); }
+    function spotHtml(d, c, pts) {
+      var t = TIERS[tierOf(pts)], bq = d.bioQuestions || {};
+      var ini = esc(String(d.username || '?').charAt(0).toUpperCase());
+      var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : ini;
+      var bio = String(d.bio || '').trim() || [bq.hobbies, bq.passions, bq.dreams].filter(Boolean).join(' · ');
+      var tags = [];
+      [bq.passions, bq.hobbies].forEach(function (x) { String(x || '').split(/[,;·]/).forEach(function (y) { y = y.trim(); if (y && tags.length < 6 && tags.indexOf(y) < 0) tags.push(y); }); });
+      var ph = (d.photos || []).map(function (x) { var u = typeof x === 'string' ? x : (x && x.url) || ''; return u ? '<div><img src="' + esc(u) + '" alt="" loading="lazy"></div>' : ''; }).join('');
+      var lk = spotLink(d);
+      return '<div class="sh"><b>' + esc(d.username || '') + '</b><span class="vb">● ' + (FR() ? t[1] : t[2]) + '</span></div>' +
+        '<div class="sw"><div class="r1"><div class="sav"><span>' + av + '</span></div><div><div class="snm">' + esc(d.username || '') + ' <i>♡</i></div>' +
+        '<div class="sst"><div><b>' + c.ph + '</b><span>posts</span></div><div><b>' + c.fol + '</b><span>followers</span></div><div><b>' + (+d.likesReceived || 0) + '</b><span>likes</span></div></div></div></div>' +
+        '<div class="who">' + T('Membre', 'Member') + (d.location ? ' · ' + esc(d.location) : '') + '</div>' +
+        (bio ? '<div class="sbio" data-hmx-bio>' + esc(bio) + '</div><button type="button" class="smore" data-hmx-bmore>' + T('plus', 'more') + '</button>' : '') +
+        '<div class="sbt"><div class="f">' + T('Suivre', 'Follow') + '</div><div>♡</div></div>' +
+        '<div class="shl"><button type="button" data-hmx-st="feed" data-hmx-sk="vd"><span>▶</span>Reels</button><button type="button" data-hmx-st="feed" data-hmx-sk="ph"><span>▦</span>Catalogue</button></div></div>' +
+        '<div class="slk"><em>' + esc(lk.replace(/^https:\/\//, '')) + '</em><button type="button" data-hmx-copy>' + T('Copier le lien', 'Copy link') + '</button></div>' +
+        '<div class="sw"><div class="stb"><button type="button" class="on" data-hmx-st="about" aria-label="' + T('Profil', 'Profile') + '">' + SVG_U + '</button><button type="button" data-hmx-st="feed" aria-label="' + T('Fil d’actu', 'News feed') + '">' + SVG_G + '</button></div>' +
+        '<div data-hmx-sp="about"><div class="sab"><h3>' + T('À propos de lui', 'About him') + '</h3>' +
+        '<div class="row"><span>📍</span><div><p>' + T('L’essentiel', 'Basics') + '</p><b>' + (esc(d.location || '') || T('Pas encore renseigné', 'Not filled in yet')) + '</b></div></div>' +
+        '<div class="row"><span>✨</span><div><p>' + T('Passions', 'Passions') + '</p>' + (tags.length ? tags.map(function (x) { return '<span class="pl">' + esc(x) + '</span>'; }).join('') : '<b>' + T('Pas encore renseigné', 'Not filled in yet') + '</b>') + '</div></div></div></div>' +
+        '<div data-hmx-sp="feed" style="display:none"><div class="sg" data-hmx-sk2="ph">' + ph + '</div>' + (ph ? '' : '<div class="se" data-hmx-sk2="ph">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') +
+        '<div class="se" data-hmx-sk2="vd" style="display:none">' + T('Pas encore de reel.', 'No reel yet.') + '</div></div></div>';
+    }
+    document.addEventListener('click', function (e) {
+      var el = document.getElementById('hmx-mpt'); if (!el || page !== 'spot' || !e.target || !e.target.closest) return;
+      var st = e.target.closest('[data-hmx-st]'), cp = e.target.closest('[data-hmx-copy]'), bm = e.target.closest('[data-hmx-bmore]');
+      if (st) {
+        var k = st.getAttribute('data-hmx-st'), sk = st.getAttribute('data-hmx-sk') || 'ph';
+        el.querySelectorAll('.stb [data-hmx-st]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-hmx-st') === k); });
+        el.querySelectorAll('[data-hmx-sp]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-sp') === k ? '' : 'none'; });
+        el.querySelectorAll('[data-hmx-sk2]').forEach(function (x) { x.style.display = x.getAttribute('data-hmx-sk2') === sk ? '' : 'none'; });
+        if (st.closest('.shl')) { var tb = el.querySelector('.stb'); if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      } else if (cp && cur.data) {
+        var lk = spotLink(cur.data), ok = function () { say(T('Lien copié', 'Link copied')); };
+        try { navigator.clipboard.writeText(lk).then(ok, function () { window.prompt('', lk); }); } catch (x) { window.prompt('', lk); }
+      } else if (bm) {
+        var b = el.querySelector('[data-hmx-bio]'); if (b) b.classList.add('open'); bm.remove();
+      }
+    });
     function rulesHtml() {
       var L = FR() ? [
         ['📜 Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte. Respect des créatrices et des membres.'],
@@ -9233,9 +9291,11 @@
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
       var ota = page === 'set' ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : rulesHtml();
+      var body = page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : rulesHtml();
+      el.classList.toggle('hmx-spot', page === 'spot');
       el.innerHTML = '<div class="fr"><div class="sc">' + body + '</div></div>';
       el.querySelector('.fr').style.top = (y + 6) + 'px';
+      if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
       if (page === 'set') { var nta = el.querySelector('textarea.bio'); nta.value = keep !== null ? keep : (d.bio || ''); if (keep !== null) nta.__hmxDirty = true; nta.addEventListener('input', function () { nta.__hmxDirty = true; }); wireSet(el); }
       if (page !== 'pts') return;
       var seen = ls('hmx_pts_seen_' + uid()), from = anim && seen && seen < pts ? seen : (anim ? 0 : pts);
@@ -9248,13 +9308,14 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
-    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile' };
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }
     function open(which) {
-      if (SEUL()) return;
-      if (!MOB() && !(on('menuMembreV2') && which === 'rules')) return;
+      var spot = which === 'spot' && on('monSpot');
+      if (SEUL() && !spot) return;
+      if (!MOB() && !spot && !(on('menuMembreV2') && which === 'rules')) return;
       if (!cur.data) {
         /* données pas encore reçues : on prend le membre connecté et on lit sa fiche (lecture seule) */
         try {
@@ -9288,14 +9349,17 @@
       page = null;
       var el = document.getElementById('hmx-mpt'); if (el) el.remove();
       document.documentElement.classList.remove('hmx-mpo');
-      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      ['hmx-mt-pub', 'hmx-mt-pts', 'hmx-mt-rules', 'hmx-mt-spot'].forEach(function (id) { var b = document.getElementById(id); if (b) b.classList.remove('active'); });
+      var spx = document.getElementById('hmx-mpt'); if (spx) spx.classList.remove('hmx-spot');
     }
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
     function addBtns() {
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
-      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights') };
-      [['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
-        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules') return;
+      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot') };
+      var sdc = document.getElementById('member-tab-seducer');
+      [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
+        if (a[0] === 'hmx-mt-spot' && !on('monSpot')) return;
+        if (on('menuMembreV2') && a[0] !== 'hmx-mt-rules' && a[0] !== 'hmx-mt-spot') return;
         if (a[0] === 'hmx-mt-pts') a[1] = document.getElementById('hmx-mt-pub') || pr;
         var b = document.getElementById(a[0]);
         if (b) { var s = b.querySelector('.hm-tab-lbl'); if (s && s.textContent !== lbl[a[0]]) s.textContent = lbl[a[0]]; return; }
@@ -9310,6 +9374,7 @@
       var b = e.target && e.target.closest && e.target.closest('.member-tab');
       if (!b) return;
       if (b.id === 'member-tab-profile' && MOB()) { setTimeout(function () { open('set'); }, 0); return; }
+      if (b.id === 'hmx-mt-spot') { open('spot'); return; }
       if (b.id === 'hmx-mt-pub') open('pub');
       else if (b.id === 'hmx-mt-pts') open('pts');
       else if (b.id === 'hmx-mt-rules') open('rules');
@@ -9368,18 +9433,18 @@
         addBtns();
         var shx = document.getElementById('member-shell');
         var done = SEUL() && shx && getComputedStyle(shx).display !== 'none' && purge();
-        if (done) { if (page) close(); }
+        if (done) { if (page && page !== 'spot') close(); }
         else if (document.documentElement.classList.contains('hmx-mvx')) { document.documentElement.classList.remove('hmx-mvx'); var bgx = document.getElementById('hmx-mbg'); if (bgx) bgx.remove(); }
         if (!document.documentElement.classList.contains('hmx-mvx')) skin();
         if (page) {
           var sh = document.getElementById('member-shell');
-          if ((!MOB() && page !== 'rules') || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
+          if ((!MOB() && page !== 'rules' && page !== 'spot') || !sh || getComputedStyle(sh).display === 'none' || !document.getElementById('member-tab-body')) close();
           else { var el = document.getElementById('hmx-mpt'); if (el && el.dataset.lang !== (FR() ? 'fr' : 'en')) render(false); }
         }
       } catch (e) {}
     }
     if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && page !== 'rules') close(); else render(false); } });
+    window.addEventListener('resize', function () { try { skin(); } catch (e) {} if (page) { if (!MOB() && page !== 'rules' && page !== 'spot') close(); else render(false); } });
     tick();
     window.hmxMemberPoints = { open: open, close: close };
   }
@@ -9397,5 +9462,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83h' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83i' };
 })();

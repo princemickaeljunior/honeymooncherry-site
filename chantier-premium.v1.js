@@ -291,6 +291,7 @@
     hobbyAdd: { bloque: true, nom: 'v83x : MOBILE + ORDI — Studio : Hobbies, grande barre premium « Write a hobby… » + bouton « ＋ Add » qui ajoute ET enregistre le hobby (maquette 131)' },
     accueilOrbit: { bloque: true, nom: 'v83z : MOBILE + ORDI — accueil (maquette 133 v9, validée) : iPhone titane plus long et réaliste avec le site dans l’écran, les 4 apps du site (Catalogue, Reels, Chat, Fan lounge) plus grandes, qui passent DEVANT puis DERRIÈRE l’iPhone sans à-coup, plus loin du texte et toujours à l’intérieur du cadre ; plus de cercles (cachés) ; LED douce ; immobile si « réduire les animations »' },
     archiveViolet: { bloque: true, nom: 'v83z : ORDI — Archive : boutons de filtre All / Reels / Photos / Vault en violet transparent au lieu de l’or' },
+    menuSecours: { bloque: true, nom: 'v84b : ORDI + MOBILE — menu membre « filet de sécurité » : si un calque invisible attrape le clic sur un titre du menu, le clic est renvoyé au bon titre ; si une page demandée ne s’ouvre pas, elle est rouverte et le menu se ferme ; chaque clic est écrit dans la console (« HMX menu ») pour le diagnostic' },
     spotOrdi: { bloque: true, nom: 'v84a : ORDI — My Spot (maquette 134, validée) : profil dans la carte de gauche comme les autres pages, et le contenu (ronds Profile / Reels / Catalogue, lien, onglets, reel, À propos) en haut à droite ; le haut de profil du Spot est caché à droite (pas supprimé) ; mobile inchangé' },
     avatarPlus: { bloque: true, nom: 'v83z : MOBILE + ORDI — profil créatrice : « + » violet sur le cercle de la photo, qui ouvre directement le choix d’une photo puis l’enregistre comme photo de profil' },
     accueilPhrase: { bloque: true, nom: 'v83y : MOBILE + ORDI — accueil : nouvelle phrase « Be more than a follower. Earn points, level up your name — they’ll know you. 💜 » (FR : « Sois plus qu’un follower… ») à la place de « Follow us and stay connected… »' },
@@ -10423,6 +10424,33 @@
       else if (b.id === 'hmx-mt-rules') open('rules');
       else if (page) close();
     }, true);
+    /* v84b (menuSecours) : filet de sécurité du menu membre */
+    if (on('menuSecours')) {
+      var MS_PG = { 'hmx-mt-fcr': 'fcr', 'hmx-mt-fmb': 'fmb', 'hmx-mt-studio': 'studio', 'member-tab-seducer': 'vibe', 'hmx-mt-score': 'score', 'member-tab-messages': 'msg', 'hmx-mt-rules': 'rules', 'member-tab-legal': 'legal', 'member-tab-tools': 'coach', 'hmx-mt-spot': 'spot' };
+      window.addEventListener('click', function (e) {
+        try {
+          var mm = document.getElementById('hm-mmenu'); if (!mm) return;
+          var b = e.target && e.target.closest && e.target.closest('.member-tab');
+          if (!b) {
+            /* clic attrapé par un autre élément posé par-dessus un titre du menu ? */
+            var els = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [];
+            for (var i = 0; i < els.length; i++) { var bb = els[i].closest && els[i].closest('.member-tab'); if (bb && mm.contains(bb)) { b = bb; break; } }
+            if (!b) return;
+            console.log('HMX menu : clic attrapé par', e.target.tagName, e.target.id || '', String(e.target.className || '').slice(0, 40), '→ renvoyé à', b.id);
+            e.preventDefault(); e.stopPropagation(); b.click(); return;
+          }
+          var want = MS_PG[b.id];
+          console.log('HMX menu : clic sur', b.id, '| page demandée :', want || '(autre)', '| données membre :', !!cur.data, '| écran :', window.innerWidth + 'x' + window.innerHeight);
+          if (!want) return;
+          setTimeout(function () {
+            var el = document.getElementById('hmx-mpt'), okp = page === want && el && el.innerHTML.length > 0;
+            if (!okp) { console.log('HMX menu : la page', want, 'ne s’est pas ouverte (page actuelle :', page, ') → nouvel essai'); try { open(want); } catch (x) { console.error('HMX menu : erreur à l’ouverture de', want, x); } }
+            var m2 = document.getElementById('hm-mmenu');
+            if (m2 && m2.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); }
+          }, 350);
+        } catch (x) { console.error('HMX menu', x); }
+      }, true);
+    }
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest && e.target.closest('[data-hmx-pt]');
       if (!t) return;

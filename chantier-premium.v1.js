@@ -297,6 +297,7 @@
     etape1ter: { bloque: true, nom: 'v84k : ORDI — maquette 149 validée : page du média en PLEIN ÉCRAN, même modèle créatrice et membre (média à gauche ; à droite auteur · Follow · ⋯, présentation, commentaires, ♡ 💬 ✈️, écrire) ; à droite des posts tout en verre transparent violet (salon créatrice, décor membre avec motifs) ; FEED : clic sur un reel = page du média, « Voir plus » d’une carte vide = « Créatrice à venir » ; cartes « à venir » pour compléter Créatrices / Membres à découvrir' },
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
+    etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
     spotFlux: { bloque: true, nom: 'v84f : ORDI — maquette 139 v2 (validée) : flux de la vitrine = Teasers (horizontal) + Créatrices (vertical) + Membres/Spots (vertical), Publicité & partenaires sous le hero (bandeau du flux caché) ; fiche publique spots/{uid} écrite par le membre (rien de privé) ; interrupteur Studio « Montrer mon Spot dans le flux » ; page Spot public #membre/pseudo en lecture seule avec Follow, ♡, Partager, Signaler (Message = étape B)' },
     spotPublic: { bloque: true, nom: 'v84f : ORDI + MOBILE — maquette 138 : le Spot est la page PUBLIQUE du membre, en lecture seule (plus de bouton Edit : on modifie seulement dans le Studio) ; Follow / Message / ♡ sont les boutons des visiteurs (sur son propre Spot le membre voit « C’est ton Spot » au lieu de se suivre, s’écrire ou se liker) ; menu : section « Public » avec Spot seul ; ORDI + MOBILE : icône message entre la langue et Log out cachée' },
     legalSansFlash: { bloque: true, nom: 'v84e : ORDI — Cadre légal : les liens « Textes officiels » ouvrent le texte sans passage par la page ni par la barre du haut (barre cachée tant que le texte est ouvert, fondu coupé)' },
@@ -11378,7 +11379,9 @@
         var x = e[1], cr = e[0] === 'c', k = e2Key(e), u = e2Media(e), v = viewer();
         var c0 = CMC[k] || { n: 0, l: [] }, st = e2State(e), nm = cr ? (x.name || '') : (x.username || ''), av = cr ? x.photo : x.photoURL, ini = esc(String(nm || '?').charAt(0).toUpperCase());
         var med = u ? (e[3] === 'v' ? '<video src="' + esc(u) + '" controls playsinline autoplay></video>' : '<img src="' + esc(u) + '" alt="">') : '<div class="sn ' + (cr ? 'cr' : 'mb') + '"><span>' + e2Ic('clock', 30) + '</span>' + T('Média à venir', 'Media coming soon') + '</div>';
-        return '<div class="ml">' + med + '<button type="button" class="bk" data-mv="x">' + e2Ic('back', 18) + ' ' + T('Retour', 'Back') + '</button></div>' +
+        var bkB = '<button type="button" class="bk" data-mv="x">' + e2Ic('back', 18) + ' ' + T('Retour', 'Back') + '</button>';
+        var left = on('etape1quater') ? '<div class="ml">' + bkB + '<div class="fr">' + (u && e[3] !== 'v' ? '<div class="bl" style="background-image:url(\'' + esc(u).replace(/'/g, '%27') + '\')"></div>' : '') + med + '</div></div>' : '<div class="ml">' + med + bkB + '</div>';
+        return left +
           '<div class="rp"><div class="h1"><div class="av" data-mv="open" style="' + e2Ring(av, cr ? 'linear-gradient(135deg,#1e40af,#9f1239)' : 'linear-gradient(135deg,#f97316,#ec4899)') + '">' + (av ? '' : ini) + '</div><div class="nm" data-mv="open"><b>' + esc(nm) + '</b><small>' + e2Sub(e) + '</small></div>' + (cr ? '<span class="tg">CREATOR</span>' : '') +
           '<button type="button" class="fl' + (st.fo ? ' on' : '') + '" data-mv="fol">' + (st.fo ? T('Abonné ✓', 'Following ✓') : 'Follow') + '</button><button type="button" class="dt" data-mv="rep" title="' + T('Signaler', 'Report') + '">' + vxIc('dots') + '</button></div>' +
           (!cr && x.bio ? '<div class="cap"><b>' + esc(nm) + '</b>' + esc(x.bio) + '</div>' : '') +
@@ -11430,6 +11433,49 @@
         ev.preventDefault(); ev.stopPropagation(); e3Comer(k.closest('.hmx-e4p').classList.contains('mb'));
       }, true);
       var e4st = document.createElement('style'); e4st.textContent = '.hmx-e4p .md.sn{cursor:pointer}.hmx-e4p .hd{cursor:default}.hmx-e4p .dec .ph{color:#fff}'; (document.head || document.documentElement).appendChild(e4st);
+      /* ---------- 11. v84n (etape1quater) : maquette 150 ---------- */
+      var TRB = 'background:rgba(255,255,255,.10) !important;border:1.5px solid rgba(233,213,255,.45) !important;color:#fff !important;box-shadow:none !important';
+      var BKS = 'flex:0 0 auto !important;height:40px !important;padding:0 16px 0 12px !important;border-radius:999px !important;background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.3) !important;color:#fff !important;display:inline-flex !important;align-items:center !important;gap:8px !important;font:800 14px Inter,system-ui,sans-serif !important;backdrop-filter:blur(8px);box-shadow:none !important;cursor:pointer';
+      var e5Css = '' +
+        /* page du média : Retour au-dessus, cadre fixe */
+        'html.hmx-e1n #hmx-mv.fs .ml{flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;padding:16px 24px 24px !important;gap:14px}' +
+        'html.hmx-e1n #hmx-mv.fs .bk{position:static !important;align-self:flex-start;' + BKS + '}' +
+        'html.hmx-e1n #hmx-mv.fs .fr{flex:1 1 auto;min-height:0;position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0d0620;box-shadow:0 30px 80px rgba(0,0,0,.5)}' +
+        'html.hmx-e1n #hmx-mv.fs .fr .bl{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) brightness(.55)}' +
+        'html.hmx-e1n #hmx-mv.fs .fr img,html.hmx-e1n #hmx-mv.fs .fr video{position:relative;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:contain;border-radius:0 !important;box-shadow:none !important;background:transparent !important}' +
+        'html.hmx-e1n #hmx-mv.fs .fr .sn{width:100% !important;height:100% !important;border-radius:0 !important}' +
+        /* salon : logo lilas + bouton transparent */
+        'html.hmx-e1n .hmx-e2p .sl .im svg *{fill:rgba(233,213,255,.32) !important;stroke:#e9d5ff !important}html.hmx-e1n .hmx-e2p .sl .k{color:#e9d5ff !important}' +
+        'html.hmx-e1n .hmx-e2p .inv button{' + TRB + '}' +
+        /* pages « à venir » et Spot : même bouton Retour, bouton transparent */
+        'html.hmx-e1n #hmx-cs .go{' + TRB + '}' +
+        'html.hmx-e1n #hmx-cs .bar{display:inline-flex !important;align-items:center;gap:0 !important;padding:0 !important;margin-bottom:14px}html.hmx-e1n #hmx-cs .bar .bk{' + BKS + ';padding:0 6px 0 12px !important;border-radius:999px 0 0 999px !important;border-right:0 !important;width:auto !important}html.hmx-e1n #hmx-cs .bar b{' + BKS + ';padding:0 16px 0 2px !important;border-radius:0 999px 999px 0 !important;border-left:0 !important}' +
+        'html.hmx-e1n #hmx-pspot .bk{' + BKS + ';position:fixed !important;left:24px !important;top:16px !important;z-index:30 !important}' +
+        'html.hmx-e1n #hmx-cs .bar{position:fixed !important;left:24px !important;top:16px !important;z-index:30 !important;margin:0 !important}' +
+        'html.hmx-cs-on #hmx-e1u,html:has(#hmx-pspot) #hmx-e1u{display:none !important}' +
+        /* Signaler : comme « Se connecter » */
+        'html.hmx-e1n #report-modal.open{background:linear-gradient(180deg,#f7f3ff,#ece6fb) !important;border:0 !important;border-radius:28px !important;box-shadow:0 30px 80px rgba(0,0,0,.45) !important;color:#2e1065 !important}' +
+        'html.hmx-e1n #report-modal .hmx-qhd{background:transparent !important;border:0 !important;box-shadow:none !important}' +
+        'html.hmx-e1n #report-modal .hmx-qav,html.hmx-e1n #report-modal .hmx-qav i{border-radius:18px !important;background:linear-gradient(135deg,#a78bfa,#7c3aed) !important;box-shadow:0 10px 24px rgba(124,58,237,.35) !important;border:0 !important;color:#fff !important}' +
+        'html.hmx-e1n #report-modal .hmx-qeb{color:#6d28d9 !important}html.hmx-e1n #report-modal .hmx-qh2{color:#2e1065 !important}' +
+        'html.hmx-e1n #report-modal-body p{color:#5b4a85 !important}html.hmx-e1n #report-modal .hmx-qfc{background:transparent !important;border:0 !important;box-shadow:none !important}' +
+        'html.hmx-e1n #report-modal label{color:#4c1d95 !important;opacity:.8}' +
+        'html.hmx-e1n #report-modal #report-profile,html.hmx-e1n #report-modal #report-details,html.hmx-e1n #report-modal #report-contact,html.hmx-e1n #report-modal .hm-file{background-color:#fff !important;color:#2e1065 !important;border:1px solid #e4dcfa !important;box-shadow:none !important}' +
+        'html.hmx-e1n #report-modal input::placeholder,html.hmx-e1n #report-modal textarea::placeholder{color:#8a7bb3 !important}' +
+        'html.hmx-e1n #report-modal .hm-file-btn{background:#f1ebff !important;color:#4c1d95 !important;border:0 !important}html.hmx-e1n #report-modal .hm-file-name{color:#6b5b95 !important}' +
+        'html.hmx-e1n #report-modal .hmx-rch button{background:#fff !important;color:#3b0764 !important;border:1px solid #e4dcfa !important}html.hmx-e1n #report-modal .hmx-rch button.on{background:#f1ebff !important;border-color:#8b5cf6 !important;box-shadow:0 0 0 2px rgba(139,92,246,.25) !important}' +
+        'html.hmx-e1n #report-modal #report-cancel{background:#fff !important;color:#6d28d9 !important;border:1px solid #d8ccfa !important}' +
+        'html.hmx-e1n #report-modal #report-send{background:linear-gradient(135deg,#a78bfa,#7c3aed) !important;color:#fff !important;border:0 !important;box-shadow:0 12px 26px rgba(124,58,237,.35) !important}html.hmx-e1n #report-modal #report-send *{color:#fff !important}' +
+        'html.hmx-e1n #hmx-rx{background:#fff !important;color:#4c1d95 !important;border:1px solid #e4dcfa !important}';
+      var e5st = document.createElement('style'); e5st.id = 'hmx-84n-css'; e5st.textContent = e5Css; (document.head || document.documentElement).appendChild(e5st);
+      /* Signaler : on revient au même endroit de la page en fermant */
+      var rpY = 0, rpOpen = false, rpSaved = 0;
+      window.addEventListener('scroll', function () { var rm = document.getElementById('report-modal'); if (!rm || !rm.classList.contains('open')) rpY = window.scrollY; }, { passive: true });
+      setInterval(function () {
+        if (!on('etape1quater')) return; var rm = document.getElementById('report-modal'); if (!rm) return; var o = rm.classList.contains('open');
+        if (o && !rpOpen) { rpOpen = true; rpSaved = rpY; }
+        else if (!o && rpOpen) { rpOpen = false; var y = rpSaved; try { window.scrollTo(0, y); setTimeout(function () { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, 250); } catch (x) {} }
+      }, 60);
       /* Signaler : raisons en boutons + ✕ */
       setInterval(function () {
         if (!on('etape1bis')) return; var rm = document.getElementById('report-modal'); if (!rm || !rm.classList.contains('open')) return;
@@ -11442,7 +11488,7 @@
       }, 300);
       /* barre du haut : recherche + ↑ */
       var e1Top = function () {
-        var de = document.documentElement; if (!de.classList.contains('hmx-e1')) de.classList.add('hmx-e1'); if (de.classList.contains('hmx-e1b') !== on('etape1bis')) de.classList.toggle('hmx-e1b', on('etape1bis')); if (de.classList.contains('hmx-e1t') !== on('etape1ter')) de.classList.toggle('hmx-e1t', on('etape1ter'));
+        var de = document.documentElement; if (!de.classList.contains('hmx-e1')) de.classList.add('hmx-e1'); if (de.classList.contains('hmx-e1b') !== on('etape1bis')) de.classList.toggle('hmx-e1b', on('etape1bis')); if (de.classList.contains('hmx-e1t') !== on('etape1ter')) de.classList.toggle('hmx-e1t', on('etape1ter')); if (de.classList.contains('hmx-e1n') !== on('etape1quater')) de.classList.toggle('hmx-e1n', on('etape1quater'));
         var sb = document.getElementById('hmx-e1s'), ub = document.getElementById('hmx-e1u');
         if (!sb) {
           sb = document.createElement('div'); sb.id = 'hmx-e1s'; sb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" autocomplete="off" spellcheck="false">';

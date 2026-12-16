@@ -291,6 +291,13 @@
     hobbyAdd: { bloque: true, nom: 'v83x : MOBILE + ORDI — Studio : Hobbies, grande barre premium « Write a hobby… » + bouton « ＋ Add » qui ajoute ET enregistre le hobby (maquette 131)' },
     accueilOrbit: { bloque: true, nom: 'v83z : MOBILE + ORDI — accueil (maquette 133 v9, validée) : iPhone titane plus long et réaliste avec le site dans l’écran, les 4 apps du site (Catalogue, Reels, Chat, Fan lounge) plus grandes, qui passent DEVANT puis DERRIÈRE l’iPhone sans à-coup, plus loin du texte et toujours à l’intérieur du cadre ; plus de cercles (cachés) ; LED douce ; immobile si « réduire les animations »' },
     archiveViolet: { bloque: true, nom: 'v83z : ORDI — Archive : boutons de filtre All / Reels / Photos / Vault en violet transparent au lieu de l’or' },
+    legalSansFlash: { bloque: true, nom: 'v84e : ORDI — Cadre légal : les liens « Textes officiels » ouvrent le texte sans passage par la page ni par la barre du haut (barre cachée tant que le texte est ouvert, fondu coupé)' },
+    menuIconesMobile: { bloque: true, nom: 'v84e : ORDI — barre du haut : exactement les mêmes icônes que le menu mobile, dans le même rond' },
+    chatOrdi: { bloque: true, nom: 'v84e : ORDI — message privé : carte centrée finie (en-tête, messages et barre d’écriture dans le même cadre), plus de page coupée à gauche' },
+    logoTraceOff: { bloque: true, nom: 'v84e : ORDI — ancien logo violet du coin en haut à droite caché (pas supprimé)' },
+    jetonsOff: { bloque: true, nom: 'v84e : ORDI — accueil : pastille floutée des tokens (casque) cachée (pas supprimée)' },
+    pastilleCadre: { bloque: true, nom: 'v84e : ORDI — accueil : la photo (membre) et l’icône (visiteur) restent dans le cadre de la pastille de bienvenue' },
+    spotMessage: { bloque: true, nom: 'v84e : ORDI + MOBILE — My Spot : « Message » ouvre « Discuter avec <nom du membre> » (aperçu de ce que verront les autres ; réponse depuis Messages)' },
     menuBarreSocial: { bloque: true, nom: 'v84d : ORDI seulement — maquette 136 : barre du haut façon TikTok / Instagram (icône + nom, trait dégradé rose-violet sous la page active, largeur fixe : plus aucun bouton ne bouge au clic), + Explore et More (Rules & rights, Legal framework) ; le bouton « Menu » et son tiroir sont cachés sur ordinateur (pas supprimés) ; mobile inchangé' },
     menuBarre: { bloque: true, nom: 'v84c : ORDI seulement — maquette 135 (validée) : menu membre toujours visible en haut (My Spot, Creators, Members, Studio, My Vibe, Score, Messages, Coach), 1 clic = 1 page, onglet actif en blanc ; classe html hmx-dnav posée seulement si l’espace membre est affiché et écran ≥ 1024 px ; mobile inchangé' },
     menuSecours: { bloque: true, nom: 'v84b : ORDI + MOBILE — menu membre « filet de sécurité » : si un calque invisible attrape le clic sur un titre du menu, le clic est renvoyé au bon titre ; si une page demandée ne s’ouvre pas, elle est rouverte et le menu se ferme ; chaque clic est écrit dans la console (« HMX menu ») pour le diagnostic' },
@@ -10573,10 +10580,111 @@
         if (w === 'discover') { if (page) close(); var dv = document.getElementById('member-tab-discover'); if (dv) dv.click(); dnTick(); return; }
         dnGo(w);
       }, true);
+      window.__hmxDnTick = dnTick;
       setInterval(dnTick, 400);
       window.addEventListener('resize', function () { dnTick(); if (SOC) dnMore(false); });
       dnTick();
     }
+    /* v84e : 7 corrections ordinateur (+ Message du Spot ordi et mobile) */
+    (function () {
+      var D = '@media (min-width:1024px){', E2 = '}', css = '';
+      if (on('legalSansFlash')) css += D + 'html.hmx-dnav:has(#legal-modal.open) #hmx-dnav,html.hmx-dnav:has(#legal-modal.open) #hmx-dnmore{display:none !important}html body #legal-modal.open,html body #legal-backdrop.open,html body #legal-modal,html body #legal-backdrop{transition:none !important;animation:none !important}' + E2;
+      if (on('logoTraceOff')) css += D + 'html body #hm-mmenu-bar .hm-mbar-logo,html body #hm-mmenu-bar .hm-mbar-logo img{display:none !important}' + E2;
+      if (on('jetonsOff')) css += D + 'html body #topbar-token-pill,html body .hm-mbar-tok{display:none !important}' + E2;
+      if (on('pastilleCadre')) css += D + 'html body #hm-welcome-pill .hm-welcome-ico,html body #hm-welcome-pill .hm-welcome-ico.hmcn-has{flex:0 0 34px !important;width:34px !important;height:34px !important;min-width:34px !important;max-width:34px !important;max-height:34px !important;border-radius:50% !important;overflow:hidden !important;box-sizing:border-box !important;margin-top:0 !important;margin-bottom:0 !important;align-self:center !important;transform:none !important}html body #hm-welcome-pill .hm-welcome-ico.hmcn-has{box-shadow:inset 0 0 0 2px #D6A94E !important;padding:0 !important}html body #hm-welcome-pill .hm-welcome-ico img{width:100% !important;height:100% !important;max-width:100% !important;object-fit:cover !important;border-radius:50% !important;display:block !important;transform:none !important;margin:0 !important;position:static !important}html body #hm-welcome-pill .hm-welcome-ico svg{width:17px !important;height:17px !important}' + E2;
+      if (on('menuIconesMobile') && on('menuBarreSocial')) css += D +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn .hmx-dnc{width:30px !important;height:30px !important;flex:0 0 30px !important;border-radius:50% !important;border:1.5px solid rgba(241,233,255,.45) !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;transition:background-color .15s,border-color .15s !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn .hmx-dnc svg{width:16px !important;height:16px !important;flex:0 0 16px !important;filter:none !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn,html.hmx-dnav #hmx-dnav button.hmx-dn:hover,html.hmx-dnav #hmx-dnav button.hmx-dn:active,html.hmx-dnav #hmx-dnav button.hmx-dn:focus,html.hmx-dnav #hmx-dnav button.hmx-dn.on{gap:4px !important;padding:2px 0 8px !important;justify-content:flex-start !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn.on .hmx-dnc{background:#fff !important;border-color:#fff !important;color:#3b1f78 !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn:hover .hmx-dnc{border-color:#fff !important}' +
+        'html.hmx-dnav.hmx-t13c #hmx-dnav button.hmx-dn .hmx-dnc{border-color:rgba(59,31,120,.35) !important}' +
+        'html.hmx-dnav.hmx-t13c #hmx-dnav button.hmx-dn.on .hmx-dnc{background:#5b21b6 !important;border-color:#5b21b6 !important;color:#fff !important}' + E2;
+      if (on('chatOrdi')) {
+        var C = 'html body #chat-modal.hmcn-chat.hmx-mp9.hmx-mp9.hmx-mp9.hmx-mp9.hmx-mp9';
+        css += D +
+          C + '.open::after{content:"" !important;position:fixed !important;z-index:0 !important;pointer-events:none !important;left:50% !important;top:16px !important;bottom:16px !important;width:min(900px,calc(100vw - 48px)) !important;transform:translateX(-50%) !important;border-radius:26px !important;border:1px solid rgba(167,139,250,.3) !important;background:rgba(124,58,237,.07) !important;box-shadow:0 24px 60px rgba(20,8,48,.28) !important}' +
+          C + '.hmx-th-a.open::after{background:rgba(255,255,255,.55) !important;border-color:rgba(124,58,237,.22) !important;box-shadow:0 24px 60px rgba(76,29,149,.12) !important}' +
+          C + ' .chat-header,' + C + ' #hmx-mp9lab,' + C + ' #hmx-mp9pin,' + C + ' .chat-body-wrap,' + C + ' .chat-input-row{position:relative !important;z-index:1 !important;width:min(836px,calc(100vw - 112px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box !important}' +
+          C + ' .chat-header{margin-top:18px !important;padding:14px 4px 14px !important;background:transparent !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:1px solid rgba(167,139,250,.22) !important}' +
+          C + ' .chat-input-row{margin-bottom:16px !important;padding:10px 0 20px !important;border-top:1px solid rgba(167,139,250,.22) !important}' +
+          C + ' .chat-body-wrap{min-height:0 !important}' + E2;
+      }
+      if (on('spotMessage')) css +=
+        '#hmx-mchat{position:fixed;inset:0;z-index:2147482500;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 80% at 50% 0%,#4c1d95 0%,#2a1160 45%,#160a33 100%);color:#f1e9ff;font-family:Inter,system-ui,sans-serif}' +
+        'html.hmx-t13c #hmx-mchat{background:linear-gradient(180deg,#f3ecff,#fffaf2);color:#1e1238}' +
+        '#hmx-mchat .mc-w{position:relative;display:flex;flex-direction:column;width:100%;height:100%;box-sizing:border-box;padding:0 16px}' +
+        '#hmx-mchat .mc-h{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:1px solid rgba(167,139,250,.25)}' +
+        '#hmx-mchat .mc-b{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1.5px solid rgba(165,180,252,.35);background:rgba(255,255,255,.06);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}' +
+        '#hmx-mchat .mc-av{width:52px;height:52px;flex:0 0 52px;border-radius:50%;overflow:hidden;border:3px solid #a78bfa;background:#7a2338;display:flex;align-items:center;justify-content:center;font:800 20px Inter,system-ui;color:#fff}' +
+        '#hmx-mchat .mc-av img{width:100%;height:100%;object-fit:cover;display:block}' +
+        '#hmx-mchat .mc-n{font:800 18px/1.2 Inter,system-ui,sans-serif}#hmx-mchat .mc-s{font:500 13px Inter,system-ui,sans-serif;opacity:.7;margin-top:3px;display:flex;align-items:center;gap:5px}' +
+        '#hmx-mchat .mc-l{text-align:center;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.22em;color:#c4b5fd;margin:14px 0 6px}html.hmx-t13c #hmx-mchat .mc-l{color:#7c3aed}' +
+        '#hmx-mchat .mc-m{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:16px 0}' +
+        '#hmx-mchat .mc-card{max-width:420px;text-align:center;padding:22px 22px;border-radius:20px;border:1px solid rgba(167,139,250,.3);background:rgba(124,58,237,.12)}html.hmx-t13c #hmx-mchat .mc-card{background:#fff}' +
+        '#hmx-mchat .mc-card b{display:block;font:800 17px/1.3 Inter,system-ui;margin:10px 0 6px}#hmx-mchat .mc-card p{margin:0;font:500 14px/1.5 Inter,system-ui;opacity:.8}' +
+        '#hmx-mchat .mc-card .mc-go{margin-top:14px;height:40px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font:700 14px Inter,system-ui;cursor:pointer}' +
+        '#hmx-mchat .mc-i{display:flex;align-items:center;gap:10px;padding:10px 0 18px;border-top:1px solid rgba(167,139,250,.22)}' +
+        '#hmx-mchat .mc-i input{flex:1 1 auto;height:48px;border-radius:999px;border:1.5px solid rgba(167,139,250,.4);background:rgba(255,255,255,.05);color:inherit;padding:0 18px;font:500 15px Inter,system-ui;opacity:.75}' +
+        '#hmx-mchat .mc-i button{width:50px;height:50px;flex:0 0 50px;border-radius:50%;border:0;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;opacity:.5}' +
+        D + '#hmx-mchat .mc-w{width:min(900px,calc(100vw - 48px));height:auto;position:absolute;top:16px;bottom:16px;left:50%;transform:translateX(-50%);border-radius:26px;border:1px solid rgba(167,139,250,.3);background:rgba(124,58,237,.07);box-shadow:0 24px 60px rgba(20,8,48,.28);padding:0 32px}html.hmx-t13c #hmx-mchat .mc-w{background:rgba(255,255,255,.6)}' + E2;
+      if (on('legalSansFlash')) {
+        var lgObs = function () {
+          var ids = ['legal-modal', 'chat-modal'];
+          ids.forEach(function (id) {
+            var el = document.getElementById(id); if (!el || el.__hmxObs) return; el.__hmxObs = true;
+            try { new MutationObserver(function () { if (window.__hmxDnTick) window.__hmxDnTick(); }).observe(el, { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
+          });
+        };
+        lgObs(); setTimeout(lgObs, 1500); setTimeout(lgObs, 5000);
+      }
+      if (css) { var st = document.getElementById('hmx-84e-css'); if (!st) { st = document.createElement('style'); st.id = 'hmx-84e-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st); } }
+
+      /* icônes du menu mobile recopiées dans la barre du haut */
+      if (on('menuIconesMobile') && on('menuBarreSocial')) {
+        var MI = { discover: 'member-tab-discover', spot: 'hmx-mt-spot', fcr: 'hmx-mt-fcr', fmb: 'hmx-mt-fmb', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', score: 'hmx-mt-score', msg: 'member-tab-messages', coach: 'member-tab-tools' };
+        var icoFix = function () {
+          var nv = document.getElementById('hmx-dnav'); if (!nv) return;
+          nv.querySelectorAll('button.hmx-dn').forEach(function (b) {
+            if (b.querySelector('.hmx-dnc')) return;
+            var k = b.getAttribute('data-hmx-dn'), sv = null;
+            if (k === 'more') sv = b.querySelector('svg');
+            else { var src = document.getElementById(MI[k]); var s0 = src && src.querySelector('svg'); if (s0) sv = s0.cloneNode(true); }
+            if (!sv) return;
+            var old = b.querySelector(':scope > svg'); var c = document.createElement('i'); c.className = 'hmx-dnc'; c.appendChild(sv);
+            if (old && old !== sv) old.remove();
+            b.insertBefore(c, b.firstChild);
+          });
+        };
+        setInterval(icoFix, 500); icoFix();
+      }
+
+      /* My Spot : « Message » → Discuter avec <nom du membre> */
+      if (on('spotMessage')) {
+        var mcOpen = function () {
+          var d = cur.data || {}, nm = String(d.username || T('Membre', 'Member'));
+          var x = document.getElementById('hmx-mchat'); if (x) x.remove();
+          x = document.createElement('div'); x.id = 'hmx-mchat';
+          var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : esc(nm.charAt(0).toUpperCase());
+          x.innerHTML = '<div class="mc-w"><div class="mc-h"><button type="button" class="mc-b" data-hmx-mc="x" aria-label="Back"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+            '<div class="mc-av">' + av + '</div><div><div class="mc-n">' + esc(T('Discuter avec ', 'Chat with ') + nm) + '</div><div class="mc-s">' + IC('lock', 13) + ' ' + T('Message privé', 'Private message') + '</div></div></div>' +
+            '<div class="mc-l">' + T('MESSAGE PRIVÉ', 'PRIVATE MESSAGE') + '</div>' +
+            '<div class="mc-m"><div class="mc-card">' + IC('msg', 28) + '<b>' + esc(T('C’est ta page publique, vue de l’extérieur', 'This is your public page, seen from outside')) + '</b><p>' + esc(T('Les membres et les créatrices qui visitent ta page t’écrivent ici. Tu leur réponds depuis Messages.', 'Members and creators who visit your page write to you here. You reply from Messages.')) + '</p><button type="button" class="mc-go" data-hmx-mc="msg">' + T('Ouvrir mes Messages', 'Open my Messages') + '</button></div></div>' +
+            '<div class="mc-i"><input type="text" disabled placeholder="' + esc(T('Écrire à ', 'Write to ') + nm + '…') + '"><button type="button" disabled aria-label="Send">➤</button></div></div>';
+          document.body.appendChild(x);
+        };
+        document.addEventListener('click', function (e) {
+          var m = e.target && e.target.closest && e.target.closest('#hmx-mchat [data-hmx-mc]');
+          if (m) { e.preventDefault(); e.stopPropagation(); var x = document.getElementById('hmx-mchat'); if (x) x.remove(); if (m.getAttribute('data-hmx-mc') === 'msg') open(on('messagesV7') ? 'msg' : 'fcr'); return; }
+          var b = e.target && e.target.closest && e.target.closest('#hmx-mpt .s2btn > div');
+          if (!b || page !== 'spot') return;
+          var all = b.parentNode.querySelectorAll(':scope > div');
+          if (all[1] !== b) return;
+          e.preventDefault(); e.stopPropagation(); mcOpen();
+        }, true);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var x = document.getElementById('hmx-mchat'); if (x) x.remove(); } });
+      }
+    })();
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest && e.target.closest('[data-hmx-pt]');
       if (!t) return;

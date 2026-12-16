@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    boutonsTransparents: { bloque: true, nom: 'v84o : ORDI — maquette 151 v2 validée, RÈGLE : tous les boutons en transparent AVEC un fin cadre (Follow, Voir, Envoyer, Entrer dans le salon…) ; étiquettes CREATOR / SPOT en simple texte blanc (ce ne sont pas des boutons) ; plus d’encadré autour de l’invitation du salon ; salon de la créatrice sans cerise, fond dégradé du site, sans cadre doré, icônes rondes transparentes (bouton ambiance caché)' },
     spotFlux: { bloque: true, nom: 'v84f : ORDI — maquette 139 v2 (validée) : flux de la vitrine = Teasers (horizontal) + Créatrices (vertical) + Membres/Spots (vertical), Publicité & partenaires sous le hero (bandeau du flux caché) ; fiche publique spots/{uid} écrite par le membre (rien de privé) ; interrupteur Studio « Montrer mon Spot dans le flux » ; page Spot public #membre/pseudo en lecture seule avec Follow, ♡, Partager, Signaler (Message = étape B)' },
     spotPublic: { bloque: true, nom: 'v84f : ORDI + MOBILE — maquette 138 : le Spot est la page PUBLIQUE du membre, en lecture seule (plus de bouton Edit : on modifie seulement dans le Studio) ; Follow / Message / ♡ sont les boutons des visiteurs (sur son propre Spot le membre voit « C’est ton Spot » au lieu de se suivre, s’écrire ou se liker) ; menu : section « Public » avec Spot seul ; ORDI + MOBILE : icône message entre la langue et Log out cachée' },
     legalSansFlash: { bloque: true, nom: 'v84e : ORDI — Cadre légal : les liens « Textes officiels » ouvrent le texte sans passage par la page ni par la barre du haut (barre cachée tant que le texte est ouvert, fondu coupé)' },
@@ -11476,6 +11477,42 @@
         if (o && !rpOpen) { rpOpen = true; rpSaved = rpY; }
         else if (!o && rpOpen) { rpOpen = false; var y = rpSaved; try { window.scrollTo(0, y); setTimeout(function () { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, 250); } catch (x) {} }
       }, 60);
+      /* ---------- 12. v84o (boutonsTransparents) : maquette 151 v2 ---------- */
+      var BT = 'background:rgba(255,255,255,.10) !important;background-image:none !important;border:1px solid rgba(233,213,255,.24) !important;color:#fff !important;box-shadow:none !important;text-shadow:none !important';
+      var BTX = 'background:rgba(255,255,255,.06) !important;background-image:none !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;box-shadow:none !important;text-shadow:none !important;width:auto !important;border-radius:999px !important;padding:0 18px !important;min-height:34px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important';
+      var e6Css = '' +
+        /* boutons pleins → transparents */
+        'html.hmx-btt .hmx-vxb button.fb,html.hmx-btt .hmx-e2p .bar button.fb,html.hmx-btt section.hmx-e1b .cd button,html.hmx-btt #hmx-mv .fl,html.hmx-btt #hmx-mv .h1 .fl,html.hmx-btt #hmx-pspot [data-ps="fol"],html.hmx-btt .hmx-e2f button,html.hmx-btt #hmx-cs .go{' + BT + '}' +
+        'html.hmx-btt .hmx-e2p .bar button.fb.on,html.hmx-btt section.hmx-e1b .cd button.on,html.hmx-btt #hmx-mv .fl.on{background:rgba(255,255,255,.04) !important;border-color:rgba(233,213,255,.14) !important;opacity:.85}' +
+        /* boutons entourés → texte blanc simple */
+        'html.hmx-btt section.hmx-e1b .cd.vn button,html.hmx-btt .hmx-e2p .inv button,html.hmx-btt .hmx-e2p .dec .sp,html.hmx-btt .hmx-e4p .bar button.fb,html.hmx-btt #hmx-pspot .bt2 button,html.hmx-btt #vitrine-teaser-row .hmx-ah-pad button,html.hmx-btt .hmx-e2p .more{' + BTX + ';font-weight:800 !important}' +
+        'html.hmx-btt section.hmx-e1b .cd.vn button{display:block !important;margin:0 auto 10px !important}' +
+        'html.hmx-btt .hmx-e2p .inv button::after,html.hmx-btt .hmx-e2p .dec .sp::after{content:""}' +
+        /* Hero : Join */
+        'html.hmx-btt #vitrine-shell main.hmx-ap-g > .hero a,html.hmx-btt #vitrine-shell main.hmx-ap-g > .hero button:not(#hmx-e1u){' + BT + '}' +
+        /* Signaler (carte claire) : bouton transparent violet */
+        'html.hmx-btt #report-modal #report-send{background:rgba(124,58,237,.10) !important;background-image:none !important;color:#6d28d9 !important;border:1px solid rgba(124,58,237,.35) !important;box-shadow:none !important}html.hmx-btt #report-modal #report-send *{color:#6d28d9 !important}html.hmx-btt #report-modal #report-cancel{background:none !important;border:0 !important}' +
+        /* Salon : sans cerise, fond dégradé du site, sans cadre doré, boutons transparents */
+        'html.hmx-btt #hmx-lounge{background:linear-gradient(160deg,#5b2bb5 0%,#3b1581 40%,#24104f 75%,#170b36) !important;color:#fff !important}' +
+        'html.hmx-btt.hmx-btt.hmx-btt.hmx-btt.hmx-btt #hmx-lounge#hmx-lounge::before,html.hmx-btt.hmx-btt.hmx-btt.hmx-btt.hmx-btt #hmx-lounge#hmx-lounge::after{display:none !important;background-image:none !important;content:none !important}' +
+        'html.hmx-lg-open #hmx-e1u{display:none !important}html.hmx-btt #hmx-lounge .lg-in-wrap{text-align:center !important}html.hmx-btt #hmx-lounge .lg-in-wrap button,html.hmx-btt #hmx-lounge .lg-in-wrap a{margin-left:auto !important;margin-right:auto !important;display:block !important}' +
+        'html.hmx-btt #hmx-lounge .lg-rb[data-x]{border-radius:999px !important;width:auto !important;padding:0 16px 0 10px !important;display:inline-flex !important;align-items:center;gap:6px;height:40px !important}html.hmx-btt #hmx-lounge .lg-rb[data-x]::after{content:"' + T('Retour', 'Back') + '";font:800 14px Inter,system-ui,sans-serif;color:#fff}' +
+        'html.hmx-btt #hmx-lounge .lg-top,html.hmx-btt #hmx-lounge .lg-chat,html.hmx-btt #hmx-lounge .lg-col,html.hmx-btt #hmx-lounge .lg-in-wrap,html.hmx-btt #hmx-lounge .lg-rules{background:transparent !important;background-image:none !important;border-color:rgba(233,213,255,.14) !important;color:#fff !important}' +
+        'html.hmx-btt #hmx-lounge .lg-tt,html.hmx-btt #hmx-lounge .lg-tt small,html.hmx-btt #hmx-lounge .lg-lbl,html.hmx-btt #hmx-lounge .lg-sw button,html.hmx-btt #hmx-lounge .lg-sec,html.hmx-btt #hmx-lounge .lg-rules,html.hmx-btt #hmx-lounge .lg-in-wrap p,html.hmx-btt #hmx-lounge .lg-in-wrap div{color:#fff !important}' +
+        'html.hmx-btt #hmx-lounge .lg-sw button.on{border-color:#fff !important}' +
+        'html.hmx-btt #hmx-lounge .lg-rb,html.hmx-btt #hmx-lounge .hmx-lgm{' + BT + ';border-radius:50% !important}html.hmx-btt #hmx-lounge .lg-rb svg,html.hmx-btt #hmx-lounge .hmx-lgm svg{color:#fff !important;stroke:currentColor}' +
+        'html.hmx-btt #hmx-lounge .hmx-lgm img{filter:grayscale(1) brightness(2.2) opacity(.85)}' +
+        'html.hmx-btt #hmx-lounge [data-th]{display:none !important}' +
+        'html.hmx-btt #hmx-lounge .hmx-lk{background:rgba(255,255,255,.08) !important;background-image:none !important;border:1px solid rgba(233,213,255,.22) !important;box-shadow:none !important;color:#fff !important}html.hmx-btt #hmx-lounge .hmx-lk *{color:#fff !important}html.hmx-btt #hmx-lounge .hmx-lk::before,html.hmx-btt #hmx-lounge .hmx-lk::after{display:none !important}' +
+        'html.hmx-btt #hmx-lounge .hmx-lk-c{' + BTX + '}' +
+        'html.hmx-btt #hmx-lounge .lg-pin-wrap,html.hmx-btt #hmx-lounge .lg-pin-wrap > *{background:transparent !important;background-image:none !important;box-shadow:none !important;border-color:rgba(233,213,255,.2) !important}' +
+        'html.hmx-btt #hmx-lounge .lg-in-wrap button,html.hmx-btt #hmx-lounge .lg-in-wrap a{' + BTX + ';font-weight:800 !important}' +
+        'html.hmx-btt #hmx-lounge .lg-first{background:rgba(255,255,255,.08) !important;border:1px solid rgba(233,213,255,.22) !important;color:#fff !important}html.hmx-btt #hmx-lounge .lg-first *{color:#fff !important}';
+      e6Css += 'html.hmx-btt .hmx-e2p .inv{background:none !important;border:0 !important;padding:6px 0 0 !important;box-shadow:none !important}html.hmx-btt .hmx-e2p .sl .im{background:none !important;border:0 !important;box-shadow:none !important}' +
+        'html.hmx-btt .hmx-e2p .inv button{width:100% !important;min-height:44px !important}html.hmx-btt section.hmx-e1b .cd.vn button{display:flex !important;width:auto !important}html.hmx-btt .hmx-e2p .more{min-height:30px !important;align-self:flex-start}' +
+        'html.hmx-btt .hmx-vxp .tg,html.hmx-btt .hmx-e2p .tg,html.hmx-btt section.hmx-e1b .tg,html.hmx-btt #hmx-mv .h1 .tg,html.hmx-btt #hmx-pspot .tag,html.hmx-btt .hmx-vxp .ptag{background:none !important;border:0 !important;box-shadow:none !important;color:#fff !important;padding:0 !important}html.hmx-btt section.hmx-e1b .ct .tg{left:10px !important;top:8px !important}html.hmx-btt #hmx-pspot .tag svg{display:none}';
+      var e6st = document.createElement('style'); e6st.id = 'hmx-84o-css'; e6st.textContent = e6Css; (document.head || document.documentElement).appendChild(e6st);
+      setInterval(function () { if (!on('boutonsTransparents')) return; var o = document.getElementById('hmx-lounge'); if (o && !o.classList.contains('lg-th-b')) { o.classList.add('lg-th-b'); o.classList.remove('lg-th-a'); } }, 150);
       /* Signaler : raisons en boutons + ✕ */
       setInterval(function () {
         if (!on('etape1bis')) return; var rm = document.getElementById('report-modal'); if (!rm || !rm.classList.contains('open')) return;
@@ -11488,7 +11525,7 @@
       }, 300);
       /* barre du haut : recherche + ↑ */
       var e1Top = function () {
-        var de = document.documentElement; if (!de.classList.contains('hmx-e1')) de.classList.add('hmx-e1'); if (de.classList.contains('hmx-e1b') !== on('etape1bis')) de.classList.toggle('hmx-e1b', on('etape1bis')); if (de.classList.contains('hmx-e1t') !== on('etape1ter')) de.classList.toggle('hmx-e1t', on('etape1ter')); if (de.classList.contains('hmx-e1n') !== on('etape1quater')) de.classList.toggle('hmx-e1n', on('etape1quater'));
+        var de = document.documentElement; if (!de.classList.contains('hmx-e1')) de.classList.add('hmx-e1'); if (de.classList.contains('hmx-e1b') !== on('etape1bis')) de.classList.toggle('hmx-e1b', on('etape1bis')); if (de.classList.contains('hmx-e1t') !== on('etape1ter')) de.classList.toggle('hmx-e1t', on('etape1ter')); if (de.classList.contains('hmx-e1n') !== on('etape1quater')) de.classList.toggle('hmx-e1n', on('etape1quater')); if (de.classList.contains('hmx-btt') !== on('boutonsTransparents')) de.classList.toggle('hmx-btt', on('boutonsTransparents'));
         var sb = document.getElementById('hmx-e1s'), ub = document.getElementById('hmx-e1u');
         if (!sb) {
           sb = document.createElement('div'); sb.id = 'hmx-e1s'; sb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" autocomplete="off" spellcheck="false">';

@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    correctifs84p: { bloque: true, nom: 'v84p : ORDI — correctifs : tout le bouton « ← Retour » des pages profil à venir ramène à l’accueil (le texte aussi) ; « Entrer dans le salon » sur les créatrices à venir ouvre son salon (chat vide, « en attente de la créatrice »)' },
     boutonsTransparents: { bloque: true, nom: 'v84o : ORDI — maquette 151 v2 validée, RÈGLE : tous les boutons en transparent AVEC un fin cadre (Follow, Voir, Envoyer, Entrer dans le salon…) ; étiquettes CREATOR / SPOT en simple texte blanc (ce ne sont pas des boutons) ; plus d’encadré autour de l’invitation du salon ; salon de la créatrice sans cerise, fond dégradé du site, sans cadre doré, icônes rondes transparentes (bouton ambiance caché)' },
     spotFlux: { bloque: true, nom: 'v84f : ORDI — maquette 139 v2 (validée) : flux de la vitrine = Teasers (horizontal) + Créatrices (vertical) + Membres/Spots (vertical), Publicité & partenaires sous le hero (bandeau du flux caché) ; fiche publique spots/{uid} écrite par le membre (rien de privé) ; interrupteur Studio « Montrer mon Spot dans le flux » ; page Spot public #membre/pseudo en lecture seule avec Follow, ♡, Partager, Signaler (Message = étape B)' },
     spotPublic: { bloque: true, nom: 'v84f : ORDI + MOBILE — maquette 138 : le Spot est la page PUBLIQUE du membre, en lecture seule (plus de bouton Edit : on modifie seulement dans le Studio) ; Follow / Message / ♡ sont les boutons des visiteurs (sur son propre Spot le membre voit « C’est ton Spot » au lieu de se suivre, s’écrire ou se liker) ; menu : section « Public » avec Spot seul ; ORDI + MOBILE : icône message entre la langue et Log out cachée' },
@@ -11422,7 +11423,7 @@
         if (cr) {
           L0 = '<div class="L">' + hd + md + bar + '</div>';
           R0 = '<div class="R"><div class="glass"><div class="sl"><div class="im">' + PPL + '</div><div><span class="k">♡ FAN LOUNGE</span><b>' + T('Son salon des fans', 'Her fan lounge') + '</b><small>' + T('Ouvre bientôt', 'Opening soon') + '</small></div></div><div class="ch">' + T('Commentaires', 'Comments') + ' · 0</div><div class="lst"><div class="no">' + T('Les commentaires arrivent avec sa page', 'Comments will come with her page') + '</div></div>' +
-            '<div class="inv"><p>' + T('Une nouvelle créatrice arrive : sois là dès l’ouverture de son salon.', 'A new creator is coming: be there when her lounge opens.') + '</p><button type="button" data-e4v="1">' + T('Voir la page', 'See the page') + '</button></div></div></div>';
+            '<div class="inv"><p>' + T('Une nouvelle créatrice arrive : sois là dès l’ouverture de son salon.', 'A new creator is coming: be there when her lounge opens.') + '</p>' + (on('correctifs84p') ? '<button type="button" data-e4l="1">' + T('Entrer dans le salon', 'Enter the lounge') + '</button>' : '<button type="button" data-e4v="1">' + T('Voir la page', 'See the page') + '</button>') + '</div></div></div>';
         } else {
           L0 = '<div class="L">' + hd + md + bar + '<div class="cms"><h5>' + T('Commentaires', 'Comments') + ' · 0</h5><div class="no">' + T('Les commentaires arrivent avec son Spot', 'Comments will come with their Spot') + '</div></div></div>';
           R0 = '<div class="R"><div class="dec"><div class="ph" data-e4v="1" style="' + e2Ring('', 'linear-gradient(135deg,#f97316,#ec4899)') + '">' + e2Ic('clock', 64) + '</div><b>' + T('Membre à venir', 'Member coming soon') + '</b><div class="hmx-e2ch"><span>' + IC('user', 13) + ' ' + T('Membre', 'Member') + '</span><span>' + T('Bientôt', 'Soon') + '</span></div><button type="button" class="sp" data-e4v="1">' + T('Voir la page →', 'See the page →') + '</button></div></div>';
@@ -11513,6 +11514,35 @@
         'html.hmx-btt .hmx-vxp .tg,html.hmx-btt .hmx-e2p .tg,html.hmx-btt section.hmx-e1b .tg,html.hmx-btt #hmx-mv .h1 .tg,html.hmx-btt #hmx-pspot .tag,html.hmx-btt .hmx-vxp .ptag{background:none !important;border:0 !important;box-shadow:none !important;color:#fff !important;padding:0 !important}html.hmx-btt section.hmx-e1b .ct .tg{left:10px !important;top:8px !important}html.hmx-btt #hmx-pspot .tag svg{display:none}';
       var e6st = document.createElement('style'); e6st.id = 'hmx-84o-css'; e6st.textContent = e6Css; (document.head || document.documentElement).appendChild(e6st);
       setInterval(function () { if (!on('boutonsTransparents')) return; var o = document.getElementById('hmx-lounge'); if (o && !o.classList.contains('lg-th-b')) { o.classList.add('lg-th-b'); o.classList.remove('lg-th-a'); } }, 150);
+      /* ---------- 13. v84p (correctifs84p) ---------- */
+      var lgWait = function () {
+        try { if (typeof lgClose === 'function') lgClose(); } catch (x) {}
+        var o = document.createElement('div'); o.id = 'hmx-lounge'; o.className = 'lg-th-b hmx-lgw';
+        var v70 = false; try { v70 = on('salonTiroir'); } catch (x) {}
+        o.innerHTML = (v70 ? '<div class="lg-col">' : '') + '<section class="lg-top"><div class="lg-bar"><button type="button" class="lg-rb" data-x aria-label="' + T('Retour', 'Back') + '">' + e2Ic('back', 18) + '</button>' +
+          '<span class="lg-av hmx-lgw-av">' + e2Ic('clock', 22) + '</span><div class="lg-tt">' + T('Son salon des fans', 'Her fan lounge') + '<small>' + T('En attente de la créatrice', 'Waiting for the creator') + '</small></div></div></section>' +
+          '<section class="lg-chat"><div class="lg-lbl">' + T('Discussion libre', 'Open chat') + '</div><div class="lg-msgs"><div class="hmx-lgw-m"><div class="ic">' + PPL + '</div><b>' + T('Salon en attente de la créatrice', 'Lounge waiting for the creator') + '</b><p>' + T('Ce salon ouvrira dès son arrivée sur HoneymoonCherry. Tu pourras alors discuter avec elle et ses fans.', 'This lounge opens as soon as she arrives on HoneymoonCherry. You will then be able to chat with her and her fans.') + '</p></div></div></section>' + (v70 ? '</div>' : '');
+        var cls = function () { var x = document.getElementById('hmx-lounge'); if (x) x.remove(); document.documentElement.classList.remove('hmx-lg-open'); };
+        o.querySelector('[data-x]').onclick = cls;
+        document.body.appendChild(o); document.documentElement.classList.add('hmx-lg-open');
+      };
+      document.addEventListener('click', function (ev) {
+        if (!on('correctifs84p')) return;
+        var t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+        if (t.closest('.hmx-e4p [data-e4l]')) { ev.preventDefault(); ev.stopPropagation(); lgWait(); return; }
+        var br = t.closest('#hmx-cs .bar');
+        if (br && !t.closest('#hmx-cs .bar .bk')) { ev.preventDefault(); ev.stopPropagation(); var bk = br.querySelector('.bk'); if (bk) bk.click(); }
+      }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && on('correctifs84p')) { var w = document.querySelector('#hmx-lounge.hmx-lgw'); if (w) { w.remove(); document.documentElement.classList.remove('hmx-lg-open'); } } });
+      var e7st = document.createElement('style'); e7st.id = 'hmx-84p-css';
+      e7st.textContent = '#hmx-cs .bar,#hmx-cs .bar b{cursor:pointer}' +
+        '#hmx-lounge.hmx-lgw .hmx-lgw-av{display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35)}#hmx-lounge.hmx-lgw .hmx-lgw-av svg{width:22px;height:22px}' +
+        '#hmx-lounge.hmx-lgw .lg-msgs{display:flex;align-items:center;justify-content:center;min-height:50vh}' +
+        '#hmx-lounge.hmx-lgw .hmx-lgw-m .ic svg *{fill:rgba(233,213,255,.32) !important;stroke:#e9d5ff !important}#hmx-lounge.hmx-lgw .lg-col,#hmx-lounge.hmx-lgw .lg-chat{width:100% !important;max-width:none !important;grid-column:1/-1 !important}#hmx-lounge.hmx-lgw .hmx-lgw-av{box-shadow:none !important;border-color:rgba(233,213,255,.35) !important}' +
+        '#hmx-lounge.hmx-lgw .hmx-lgw-m{text-align:center;max-width:420px;margin:auto;padding:28px 22px;color:#fff;font-family:Inter,system-ui,sans-serif}' +
+        '#hmx-lounge.hmx-lgw .hmx-lgw-m .ic{display:flex;justify-content:center;margin-bottom:14px;color:#e9d5ff}#hmx-lounge.hmx-lgw .hmx-lgw-m .ic svg{width:64px;height:64px}' +
+        '#hmx-lounge.hmx-lgw .hmx-lgw-m b{display:block;font:700 18px/1.3 Inter,system-ui,sans-serif;margin-bottom:8px}#hmx-lounge.hmx-lgw .hmx-lgw-m p{margin:0;font:400 14px/1.55 Inter,system-ui,sans-serif;color:rgba(255,255,255,.78)}';
+      (document.head || document.documentElement).appendChild(e7st);
       /* Signaler : raisons en boutons + ✕ */
       setInterval(function () {
         if (!on('etape1bis')) return; var rm = document.getElementById('report-modal'); if (!rm || !rm.classList.contains('open')) return;

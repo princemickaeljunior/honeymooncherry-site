@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
     backStatique: { bloque: true, nom: 'v84q : ORDI — maquette 152 validée : le bouton « ← Retour » du Spot membre et des pages « à venir » reste en haut de la page (il défile avec elle) et ne chevauche plus rien ; étiquette Membre en texte blanc espacée' },
     correctifs84p: { bloque: true, nom: 'v84p : ORDI — correctifs : tout le bouton « ← Retour » des pages profil à venir ramène à l’accueil (le texte aussi) ; « Entrer dans le salon » sur les créatrices à venir ouvre son salon (chat vide, « en attente de la créatrice »)' },
     boutonsTransparents: { bloque: true, nom: 'v84o : ORDI — maquette 151 v2 validée, RÈGLE : tous les boutons en transparent AVEC un fin cadre (Follow, Voir, Envoyer, Entrer dans le salon…) ; étiquettes CREATOR / SPOT en simple texte blanc (ce ne sont pas des boutons) ; plus d’encadré autour de l’invitation du salon ; salon de la créatrice sans cerise, fond dégradé du site, sans cadre doré, icônes rondes transparentes (bouton ambiance caché)' },
@@ -11303,7 +11304,7 @@
       /* page du média */
       var MV = null;
       var mvRender = function () {
-        if (!MV) return; var e = MV.e, x = e[1], cr = e[0] === 'c', k = e2Key(e), u = e2Media(e), v = viewer(); e1Cm(k);
+        if (!MV) return; var e = MV.e, x = e[1], cr = e[0] === 'c', k = e2Key(e), u = e2Media(e), v = viewer(); e1Cm(k); if (on('presentations')) capLoad(k);
         var c0 = CMC[k] || { n: 0, l: [] }, st = e2State(e), nm = cr ? (x.name || '') : (x.username || ''), av = cr ? x.photo : x.photoURL, ini = esc(String(nm || '?').charAt(0).toUpperCase());
         var o = document.getElementById('hmx-mv'); if (!o) { o = document.createElement('div'); o.id = 'hmx-mv'; o.className = 'hmx-mv'; document.body.appendChild(o); }
         var keep = (o.querySelector('form input') || {}).value;
@@ -11387,7 +11388,7 @@
         return left +
           '<div class="rp"><div class="h1"><div class="av" data-mv="open" style="' + e2Ring(av, cr ? 'linear-gradient(135deg,#1e40af,#9f1239)' : 'linear-gradient(135deg,#f97316,#ec4899)') + '">' + (av ? '' : ini) + '</div><div class="nm" data-mv="open"><b>' + esc(nm) + '</b><small>' + e2Sub(e) + '</small></div>' + (cr ? '<span class="tg">CREATOR</span>' : '') +
           '<button type="button" class="fl' + (st.fo ? ' on' : '') + '" data-mv="fol">' + (st.fo ? T('Abonné ✓', 'Following ✓') : 'Follow') + '</button><button type="button" class="dt" data-mv="rep" title="' + T('Signaler', 'Report') + '">' + vxIc('dots') + '</button></div>' +
-          (!cr && x.bio ? '<div class="cap"><b>' + esc(nm) + '</b>' + esc(x.bio) + '</div>' : '') +
+          (on('presentations') ? capHtml(e, k, nm) : (!cr && x.bio ? '<div class="cap"><b>' + esc(nm) + '</b>' + esc(x.bio) + '</div>' : '')) +
           '<div class="cl">' + (c0.l.length ? c0.l.slice().reverse().map(function (m) { return e2Cm(m, k, v); }).join('') : '<div class="no">' + T('Sois le premier à commenter', 'Be the first to comment') + '</div>') + '</div>' +
           '<div class="ac2"><button type="button" class="' + (st.lk ? 'on' : '') + '" data-mv="like">' + vxIc('heart', 22) + ' ' + e1Num(st.l) + '</button><button type="button" data-mv="cm">' + vxIc('msg', 22) + ' ' + c0.n + '</button><button type="button" data-mv="share" aria-label="' + T('Partager', 'Share') + '">' + vxIc('send', 22) + '</button></div>' +
           e2Form(k) + '</div>';
@@ -11535,6 +11536,124 @@
         if (br && !t.closest('#hmx-cs .bar .bk')) { ev.preventDefault(); ev.stopPropagation(); var bk = br.querySelector('.bk'); if (bk) bk.click(); }
       }, true);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && on('correctifs84p')) { var w = document.querySelector('#hmx-lounge.hmx-lgw'); if (w) { w.remove(); document.documentElement.classList.remove('hmx-lg-open'); } } });
+
+      /* ---------- 14. v84r (presentations) : présentation de chaque média + page « Publier » ---------- */
+      var CAP = {}, CAPED = null;
+      var capBad = function (t) { return /(https?:|www\.|[a-z0-9-]+\.(com|fr|net|org|io|me|co|be|ly|gg|tv|app|xyz|site|link)(\/|\s|$)|@|\d[\d .\-]{7,}\d)/i.test(String(t || '')); };
+      var capDb = function () { try { return memberDb || db; } catch (x) { return db; } };
+      var capLoad = function (k) {
+        if (!k || /_0$/.test(k) || CAP.hasOwnProperty(k)) return; CAP[k] = null;
+        try { capDb().collection('captions').doc(k).get().then(function (d) { var t = d && d.exists ? String((d.data() || {}).text || '') : ''; CAP[k] = t; if (MV && e2Key(MV.e) === k && CAPED !== k) mvRender(); }).catch(function () {}); } catch (x) {}
+      };
+      var capOwner = function (e) {
+        var x = e[1]; if (!e2Media(e)) return null;
+        if (e[0] === 'm') { var v = viewer(); return v && x.uid && v.uid === x.uid ? 'm' : null; }
+        try { var a = (typeof auth !== 'undefined' && auth && auth.currentUser) || null; if (a && !a.isAnonymous && dfM && dfM.id === x.id) return 'c'; } catch (y) {}
+        return null;
+      };
+      var capHtml = function (e, k, nm) {
+        var t = CAP[k] || '', ow = capOwner(e);
+        if (CAPED === k && ow) return '<div class="cap hmx-capf"><textarea maxlength="500" data-capt placeholder="' + T('Écris la présentation de ce média…', 'Write the caption for this media…') + '">' + esc(t) + '</textarea><div class="r"><small data-capn>' + t.length + ' / 500</small><button type="button" data-cap="cancel">' + T('Annuler', 'Cancel') + '</button><button type="button" data-cap="save">' + T('Enregistrer', 'Save') + '</button></div></div>';
+        return (t ? '<div class="cap"><b>' + esc(nm) + '</b>' + esc(t) + '</div>' : '') + (ow ? '<div class="cap hmx-cape"><button type="button" data-cap="edit">' + e2Ic('msg', 16) + ' ' + (t ? T('Modifier la présentation', 'Edit caption') : T('Ajouter une présentation', 'Add a caption')) + '</button></div>' : '');
+      };
+      var capSave = function (k, ow, text, cid) {
+        text = String(text || '').trim().slice(0, 500);
+        if (capBad(text)) return Promise.reject('bad');
+        var ref, d;
+        if (ow === 'm') { var v = viewer(); if (!v) return Promise.reject('auth'); ref = memberDb.collection('captions').doc(k); d = { text: text, t: Date.now(), by: v.uid }; }
+        else { ref = db.collection('captions').doc(k); d = { text: text, t: Date.now(), cid: cid }; }
+        return (text ? ref.set(d) : ref.delete()).then(function () { CAP[k] = text; });
+      };
+      document.addEventListener('click', function (ev) {
+        if (!on('presentations')) return;
+        var b = ev.target && ev.target.closest ? ev.target.closest('#hmx-mv [data-cap]') : null; if (!b || !MV) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var e = MV.e, k = e2Key(e), w = b.getAttribute('data-cap');
+        if (w === 'edit') { CAPED = k; mvRender(); var ta = document.querySelector('#hmx-mv [data-capt]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } return; }
+        if (w === 'cancel') { CAPED = null; mvRender(); return; }
+        if (w === 'save') {
+          var ta2 = document.querySelector('#hmx-mv [data-capt]'); if (!ta2) return;
+          if (capBad(ta2.value)) { say(T('Pas de liens, de numéros ni d’e-mails dans la présentation', 'No links, numbers or emails in the caption')); return; }
+          b.disabled = true;
+          capSave(k, capOwner(e), ta2.value, e[1].id).then(function () { CAPED = null; say(T('Présentation enregistrée', 'Caption saved')); mvRender(); }).catch(function () { b.disabled = false; say(T('Enregistrement impossible pour le moment', 'Could not save right now')); });
+        }
+      }, true);
+      document.addEventListener('input', function (ev) { var t = ev.target; if (t && t.matches && t.matches('#hmx-mv [data-capt]')) { var n = document.querySelector('#hmx-mv [data-capn]'); if (n) n.textContent = t.value.length + ' / 500'; } }, true);
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && CAPED && document.querySelector('#hmx-mv [data-capt]')) { ev.stopPropagation(); CAPED = null; mvRender(); } }, true);
+      /* page « Publier » : s'ouvre quand on choisit UNE photo dans le Studio (membre ou créatrice) */
+      var PUBSEL = 'input[type=file][data-act="addPhoto"],input[type=file][data-up="addPhoto"],.hmx-as-g input[type=file][accept^="image"],input[type=file][data-hmx-add]';
+      var pubClose = function () { var o = document.getElementById('hmx-pub'); if (o) o.remove(); document.documentElement.classList.remove('hmx-pub-on'); };
+      var pubBefore = function (mem) {
+        if (mem) { var v = viewer(); if (!v) return Promise.resolve(null); return memberDb.collection('members').doc(v.uid).get().then(function (d) { return ((d.exists && d.data().photos) || []).map(function (p) { return p && p.url ? p.url : p; }); }).catch(function () { return null; }); }
+        return Promise.resolve(((dfM && dfM.galleryPhotos) || []).map(function (p) { return p.url; }));
+      };
+      var pubWait = function (mem, before, cb) {
+        var n = 0, tick = function () {
+          n++; if (n > 120) { cb(null); return; }
+          pubBefore(mem).then(function (now) {
+            var nw = (now || []).filter(function (u) { return u && before.indexOf(u) < 0; });
+            if (nw.length) cb(nw[nw.length - 1]); else setTimeout(tick, 1000);
+          });
+        }; setTimeout(tick, 1200);
+      };
+      var pubOpen = function (inp, file) {
+        pubClose();
+        var mem = inp.hasAttribute('data-hmx-add'), url = URL.createObjectURL(file);
+        var o = document.createElement('div'); o.id = 'hmx-pub';
+        o.innerHTML = '<div class="w"><button type="button" class="bk" data-pub="x">' + e2Ic('back', 18) + ' ' + T('Retour', 'Back') + '</button><span class="lab">STUDIO</span>' +
+          '<h1>' + T('Publier', 'Post') + '</h1><p class="sub">' + T('Ajoute ta présentation, puis publie.', 'Add your caption, then post.') + '</p>' +
+          '<div class="ty"><span class="on">Photo<small>jpg · png</small></span></div>' +
+          '<div class="g"><div class="card"><div class="pv"><img src="' + url + '" alt=""><button type="button" class="ch" data-pub="ch">' + T('Changer', 'Change') + '</button></div><div class="note">' + T('Aperçu de ta photo avant publication', 'Preview of your photo before posting') + '</div></div>' +
+          '<div class="card"><label>' + T('Ta présentation', 'Your caption') + '</label><textarea maxlength="500" data-pubt placeholder="' + T('Écris quelques mots sur ta photo…', 'Write a few words about your photo…') + '"></textarea><div class="cnt" data-pubn>0 / 500</div>' +
+          '<div class="wh"><b>' + T('Où elle apparaît', 'Where it appears') + '</b>' + (mem ? T('Dans ton Spot (Posts) et sur l’accueil.', 'In your Spot (Posts) and on the home page.') : T('Dans ta page (Posts) et sur l’accueil.', 'In your page (Posts) and on the home page.')) + '</div>' +
+          '<div class="st" data-pubs></div><button type="button" class="pub" data-pub="go">' + T('Publier', 'Post') + '</button></div></div></div>';
+        document.body.appendChild(o); document.documentElement.classList.add('hmx-pub-on');
+        var ta = o.querySelector('[data-pubt]'); ta.oninput = function () { o.querySelector('[data-pubn]').textContent = ta.value.length + ' / 500'; };
+        o.querySelector('[data-pub="x"]').onclick = function () { try { inp.value = ''; } catch (x) {} URL.revokeObjectURL(url); pubClose(); };
+        o.querySelector('[data-pub="ch"]').onclick = function () { inp.__hmxRe = 1; inp.click(); };
+        o.querySelector('[data-pub="go"]').onclick = function () {
+          var txt = ta.value.trim();
+          if (capBad(txt)) { say(T('Pas de liens, de numéros ni d’e-mails dans la présentation', 'No links, numbers or emails in the caption')); return; }
+          var go = this; go.disabled = true; o.querySelector('[data-pubs]').textContent = T('Envoi en cours… ne ferme pas la page', 'Uploading… do not close the page');
+          pubBefore(mem).then(function (before) {
+            var cid = dfM && dfM.id;
+            try { var dt = new DataTransfer(); dt.items.add(file); inp.files = dt.files; } catch (x) {}
+            inp.__hmxPass = 1; inp.dispatchEvent(new Event('change', { bubbles: true }));
+            if (!txt || !before) { setTimeout(function () { pubClose(); }, 400); return; }
+            pubWait(mem, before, function (nu) {
+              if (!nu) { pubClose(); say(T('Photo publiée — ajoute la présentation depuis la photo', 'Photo posted — add the caption from the photo')); return; }
+              var key = (mem ? 'm_' + viewer().uid : 'c_' + cid) + '_' + e2H(nu);
+              capSave(key, mem ? 'm' : 'c', txt, cid).then(function () { say(T('Publié avec ta présentation', 'Posted with your caption')); }).catch(function () { say(T('Photo publiée — présentation non enregistrée', 'Photo posted — caption not saved')); }).then(pubClose);
+            });
+          });
+        };
+      };
+      document.addEventListener('change', function (ev) {
+        var inp = ev.target; if (!on('presentations') || !inp || !inp.matches || !inp.matches(PUBSEL)) return;
+        if (inp.__hmxPass) { inp.__hmxPass = 0; return; }
+        if (window.innerWidth < 1024) return;
+        var fl = Array.prototype.slice.call(inp.files || []); if (fl.length !== 1 || !/^image\//.test(fl[0].type || '')) return;
+        ev.stopPropagation(); ev.stopImmediatePropagation();
+        if (inp.__hmxRe && document.getElementById('hmx-pub')) { inp.__hmxRe = 0; var im = document.querySelector('#hmx-pub .pv img'); if (im) im.src = URL.createObjectURL(fl[0]); var ta0 = document.querySelector('#hmx-pub [data-pubt]'), keep = ta0 ? ta0.value : ''; pubOpen(inp, fl[0]); var ta1 = document.querySelector('#hmx-pub [data-pubt]'); if (ta1) { ta1.value = keep; ta1.oninput(); } return; }
+        pubOpen(inp, fl[0]);
+      }, true);
+      var e9st = document.createElement('style'); e9st.id = 'hmx-84r-css';
+      var PB = 'background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;border-radius:999px !important;font:700 14px Inter,system-ui,sans-serif !important;cursor:pointer;box-shadow:none !important';
+      e9st.textContent = '#hmx-mv .hmx-cape{padding:10px 20px !important}#hmx-mv .hmx-cape button{' + PB + ';height:34px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;font-size:12.5px !important}' +
+        '#hmx-mv .hmx-capf textarea{width:100%;box-sizing:border-box;min-height:96px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.3);color:#fff;padding:10px 12px;font:500 14px/1.5 Inter,system-ui,sans-serif;resize:vertical;outline:none}' +
+        '#hmx-mv .hmx-capf .r{display:flex;align-items:center;gap:8px;margin-top:8px}#hmx-mv .hmx-capf .r small{margin-right:auto;opacity:.6;font-size:11px}#hmx-mv .hmx-capf .r button{' + PB + ';height:34px;padding:0 16px;font-size:12.5px !important}' +
+        '#hmx-pub{position:fixed;inset:0;z-index:2147482600;overflow:auto;background:linear-gradient(160deg,#5b2bb5 0%,#3b1581 40%,#24104f 75%,#170b36);color:#fff;font-family:Inter,system-ui,sans-serif}' +
+        '#hmx-pub .w{max-width:1140px;margin:0 auto;padding:72px 24px 40px;box-sizing:border-box}#hmx-pub .bk{position:absolute;left:24px;top:16px;' + PB + ';height:40px;padding:0 16px 0 12px;display:inline-flex;align-items:center;gap:6px}' +
+        '#hmx-pub .lab{display:block;font:800 11px Inter;letter-spacing:.14em;opacity:.9;margin-bottom:8px}#hmx-pub h1{font:800 26px Inter,system-ui,sans-serif;margin:0 0 4px}#hmx-pub .sub{opacity:.75;font-size:14px;margin:0 0 18px}' +
+        '#hmx-pub .ty{display:flex;gap:10px;margin-bottom:18px}#hmx-pub .ty span{' + PB + ';height:46px;padding:0 22px;display:inline-flex;flex-direction:column;justify-content:center;line-height:1.15;background:rgba(255,255,255,.22) !important;border-color:#e9d5ff !important}#hmx-pub .ty small{font:500 11px Inter;opacity:.75}' +
+        '#hmx-pub .g{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}#hmx-pub .card{border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:20px;box-sizing:border-box;min-width:0}' +
+        '#hmx-pub .pv{height:min(56vh,420px);border-radius:18px;position:relative;overflow:hidden;background:rgba(0,0,0,.25)}#hmx-pub .pv img{width:100%;height:100%;object-fit:contain;display:block}#hmx-pub .pv .ch{position:absolute;right:12px;top:12px;' + PB + ';height:34px;padding:0 14px}' +
+        '#hmx-pub .note{margin-top:10px;font-size:12px;opacity:.7}#hmx-pub label{display:block;font:700 13px Inter;margin:0 0 8px}' +
+        '#hmx-pub textarea{width:100%;box-sizing:border-box;height:130px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.3);color:#fff;padding:12px;font:500 14px/1.5 Inter,system-ui,sans-serif;resize:none;outline:none}#hmx-pub textarea::placeholder{color:rgba(255,255,255,.5)}' +
+        '#hmx-pub .cnt{text-align:right;font-size:11px;opacity:.6;margin-top:4px}#hmx-pub .wh{margin:16px 0;border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);font-size:13px;line-height:1.55}#hmx-pub .wh b{display:block;margin-bottom:4px}' +
+        '#hmx-pub .st{font-size:12.5px;opacity:.85;min-height:18px}#hmx-pub .pub{width:100%;height:48px;margin-top:10px;' + PB + ';font-size:15px !important}#hmx-pub .pub:disabled{opacity:.55;cursor:default}' +
+        'html.hmx-pub-on #hmx-e1u{display:none !important}';
+      (document.head || document.documentElement).appendChild(e9st);
       var e8st = document.createElement('style'); e8st.id = 'hmx-84q-css';
       e8st.textContent = 'html.hmx-bks.hmx-bks #hmx-pspot#hmx-pspot .bk{position:absolute !important;left:24px !important;top:16px !important;margin:0 !important;z-index:3 !important}html.hmx-bks.hmx-bks #hmx-pspot#hmx-pspot .top{padding-top:56px !important;margin:0 0 18px !important}' +
         'html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .bar{position:absolute !important;left:24px !important;top:16px !important;right:auto !important;transform:none !important;margin:0 !important;z-index:3 !important;width:auto !important}html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .bar .bk{position:static !important}html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .in{padding-top:72px !important}';

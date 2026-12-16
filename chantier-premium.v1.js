@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    corrV14: { bloque: true, nom: 'v83v : MOBILE + ORDI — déconnexion créatrice avec la fenêtre violette, titre « Mon coffre privé » descendu et en français, petite croix marron sur la carte « Sois le premier à discuter », mention « Salon modéré… » retirée du salon, « + » à côté du nom pour ajouter une photo (créatrice + membre) — maquette 238' },
     themesV13: { bloque: true, nom: 'v83u : ORDI + MOBILE — 2 thèmes au choix (bouton Crème / Violet) : pages membre en blanc crémeux ou violet dégradé transparent, Mon Spot ordi sur toute la largeur, option crème pour les pages créatrice sur MOBILE (violet par défaut) — maquettes 236 + 237' },
     boutonsV12: { bloque: true, nom: 'v83t : Mon Spot — les boutons marchent : Modifier (ouvre le Studio), Message (ouvre tes Messages), ♡ (ouvre Mes créatrices), photos du catalogue qui s’ouvrent en grand' },
     bullesV11: { bloque: true, nom: 'v83t : MP — bulles blanc transparent + lavande, sans bord ni lueur rouge, sans la carte « entre toi et » (maquette 234 B)' },
@@ -10903,6 +10904,61 @@
     upd();
   }
 
+  /* v83v : corrections (maquette 238) — déconnexion créatrice avec la fenêtre violette, coffre privé descendu, croix sur la carte du salon, mention du salon retirée, « + » photo */
+  function corr14Init() {
+    if (!on('corrV14')) return;
+    var s = document.createElement('style'); s.id = 'hmx-c14css'; s.textContent = "\nhtml body #my-profile-shell #my-profile-body .my-tab-panel > .hmx-ct-pv.hmx-ct-pv{padding-top:26px !important}\n#hmx-lounge .lg-rules{display:none !important}\n#hmx-lounge .lg-first{position:relative}\n#hmx-lounge .lg-first.hmx-lgx-off{display:none !important}\n#hmx-lounge .lg-first .hmx-lgx{position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(120,80,40,.25);background:#fffaf2;box-shadow:0 2px 8px rgba(90,60,20,.18);display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;z-index:3;grid-row:auto}\n#hmx-lounge .lg-first .hmx-lgx svg{width:11px;height:11px;stroke:#6b4423;stroke-width:2.6;fill:none;stroke-linecap:round}\n.hmx-pl8{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;min-height:0;border-radius:50%;border:0;padding:0;margin:0 6px;vertical-align:middle;flex:none;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 2px 8px rgba(109,40,217,.35)}\n.hmx-pl8 svg{width:13px;height:13px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}\nhtml body .hmx-pl8 svg *{stroke:#fff !important}\nhtml body #my-profile-shell .topbar .hmx-cb .hmx-pbn button.hmx-pl8.hmx-pl8,html.hmx-t13.hmx-t13c body #my-profile-shell .topbar .hmx-cb .hmx-pbn button.hmx-pl8.hmx-pl8{background:linear-gradient(135deg,#8b5cf6,#6d28d9) !important;border:0 !important;box-shadow:0 2px 8px rgba(109,40,217,.35) !important;width:22px !important;height:22px !important;padding:0 !important}\nhtml.hmx-t13.hmx-t13v #hmx-mpt .hmx-pl8.hmx-pl8{background:rgba(255,255,255,.18) !important;border:1px solid rgba(255,255,255,.4) !important;box-shadow:none !important}\nhtml.hmx-t13.hmx-t13c #hmx-mpt .hmx-pl8.hmx-pl8{background:linear-gradient(135deg,#8b5cf6,#6d28d9) !important;border:0 !important}\n"; (document.head || document.documentElement).appendChild(s);
+    var FRx = function () { return typeof LANG === 'undefined' || LANG === 'fr'; };
+    var PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', XX = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    /* 1. déconnexion créatrice : demander avant (seulement un vrai clic) */
+    var pass = false;
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('#creator-logout,#agency-logout');
+      if (!b || pass || !e.isTrusted || typeof window.hmDialog !== 'function') return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      var p = window.hmDialog(FRx() ? 'Se d\u00e9connecter de ton compte cr\u00e9atrice ?' : 'Log out of your creator account?');
+      var dg = document.getElementById('hm-dialog');
+      if (dg) { dg.classList.add('hmx-mdlg'); var lg = dg.querySelector('.hm-dialog-logo'); if (lg) lg.src = '/logo-honeymooncherry-hc.webp'; }
+      p.then(function (ok) { if (!ok) return; pass = true; try { b.click(); } finally { pass = false; } });
+    }, true);
+    var q = 0;
+    function tick() {
+      q = 0;
+      try {
+        /* 2. titre du coffre en français */
+        var h = document.querySelector('#my-profile-shell .hmx-ct-pv > h2');
+        if (h && FRx() && /^my private vault$/i.test(h.textContent.trim())) h.textContent = 'Mon coffre priv\u00e9';
+        /* 3. croix sur la carte « Sois le premier à discuter » */
+        var c = document.querySelector('#hmx-lounge .lg-first');
+        if (c) {
+          var off = false; try { off = sessionStorage.getItem('hmx_lgx') === '1'; } catch (x) {}
+          c.classList.toggle('hmx-lgx-off', off);
+          if (!c.querySelector('.hmx-lgx')) {
+            var x = document.createElement('button'); x.type = 'button'; x.className = 'hmx-lgx'; x.innerHTML = XX; x.setAttribute('aria-label', FRx() ? 'Fermer' : 'Close');
+            x.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); try { sessionStorage.setItem('hmx_lgx', '1'); } catch (y) {} c.classList.add('hmx-lgx-off'); };
+            c.appendChild(x);
+          }
+        }
+        /* 4. « + » à côté du nom : créatrice */
+        var nb = document.querySelector('#my-profile-shell .topbar .hmx-cb .hmx-pbn > b');
+        if (nb && !(nb.nextElementSibling && nb.nextElementSibling.classList.contains('hmx-pl8'))) {
+          var pc = document.createElement('button'); pc.type = 'button'; pc.className = 'hmx-pl8'; pc.innerHTML = PLUS; pc.setAttribute('aria-label', FRx() ? 'Ajouter une photo' : 'Add a photo');
+          pc.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); var a = document.querySelector('.hmx-as-plus'); if (a) a.click(); else { var eb = document.getElementById('my-edit-btn'); if (eb) eb.click(); } };
+          nb.after(pc);
+        }
+        /* 4. « + » à côté du pseudo : membre */
+        var mb = document.querySelector('#hmx-mpt .s2h > b') || document.querySelector('#hmx-mpt .hd .nm > b');
+        if (mb && !(mb.nextElementSibling && mb.nextElementSibling.classList.contains('hmx-pl8'))) {
+          var pm = document.createElement('button'); pm.type = 'button'; pm.className = 'hmx-pl8'; pm.innerHTML = PLUS; pm.setAttribute('aria-label', FRx() ? 'Ajouter une photo' : 'Add a photo');
+          pm.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); try { window.hmxMemberPoints.open('studio'); var i = document.querySelector('#hmx-mpt [data-hmx-av]'); if (i) i.click(); } catch (y) {} };
+          mb.after(pm);
+        }
+      } catch (e) {}
+    }
+    if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
+    tick();
+  }
+
   function start() {
     css();
     unlockSignup();
@@ -10910,6 +10966,7 @@
     try { tkWrapSummary(); } catch (e) {}
     try { mptInit(); } catch (e) {}
     try { th13Init(); } catch (e) {}
+    try { corr14Init(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
     document.addEventListener('click', function (e) { if (!on('titreAnim')) return; var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
@@ -10917,5 +10974,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83u' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '83v' };
 })();

@@ -291,6 +291,7 @@
     hobbyAdd: { bloque: true, nom: 'v83x : MOBILE + ORDI — Studio : Hobbies, grande barre premium « Write a hobby… » + bouton « ＋ Add » qui ajoute ET enregistre le hobby (maquette 131)' },
     accueilOrbit: { bloque: true, nom: 'v83z : MOBILE + ORDI — accueil (maquette 133 v9, validée) : iPhone titane plus long et réaliste avec le site dans l’écran, les 4 apps du site (Catalogue, Reels, Chat, Fan lounge) plus grandes, qui passent DEVANT puis DERRIÈRE l’iPhone sans à-coup, plus loin du texte et toujours à l’intérieur du cadre ; plus de cercles (cachés) ; LED douce ; immobile si « réduire les animations »' },
     archiveViolet: { bloque: true, nom: 'v83z : ORDI — Archive : boutons de filtre All / Reels / Photos / Vault en violet transparent au lieu de l’or' },
+    menuBarre: { bloque: true, nom: 'v84c : ORDI seulement — maquette 135 (validée) : menu membre toujours visible en haut (My Spot, Creators, Members, Studio, My Vibe, Score, Messages, Coach), 1 clic = 1 page, onglet actif en blanc ; classe html hmx-dnav posée seulement si l’espace membre est affiché et écran ≥ 1024 px ; mobile inchangé' },
     menuSecours: { bloque: true, nom: 'v84b : ORDI + MOBILE — menu membre « filet de sécurité » : si un calque invisible attrape le clic sur un titre du menu, le clic est renvoyé au bon titre ; si une page demandée ne s’ouvre pas, elle est rouverte et le menu se ferme ; chaque clic est écrit dans la console (« HMX menu ») pour le diagnostic' },
     spotOrdi: { bloque: true, nom: 'v84a : ORDI — My Spot (maquette 134, validée) : profil dans la carte de gauche comme les autres pages, et le contenu (ronds Profile / Reels / Catalogue, lien, onglets, reel, À propos) en haut à droite ; le haut de profil du Spot est caché à droite (pas supprimé) ; mobile inchangé' },
     avatarPlus: { bloque: true, nom: 'v83z : MOBILE + ORDI — profil créatrice : « + » violet sur le cercle de la photo, qui ouvre directement le choix d’une photo puis l’enregistre comme photo de profil' },
@@ -10450,6 +10451,54 @@
           }, 350);
         } catch (x) { console.error('HMX menu', x); }
       }, true);
+    }
+    /* v84c (menuBarre) : maquette 135 — barre de menu membre toujours visible sur ordinateur */
+    if (on('menuBarre')) {
+      var DN = [['spot', 'My Spot', 'Mon Spot'], ['fcr', 'Creators', 'Créatrices'], ['fmb', 'Members', 'Membres'], ['studio', 'Studio', 'Studio'], ['vibe', 'My Vibe', 'My Vibe'], ['score', 'Score', 'Score'], ['msg', 'Messages', 'Messages'], ['coach', 'Coach', 'Coach']];
+      var dnCss = 'html.hmx-dnav #hmx-dnav{position:fixed !important;z-index:2147482000 !important;display:flex !important;gap:6px !important;align-items:center !important;overflow-x:auto !important;scrollbar-width:none !important;margin:0 !important;padding:2px !important;background:none !important;border:0 !important}' +
+        'html.hmx-dnav #hmx-dnav::-webkit-scrollbar{display:none !important}' +
+        'html:not(.hmx-dnav) #hmx-dnav{display:none !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn{flex:0 0 auto !important;height:38px !important;padding:0 13px !important;margin:0 !important;border-radius:999px !important;border:1.5px solid rgba(196,181,253,.45) !important;background:rgba(139,92,246,.16) !important;color:#f1e9ff !important;font:700 13px/1 Inter,system-ui,sans-serif !important;font-style:normal !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer !important;box-shadow:none !important;white-space:nowrap !important;transition:background .15s,color .15s,border-color .15s !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn:hover{background:rgba(139,92,246,.32) !important;border-color:rgba(196,181,253,.75) !important}' +
+        'html.hmx-dnav #hmx-dnav button.hmx-dn.on{background:#fff !important;color:#3b1f78 !important;border-color:rgba(255,255,255,.9) !important}' +
+        'html.hmx-dnav.hmx-t13c #hmx-dnav button.hmx-dn{background:rgba(255,255,255,.7) !important;color:#3b1f78 !important;border-color:rgba(124,58,237,.3) !important}' +
+        'html.hmx-dnav.hmx-t13c #hmx-dnav button.hmx-dn.on{background:#5b21b6 !important;color:#fff !important;border-color:#5b21b6 !important}';
+      var dnSt = document.getElementById('hmx-dnav-css');
+      if (!dnSt) { dnSt = document.createElement('style'); dnSt.id = 'hmx-dnav-css'; dnSt.textContent = dnCss; (document.head || document.documentElement).appendChild(dnSt); }
+      var dnTick = function () {
+        try {
+          var de = document.documentElement, sh = document.getElementById('member-shell'), lo = document.getElementById('member-home-logout');
+          var vis = !MOB() && on('pagesIg') && sh && getComputedStyle(sh).display !== 'none' && lo && lo.getBoundingClientRect().width > 0;
+          var nv = document.getElementById('hmx-dnav');
+          if (!vis) { if (de.classList.contains('hmx-dnav')) de.classList.remove('hmx-dnav'); return; }
+          if (!nv) {
+            nv = document.createElement('nav'); nv.id = 'hmx-dnav'; nv.setAttribute('aria-label', 'Menu');
+            nv.innerHTML = DN.map(function (d) { return '<button type="button" class="hmx-dn" data-hmx-dn="' + d[0] + '">' + esc(T(d[2], d[1])) + '</button>'; }).join('');
+            document.body.appendChild(nv);
+          }
+          nv.querySelectorAll('button.hmx-dn').forEach(function (b, i) { var l = T(DN[i][2], DN[i][1]); if (b.textContent !== l) b.textContent = l; b.classList.toggle('on', b.getAttribute('data-hmx-dn') === (page || 'spot')); });
+          var r = lo.getBoundingClientRect(), tg = document.getElementById('hmx-tog'), lim = window.innerWidth - 16;
+          if (tg && tg.getBoundingClientRect().width > 0) lim = tg.getBoundingClientRect().left - 14;
+          var L = Math.round(r.right + 17), T0 = Math.round(r.top + r.height / 2 - 21);
+          nv.style.setProperty('left', L + 'px', 'important'); nv.style.setProperty('top', T0 + 'px', 'important');
+          nv.style.setProperty('max-width', Math.max(200, lim - L) + 'px', 'important');
+          if (!de.classList.contains('hmx-dnav')) de.classList.add('hmx-dnav');
+        } catch (x) {}
+      };
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest && e.target.closest('#hmx-dnav button.hmx-dn');
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        var w = b.getAttribute('data-hmx-dn');
+        vsel = null; sTab = null; var o0 = document.getElementById('hmx-mpt'); if (o0) o0.__hmxDraft = null;
+        open(w);
+        var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); }
+        setTimeout(function () { if (page !== w) { try { open(w); } catch (x) {} } dnTick(); }, 400);
+        dnTick();
+      }, true);
+      setInterval(dnTick, 400);
+      window.addEventListener('resize', dnTick);
+      dnTick();
     }
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest && e.target.closest('[data-hmx-pt]');

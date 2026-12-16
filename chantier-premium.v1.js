@@ -287,6 +287,9 @@
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
     corrV14: { bloque: true, nom: 'v83v : MOBILE + ORDI — déconnexion créatrice avec la fenêtre violette, titre « Mon coffre privé » descendu et en français, petite croix marron sur la carte « Sois le premier à discuter », mention « Salon modéré… » retirée du salon, « + » à côté du nom pour ajouter une photo (créatrice + membre) — maquette 238' },
+    studioScroll: { bloque: true, nom: 'v83x : MOBILE — Studio : barre « Studio + Save + onglets » fixe sous la carte profil, seul le contenu défile, fondu doux en haut, place en bas (maquette 131)' },
+    hobbyAdd: { bloque: true, nom: 'v83x : MOBILE + ORDI — Studio : Hobbies, grande barre premium « Write a hobby… » + bouton « ＋ Add » qui ajoute ET enregistre le hobby (maquette 131)' },
+    accueilOrbit: { bloque: true, nom: 'v83x : MOBILE — accueil : les 5 apps tournent autour du portable sur les 2 anneaux (tour ~12 s), anneaux qui bougent un peu, contour LED rose-violet qui pulse doucement (maquette 132) ; immobile si « réduire les animations »' },
     reels5: { bloque: true, nom: 'v83w : MOBILE + ORDI — Studio : bouton « + Reels +5 » violet transparent à côté de la photo, qui publie un reel (maquette 129 v4) ; un reel = 5 points partout : Score, Studio, textes d’aide (maquette 130 v3). false = retour à +3, bouton caché' },
     themesV13: { bloque: true, nom: 'v83u : ORDI + MOBILE — 2 thèmes au choix (bouton Crème / Violet) : pages membre en blanc crémeux ou violet dégradé transparent, Mon Spot ordi sur toute la largeur, option crème pour les pages créatrice sur MOBILE (violet par défaut) — maquettes 236 + 237' },
     boutonsV12: { bloque: true, nom: 'v83t : Mon Spot — les boutons marchent : Modifier (ouvre le Studio), Message (ouvre tes Messages), ♡ (ouvre Mes créatrices), photos du catalogue qui s’ouvrent en grand' },
@@ -395,6 +398,32 @@
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v83w (16/12/2026, interrupteur reels5) : points d'un reel publié (5 ; ancien barème 3) + style du bouton « + Reels » du Studio */
   var RP = on('reels5') ? 5 : 3;
+
+  /* v83x (16/12/2026) : styles des maquettes 131 (Studio : défilement + Hobbies) et 132 (accueil : orbite + LED). Chaque bloc a son interrupteur. */
+  try { var hmx83x = document.createElement('style'); hmx83x.id = 'hmx-83x-css'; var X83 = 'html body #hmx-mpt#hmx-mpt', css83 = '';
+    if (on('studioScroll')) css83 +=
+      '@media (max-width:1023px){' +
+      X83 + '.hmx-stu .sc>.h1{position:sticky !important;top:0 !important;z-index:6 !important;margin:0 !important;padding:12px 8px 6px !important;background:rgb(46,24,100) !important;border-radius:16px 16px 0 0 !important}' +
+      X83 + '.hmx-stu .sc>.ttabs{position:sticky !important;top:var(--hmx-h1h,52px) !important;z-index:6 !important;margin:0 0 10px !important;background:rgb(46,24,100) !important;border-radius:0 0 16px 16px !important;box-shadow:0 10px 18px rgba(20,8,50,.45) !important}' +
+      X83 + '.hmx-stu .sc>.ttabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(180deg,rgba(46,24,100,.85),rgba(46,24,100,0));pointer-events:none}' +
+      X83 + '.hmx-stu .sc{padding-top:0 !important;padding-bottom:120px !important}' +
+      'html.hmx-t13c body #hmx-mpt#hmx-mpt.hmx-stu .sc>.h1,html.hmx-t13c body #hmx-mpt#hmx-mpt.hmx-stu .sc>.ttabs{background:rgb(250,243,230) !important}' +
+            'html.hmx-t13c body #hmx-mpt#hmx-mpt.hmx-stu .sc>.ttabs{box-shadow:0 10px 18px rgba(90,60,20,.12) !important}' +
+      'html.hmx-t13c body #hmx-mpt#hmx-mpt.hmx-stu .sc>.ttabs::after{background:linear-gradient(180deg,rgba(250,243,230,.85),rgba(250,243,230,0))}' +
+      '}';
+    if (on('hobbyAdd')) css83 +=
+      X83 + ' .hbs .hb.add.hmx-hba{flex:1 1 100% !important;display:flex !important;align-items:center !important;gap:8px !important;margin-top:6px !important;padding:5px 5px 5px 16px !important;border-radius:999px !important;border:1.5px solid rgba(196,181,253,.7) !important;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(236,72,153,.18)) !important;box-shadow:0 0 0 4px rgba(139,92,246,.14),0 8px 22px rgba(20,8,50,.35) !important}' +
+      X83 + ' .hbs .hb.add.hmx-hba input{flex:1 1 auto !important;width:auto !important;min-width:0 !important;height:40px !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;outline:none !important;box-shadow:none !important;background:transparent !important;color:#fff !important;font:500 15px Inter,system-ui,sans-serif !important}' +
+      X83 + ' .hbs .hb.add.hmx-hba input::placeholder{color:#d9c8f2 !important;opacity:1}' +
+      X83 + ' .hbs .hb.add.hmx-hba button.hmx-hbgo{flex:none !important;height:44px !important;padding:0 18px !important;border:0 !important;border-radius:999px !important;background:linear-gradient(135deg,#a855f7,#7c3aed) !important;color:#fff !important;font:800 15px Inter,system-ui,sans-serif !important;white-space:nowrap !important;box-shadow:0 6px 14px rgba(124,58,237,.5) !important;cursor:pointer}' +
+      'html.hmx-t13c body #hmx-mpt#hmx-mpt .hbs .hb.add.hmx-hba{background:rgba(139,92,246,.10) !important;border-color:rgba(124,58,237,.4) !important;box-shadow:0 0 0 4px rgba(139,92,246,.08),0 6px 16px rgba(90,60,20,.10) !important}' +
+      'html.hmx-t13c body #hmx-mpt#hmx-mpt .hbs .hb.add.hmx-hba input{color:#1f170e !important}' +
+      'html.hmx-t13c body #hmx-mpt#hmx-mpt .hbs .hb.add.hmx-hba input::placeholder{color:#8a7a66 !important}';
+    if (on('accueilOrbit')) css83 +=
+      '@keyframes hmxLed83x{0%,100%{border-color:#e06cb8;box-shadow:0 0 14px rgba(224,80,180,.45),inset 0 0 14px rgba(224,80,180,.2)}50%{border-color:#fbcfe8;box-shadow:0 0 28px 5px rgba(244,114,182,.8),0 0 44px 10px rgba(168,85,247,.4),inset 0 0 20px rgba(244,114,182,.35)}}' +
+      'html.hmx-ah.hmx-orb .hmx-ah-ph{animation:hmxLed83x 2.6s ease-in-out infinite}' +
+      'html.hmx-ah.hmx-orb .hmx-ah-vg{will-change:transform}';
+    hmx83x.textContent = css83; (document.head || document.documentElement).appendChild(hmx83x); } catch (e) {}
   if (on('reels5')) { try { var hmxR5 = document.createElement('style'); hmxR5.id = 'hmx-reels5-css'; hmxR5.textContent =
     'html body #hmx-mpt .sav2 .hmx-rlc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}' +
     'html body #hmx-mpt .sav2 button.hmx-rlb{display:inline-flex !important;align-items:center !important;gap:7px !important;height:38px !important;width:auto !important;margin:0 !important;padding:0 12px 0 14px !important;border-radius:999px !important;background:rgba(139,92,246,.22) !important;border:1.5px solid rgba(167,139,250,.6) !important;color:#f3ecff !important;font:700 14px Inter,system-ui,sans-serif !important;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none !important;position:static !important}' +
@@ -4321,6 +4350,43 @@
     }
     /* v81y — 2 rangées de 3 vignettes : Reels (vraies vidéos gratuites + vignettes « Voir plus ») / Notre créatrice (carte compacte + teaser ou « bientôt »). Les anciennes cartes sont cachées, pas supprimées. */
     try { ahRows(main, F); } catch (e) { console.error('chantier accueil rangées v81y', e); }
+    try { ahOrbit(); } catch (e) { console.error('chantier accueil orbite v83x', e); }
+  }
+  /* v83x (accueilOrbit, maquette 132) : sur MOBILE, les 5 apps tournent autour du portable sur les 2 anneaux (tour ~12 s),
+     les anneaux bougent un peu, le contour du portable pulse comme une LED (CSS hmxLed83x). Rien n'est supprimé :
+     sur ordinateur, si « réduire les animations » est demandé, ou si l'accueil n'est pas visible, tout revient à la place d'origine. */
+  function ahOrbit() {
+    if (!on('accueilOrbit') || window.__hmxOrb83x) return; window.__hmxOrb83x = 1;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var RG = [{ cx: 296, cy: 112, rx: 72, ry: 26, a: -12 }, { cx: 298, cy: 176, rx: 68, ry: 22, a: -14 }];
+    var AP = [[0, 0], [0, 2.094], [0, 4.189], [1, 1.2], [1, 4.34]];
+    var T0 = (window.performance && performance.now()) || Date.now(), HE = document.documentElement;
+    var reset = function () {
+      HE.classList.remove('hmx-orb');
+      Array.prototype.forEach.call(document.querySelectorAll('.hmx-ah-st .hmx-ah-vg, .hmx-ah-st .hmx-ah-rg'), function (e) { e.style.left = e.style.top = e.style.width = e.style.height = e.style.transform = e.style.zIndex = e.style.opacity = ''; });
+    };
+    var frame = function (now) {
+      requestAnimationFrame(frame);
+      var st = document.querySelector('html.hmx-ah .hmx-ah-st');
+      var ok = !!st && st.offsetParent !== null && window.innerWidth < 1024 && !(mq && mq.matches) && !document.hidden;
+      if (!ok) { if (HE.classList.contains('hmx-orb')) reset(); return; }
+      var rb = st.getBoundingClientRect(); if (rb.bottom < 0 || rb.top > window.innerHeight) return;
+      HE.classList.add('hmx-orb');
+      var t = (now - T0) / 1000, w = t * 2 * Math.PI / 12;
+      var tilt = RG.map(function (o, k) { return o.a + 4 * Math.sin(t * 2 * Math.PI / 8 + k * 1.3); });
+      var rgs = st.querySelectorAll('.hmx-ah-rg');
+      for (var k = 0; k < rgs.length && k < 2; k++) { var o = RG[k], e = rgs[k]; e.style.left = (o.cx - o.rx) + 'px'; e.style.top = (o.cy - o.ry) + 'px'; e.style.width = (2 * o.rx) + 'px'; e.style.height = (2 * o.ry) + 'px'; e.style.transform = 'rotate(' + tilt[k].toFixed(2) + 'deg)'; }
+      var vgs = st.querySelectorAll('.hmx-ah-vg');
+      for (var i = 0; i < vgs.length && i < AP.length; i++) {
+        var r = RG[AP[i][0]], ph = w + AP[i][1], a = tilt[AP[i][0]] * Math.PI / 180;
+        var X = r.rx * Math.cos(ph), Y = r.ry * Math.sin(ph), sn = Math.sin(ph);
+        var x = r.cx + X * Math.cos(a) - Y * Math.sin(a), y = r.cy + X * Math.sin(a) + Y * Math.cos(a);
+        var v = vgs[i]; v.style.left = '0px'; v.style.top = '0px';
+        v.style.transform = 'translate(' + (x - 18.5).toFixed(1) + 'px,' + (y - 18.5).toFixed(1) + 'px) scale(' + (0.9 + 0.1 * sn).toFixed(3) + ') rotate(' + (6 * Math.cos(ph)).toFixed(1) + 'deg)';
+        v.style.zIndex = sn > 0 ? '5' : '2'; v.style.opacity = (sn > 0 ? 1 : 0.5 + 0.35 * (1 + sn)).toFixed(2);
+      }
+    };
+    requestAnimationFrame(frame);
   }
 
   function ahRows(main, F) {
@@ -9900,7 +9966,7 @@
         '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><b class="camb">' + IC('cam', 13) + '</b>' + (on('reels5') ? '<span class="hmx-rlc">' : '') + '<span class="tap">' + T('Touche ta photo pour la changer', 'Tap your photo to change it') + ' <span class="ptg">+10</span></span>' + (on('reels5') ? '<button type="button" class="hmx-rlb" data-hmx-reel="add">' + IC('reel', 18) + '+ Reels <span class="ptg">+' + RP + '</span></button></span>' : '') + '</div>' +
         '<div class="fl"><p>Bio <span class="ptg">+10</span><small data-hmx-bc>0 / 150</small></p><textarea class="bio" rows="3" maxlength="150"></textarea></div>' +
         '<div class="fl"><p>' + T('Présentation', 'About me') + ' <span class="ptg">+5</span></p><textarea class="pre" rows="3" maxlength="500"></textarea></div>' +
-        '<div class="fl"><p>Hobbies <span class="ptg">+5</span></p></div><div class="hbs">' + hb.map(function (x, i) { return '<span class="hb">' + esc(x) + ' <button type="button" data-hmx-hbx="' + i + '">✕</button></span>'; }).join('') + '<span class="hb add"><input type="text" maxlength="24" placeholder="＋ ' + T('Ajouter', 'Add') + '" data-hmx-hbin></span></div></div>' +
+        '<div class="fl"><p>Hobbies <span class="ptg">+5</span></p></div><div class="hbs">' + hb.map(function (x, i) { return '<span class="hb">' + esc(x) + ' <button type="button" data-hmx-hbx="' + i + '">✕</button></span>'; }).join('') + '' + (on('hobbyAdd') ? '<span class="hb add hmx-hba"><input type="text" maxlength="24" enterkeyhint="done" placeholder="' + T('Écris un hobby…', 'Write a hobby…') + '" data-hmx-hbin><button type="button" class="hmx-hbgo" data-hmx-hbgo>＋ ' + T('Ajouter', 'Add') + '</button></span>' : '<span class="hb add"><input type="text" maxlength="24" placeholder="＋ ' + T('Ajouter', 'Add') + '" data-hmx-hbin></span>') + '</div></div>' +
         '<div data-hmx-st2p="rl"' + (tab === 'rl' ? '' : ' style="display:none"') + '><div class="fl"><p>' + T('Reel principal', 'Main reel') + ' <span class="ptg">+5</span><small>' + T('affiché en grand sur ton Spot', 'shown big on your Spot') + '</small></p></div><div class="rmain">' + (d.mainReel ? '<span class="v">' + vidTile(d.mainReel) + '</span>' : '<span>' + IC('reel', 26) + '</span>') + '<button type="button" class="gbt" data-hmx-reel="main">' + (d.mainReel ? T('Changer', 'Change') : T('Choisir une vidéo', 'Pick a video')) + '</button></div>' +
         '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+' + RP + '</span><small>' + reelsOf(d).length + ' / 15</small></p></div><div class="rgr">' + (reelsOf(d).length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 24) + T('Ajouter', 'Add') + '</button>' : '') + reelsGridHtml(d, true) + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div></div>' +
         '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + reelsOf(d).length + '</b><span>Reels</span></div><div><b>' + (ph.length + reelsOf(d).length) + '</b><span>Total</span></div></div></div>' +
@@ -9990,8 +10056,29 @@
       };
       drawHb();
       var hin = el.querySelector('[data-hmx-hbin]');
-      if (hin) hin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ',') { ev.preventDefault(); var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } } });
-      if (hin) hin.addEventListener('blur', function () { var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } });
+      if (hin) hin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ',') { ev.preventDefault(); if (on('hobbyAdd') && el.querySelector('[data-hmx-hbgo]')) { if (ev.key === 'Enter') return; } var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } } });
+      if (hin) hin.addEventListener('blur', function () { if (typeof hbAdd === 'function' && el.querySelector('[data-hmx-hbgo]')) { if (hin.value.trim()) { hbAdd(); hin.__hmxAt = Date.now(); } return; } var v = hin.value.trim(); if (v && hb.length < 12 && hb.indexOf(v) < 0) { hb.push(v); hin.value = ''; draft(); drawHb(); } });
+      /* v83x (hobbyAdd, maquette 131) : bouton « ＋ Add » + Entrée du clavier Android (keyCode 13 / 229) → le hobby est ajouté ET enregistré tout de suite */
+      var hgo = el.querySelector('[data-hmx-hbgo]');
+      var hbSave = function () {
+        try { if (typeof lgBlocked === 'function' && lgBlocked(hb.join(' '))) { say(T('Pas de lien, de numéro ni d’e-mail', 'No links, numbers or e-mails')); return; } } catch (x) {}
+        var bq2 = Object.assign({}, d.bioQuestions || {}, { hobbies: hb.join(', ') });
+        memberDb.collection('members').doc(u.uid).set({ bioQuestions: bq2 }, { merge: true }).then(function () { d.bioQuestions = bq2; say(T('Hobby ajouté', 'Hobby added')); }).catch(function () { say(T('Erreur, réessaie', 'Error, try again')); });
+      };
+      var hbAdd = function () {
+        var v = (hin && hin.value || '').trim().slice(0, 24);
+        if (!v) { if (hin && !(hin.__hmxAt && Date.now() - hin.__hmxAt < 800)) hin.focus(); return; }
+        if (hb.length >= 12) { say(T('12 hobbies maximum', '12 hobbies maximum')); return; }
+        if (hb.indexOf(v) < 0) { hb.push(v); draft(); drawHb(); hbSave(); }
+        hin.value = '';
+      };
+      if (hgo && hin) {
+        hgo.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); /* garde le texte : pas de « blur » avant le clic */
+        hgo.addEventListener('touchstart', function () { hgo.__hmxT = 1; }, { passive: true });
+        hgo.onclick = function (ev) { ev.preventDefault(); hbAdd(); };
+        hin.addEventListener('keyup', function (ev) { if (ev.keyCode === 13) { ev.preventDefault(); hbAdd(); } });
+        hin.addEventListener('beforeinput', function (ev) { if (ev.inputType === 'insertLineBreak') { ev.preventDefault(); hbAdd(); } });
+      }
       var sv = el.querySelector('[data-hmx-save]');
       if (sv) sv.onclick = function () {
         var b = bio.value.trim().slice(0, 150), p = pre.value.trim().slice(0, 500);
@@ -10147,12 +10234,13 @@
         page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
       el.classList.toggle('hmx-spot', page === 'spot');
       el.classList.toggle('hmx-ig', !V3 && (page === 'studio' || page === 'vibe' || page === 'legal'));
-      el.classList.toggle('hmx-hf', !!HF);
+      el.classList.toggle('hmx-hf', !!HF); el.classList.toggle('hmx-stu', page === 'studio' && V3 && on('studioScroll'));
       el.innerHTML = (HF ? head(d, pts) : '') + '<div class="fr"><div class="sc">' + body + '</div></div>';
       if (HF) el.querySelector('.hd').style.top = (y + 4) + 'px';
       el.querySelector('.fr').style.top = (HF ? y + 120 : y + 6) + 'px';
       if (page === 'spot') { var sbi = el.querySelector('[data-hmx-bio]'), sbm = el.querySelector('[data-hmx-bmore]'); if (sbi && sbm && sbi.scrollHeight <= sbi.clientHeight + 2) sbm.remove(); }
       if (V3 && page === 'studio') wireStudio2(el);
+      if (V3 && page === 'studio' && on('studioScroll')) { try { var h1s = el.querySelector('.sc > .h1'); if (h1s) el.style.setProperty('--hmx-h1h', h1s.offsetHeight + 'px'); } catch (e) {} }
       if (page === 'spot') wireReels(el);
       if (page === 'spot' && on('boutonsV12')) spotBtns(el);
       if (page === 'coach') coachMount(el); else if (CRM.on) coachUnmount();

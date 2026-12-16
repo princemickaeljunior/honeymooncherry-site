@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
     presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
     backStatique: { bloque: true, nom: 'v84q : ORDI — maquette 152 validée : le bouton « ← Retour » du Spot membre et des pages « à venir » reste en haut de la page (il défile avec elle) et ne chevauche plus rien ; étiquette Membre en texte blanc espacée' },
     correctifs84p: { bloque: true, nom: 'v84p : ORDI — correctifs : tout le bouton « ← Retour » des pages profil à venir ramène à l’accueil (le texte aussi) ; « Entrer dans le salon » sur les créatrices à venir ouvre son salon (chat vide, « en attente de la créatrice »)' },
@@ -11654,6 +11655,81 @@
         '#hmx-pub .st{font-size:12.5px;opacity:.85;min-height:18px}#hmx-pub .pub{width:100%;height:48px;margin-top:10px;' + PB + ';font-size:15px !important}#hmx-pub .pub:disabled{opacity:.55;cursor:default}' +
         'html.hmx-pub-on #hmx-e1u{display:none !important}';
       (document.head || document.documentElement).appendChild(e9st);
+
+      /* ---------- 15. v84s (presentationsStudio) : présentations dans les tableaux de bord ---------- */
+      var CTSEL = '#my-gallery-zone .hmx-df-c[data-open],#my-gallery-zone .hmx-df-r[data-open],.hmx-as-g .t[data-i],[data-hmx-ph],[data-hmx-rv]';
+      var ctUrl = function (t) { var u = t.getAttribute('data-open'); if (!u) { var m = t.querySelector('img,video'); u = m ? m.getAttribute('src') : ''; } return String(u || '').replace(/#t=[\d.]+$/, ''); };
+      var ctOwn = function (t) {
+        if (t.matches('[data-hmx-ph],[data-hmx-rv]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }
+        var id = (dfM && dfM.id) || (typeof dfMyId === 'function' ? dfMyId() : ''); return id ? { ow: 'c', k: 'c_' + id, cid: id } : null;
+      };
+      var ctOn = function () { return on('presentationsStudio') && window.innerWidth >= 1024; };
+      var ctDeco = function () {
+        var de = document.documentElement, o = ctOn(); if (de.classList.contains('hmx-ctx') !== o) de.classList.toggle('hmx-ctx', o); if (!o) return;
+        Array.prototype.forEach.call(document.querySelectorAll(CTSEL), function (t) {
+          if (!t.getBoundingClientRect().width || t.closest('#my-vault-zone')) return;
+          var u = ctUrl(t), w = ctOwn(t); if (!u || !w) return;
+          var k = w.k + '_' + e2H(u); capLoad(k);
+          var txt = CAP[k], sig = k + '|' + (txt == null ? '…' : txt) + '|' + (FR() ? 'f' : 'e');
+          var b = t.querySelector(':scope > .hmx-ct');
+          if (b && b.getAttribute('data-s') === sig) return;
+          if (!b) {
+            var md = t.querySelector(':scope > img,:scope > video,:scope > i'); if (md && !md.style.aspectRatio && t.offsetHeight) md.style.aspectRatio = (t.offsetWidth / t.offsetHeight).toFixed(4);
+            b = document.createElement('div'); b.className = 'hmx-ct'; t.appendChild(b); t.classList.add('hmx-ctt'); if (t.classList.contains('hmx-df-r')) t.classList.add('hmx-ctr');
+          }
+          b.setAttribute('data-s', sig);
+          b.innerHTML = (txt ? '<p>' + esc(txt) + '</p>' : (txt == null ? '' : '<div class="no">' + T('Pas encore de présentation', 'No caption yet') + '</div>')) +
+            '<button type="button" data-ctk="' + esc(k) + '" data-ctu="' + esc(u) + '">' + (txt ? '✎ ' + (t.classList.contains('hmx-df-r') ? T('Texte', 'Caption') : T('Modifier le texte', 'Edit caption')) : '＋ ' + (t.classList.contains('hmx-df-r') ? T('Présentation', 'Caption') : T('Ajouter une présentation', 'Add a caption'))) + '</button>';
+        });
+      };
+      setInterval(ctDeco, 700);
+      var ctClose = function () { var o = document.getElementById('hmx-ctw'); if (o) o.remove(); };
+      var ctOpen = function (k, u, w) {
+        ctClose(); var t = CAP[k] || '', vid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u);
+        var o = document.createElement('div'); o.id = 'hmx-ctw';
+        o.innerHTML = '<div class="pp" role="dialog"><div class="hd"><div class="th">' + (vid ? '<video src="' + esc(u) + '#t=0.5" muted playsinline preload="metadata"></video>' : '<img src="' + esc(u) + '" alt="">') + '</div><div><b>' + T('Présentation du média', 'Media caption') + '</b><small>' + T('Visible sous ton média, sur ta page et dans le FEED', 'Shown under your media, on your page and in the FEED') + '</small></div></div>' +
+          '<textarea maxlength="500" data-ctt placeholder="' + T('Écris quelques mots sur ce média…', 'Write a few words about this media…') + '">' + esc(t) + '</textarea>' +
+          '<div class="r"><small data-ctn>' + t.length + ' / 500 · ' + T('pas de liens, numéros ni e-mails', 'no links, numbers or emails') + '</small><button type="button" data-ctx="0">' + T('Annuler', 'Cancel') + '</button><button type="button" data-ctx="1">' + T('Enregistrer', 'Save') + '</button></div></div>';
+        document.body.appendChild(o);
+        var ta = o.querySelector('[data-ctt]'), sm = o.querySelector('[data-ctn]');
+        ta.oninput = function () { sm.textContent = ta.value.length + ' / 500 · ' + T('pas de liens, numéros ni e-mails', 'no links, numbers or emails'); };
+        setTimeout(function () { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (x) {} }, 30);
+        o.onclick = function (ev) { if (ev.target === o) ctClose(); };
+        o.querySelector('[data-ctx="0"]').onclick = ctClose;
+        o.querySelector('[data-ctx="1"]').onclick = function () {
+          if (capBad(ta.value)) { say(T('Pas de liens, de numéros ni d’e-mails dans la présentation', 'No links, numbers or emails in the caption')); return; }
+          var bt = this; bt.disabled = true;
+          capSave(k, w.ow, ta.value, w.cid).then(function () { ctClose(); say(T('Présentation enregistrée', 'Caption saved')); ctDeco(); }).catch(function () { bt.disabled = false; say(T('Enregistrement impossible pour le moment', 'Could not save right now')); });
+        };
+      };
+      document.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('.hmx-ct') : null; if (!b || !ctOn()) return;
+        ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+        var bt = ev.target.closest('[data-ctk]'); if (!bt) return;
+        var t = b.parentNode, w = ctOwn(t); if (!w) return;
+        ctOpen(bt.getAttribute('data-ctk'), bt.getAttribute('data-ctu'), w);
+      }, true);
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.getElementById('hmx-ctw')) { ev.stopPropagation(); ctClose(); } }, true);
+      var CB = 'background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;border-radius:999px !important;cursor:pointer;box-shadow:none !important;font-family:Inter,system-ui,sans-serif !important';
+      var e10 = document.createElement('style'); e10.id = 'hmx-84s-css';
+      e10.textContent = '@media (min-width:1024px){' +
+        'html.hmx-ctx #my-gallery-zone .hmx-df-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}' +
+        'html.hmx-ctx .hmx-as-g{gap:10px !important}html.hmx-ctx .pg3,html.hmx-ctx [class*="pg3"]{gap:10px !important}' +
+        'html.hmx-ctx .hmx-ctt:not(.hmx-ctr){aspect-ratio:auto !important;height:auto !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;border-radius:14px !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(233,213,255,.22) !important}' +
+        'html.hmx-ctx .hmx-ctt:not(.hmx-ctr) > img,html.hmx-ctx .hmx-ctt:not(.hmx-ctr) > video{height:auto !important;width:100% !important;flex:none !important;object-fit:cover !important}' +
+        'html.hmx-ctx .hmx-ctt .hmx-df-ed{bottom:auto !important;top:6px !important}' +
+        'html.hmx-ctx .hmx-ct{position:relative;z-index:3;padding:8px 10px 10px;text-align:left;color:#fff;font:500 12px/1.4 Inter,system-ui,sans-serif;cursor:default}' +
+        'html.hmx-ctx .hmx-ct p{margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}html.hmx-ctx .hmx-ct .no{opacity:.6;margin:0 0 7px;font-size:11.5px}' +
+        'html.hmx-ctx .hmx-ct button{' + CB + ';height:26px;padding:0 10px;font:700 11px/1 Inter,system-ui,sans-serif !important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}' +
+        'html.hmx-ctx .hmx-ctr{height:auto !important}html.hmx-ctx .hmx-ctr .hmx-ct{padding:4px 0 0;text-align:center;width:84px}html.hmx-ctx .hmx-ctr .hmx-ct p,html.hmx-ctx .hmx-ctr .hmx-ct .no{display:none}html.hmx-ctx .hmx-ctr .hmx-ct button{height:22px;padding:0 8px;font-size:10px !important}' +
+        '}' +
+        '#hmx-ctw{position:fixed;inset:0;z-index:2147483000;background:rgba(10,4,30,.55);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif}' +
+        '#hmx-ctw .pp{width:min(520px,92vw);border-radius:22px;background:linear-gradient(160deg,#4c1d95,#2a1160);border:1px solid rgba(233,213,255,.3);padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#fff;box-sizing:border-box}' +
+        '#hmx-ctw .hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}#hmx-ctw .th{width:70px;height:70px;flex:0 0 70px;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.3)}#hmx-ctw .th img,#hmx-ctw .th video{width:100%;height:100%;object-fit:cover;display:block}' +
+        '#hmx-ctw b{font:800 16px Inter,system-ui,sans-serif}#hmx-ctw small{display:block;opacity:.7;font-size:12px;margin-top:3px}' +
+        '#hmx-ctw textarea{width:100%;box-sizing:border-box;height:120px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.3);color:#fff;padding:12px;font:500 14px/1.5 Inter,system-ui,sans-serif;resize:none;outline:none}#hmx-ctw textarea::placeholder{color:rgba(255,255,255,.5)}' +
+        '#hmx-ctw .r{display:flex;align-items:center;gap:8px;margin-top:10px}#hmx-ctw .r small{margin:0 auto 0 0;opacity:.6;font-size:11px}#hmx-ctw .r button{' + CB + ';height:38px;padding:0 18px;font:700 13px Inter,system-ui,sans-serif !important}#hmx-ctw .r button:disabled{opacity:.55}';
+      (document.head || document.documentElement).appendChild(e10);
       var e8st = document.createElement('style'); e8st.id = 'hmx-84q-css';
       e8st.textContent = 'html.hmx-bks.hmx-bks #hmx-pspot#hmx-pspot .bk{position:absolute !important;left:24px !important;top:16px !important;margin:0 !important;z-index:3 !important}html.hmx-bks.hmx-bks #hmx-pspot#hmx-pspot .top{padding-top:56px !important;margin:0 0 18px !important}' +
         'html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .bar{position:absolute !important;left:24px !important;top:16px !important;right:auto !important;transform:none !important;margin:0 !important;z-index:3 !important;width:auto !important}html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .bar .bk{position:static !important}html.hmx-bks.hmx-bks #hmx-cs#hmx-cs .in{padding-top:72px !important}';

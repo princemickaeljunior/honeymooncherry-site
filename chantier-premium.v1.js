@@ -291,6 +291,7 @@
     hobbyAdd: { bloque: true, nom: 'v83x : MOBILE + ORDI — Studio : Hobbies, grande barre premium « Write a hobby… » + bouton « ＋ Add » qui ajoute ET enregistre le hobby (maquette 131)' },
     accueilOrbit: { bloque: true, nom: 'v83z : MOBILE + ORDI — accueil (maquette 133 v9, validée) : iPhone titane plus long et réaliste avec le site dans l’écran, les 4 apps du site (Catalogue, Reels, Chat, Fan lounge) plus grandes, qui passent DEVANT puis DERRIÈRE l’iPhone sans à-coup, plus loin du texte et toujours à l’intérieur du cadre ; plus de cercles (cachés) ; LED douce ; immobile si « réduire les animations »' },
     archiveViolet: { bloque: true, nom: 'v83z : ORDI — Archive : boutons de filtre All / Reels / Photos / Vault en violet transparent au lieu de l’or' },
+    spotOrdi: { bloque: true, nom: 'v84a : ORDI — My Spot (maquette 134, validée) : profil dans la carte de gauche comme les autres pages, et le contenu (ronds Profile / Reels / Catalogue, lien, onglets, reel, À propos) en haut à droite ; le haut de profil du Spot est caché à droite (pas supprimé) ; mobile inchangé' },
     avatarPlus: { bloque: true, nom: 'v83z : MOBILE + ORDI — profil créatrice : « + » violet sur le cercle de la photo, qui ouvre directement le choix d’une photo puis l’enregistre comme photo de profil' },
     accueilPhrase: { bloque: true, nom: 'v83y : MOBILE + ORDI — accueil : nouvelle phrase « Be more than a follower. Earn points, level up your name — they’ll know you. 💜 » (FR : « Sois plus qu’un follower… ») à la place de « Follow us and stay connected… »' },
     reels5: { bloque: true, nom: 'v83w : MOBILE + ORDI — Studio : bouton « + Reels +5 » violet transparent à côté de la photo, qui publie un reel (maquette 129 v4) ; un reel = 5 points partout : Score, Studio, textes d’aide (maquette 130 v3). false = retour à +3, bouton caché' },
@@ -442,6 +443,16 @@
       '@media (min-width:1024px){' +
       'html body .hmx-ar-chips .hmx-ar-chip.hmx-ar-chip{background:rgba(139,92,246,.10) !important;border:1.5px solid rgba(167,139,250,.38) !important;color:#ddd0fb !important}' +
       'html body .hmx-ar-chips .hmx-ar-chip.hmx-ar-chip.on{background:rgba(139,92,246,.32) !important;border-color:rgba(196,181,253,.8) !important;color:#fff !important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+      '}';
+    if (on('spotOrdi')) css83 +=
+      'html body #hmx-mpt#hmx-mpt.hmx-spot .s2tb + div[style*="none"]{display:none !important}' + /* v84a : l’onglet Profile restait affiché sous Reels / Catalogue (règle « .s2tb + div » en display:flex !important) */
+      '@media (min-width:1024px){' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2h,html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2r,html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2who,html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2bio,html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2chips{display:none !important}' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8 .sc>.s2hl{margin-top:0 !important}' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8.hmx-dl .fr{left:calc(max(24px,calc(50% - 619px)) + 416px) !important;right:max(24px,calc(50% - 619px)) !important;width:auto !important;max-width:none !important;transform:none !important}' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8 .hd .s2btn.hmx-sp8b{grid-column:1/3 !important;grid-row:4 !important;display:flex !important;gap:8px !important;margin:14px 0 0 !important;padding:0 !important;width:100% !important}' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8 .hd .s2btn.hmx-sp8b>*{flex:1 1 auto;height:38px !important;min-height:0 !important;border-radius:10px !important;display:flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;font:700 13px Inter,system-ui,sans-serif !important;cursor:pointer}' +
+      'html body #hmx-mpt#hmx-mpt.hmx-sp8 .hd .s2btn.hmx-sp8b>:last-child:not(.f){flex:0 0 40px !important}' +
       '}';
     if (on('avatarPlus')) css83 +=
       '@media (min-width:1024px){' +
@@ -10288,10 +10299,10 @@
       var y = topY();
       el.dataset.lang = FR() ? 'fr' : 'en';
       var ota = (page === 'set' || (page === 'studio' && !on('pagesV3'))) ? el.querySelector('textarea.bio') : null, keep = ota && ota.__hmxDirty ? ota.value : null;
-      var V3 = on('pagesV3'), HF = V3 && /^(studio|vibe|score|legal|rules|fcr|fmb|coach|msg)$/.test(page);
+      var V3 = on('pagesV3'), SP8 = V3 && page === 'spot' && on('spotOrdi') && on('ordiMembreV8') && !MOB(), HF = SP8 || (V3 && /^(studio|vibe|score|legal|rules|fcr|fmb|coach|msg)$/.test(page));
       var body = page === 'msg' ? msgHtml() : page === 'coach' ? coachMHtml() : page === 'fcr' ? (on('pagesV5') ? fol5Html(d, 'fcr') : favHtml(d)) : page === 'fmb' ? (on('pagesV5') ? fol5Html(d, 'fmb') : fmbHtml()) : V3 && page === 'spot' ? spot2Html(d, c, pts) : V3 && page === 'studio' ? studio2Html(d) : V3 && page === 'vibe' ? vibe2Html(d) : page === 'score' ? scoreHtml(d, c, pts) : V3 && page === 'legal' ? legal2Html() : V3 && page === 'rules' ? rules2Html() :
         page === 'pts' ? pointsHtml(d, c, pts) : page === 'pub' ? pubHtml(d, c, pts) : page === 'set' ? setHtml(d) : page === 'spot' ? spotHtml(d, c, pts) : page === 'studio' ? studioHtml(d) : page === 'vibe' ? vibeHtml(d) : page === 'legal' ? legalHtml() : rulesHtml();
-      el.classList.toggle('hmx-spot', page === 'spot');
+      el.classList.toggle('hmx-spot', page === 'spot'); el.classList.toggle('hmx-sp8', !!SP8);
       el.classList.toggle('hmx-ig', !V3 && (page === 'studio' || page === 'vibe' || page === 'legal'));
       el.classList.toggle('hmx-hf', !!HF); el.classList.toggle('hmx-stu', page === 'studio' && V3 && on('studioScroll'));
       el.innerHTML = (HF ? head(d, pts) : '') + '<div class="fr"><div class="sc">' + body + '</div></div>';
@@ -10302,6 +10313,8 @@
       if (V3 && page === 'studio' && on('studioScroll')) { try { var h1s = el.querySelector('.sc > .h1'); if (h1s) el.style.setProperty('--hmx-h1h', h1s.offsetHeight + 'px'); } catch (e) {} }
       if (page === 'spot') wireReels(el);
       if (page === 'spot' && on('boutonsV12')) spotBtns(el);
+      /* v84a (spotOrdi, maquette 134) : sur ordinateur, les boutons du Spot passent dans la carte de profil de gauche */
+      if (SP8) { try { var hd84 = el.querySelector('.hd'), bt84 = el.querySelector('.sc .s2btn'); if (hd84 && bt84) { bt84.classList.add('hmx-sp8b'); hd84.appendChild(bt84); } } catch (e) {} }
       if (page === 'coach') coachMount(el); else if (CRM.on) coachUnmount();
       if (page === 'msg') msgLoad(el);
       el.classList.toggle('hmx-dl', !!(HF && on('ordiMembreV8') && !MOB()));

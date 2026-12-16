@@ -287,6 +287,7 @@
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
     corrV14: { bloque: true, nom: 'v83v : MOBILE + ORDI — déconnexion créatrice avec la fenêtre violette, titre « Mon coffre privé » descendu et en français, petite croix marron sur la carte « Sois le premier à discuter », mention « Salon modéré… » retirée du salon, « + » à côté du nom pour ajouter une photo (créatrice + membre) — maquette 238' },
+    reels5: { bloque: true, nom: 'v83w : MOBILE + ORDI — Studio : bouton « + Reels +5 » violet transparent à côté de la photo, qui publie un reel (maquette 129 v4) ; un reel = 5 points partout : Score, Studio, textes d’aide (maquette 130 v3). false = retour à +3, bouton caché' },
     themesV13: { bloque: true, nom: 'v83u : ORDI + MOBILE — 2 thèmes au choix (bouton Crème / Violet) : pages membre en blanc crémeux ou violet dégradé transparent, Mon Spot ordi sur toute la largeur, option crème pour les pages créatrice sur MOBILE (violet par défaut) — maquettes 236 + 237' },
     boutonsV12: { bloque: true, nom: 'v83t : Mon Spot — les boutons marchent : Modifier (ouvre le Studio), Message (ouvre tes Messages), ♡ (ouvre Mes créatrices), photos du catalogue qui s’ouvrent en grand' },
     bullesV11: { bloque: true, nom: 'v83t : MP — bulles blanc transparent + lavande, sans bord ni lueur rouge, sans la carte « entre toi et » (maquette 234 B)' },
@@ -392,6 +393,14 @@
     chatBoutons:   { bloque: true, nom: 'Chat : Tips & rules, Tip, Orders, Subscription (cadenas dans le menu)' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
+  /* v83w (16/12/2026, interrupteur reels5) : points d'un reel publié (5 ; ancien barème 3) + style du bouton « + Reels » du Studio */
+  var RP = on('reels5') ? 5 : 3;
+  if (on('reels5')) { try { var hmxR5 = document.createElement('style'); hmxR5.id = 'hmx-reels5-css'; hmxR5.textContent =
+    'html body #hmx-mpt .sav2 .hmx-rlc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}' +
+    'html body #hmx-mpt .sav2 button.hmx-rlb{display:inline-flex !important;align-items:center !important;gap:7px !important;height:38px !important;width:auto !important;margin:0 !important;padding:0 12px 0 14px !important;border-radius:999px !important;background:rgba(139,92,246,.22) !important;border:1.5px solid rgba(167,139,250,.6) !important;color:#f3ecff !important;font:700 14px Inter,system-ui,sans-serif !important;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none !important;position:static !important}' +
+    'html body #hmx-mpt .sav2 button.hmx-rlb svg{width:18px;height:18px;flex:none}' +
+    'html.hmx-t13c body #hmx-mpt .sav2 button.hmx-rlb{background:rgba(139,92,246,.14) !important;color:#5b21b6 !important;border-color:rgba(124,58,237,.45) !important}';
+    (document.head || document.documentElement).appendChild(hmxR5); } catch (e) {} }
 
   var PREMIUM_URL = 'https://honeymooncherry.com/premium';
   var HELMET = 'casque-chantier-or.png?v=1';
@@ -8094,7 +8103,7 @@
       ['Chaque abonné te rapporte +3 points.', 'Each follower earns you +3 points.']], ['hcm']],
     ['m-points', 'score', 'spark', ['Comment gagner des points', 'How to earn points'], [
       ['Suivre une créatrice +5, photo de profil +10, bio +10.', 'Follow a creator +5, profile photo +10, bio +10.'],
-      ['Reel +3, reel principal +5, photo +2, réponse Vibe +2.', 'Reel +3, main reel +5, photo +2, Vibe answer +2.'],
+      ['Reel +' + RP + ', reel principal +5, photo +2, réponse Vibe +2.', 'Reel +' + RP + ', main reel +5, photo +2, Vibe answer +2.'],
       ['Tes points ne se perdent jamais.', 'Your points never go away.']], ['hcm']],
     ['m-paliers', 'score', 'trend', ['Les paliers', 'The tiers'], [
       ['Bronze 100 · Argent 500 · Or 1 000.', 'Bronze 100 · Silver 500 · Gold 1,000.'],
@@ -9344,7 +9353,7 @@
         [fol, '👥', T(fol + ' abonné' + (fol > 1 ? 's' : ''), fol + ' follower' + (fol > 1 ? 's' : '')), fol * 3],
         [String(d.presentation || '').trim() ? 1 : 0, '💬', T('Présentation', 'About me'), String(d.presentation || '').trim() ? 5 : 0],
         [hobbiesOf(d).length ? 1 : 0, '🎯', 'Hobbies', hobbiesOf(d).length ? 5 : 0],
-        [reelsOf(d).length, '🎬', reelsOf(d).length + ' reel' + (reelsOf(d).length > 1 ? 's' : ''), reelsOf(d).length * 3],
+        [reelsOf(d).length, '🎬', reelsOf(d).length + ' reel' + (reelsOf(d).length > 1 ? 's' : ''), reelsOf(d).length * RP],
         [d.mainReel ? 1 : 0, '⭐', T('Reel principal', 'Main reel'), d.mainReel ? 5 : 0],
         [vibeCount(d), '✨', T(vibeCount(d) + ' réponse' + (vibeCount(d) > 1 ? 's' : '') + ' Ma Vibe', vibeCount(d) + ' My Vibe answer' + (vibeCount(d) > 1 ? 's' : '')), vibeCount(d) * 2]
       ];
@@ -9643,7 +9652,7 @@
       return '<div class="igt">' + T('Studio', 'Studio') + '<button type="button" data-hmx-save>' + T('Enregistrer', 'Save') + '</button></div>' +
         '<div class="igav"><label><span class="r"><span>' + av + '</span></span><input type="file" accept="image/*" data-hmx-av></label><label class="l">' + T('Modifier la photo', 'Change photo') + ' <span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av2></label></div>' +
         '<div class="igsep"></div><div class="igbio"><span class="k">Bio</span><textarea class="bio" rows="2" maxlength="400" placeholder="' + T('Écris ta bio (50 mots max)', 'Write your bio (50 words max)') + '"></textarea><span class="ptg">+10</span></div><div class="igsep"></div>' +
-        '<div class="igpub"><button type="button" data-hmx-reel>' + IC('reel', 20) + ' Reel <span class="ptg">+3</span></button><label>' + IC('cam', 20) + ' Photo <span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label></div>' +
+        '<div class="igpub"><button type="button" data-hmx-reel>' + IC('reel', 20) + ' Reel <span class="ptg">+' + RP + '</span></button><label>' + IC('cam', 20) + ' Photo <span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label></div>' +
         '<div class="igtabs"><button type="button" class="on" data-hmx-it="ph">' + IC('grid', 22) + '</button><button type="button" data-hmx-it="rl">' + IC('reel', 22) + '</button></div>' +
         '<div class="iggr" data-hmx-ip="ph">' + ph + '</div>' + (ph ? '' : '<div class="ige" data-hmx-ip="ph">' + T('Publie ta première photo.', 'Post your first photo.') + '</div>') +
         '<div class="ige" data-hmx-ip="rl" style="display:none">' + T('Les reels arrivent bientôt.', 'Reels are coming soon.') + '</div>';
@@ -9888,12 +9897,12 @@
       var grid = ph.map(function (x) { return '<div data-hmx-ph="' + x.i + '"><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
       return '<div class="h1"><span class="ic">' + IC('studio') + '</span>Studio<button type="button" class="hsv" data-hmx-save>' + T('Enregistrer', 'Save') + '</button></div>' +
         '<div class="ttabs"><button type="button" data-hmx-st2="pro" class="' + (tab === 'pro' ? 'on' : '') + '">' + IC('user') + '</button><button type="button" data-hmx-st2="rl" class="' + (tab === 'rl' ? 'on' : '') + '">' + IC('reel') + '</button><button type="button" data-hmx-st2="ph" class="' + (tab === 'ph' ? 'on' : '') + '">' + IC('pic') + '</button></div>' +
-        '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><b class="camb">' + IC('cam', 13) + '</b><span class="tap">' + T('Touche ta photo pour la changer', 'Tap your photo to change it') + ' <span class="ptg">+10</span></span></div>' +
+        '<div data-hmx-st2p="pro"' + (tab === 'pro' ? '' : ' style="display:none"') + '><div class="sav2"><label class="r"><span>' + av + '</span><input type="file" accept="image/*" data-hmx-av></label><b class="camb">' + IC('cam', 13) + '</b>' + (on('reels5') ? '<span class="hmx-rlc">' : '') + '<span class="tap">' + T('Touche ta photo pour la changer', 'Tap your photo to change it') + ' <span class="ptg">+10</span></span>' + (on('reels5') ? '<button type="button" class="hmx-rlb" data-hmx-reel="add">' + IC('reel', 18) + '+ Reels <span class="ptg">+' + RP + '</span></button></span>' : '') + '</div>' +
         '<div class="fl"><p>Bio <span class="ptg">+10</span><small data-hmx-bc>0 / 150</small></p><textarea class="bio" rows="3" maxlength="150"></textarea></div>' +
         '<div class="fl"><p>' + T('Présentation', 'About me') + ' <span class="ptg">+5</span></p><textarea class="pre" rows="3" maxlength="500"></textarea></div>' +
         '<div class="fl"><p>Hobbies <span class="ptg">+5</span></p></div><div class="hbs">' + hb.map(function (x, i) { return '<span class="hb">' + esc(x) + ' <button type="button" data-hmx-hbx="' + i + '">✕</button></span>'; }).join('') + '<span class="hb add"><input type="text" maxlength="24" placeholder="＋ ' + T('Ajouter', 'Add') + '" data-hmx-hbin></span></div></div>' +
         '<div data-hmx-st2p="rl"' + (tab === 'rl' ? '' : ' style="display:none"') + '><div class="fl"><p>' + T('Reel principal', 'Main reel') + ' <span class="ptg">+5</span><small>' + T('affiché en grand sur ton Spot', 'shown big on your Spot') + '</small></p></div><div class="rmain">' + (d.mainReel ? '<span class="v">' + vidTile(d.mainReel) + '</span>' : '<span>' + IC('reel', 26) + '</span>') + '<button type="button" class="gbt" data-hmx-reel="main">' + (d.mainReel ? T('Changer', 'Change') : T('Choisir une vidéo', 'Pick a video')) + '</button></div>' +
-        '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+3</span><small>' + reelsOf(d).length + ' / 15</small></p></div><div class="rgr">' + (reelsOf(d).length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 24) + T('Ajouter', 'Add') + '</button>' : '') + reelsGridHtml(d, true) + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div></div>' +
+        '<div class="fl" style="margin-top:12px"><p>' + T('Mes reels', 'My reels') + ' <span class="ptg">+' + RP + '</span><small>' + reelsOf(d).length + ' / 15</small></p></div><div class="rgr">' + (reelsOf(d).length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 24) + T('Ajouter', 'Add') + '</button>' : '') + reelsGridHtml(d, true) + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div></div>' +
         '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + reelsOf(d).length + '</b><span>Reels</span></div><div><b>' + (ph.length + reelsOf(d).length) + '</b><span>Total</span></div></div></div>' +
         '<div class="pg3"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + '</div></div>';
     }
@@ -9922,7 +9931,7 @@
       var ti = tierOf(pts), t = TIERS[ti], nx = TIERS[ti + 1];
       var bar = nx ? Math.round((pts - t[0]) / (nx[0] - t[0]) * 100) : 100;
       var PH = [T('Bienvenue ! Chaque action te fait monter.', 'Welcome! Every action moves you up.'), T('Tu fais partie des membres actifs.', 'You are one of the active members.'), T('Un vrai pilier de la communauté.', 'A true pillar of the community.'), T('Tu brilles sur HoneymoonCherry.', 'You shine on HoneymoonCherry.'), T('Membre d’exception.', 'An exceptional member.'), T('Le sommet. Respect.', 'The top. Respect.')];
-      var rows = [[T('Suivre une créatrice', 'Follow a creator'), 5], [T('Photo de profil', 'Profile photo'), 10], ['Bio', 10], [T('Présentation', 'About me'), 5], ['Hobbies', 5], [T('Publier une photo', 'Post a photo'), 2], [T('Publier un reel', 'Post a reel'), 3], [T('Reel principal', 'Main reel'), 5], [T('Réponse Ma Vibe', 'My Vibe answer'), 2], [T('Chaque abonné', 'Each follower'), 3]];
+      var rows = [[T('Suivre une créatrice', 'Follow a creator'), 5], [T('Photo de profil', 'Profile photo'), 10], ['Bio', 10], [T('Présentation', 'About me'), 5], ['Hobbies', 5], [T('Publier une photo', 'Post a photo'), 2], [T('Publier un reel', 'Post a reel'), RP], [T('Reel principal', 'Main reel'), 5], [T('Réponse Ma Vibe', 'My Vibe answer'), 2], [T('Chaque abonné', 'Each follower'), 3]];
       return '<div class="h1"><span class="ic">' + IC('trophy') + '</span>Score<span class="cnt2" style="color:#f0abfc;font:800 18px Inter,system-ui,sans-serif">' + pts + ' pts</span></div>' +
         '<div class="sc1">' + seal(SEALC[ti], 72) + '<div><b>' + (FR() ? t[1] : t[2]) + '</b><span>' + PH[ti] + '</span></div></div>' +
         '<div class="bar"><i data-w="' + bar + '"></i></div><div class="tr"><span>' + pts + (nx ? ' / ' + nx[0] : '') + ' points</span><em>' + (nx ? (FR() ? nx[1] : nx[2]) : T('Palier maximum', 'Top level')) + '</em></div>' +
@@ -9951,8 +9960,8 @@
         '<div class="lgd">' + T('Textes officiels', 'Official texts') + ' : ' + D.map(function (x) { return '<button type="button" data-hmx-doc="' + x[0] + '">' + x[1] + '</button>'; }).join(' · ') + '</div>';
     }
     function rules2Html() {
-      var L = FR() ? [['layers', 'Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte.'], ['shield', 'Tes droits', 'Voir, corriger ou supprimer tes données. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'], ['warn', 'Si ça se passe mal', 'Signale une publication ou un message. Réponse sous 7 jours.'], ['star', 'Comment marchent les points', 'Suivre +5, photo et bio +10, présentation et hobbies +5, photo +2, reel +3, Ma Vibe +2, abonné +3. Bronze 100, Argent 500, Or 1 000.']]
-        : [['layers', 'Site rules', '18+ only. No nudity in your posts, no numbers, no links, no insults.'], ['shield', 'Your rights', 'See, correct or delete your data. Choose who sees your photos. Delete your account whenever you want.'], ['warn', 'If something goes wrong', 'Report a post or a message. Answer within 7 days.'], ['star', 'How points work', 'Follow +5, photo and bio +10, about and hobbies +5, photo +2, reel +3, My Vibe +2, follower +3. Bronze 100, Silver 500, Gold 1,000.']];
+      var L = FR() ? [['layers', 'Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte.'], ['shield', 'Tes droits', 'Voir, corriger ou supprimer tes données. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'], ['warn', 'Si ça se passe mal', 'Signale une publication ou un message. Réponse sous 7 jours.'], ['star', 'Comment marchent les points', 'Suivre +5, photo et bio +10, présentation et hobbies +5, photo +2, reel +' + RP + ', Ma Vibe +2, abonné +3. Bronze 100, Argent 500, Or 1 000.']]
+        : [['layers', 'Site rules', '18+ only. No nudity in your posts, no numbers, no links, no insults.'], ['shield', 'Your rights', 'See, correct or delete your data. Choose who sees your photos. Delete your account whenever you want.'], ['warn', 'If something goes wrong', 'Report a post or a message. Answer within 7 days.'], ['star', 'How points work', 'Follow +5, photo and bio +10, about and hobbies +5, photo +2, reel +' + RP + ', My Vibe +2, follower +3. Bronze 100, Silver 500, Gold 1,000.']];
       return '<div class="h1"><span class="ic">' + IC('shield') + '</span>' + T('Règles &amp; droits', 'Rules &amp; rights') + '</div>' + L.map(function (x) { return '<div class="card" style="margin-bottom:8px"><div class="rt">' + IC(x[0], 18) + ' ' + x[1] + '</div><div class="rd">' + x[2] + '</div></div>'; }).join('');
     }
     function wireStudio2(el) {

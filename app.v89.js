@@ -12898,6 +12898,53 @@ function wireChatReactionRail(){
       }catch(e){ console.error('send live reaction error', e); }
     };
   });
+  hmMoveReactionsToEmojiVault(rail);
+}
+/* 16/12/2026 (maquette 128, validée) : les 4 réactions rapides (cœur, pouce, content,
+   pas content) quittent la barre au-dessus du message et vont dans le coffre des emoji
+   (bouton 😏). Le rail est seulement CACHÉ (pas supprimé) ; chaque bouton du coffre
+   déclenche le bouton d'origine, donc l'envoi de la réaction ne change pas.
+   Interrupteur : HM_REACTIONS_IN_VAULT = false → retour à l'ancien affichage. */
+var HM_REACTIONS_IN_VAULT = true;
+function hmMoveReactionsToEmojiVault(rail){
+  try{
+    const picker = document.getElementById('chat-emoji-picker');
+    if(!rail || !picker) return;
+    const old = document.getElementById('hm-vault-reactions');
+    if(old) old.remove();
+    if(!HM_REACTIONS_IN_VAULT){ rail.classList.remove('hm-rail-in-vault'); rail.style.removeProperty('display'); return; }
+    rail.classList.add('hm-rail-in-vault');
+    rail.style.setProperty('display', 'none', 'important'); // le style du chat (chantier) force display:flex : l'inline !important gagne toujours
+    if(!document.getElementById('hm-vault-reactions-style')){
+      const st = document.createElement('style');
+      st.id = 'hm-vault-reactions-style';
+      st.textContent = `
+        html body #chat-modal #chat-reaction-rail.hm-rail-in-vault{display:none !important;}
+        #chat-emoji-picker #hm-vault-reactions{grid-column:1 / -1 !important;display:flex !important;flex-direction:column;gap:8px;padding:4px 2px 10px;margin-bottom:6px;border-bottom:1px solid rgba(124,58,237,.18);}
+        #chat-emoji-picker #hm-vault-reactions .hm-vault-lab{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8b7bb8;}
+        #chat-emoji-picker #hm-vault-reactions .hm-vault-row{display:flex;justify-content:center;gap:12px;}
+        #chat-emoji-picker #hm-vault-reactions button.hm-vault-react{width:48px !important;height:48px !important;min-width:48px;border-radius:50% !important;border:2px solid #cdbdf6 !important;background:#faf8ff !important;color:#7c3aed !important;display:flex !important;align-items:center;justify-content:center;padding:0 !important;font-size:0 !important;cursor:pointer;}
+        #chat-emoji-picker #hm-vault-reactions button.hm-vault-react svg{width:22px;height:22px;}
+      `;
+      document.head.appendChild(st);
+    }
+    const keys = ['heart','like','happy','sad'];
+    const titles = { heart:'Cœur', like:"J'aime", happy:'Content', sad:'Pas content' };
+    const box = document.createElement('div');
+    box.id = 'hm-vault-reactions';
+    box.innerHTML = '<div class="hm-vault-lab">Quick reactions</div><div class="hm-vault-row">'
+      + keys.map(k => `<button type="button" class="hm-vault-react" data-vault-reaction="${k}" title="${titles[k]}">${CHAT_REACTION_ICONS[k]()}</button>`).join('')
+      + '</div>';
+    picker.insertBefore(box, picker.firstChild);
+    box.querySelectorAll('.hm-vault-react').forEach(b => {
+      b.onclick = (ev) => {
+        ev.preventDefault(); ev.stopPropagation();
+        const src = rail.querySelector(`.chat-reaction-btn[data-reaction="${b.dataset.vaultReaction}"]`);
+        if(src) src.click();
+        picker.style.display = 'none';
+      };
+    });
+  }catch(e){ console.error('emoji vault reactions error', e); }
 }
 /* Styles injectés pour le nouveau sélecteur de tip à paliers (slider + emoji qui
    évolue avec le montant) — le popover lui-même (.gift-tip-popover/.gift-tip-title)

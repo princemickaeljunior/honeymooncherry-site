@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    mediasMenu: { bloque: true, nom: 'v84t : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Photos +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
     presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
     presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
     backStatique: { bloque: true, nom: 'v84q : ORDI — maquette 152 validée : le bouton « ← Retour » du Spot membre et des pages « à venir » reste en haut de la page (il défile avec elle) et ne chevauche plus rien ; étiquette Membre en texte blanc espacée' },
@@ -9515,6 +9516,7 @@
         [hobbiesOf(d).length ? 1 : 0, '🎯', 'Hobbies', hobbiesOf(d).length ? 5 : 0],
         [reelsOf(d).length, '🎬', reelsOf(d).length + ' reel' + (reelsOf(d).length > 1 ? 's' : ''), reelsOf(d).length * RP],
         [d.mainReel ? 1 : 0, '⭐', T('Reel principal', 'Main reel'), d.mainReel ? 5 : 0],
+        [on('mediasMenu') ? Math.min(Math.max(0, +d.capN || 0), ph + reelsOf(d).length + 2) : 0, '✍️', T('Présentations de médias', 'Media captions'), on('mediasMenu') ? Math.min(Math.max(0, +d.capN || 0), ph + reelsOf(d).length + 2) : 0],
         [vibeCount(d), '✨', T(vibeCount(d) + ' réponse' + (vibeCount(d) > 1 ? 's' : '') + ' Ma Vibe', vibeCount(d) + ' My Vibe answer' + (vibeCount(d) > 1 ? 's' : '')), vibeCount(d) * 2]
       ];
       var tot = g.reduce(function (s, x) { return s + x[3]; }, 0);
@@ -10050,7 +10052,7 @@
         '<div data-hmx-s2p="rl" style="display:none">' + (reelsOf(d).length ? '<div class="rg2">' + reelsGridHtml(d, false) + '</div>' : '<div class="se">' + T('Pas encore de reel.', 'No reel yet.') + '</div>') + '</div>' +
         '<div data-hmx-s2p="ph" style="display:none">' + (grid ? '<div class="s2g">' + grid + '</div>' : '<div class="se">' + T('Pas encore de photo.', 'No photo yet.') + '</div>') + '</div>';
     }
-    function studio2Html(d) {
+    function studio2Base(d) {
       var ini = esc(String(d.username || '?').charAt(0).toUpperCase());
       var av = d.photoURL ? '<img src="' + esc(d.photoURL) + '" alt="">' : ini, ph = photosOf(d), hb = hobbiesOf(d);
       var tab = sTab || 'pro';
@@ -10066,7 +10068,65 @@
         '<div data-hmx-st2p="ph"' + (tab === 'ph' ? '' : ' style="display:none"') + '><div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + reelsOf(d).length + '</b><span>Reels</span></div><div><b>' + (ph.length + reelsOf(d).length) + '</b><span>Total</span></div></div></div>' +
         '<div class="pg3"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + '</div></div>';
     }
-    var sTab = null;
+    var sTab = null, sMode = 'studio';
+
+    var MGRID = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M15.5 14.5v5l4-2.5z"/></svg>';
+    IP.clock = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null; if (!t || !MED()) return;
+      if (t.closest('#hmx-mpt [data-hmx-gomed]')) { ev.preventDefault(); ev.stopPropagation(); sMode = 'medias'; sTab = null; open('studio'); render(false); try { if (window.__hmxDnTick) window.__hmxDnTick(); } catch (x) {} return; }
+      var mr = t.closest('#hmx-mpt [data-hmx-mr]'); if (mr && !t.closest('.hmx-ct')) { var v = mr.querySelector('video'); if (v && typeof openLightbox === 'function') { ev.preventDefault(); ev.stopPropagation(); openLightbox(String(v.getAttribute('src') || '').replace(/#t=[\d.]+$/, ''), 'video'); } }
+    }, true);
+    var mdCss = document.createElement('style'); mdCss.id = 'hmx-84t-css';
+    mdCss.textContent = '@media (min-width:1024px){' +
+      '#hmx-mpt .ttabs.hmx-s1 [data-hmx-st2="rl"],#hmx-mpt .ttabs.hmx-s1 [data-hmx-st2="ph"]{display:none !important}#hmx-mpt .ttabs.hmx-s1{grid-template-columns:1fr !important}' +
+      '#hmx-mpt [data-hmx-st2p="pro"] .sav2{display:none !important}' +
+      '#hmx-mpt:has(.hmx-mtabs) .hmx-sft{display:none !important}html.hmx-dnav #hmx-e1u{display:none !important}' +
+      '#hmx-mpt .hmx-s1n{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 14px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#fff}#hmx-mpt .hmx-s1n button{background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;border-radius:999px;height:32px;padding:0 14px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}' +
+      '#hmx-mpt .ttabs.hmx-mtabs{display:grid !important;grid-template-columns:repeat(4,1fr) !important}#hmx-mpt .ttabs.hmx-mtabs button{display:flex !important;align-items:center;justify-content:center;gap:7px}#hmx-mpt .ttabs.hmx-mtabs small{font:600 12px Inter,system-ui,sans-serif;color:inherit;white-space:nowrap}#hmx-mpt .ttabs.hmx-mtabs .ptg{margin-left:3px}' +
+      '#hmx-mpt .hmx-mchip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 12px}#hmx-mpt .hmx-mchip span{border:1px solid rgba(233,213,255,.35);border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.08);font:600 12px Inter,system-ui,sans-serif;color:#fff}#hmx-mpt .hmx-mchip small{margin-left:auto;font:600 12px Inter,system-ui,sans-serif;opacity:.7}' +
+      '#hmx-mpt .pg3.hmx-mg{align-items:start}#hmx-mpt .pg3.hmx-mg > .ad{border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font:700 13px Inter,system-ui,sans-serif;border:1.5px dashed rgba(233,213,255,.45);background:rgba(255,255,255,.04)}' +
+      '#hmx-mpt .pg3.hmx-mg > [data-hmx-pp] img,#hmx-mpt .pg3.hmx-mg > [data-hmx-mr] video{width:100%;height:100%;object-fit:cover;display:block}#hmx-mpt .pg3.hmx-mg > [data-hmx-mr]{cursor:pointer}' +
+      '#hmx-mpt .pg3.hmx-mg > .rt2{border-radius:14px}' +
+      'html.hmx-ctx #hmx-mpt .hmx-mav{aspect-ratio:auto !important;height:auto !important;overflow:hidden;display:flex !important;flex-direction:column;border-radius:14px !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(233,213,255,.22) !important}' +
+      '#hmx-mpt .hmx-mav .mm{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font:700 14px Inter,system-ui,sans-serif;background:rgba(255,255,255,.04);border-bottom:1px dashed rgba(233,213,255,.3)}#hmx-mpt .hmx-mav .mm span:first-child{opacity:.9}' +
+      '#hmx-mpt .hmx-mav .hmx-ct button:disabled{opacity:.5;cursor:default}' +
+      '}';
+    (document.head || document.documentElement).appendChild(mdCss);
+    function mavHtml(p) {
+      return '<div class="hmx-mav hmx-ctt"><div class="mm"><span>' + IC('clock', 22) + '</span><b>' + T('Média à venir', 'Media coming soon') + '</b>' + (p ? '<span class="ptg">+' + p + '</span>' : '') + '</div><div class="hmx-ct hmx-ct0"><div class="no">' + T('Ajoute un média pour écrire sa présentation', 'Add a media to write its caption') + '</div><button type="button" disabled>＋ ' + T('Ajouter un texte', 'Add a caption') + '</button></div></div>';
+    }
+    function studio2Html(d) {
+      if (!MED()) return studio2Base(d);
+      if (sMode !== 'medias') {
+        sTab = 'pro';
+        var h0 = studio2Base(d);
+        h0 = h0.replace('<div class="ttabs">', '<div class="ttabs hmx-s1">');
+        h0 = h0.replace('<div data-hmx-st2p="pro">', '<div data-hmx-st2p="pro"><div class="hmx-s1n">' + T('Ta photo de profil, tes reels et tes photos sont maintenant dans « Médias ».', 'Your profile photo, reels and photos are now in “Media”.') + ' <button type="button" data-hmx-gomed>' + T('Mes médias →', 'My media →') + '</button></div>');
+        return h0;
+      }
+      var keepTab = sTab; sTab = 'pro'; var base = studio2Base(d);
+      var tab = /^(pp|mr|rl|ph)$/.test(keepTab || '') ? keepTab : 'ph'; sTab = tab;
+      var ph = photosOf(d), rs = reelsOf(d), ini = esc(String(d.username || '?').charAt(0).toUpperCase());
+      var chip = function (t) { return '<span>' + t + '</span>'; };
+      var TB = [['pp', 'user', T('Photo de profil', 'Profile photo'), 10], ['mr', 'reel', T('Main reel', 'Main reel'), 5], ['rl', 'reel', 'Reels', RP], ['ph', 'pic', 'Photos', 2]];
+      var tabs = '<div class="ttabs hmx-mtabs">' + TB.map(function (x) { return '<button type="button" data-hmx-st2="' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '">' + IC(x[1]) + '<small>' + x[2] + ' <span class="ptg">+' + x[3] + '</span></small></button>'; }).join('') + '</div>';
+      var P = function (k, info, body) { return '<div data-hmx-st2p="' + k + '"' + (tab === k ? '' : ' style="display:none"') + '><div class="hmx-mchip">' + info + '</div>' + body + '</div>'; };
+      var cnt = '<div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + rs.length + '</b><span>Reels</span></div><div><b>' + (ph.length + rs.length) + '</b><span>Total</span></div></div></div>';
+      var pp = P('pp', chip('→ ' + T('Ton Spot et tes posts', 'Your Spot and your posts')),
+        '<div class="pg3 hmx-mg"><label class="ad">' + IC('plus', 26) + (d.photoURL ? T('Changer', 'Change') : T('Ajouter', 'Add')) + '<span class="ptg">+10</span><input type="file" accept="image/*" data-hmx-av></label>' +
+        (d.photoURL ? '<div data-hmx-pp><img src="' + esc(d.photoURL) + '" alt=""></div>' : mavHtml(10)) + '</div>');
+      var mr = P('mr', chip('→ ' + T('En grand en haut de ton Spot', 'Big at the top of your Spot')),
+        '<div class="pg3 hmx-mg"><button type="button" class="ad" data-hmx-reel="main">' + IC('plus', 26) + (d.mainReel ? T('Changer', 'Change') : T('Ajouter', 'Add')) + '<span class="ptg">+5</span></button>' +
+        (d.mainReel ? '<div data-hmx-mr>' + vidTile(d.mainReel) + '</div>' : mavHtml(5)) + '</div>');
+      var rl = P('rl', chip('→ ' + T('Ton Spot · Reels', 'Your Spot · Reels')) + chip('→ FEED') + '<small>' + rs.length + ' / 15</small>', cnt +
+        '<div class="pg3 hmx-mg">' + (rs.length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+' + RP + '</span></button>' : '') + reelsGridHtml(d, true) + (rs.length < 15 ? mavHtml(RP) : '') + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div>');
+      var grid = ph.map(function (x) { return '<div data-hmx-ph="' + x.i + '"><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
+      var phs = P('ph', chip('→ ' + T('Ton Spot · Photos', 'Your Spot · Photos')) + chip('→ ' + T('Posts de l’accueil', 'Home posts')), cnt +
+        '<div class="pg3 hmx-mg"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + mavHtml(2) + '</div>');
+      return '<div class="h1"><span class="ic">' + MGRID + '</span>' + T('Médias', 'Media') + '</div>' + tabs + pp + mr + rl + phs + '<div class="hmx-mbase" style="display:none">' + base + '</div>';
+    }
+    var MED = function () { return on('mediasMenu') && !MOB(); };
     function vibe2Html(d) {
       var v = vibeOf(d), td = today(), open1 = vsel;
       if (open1 === null) VIBE2.some(function (t, k) { var st = v[t[0]] || {}; if (st.last !== td && (st.a || []).length < 10) { open1 = k; return true; } return false; });
@@ -10091,7 +10151,7 @@
       var ti = tierOf(pts), t = TIERS[ti], nx = TIERS[ti + 1];
       var bar = nx ? Math.round((pts - t[0]) / (nx[0] - t[0]) * 100) : 100;
       var PH = [T('Bienvenue ! Chaque action te fait monter.', 'Welcome! Every action moves you up.'), T('Tu fais partie des membres actifs.', 'You are one of the active members.'), T('Un vrai pilier de la communauté.', 'A true pillar of the community.'), T('Tu brilles sur HoneymoonCherry.', 'You shine on HoneymoonCherry.'), T('Membre d’exception.', 'An exceptional member.'), T('Le sommet. Respect.', 'The top. Respect.')];
-      var rows = [[T('Suivre une créatrice', 'Follow a creator'), 5], [T('Photo de profil', 'Profile photo'), 10], ['Bio', 10], [T('Présentation', 'About me'), 5], ['Hobbies', 5], [T('Publier une photo', 'Post a photo'), 2], [T('Publier un reel', 'Post a reel'), RP], [T('Reel principal', 'Main reel'), 5], [T('Réponse Ma Vibe', 'My Vibe answer'), 2], [T('Chaque abonné', 'Each follower'), 3]];
+      var rows = [[T('Suivre une créatrice', 'Follow a creator'), 5], [T('Photo de profil', 'Profile photo'), 10], ['Bio', 10], [T('Présentation', 'About me'), 5], ['Hobbies', 5], [T('Publier une photo', 'Post a photo'), 2], [T('Publier un reel', 'Post a reel'), RP], [T('Reel principal', 'Main reel'), 5]].concat(on('mediasMenu') ? [[T('Écrire la présentation d’un média', 'Write a media caption'), 1]] : []).concat([[T('Réponse Ma Vibe', 'My Vibe answer'), 2], [T('Chaque abonné', 'Each follower'), 3]]);
       return '<div class="h1"><span class="ic">' + IC('trophy') + '</span>Score<span class="cnt2" style="color:#f0abfc;font:800 18px Inter,system-ui,sans-serif">' + pts + ' pts</span></div>' +
         '<div class="sc1">' + seal(SEALC[ti], 72) + '<div><b>' + (FR() ? t[1] : t[2]) + '</b><span>' + PH[ti] + '</span></div></div>' +
         '<div class="bar"><i data-w="' + bar + '"></i></div><div class="tr"><span>' + pts + (nx ? ' / ' + nx[0] : '') + ' points</span><em>' + (nx ? (FR() ? nx[1] : nx[2]) : T('Palier maximum', 'Top level')) + '</em></div>' +
@@ -10493,9 +10553,10 @@
         heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
         more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
       };
+      DNI.mgrid = '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M15.5 14.5v5l4-2.5z"/>';
       var dnIco = function (k) { if (DNI[k]) return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + DNI[k] + '</svg>'; try { return IC(k, 22); } catch (x) { return ''; } };
       var DN = SOC ?
-        (on('spotPublic') ? [['spot', 'My Spot', 'Mon Spot', 'user'], ['discover', 'Explore', 'Explorer', 'compass']] : [['discover', 'Explore', 'Explorer', 'compass'], ['spot', 'My Spot', 'Mon Spot', 'user']]).concat([ ['fcr', 'Creators', 'Créatrices', 'heart'], ['fmb', 'Members', 'Membres', 'users'], ['studio', 'Studio', 'Studio', 'studio'], ['vibe', 'My Vibe', 'My Vibe', 'vibe'], ['score', 'Score', 'Score', 'trophy'], ['msg', 'Messages', 'Messages', 'msg'], ['coach', 'Coach', 'Coach', 'cap'], ['more', 'More', 'Plus', 'more']]) :
+        (on('spotPublic') ? [['spot', 'My Spot', 'Mon Spot', 'user'], ['discover', 'Explore', 'Explorer', 'compass']] : [['discover', 'Explore', 'Explorer', 'compass'], ['spot', 'My Spot', 'Mon Spot', 'user']]).concat([ ['fcr', 'Creators', 'Créatrices', 'heart'], ['fmb', 'Members', 'Membres', 'users'], ['studio', 'Studio', 'Studio', 'studio']].concat(on('mediasMenu') ? [['medias', 'Media', 'Médias', 'mgrid']] : []).concat([['vibe', 'My Vibe', 'My Vibe', 'vibe'], ['score', 'Score', 'Score', 'trophy'], ['msg', 'Messages', 'Messages', 'msg'], ['coach', 'Coach', 'Coach', 'cap'], ['more', 'More', 'Plus', 'more']])) :
         [['spot', 'My Spot', 'Mon Spot'], ['fcr', 'Creators', 'Créatrices'], ['fmb', 'Members', 'Membres'], ['studio', 'Studio', 'Studio'], ['vibe', 'My Vibe', 'My Vibe'], ['score', 'Score', 'Score'], ['msg', 'Messages', 'Messages'], ['coach', 'Coach', 'Coach']];
       var dnCss = 'html.hmx-dnav #hmx-dnav{position:fixed !important;z-index:2147482000 !important;display:flex !important;gap:6px !important;align-items:center !important;overflow-x:auto !important;scrollbar-width:none !important;margin:0 !important;padding:2px !important;background:none !important;border:0 !important}' +
         'html.hmx-dnav #hmx-dnav::-webkit-scrollbar{display:none !important}' +
@@ -10532,6 +10593,7 @@
       var dnSt = document.getElementById('hmx-dnav-css');
       if (!dnSt) { dnSt = document.createElement('style'); dnSt.id = 'hmx-dnav-css'; dnSt.textContent = dnCss; (document.head || document.documentElement).appendChild(dnSt); }
       var dnCurrent = function () {
+        if (page === 'studio' && sMode === 'medias' && MED()) return 'medias';
         if (page) return (page === 'rules' || page === 'legal') ? 'more' : page;
         var dv = document.getElementById('member-tab-discover');
         return (SOC && dv && dv.classList.contains('active')) ? 'discover' : 'spot';
@@ -10586,6 +10648,7 @@
         } catch (x) {}
       };
       var dnGo = function (w) {
+        if (w === 'medias') { sMode = 'medias'; w = 'studio'; } else if (w === 'studio') sMode = 'studio';
         vsel = null; sTab = null; var o0 = document.getElementById('hmx-mpt'); if (o0) o0.__hmxDraft = null;
         open(w);
         var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); }
@@ -10677,7 +10740,7 @@
           nv.querySelectorAll('button.hmx-dn').forEach(function (b) {
             if (b.querySelector('.hmx-dnc')) return;
             var k = b.getAttribute('data-hmx-dn'), sv = null;
-            if (k === 'more') sv = b.querySelector('svg');
+            if (k === 'more' || k === 'medias') sv = b.querySelector('svg');
             else { var src = document.getElementById(MI[k]); var s0 = src && src.querySelector('svg'); if (s0) sv = s0.cloneNode(true); }
             if (!sv) return;
             var old = b.querySelector(':scope > svg'); var c = document.createElement('i'); c.className = 'hmx-dnc'; c.appendChild(sv);
@@ -11563,7 +11626,11 @@
         var ref, d;
         if (ow === 'm') { var v = viewer(); if (!v) return Promise.reject('auth'); ref = memberDb.collection('captions').doc(k); d = { text: text, t: Date.now(), by: v.uid }; }
         else { ref = db.collection('captions').doc(k); d = { text: text, t: Date.now(), cid: cid }; }
-        return (text ? ref.set(d) : ref.delete()).then(function () { CAP[k] = text; });
+        var prev = CAP[k] || '';
+        return (text ? ref.set(d) : ref.delete()).then(function () {
+          CAP[k] = text;
+          if (ow === 'm' && on('mediasMenu') && (!prev !== !text)) { try { var v2 = viewer(); if (v2) memberDb.collection('members').doc(v2.uid).set({ capN: firebase.firestore.FieldValue.increment(text ? 1 : -1) }, { merge: true }).catch(function () {}); } catch (x) {} }
+        });
       };
       document.addEventListener('click', function (ev) {
         if (!on('presentations')) return;
@@ -11657,10 +11724,10 @@
       (document.head || document.documentElement).appendChild(e9st);
 
       /* ---------- 15. v84s (presentationsStudio) : présentations dans les tableaux de bord ---------- */
-      var CTSEL = '#my-gallery-zone .hmx-df-c[data-open],#my-gallery-zone .hmx-df-r[data-open],.hmx-as-g .t[data-i],[data-hmx-ph],[data-hmx-rv]';
+      var CTSEL = '#my-gallery-zone .hmx-df-c[data-open],#my-gallery-zone .hmx-df-r[data-open],.hmx-as-g .t[data-i],[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]';
       var ctUrl = function (t) { var u = t.getAttribute('data-open'); if (!u) { var m = t.querySelector('img,video'); u = m ? m.getAttribute('src') : ''; } return String(u || '').replace(/#t=[\d.]+$/, ''); };
       var ctOwn = function (t) {
-        if (t.matches('[data-hmx-ph],[data-hmx-rv]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }
+        if (t.matches('[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }
         var id = (dfM && dfM.id) || (typeof dfMyId === 'function' ? dfMyId() : ''); return id ? { ow: 'c', k: 'c_' + id, cid: id } : null;
       };
       var ctOn = function () { return on('presentationsStudio') && window.innerWidth >= 1024; };

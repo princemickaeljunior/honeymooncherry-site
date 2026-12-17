@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    menuV19: { bloque: true, nom: 'v85i : MOBILE — maquette 243 (validée le 17/12) : menu Mon espace sans « Mes créatrices » ni « Médias » (doublons ; cachés, pas supprimés ; Médias reste dans Studio) — ordi inchangé' },
     boutonsV18: { bloque: true, nom: 'v85h : maquette 241 + règles des boutons (17/12) — MOBILE + ORDI : 2 pastilles communes (confirmation ✓ en haut : Like/Follow ajouté ou retiré, Lien copié, Signalement envoyé ; invitation « Inscris-toi » en bas pour les visiteurs, sans les envoyer sur l’inscription), visiteurs peuvent liker (compte invisible) ; MOBILE : Médias sans saut, bouton Ajouter des hobbies dans le cadre, ⋯ de Mes créatrices (Ne plus suivre / Signaler en fiche SVG), trait du MP retiré, lune du salon retirée, sortie du MP = retour sur la créatrice, page d’un média refaite' },
     mobileV17: { bloque: true, nom: 'v85g : MOBILE — maquette 240 (validée le 17/12) : plus d’écran de chargement en entrant dans le salon ni en quittant la page d’une créatrice ; « Mon Spot » devient « Spot public » (encadré : page vue par les autres, on modifie dans Studio et Médias) ; nouvelle page « Médias » (Photo de profil, Main reel, Reels, Catalogue, présentations) comme sur ordi ; Studio comme sur ordi ; les Spots membres (ex. mopao) chargés sur mobile pour apparaître dans le flux de l’accueil' },
     vitrineV15: { bloque: true, nom: 'v85f (= v83w refait sur la 85e) : MOBILE — salon sans le lien + Copier, réglages du salon sans le bloc Décor, vitrine rangée comme sur ordi (Follow + ♡, Viens lui parler, Son abonnement, sans Salon des fans) ; MOBILE + ORDI — barre Rechercher premium (Mes créatrices + Messages), bulle « Inscris-toi » pour un visiteur sur Viens lui parler — maquette 239' },
@@ -13474,6 +13475,13 @@
     document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#hmx-mt-medias, #hmx-mpt [data-hmx-gomed]')) fade(); }, true);
   }
 
+  /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
+  function menu19Init() {
+    if (!on('menuV19') || document.getElementById('hmx-menu19')) return;
+    var s = document.createElement('style'); s.id = 'hmx-menu19';
+    s.textContent = '@media (max-width:1023px){html body #hm-mmenu #hmx-mt-fcr,html body #hm-mmenu #hmx-mt-medias{display:none !important}}';
+    (document.head || document.documentElement).appendChild(s);
+  }
   function start() {
     css();
     unlockSignup();
@@ -13485,6 +13493,7 @@
     try { vit15Init(); } catch (e) {}
     try { mob17Init(); } catch (e) {}
     try { btn18Init(); } catch (e) {}
+    try { menu19Init(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
     document.addEventListener('click', function (e) { if (!on('titreAnim')) return; var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
@@ -13492,5 +13501,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85h' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85i' };
 })();

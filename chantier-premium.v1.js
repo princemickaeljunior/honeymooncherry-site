@@ -298,6 +298,8 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    accueilMobile85e: { bloque: true, nom: 'v85e : MOBILE — maquette 169 v6 (validée le 17/12) : accueil mobile au même format que l’ordinateur, tout à la suite : barre de recherche, hero violet (texte à gauche, iPhone à droite, Join transparent), « Be the first » / bulles des reels, une chaîne par ligne (vraies créatrices et vrais membres), Postuler / Join, Pub et Partenaires avec bouton Contact ; anciens blocs mobiles cachés (pas supprimés) ; badge « active creators » caché à 0 (ordinateur et mobile)' },
+    correctifs85d: { bloque: true, nom: 'v85d : ORDI — maquettes 168 (demande du 17/12) : (1) plein écran : le cadre suit la forme de la photo / vidéo et la remplit, plus de vide gris ; (2) notification « membres » petite, transparente, icône SVG, avec ✕ ; (3) accueil sans les titres Latest reels / Channels ni la légende ; (4) page créatrice : « More » ne s’ouvre plus par-dessus Profile ; (5) plus d’écran de chargement devant à l’ouverture de l’espace membre et de la page d’une créatrice (gardé seulement pour les connexions)' },
     visionneuse85c: { bloque: true, nom: 'v85c : ORDI — maquettes 167-4 et 167-5 : clic sur une photo / vidéo / reel = plein écran comme Instagram (média au centre, ♡ 💬 Collection Partager à droite, nom + Follow + texte en bas, commentaires dans un panneau à droite au clic sur 💬), aussi pour les photos de la page d’une créatrice ; bouton Collection (garder le média) ; règle visiteur : sans compte on peut liker (Spot membre) et écrire, le reste affiche « Log in as a member to do that » avec Log in et Join' },
     pageCreatrice85b: { bloque: true, nom: 'v85b : ORDI — maquettes 167-1 et 167-3 : page publique d’une créatrice au style du Spot membre (carte à gauche, onglets et contenus à droite, rien d’enlevé) ; son lien petit dans le haut ; « Fan lounge » en double retiré (le rond Lounge reste) ; petit lien « Inscris-toi pour lui parler en privé » pour les visiteurs ; salon des fans : le lien remonte dans le haut' },
     correctifs85a: { bloque: true, nom: 'v85a : ORDI — 6 correctifs (demande du 17/12) : (1) plus d’écran de chargement devant en quittant la page d’une créatrice ; (2) Edit info, pages membre et Médias : plus de clignotement à l’ouverture (blocs cachés et présentations posées avant l’affichage) ; (3) flèche ↑ seulement sur l’accueil ; (4) accueil : badge ONLINE retiré des cartes créatrices ; (5) Spot membre : Share et Report retirés ; (6) ♡ du Spot possible pour tout le monde, même sans compte' },
@@ -12114,13 +12116,65 @@
             (viewer() ? '' : '<div class="cd"><div class="th dr c2"><span class="k">' + T('MEMBRES', 'MEMBERS') + '</span><span class="t">' + T('Ton Spot apparaît ici.', 'Your Spot appears here.') + '</span><span class="p">' + T('Inscris-toi, ajoute une photo : tu deviens une chaîne toi aussi.', 'Join, add a photo — you become a channel too.') + '</span></div><div class="me"><span class="av">' + ic('usr', 16) + '</span><div class="tx"><b>' + T('Sois le prochain membre', 'Be the next member') + '</b><small>' + T('Compte 100 % gratuit', '100% free account') + '</small></div></div><div class="ac"><button type="button" data-ach="jn">' + T('Rejoindre', 'Join') + '</button></div></div>');
         };
         var adsH = function () {
-          return '<div class="cd"><a class="th ad" href="mailto:contact@honeymooncherry.com" style="display:flex;flex-direction:column;justify-content:center;padding:22px;text-decoration:none"><span class="k">' + T('PUBLICITÉ', 'ADVERTISING') + '</span><span class="t">' + T('Ta marque ici.', 'Your brand here.') + '</span><span class="p">' + T('Fais ta publicité sur HoneymoonCherry', 'Advertise on HoneymoonCherry') + '</span></a><div class="me"><span class="av w">' + ic('star', 16) + '</span><div class="tx"><b>' + T('Ta marque', 'Your brand') + '</b><small><a href="mailto:contact@honeymooncherry.com">contact@honeymooncherry.com</a></small></div></div></div>' +
-            '<div class="cd"><a class="th pa" href="mailto:contact@honeymooncherry.com" style="display:flex;flex-direction:column;justify-content:center;padding:22px;text-decoration:none;color:#fff"><span class="k">' + T('PARTENAIRES', 'PARTNERS') + '</span><span class="t">' + T('Deviens partenaire.', 'Partner with us.') + '</span><span class="p">' + T('Agences, marques, événements', 'Agencies, brands, events') + '</span></a><div class="me"><span class="av v">' + ic('usr', 16) + '</span><div class="tx"><b>' + T('Partenaires', 'Partners') + '</b><small><a href="mailto:contact@honeymooncherry.com">contact@honeymooncherry.com</a></small></div></div></div>';
+          return '<div class="cd"><a class="th ad" href="mailto:contact@honeymooncherry.com" style="display:flex;flex-direction:column;justify-content:center;padding:22px;text-decoration:none"><span class="k">' + T('PUBLICITÉ', 'ADVERTISING') + '</span><span class="t">' + T('Ta marque ici.', 'Your brand here.') + '</span><span class="p">' + T('Fais ta publicité sur HoneymoonCherry', 'Advertise on HoneymoonCherry') + '</span></a><div class="me"><span class="av w">' + ic('star', 16) + '</span><div class="tx"><b>' + T('Ta marque', 'Your brand') + '</b><small><a href="mailto:contact@honeymooncherry.com">contact@honeymooncherry.com</a></small></div></div>' + (on('accueilMobile85e') && MOB() ? '<div class="ac"><button type="button" data-ach="ml">Contact</button></div>' : '') + '</div>' +
+            '<div class="cd"><a class="th pa" href="mailto:contact@honeymooncherry.com" style="display:flex;flex-direction:column;justify-content:center;padding:22px;text-decoration:none;color:#fff"><span class="k">' + T('PARTENAIRES', 'PARTNERS') + '</span><span class="t">' + T('Deviens partenaire.', 'Partner with us.') + '</span><span class="p">' + T('Agences, marques, événements', 'Agencies, brands, events') + '</span></a><div class="me"><span class="av v">' + ic('usr', 16) + '</span><div class="tx"><b>' + T('Partenaires', 'Partners') + '</b><small><a href="mailto:contact@honeymooncherry.com">contact@honeymooncherry.com</a></small></div></div>' + (on('accueilMobile85e') && MOB() ? '<div class="ac"><button type="button" data-ach="ml">Contact</button></div>' : '') + '</div>';
         };
+        /* ---------- v85e (accueilMobile85e) : accueil mobile, tout à la suite ---------- */
+        var achMob = function () {};
+        if (on('accueilMobile85e')) (function () {
+          var src = css.replace('@media (min-width:1024px){', '@media (max-width:1023.98px){').split('html.hmx-ach.hmx-ach ').join('html.hmx-achm.hmx-ach ');
+          var M = 'html.hmx-achm.hmx-ach #vitrine-shell#vitrine-shell main.hmx-ap-g.hmx-ap-g';
+          src = src.replace(/\}\s*$/, '') +
+            M + '{display:flex !important;flex-direction:column !important;gap:0 !important;padding-left:16px !important;padding-right:16px !important}' +
+            M + ' > *{width:100% !important;max-width:none !important;box-sizing:border-box !important;margin-left:0 !important;margin-right:0 !important}' +
+            M + ' > #hmx-achs#hmx-achs#hmx-achs{display:block !important;order:0;margin:12px 0 12px !important}' +
+            M + ' > .hero{order:1;min-height:0 !important;border-radius:26px !important;background:linear-gradient(160deg,rgba(124,58,237,.55),rgba(236,72,153,.14) 60%,rgba(255,255,255,.04)) !important;border:1px solid rgba(233,213,255,.16) !important;padding:6px 0 0 !important;overflow:hidden !important;margin:0 !important}' +
+            M + ' > #hmx-ach{order:2;padding:16px 0 24px !important}' + 'html.hmx-achm.hmx-ach body,html.hmx-achm.hmx-ach .hm-space-scroller,html.hmx-achm.hmx-ach #vitrine-shell{background:radial-gradient(90% 30% at 30% 0%,#5b2bb5 0%,transparent 70%),linear-gradient(180deg,#3b1a7a 0%,#2a1160 40%,#170b36 100%) !important;background-attachment:scroll !important}' + M + ' > #hmx-ach2{order:3;display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:24px !important;padding:0 0 24px !important}' +
+            M + ' > .vitrine-legal-row{order:4}' + M + ' > .foot{order:5}' +
+            'html.hmx-achm.hmx-ach :is(#hmx-ach,#hmx-ach2) .gr{grid-template-columns:minmax(0,1fr) !important;gap:24px !important}' +
+            'html.hmx-achm.hmx-ach #hmx-ach > .h2,html.hmx-achm.hmx-ach #hmx-ach > .lg{display:none !important}' +
+            'html.hmx-achm.hmx-ach #hmx-ach .th .on{display:none !important}' +
+            'html.hmx-achm.hmx-ach #hmx-ach .emp{margin:0 0 20px !important;padding:16px 18px !important;font-size:13.5px !important}' +
+            'html.hmx-achm.hmx-ach #hmx-ach .rl{margin:0 0 20px !important}' +
+            'html.hmx-achm.hmx-ach #hm-welcome-pill{display:none !important}' +
+            'html.hmx-achm.hmx-ach #vitrine-hero-cta{background:rgba(255,255,255,.1) !important;background-image:none !important;border:1px solid rgba(233,213,255,.45) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important}' +
+            'html.hmx-achm.hmx-ach #vitrine-hero-cta *{color:#fff !important;stroke:#fff !important}' +
+            'html.hmx-achm.hmx-ach #hmx-achs .sb{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.25);color:rgba(255,255,255,.75)}' +
+            'html.hmx-achm.hmx-ach #hmx-achs input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 14px Inter,system-ui,sans-serif;-webkit-appearance:none}html.hmx-achm.hmx-ach #hmx-achs input::placeholder{color:rgba(255,255,255,.6)}' +
+            'html.hmx-achm.hmx-ach #hmx-achs .rs{margin-top:8px;border-radius:16px;background:rgba(22,10,51,.96);border:1px solid rgba(233,213,255,.2);overflow:hidden}html.hmx-achm.hmx-ach #hmx-achs .rs:empty{display:none}' +
+            'html.hmx-achm.hmx-ach #hmx-achs .rs button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}html.hmx-achm.hmx-ach #hmx-achs .rs button + button{border-top:1px solid rgba(255,255,255,.07)}' +
+            'html.hmx-achm.hmx-ach #hmx-achs .rs i{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,#f97316,#ec4899) center/cover;font-style:normal;display:flex;align-items:center;justify-content:center;font:800 13px Inter,system-ui,sans-serif}html.hmx-achm.hmx-ach #hmx-achs .rs small{display:block;font:600 11.5px Inter,system-ui,sans-serif;opacity:.6}html.hmx-achm.hmx-ach #hmx-achs .rs p{margin:0;padding:12px 14px;font:500 13px Inter,system-ui,sans-serif;opacity:.7}' +
+            '}';
+          var st2 = document.createElement('style'); st2.id = 'hmx-85e-css'; st2.textContent = src; (document.head || document.documentElement).appendChild(st2);
+          var SR = [];
+          var search = function () {
+            var box = document.getElementById('hmx-achs'); if (!box) return; var q = box.querySelector('input').value.trim().toLowerCase(), rs = box.querySelector('.rs');
+            if (!q) { rs.innerHTML = ''; SR = []; return; }
+            SR = [];
+            crs().forEach(function (m) { if (String(m.name || '').toLowerCase().indexOf(q) >= 0 || String(m.id || '').toLowerCase() === q) SR.push(['c', m]); });
+            SP.forEach(function (x) { if (!hid(x.uid, x.username) && String(x.username || '').toLowerCase().indexOf(q) >= 0) SR.push(['m', x]); });
+            SR = SR.slice(0, 8);
+            rs.innerHTML = SR.length ? SR.map(function (e, i) { var x = e[1], cr = e[0] === 'c', ph = cr ? (x.photoType === 'video' ? '' : x.photo) : x.photoURL, nm = cr ? x.name : x.username; return '<button type="button" data-achs="' + i + '"><i' + (ph ? ' style="background-image:url(\'' + u2(ph) + '\')">' : '>' + esc(String(nm || '?').charAt(0).toUpperCase())) + '</i><span>' + esc(nm || '') + '<small>' + (cr ? T('Créatrice', 'Creator') : T('Membre', 'Member')) + '</small></span></button>'; }).join('') : '<p>' + T('Aucun résultat', 'No results') + '</p>';
+          };
+          achMob = function (g) {
+            var box = document.getElementById('hmx-achs');
+            if (!box || box.parentNode !== g) {
+              if (box) box.remove(); box = document.createElement('div'); box.id = 'hmx-achs';
+              box.innerHTML = '<div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" autocomplete="off"></div><div class="rs"></div>';
+              g.insertBefore(box, g.firstChild);
+              var tm = 0, inp = box.querySelector('input'); inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(search, 200); });
+              box.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-achs]'); if (!b) return; var r = SR[+b.getAttribute('data-achs')]; if (!r) return; inp.value = ''; search(); inp.blur(); if (r[0] === 'c') openCr(r[1]); else openSpot(r[1]); });
+            }
+            var ip = box.querySelector('input'), ph = T('Rechercher une créatrice, un membre ou un code…', 'Search a creator, a member or a code…'); if (ip.placeholder !== ph) ip.placeholder = ph;
+          };
+        })();
         var achTick = function () {
           var de = document.documentElement, vs = document.getElementById('vitrine-shell'), g = document.querySelector('#vitrine-shell main.hmx-ap-g');
-          var vis = !MOB() && vs && getComputedStyle(vs).display !== 'none' && g;
+          var mobOn = MOB() && on('accueilMobile85e');
+          var vis = (!MOB() || mobOn) && vs && getComputedStyle(vs).display !== 'none' && g;
+          if (de.classList.contains('hmx-achm') !== !!(vis && mobOn)) de.classList.toggle('hmx-achm', !!(vis && mobOn));
           if (!vis) { if (de.classList.contains('hmx-ach')) de.classList.remove('hmx-ach'); return; }
+          if (mobOn) achMob(g);
           var R = crs(), C = R.slice(), M = SP.filter(function (x) { return !hid(x.uid, x.username) && ((x.photos || []).length || x.photoURL); });
           C.sort(function (a, b) { return (isOn(b) ? 1 : 0) - (isOn(a) ? 1 : 0); });
           var RL = [];
@@ -12137,11 +12191,11 @@
           if (!box || box.parentNode !== g) { if (box) box.remove(); box = document.createElement('section'); box.id = 'hmx-ach'; g.insertBefore(box, g.querySelector(':scope > .vitrine-legal-row')); lastA = ''; }
           var box2 = document.getElementById('hmx-ach2');
           if (!box2 || box2.parentNode !== g) { if (box2) box2.remove(); box2 = document.createElement('section'); box2.id = 'hmx-ach2'; g.insertBefore(box2, g.querySelector(':scope > .vitrine-legal-row')); lastA = ''; }
-          var sig = FR() + '|' + html;
+          var sig = FR() + '|' + (MOB() ? 'm' : 'd') + '|' + html;
           if (sig !== lastA) { lastA = sig; ACL = { c: C, m: M, r: RL }; box.innerHTML = html; box2.innerHTML = adsH(); }
           var lr = g.querySelector(':scope > .vitrine-legal-row'), ft = g.querySelector(':scope > .foot');
           [[lr, '3'], [ft, '4']].forEach(function (z) { if (z[0] && (z[0].style.getPropertyValue('grid-row') !== z[1] || z[0].style.getPropertyPriority('grid-row') !== 'important')) z[0].style.setProperty('grid-row', z[1], 'important'); });
-          var tr0 = document.querySelector('#vitrine-shell .vitrine-hero-trust'); if (tr0) { var z0 = !R.length; if (tr0.classList.contains('hmx-ach0') !== z0) tr0.classList.toggle('hmx-ach0', z0); }
+          var tr0 = document.querySelector('#vitrine-shell .vitrine-hero-trust'); if (tr0) { var z0 = !R.length || (on('accueilMobile85e') && !/[1-9]/.test(tr0.textContent || '')); if (tr0.classList.contains('hmx-ach0') !== z0) tr0.classList.toggle('hmx-ach0', z0); }
           if (!de.classList.contains('hmx-ach')) de.classList.add('hmx-ach');
         };
         document.addEventListener('click', function (e) {
@@ -12156,6 +12210,7 @@
             else if (w === 'fm') e1Mem(ACL.m[i], 'fol', t);
             else if (w === 'rl') { var r = ACL.r[i]; if (r[0] === 'c') { if (typeof openStoryViewer === 'function') openStoryViewer(r[1].id, 0); else openCr(r[1]); } else openSpot(r[1]); }
             else if (w === 'ap') { var b1 = document.getElementById('burger-apply-model'); if (b1) b1.click(); }
+            else if (w === 'ml') { window.location.href = 'mailto:contact@honeymooncherry.com'; }
             else if (w === 'jn') { var b2 = document.getElementById('vitrine-hero-cta'); if (b2) b2.click(); }
           } catch (x) {}
           setTimeout(function () { lastA = ''; achTick(); }, 900);
@@ -12324,7 +12379,7 @@
         var notice = function () {
           var n = document.getElementById('hmx-85n'); if (n) n.remove();
           n = document.createElement('div'); n.id = 'hmx-85n';
-          n.innerHTML = '🔒 ' + T('Connecte-toi en membre pour faire ça', 'Log in as a member to do that') + ' <button type="button" data-85n="in">' + T('Connexion', 'Log in') + '</button><button type="button" data-85n="up">' + T('Rejoindre', 'Join') + '</button>';
+          n.innerHTML = (on('correctifs85d') ? '<i class="lk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span class="tx">' : '🔒 ') + T('Connecte-toi en membre pour faire ça', 'Log in as a member to do that') + (on('correctifs85d') ? '</span>' : '') + ' <button type="button" data-85n="in">' + T('Connexion', 'Log in') + '</button><button type="button" data-85n="up">' + T('Rejoindre', 'Join') + '</button>' + (on('correctifs85d') ? '<button type="button" class="x" data-85n="x" aria-label="' + T('Fermer', 'Close') + '"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '');
           document.body.appendChild(n); clearTimeout(window.__hmx85n); window.__hmx85n = setTimeout(function () { var m = document.getElementById('hmx-85n'); if (m) m.remove(); }, 6000);
         };
         var goMember = function (up) {
@@ -12379,7 +12434,7 @@
         setInterval(function () { var o = DESK(); if (de.classList.contains('hmx-85c') !== o) de.classList.toggle('hmx-85c', o); deco(); }, 400);
         window.addEventListener('click', function (e) {
           var t = e.target && e.target.closest ? e.target : null; if (!t || !DESK()) return; var k;
-          if ((k = t.closest('#hmx-85n [data-85n]'))) { e.preventDefault(); e.stopPropagation(); goMember(k.getAttribute('data-85n') === 'up'); return; }
+          if ((k = t.closest('#hmx-85n [data-85n]'))) { e.preventDefault(); e.stopPropagation(); if (k.getAttribute('data-85n') === 'x') { var nn = document.getElementById('hmx-85n'); if (nn) nn.remove(); return; } goMember(k.getAttribute('data-85n') === 'up'); return; }
           if (t.closest('#hmx-mv [data-mv="cm"]')) { de.classList.toggle('hmx-mvc'); }
           if (t.closest('#hmx-mv [data-mv="x"]')) { de.classList.remove('hmx-mvc'); }
           if ((k = t.closest('#hmx-mv [data-85c="sv"]'))) {
@@ -12408,6 +12463,52 @@
             return oLB.apply(this, arguments);
           };
         } catch (x) {}
+      })();
+      /* ---------- v85d (correctifs85d) : maquettes 168 ---------- */
+      if (on('correctifs85d')) (function () {
+        var G = 'html.hmx-85d #vitrine-room.open #vitrine-room-body.fullpage-body';
+        var css = '@media (min-width:1024px){' +
+          /* (2) notification : petite, transparente, icône SVG, ✕ */
+          'html.hmx-85d #hmx-85n{gap:10px !important;padding:7px 8px 7px 8px !important;background:rgba(30,12,70,.42) !important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(233,213,255,.28) !important;box-shadow:0 12px 30px rgba(0,0,0,.35) !important;font:600 13px Inter,system-ui,sans-serif !important}' +
+          'html.hmx-85d #hmx-85n .lk{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);font-style:normal;flex:none}' +
+          'html.hmx-85d #hmx-85n .tx{margin-right:4px}' +
+          'html.hmx-85d #hmx-85n button{height:28px !important;padding:0 12px !important;font:700 12px Inter,system-ui,sans-serif !important;background:rgba(255,255,255,.06) !important}' +
+          'html.hmx-85d #hmx-85n button.x{width:28px !important;padding:0 !important;justify-content:center !important;border-color:rgba(233,213,255,.25) !important}' +
+          /* (3) accueil sans titres ni légende */
+          'html.hmx-85d #hmx-ach > .h2,html.hmx-85d #hmx-ach > .lg{display:none !important}' +
+          /* (4) More ne s’ouvre plus par-dessus Profile */
+          G + ' > .hmx-ly-dr{position:static !important;height:auto !important;max-height:none !important;margin:0 0 16px !important}' +
+          G + ' > .hmx-ly-dr.open ~ .my-tab-panel{display:none !important}' +
+          G + ' > .room-tabs:has(.hmx-ly-more.on) .my-tab-btn.active{color:rgba(255,255,255,.6) !important;box-shadow:none !important}' +
+          G + ' > .room-tabs:has(.hmx-ly-more.on) .my-tab-btn.active::after{display:none !important}' +
+          /* (5) écran de chargement : seulement pour les connexions */
+          'html.hmx-85d:not(.hmx-ldok) #hm-loader{display:none !important}' +
+          /* (1) plein écran : le cadre suit la forme du média */
+          'html.hmx-85d #hmx-mv.fs > .ml .bl{display:none !important}' +
+          'html.hmx-85d #hmx-mv.fs > .ml > .fr,html.hmx-85d #hmx-mv.fs > .ml > img,html.hmx-85d #hmx-mv.fs > .ml > video{border-radius:14px !important;align-self:center !important;width:var(--fw,min(56.25vh,100vw)) !important;height:var(--fh,100vh) !important}' +
+          'html.hmx-85d #hmx-mv.fs > .ml img,html.hmx-85d #hmx-mv.fs > .ml video{object-fit:cover !important}' +
+          'html.hmx-85d #hmx-mv.fs > .rp{left:calc(50% - var(--fw,56.25vh) / 2) !important;width:var(--fw,min(56.25vh,100vw)) !important;bottom:calc((100vh - var(--fh,100vh)) / 2) !important;border-radius:0 0 14px 14px !important}' +
+          '}';
+        var st = document.createElement('style'); st.id = 'hmx-85d-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+        var de = document.documentElement;
+        var fit = function () {
+          var o = document.getElementById('hmx-mv'); if (!o || window.innerWidth < 1024) return;
+          var m = o.querySelector('.ml img, .ml video'); if (!m) { o.style.removeProperty('--fw'); o.style.removeProperty('--fh'); return; }
+          var w0 = m.naturalWidth || m.videoWidth, h0 = m.naturalHeight || m.videoHeight; if (!w0 || !h0) { if (!m.__hmx85d) { m.__hmx85d = 1; m.addEventListener('load', fit); m.addEventListener('loadedmetadata', fit); } return; }
+          var r = w0 / h0, H = window.innerHeight - 32, W = window.innerWidth - 300, fh = H, fw = Math.round(H * r); if (fw > W) { fw = W; fh = Math.round(W / r); }
+          var a = fw + 'px', b = fh + 'px'; if (o.style.getPropertyValue('--fw') !== a) o.style.setProperty('--fw', a); if (o.style.getPropertyValue('--fh') !== b) o.style.setProperty('--fh', b);
+        };
+        var tick = function () { var on2 = window.innerWidth >= 1024; if (de.classList.contains('hmx-85d') !== on2) de.classList.toggle('hmx-85d', on2); fit(); };
+        setInterval(tick, 300); tick(); window.addEventListener('resize', fit);
+        var rq = 0; new MutationObserver(function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; fit(); }); }).observe(document.body, { childList: true, subtree: true });
+        /* (5) le chargement reste seulement pour les connexions */
+        window.addEventListener('click', function (e) {
+          var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+          if (t.closest('#member-login-submit,#creator-submit,#gate-submit,#admin-submit,#agency-logout,.bf-m button[type=submit],.bf-c button[type=submit]')) { de.classList.add('hmx-ldok'); clearTimeout(window.__hmx85l); window.__hmx85l = setTimeout(function () { de.classList.remove('hmx-ldok'); }, 20000); }
+          /* (4) un autre onglet referme « More » */
+          var tb = t.closest('#vitrine-room .room-tabs .my-tab-btn'); if (tb) { var mo = document.querySelector('#vitrine-room .room-tabs .hmx-ly-more.on'); if (mo) setTimeout(function () { try { mo.classList.remove('on'); var dr = document.querySelector('#vitrine-room .hmx-ly-dr.open'); if (dr) dr.classList.remove('open'); } catch (x) {} }, 0); }
+        }, true);
+        document.addEventListener('submit', function (e) { var f = e.target; if (f && f.closest && f.closest('.bf-m,.bf-c,#member-login-form,#creator-form')) { de.classList.add('hmx-ldok'); clearTimeout(window.__hmx85l); window.__hmx85l = setTimeout(function () { de.classList.remove('hmx-ldok'); }, 20000); } }, true);
       })();
       setInterval(fluxTick, 700); window.addEventListener('resize', function () { fluxTick(); }); fluxTick();
     })();

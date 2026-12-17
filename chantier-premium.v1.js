@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    accueilAllege: { bloque: true, nom: 'v84x : ORDI — maquette 157-5 (demande du 17/12) : accueil créatrice (Home & profile) sans les onglets Catalogue/Reels/Fan lounge/Messages ni leurs grilles, remplacés par « Your dashboard » (niveau et règles) ouvert ; Edit my information sans les blocs photo de couverture et photo/vidéo de présentation (cachés, passés dans Médias)' },
     correctifs84w: { bloque: true, nom: 'v84w : ORDI — 4 correctifs : (1) menu membre : la boucle qui re-rangeait les catégories des centaines de fois par seconde (icônes qui sautent, page qui clignote) est arrêtée ; (2) Signaler : la page ne réapparaît plus en grand au moment de quitter ; (3) la barre de recherche ne chevauche plus le titre HoneymoonCherry du hero ; (4) moins de réécritures inutiles du menu créatrice' },
     mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
     mediasMenu: { bloque: true, nom: 'v84t/v84v : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Catalogue +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
@@ -3437,6 +3438,24 @@
       'html.hmx-84w.hmx-vx #vitrine-shell main.hmx-ap-g > .hero:has(> #hmx-e1s.inh){padding-top:78px !important}' +
       '}';
     (document.head || document.documentElement).appendChild(st2);
+    var st3 = document.createElement('style'); st3.id = 'hmx-84x-css';
+    st3.textContent = '@media (min-width:1024px){' +
+      'html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-tabs,html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-md,html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-gw{display:none !important}' +
+      'html.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-dash.hmx-as-dash,html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-dash{position:static !important;top:auto !important;left:auto !important;right:auto !important;width:100% !important;max-width:none !important;margin:0 0 12px !important;cursor:default !important;pointer-events:none !important;transform:none !important}' +
+      'html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-dash > svg:last-child{display:none !important}' +
+      'html.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-lv.hmx-as-lv,html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-lv{display:block !important;position:static !important;inset:auto !important;top:auto !important;left:auto !important;right:auto !important;bottom:auto !important;transform:none !important;width:auto !important;max-width:none !important;max-height:none !important;height:auto !important;overflow:visible !important;z-index:auto !important;animation:none !important}' +
+      'html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-lv::before,html.hmx-acd #my-profile-body.hm-cview-home > .hmx-as-b > .hmx-as-lv::after{display:none !important}' +
+      'html.hmx-acd #edit-modal .hmx-sec.hmx-84xh{display:none !important}' +
+      'html.hmx-acd:has(#edit-modal.open) #my-profile-body.hm-cview-home > .hmx-as-b{visibility:hidden !important}' +
+      '}';
+    (document.head || document.documentElement).appendChild(st3);
+    setInterval(function () {
+      var o3 = on('accueilAllege') && window.innerWidth >= 1024, de3 = document.documentElement;
+      if (de3.classList.contains('hmx-acd') !== o3) de3.classList.toggle('hmx-acd', o3);
+      if (!o3) return;
+      var em = document.getElementById('edit-modal'); if (!em || !em.classList.contains('open')) return;
+      ['ed-drop', 'ed-bio-cover-drop'].forEach(function (id) { var d = document.getElementById(id), sc = d && d.closest('.hmx-sec'); if (sc && !sc.classList.contains('hmx-84xh')) sc.classList.add('hmx-84xh'); });
+    }, 300);
     setInterval(function () { var o = on('correctifs84w'); if (document.documentElement.classList.contains('hmx-84w') !== o) document.documentElement.classList.toggle('hmx-84w', o); }, 500);
   })();
   /* ancienne liste d'archives (v62, champ feedArchive) : déplacée une fois dans le coffre privé */

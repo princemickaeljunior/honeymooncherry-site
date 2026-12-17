@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    mobileV17: { bloque: true, nom: 'v85g : MOBILE — maquette 240 (validée le 17/12) : plus d’écran de chargement en entrant dans le salon ni en quittant la page d’une créatrice ; « Mon Spot » devient « Spot public » (encadré : page vue par les autres, on modifie dans Studio et Médias) ; nouvelle page « Médias » (Photo de profil, Main reel, Reels, Catalogue, présentations) comme sur ordi ; Studio comme sur ordi ; les Spots membres (ex. mopao) chargés sur mobile pour apparaître dans le flux de l’accueil' },
     vitrineV15: { bloque: true, nom: 'v85f (= v83w refait sur la 85e) : MOBILE — salon sans le lien + Copier, réglages du salon sans le bloc Décor, vitrine rangée comme sur ordi (Follow + ♡, Viens lui parler, Son abonnement, sans Salon des fans) ; MOBILE + ORDI — barre Rechercher premium (Mes créatrices + Messages), bulle « Inscris-toi » pour un visiteur sur Viens lui parler — maquette 239' },
     corrV14: { bloque: true, nom: 'v83v : MOBILE + ORDI — déconnexion créatrice avec la fenêtre violette, titre « Mon coffre privé » descendu et en français, petite croix marron sur la carte « Sois le premier à discuter », mention « Salon modéré… » retirée du salon, « + » à côté du nom pour ajouter une photo (créatrice + membre) — maquette 238' },
     studioScroll: { bloque: true, nom: 'v83x : MOBILE — Studio : barre « Studio + Save + onglets » fixe sous la carte profil, seul le contenu défile, fondu doux en haut, place en bas (maquette 131)' },
@@ -10176,7 +10177,7 @@
         '<div class="s2hl"><button type="button" data-hmx-s2="pro"><span>' + IC('user', 24) + '</span>' + T('Profil', 'Profile') + '</button><button type="button" data-hmx-s2="rl"><span>' + IC('reel', 24) + '</span>Reels</button><button type="button" data-hmx-s2="ph"><span>' + IC('grid', 24) + '</span>Catalogue</button></div>' +
         '<div class="s2lk">' + IC('link', 16) + '<em>' + esc(lk.replace(/^https:\/\//, '')) + '</em><button type="button" data-hmx-copy>' + T('Copier', 'Copy') + '</button></div>' +
         '<div class="s2tb"><button type="button" class="on" data-hmx-s2="pro">' + IC('user') + '</button><button type="button" data-hmx-s2="rl">' + IC('reel') + '</button><button type="button" data-hmx-s2="ph">' + IC('grid') + '</button></div>' +
-        '<div data-hmx-s2p="pro"><div class="s2lb">' + T('Reel principal', 'Main reel') + '</div>' + (d.mainReel ? '<div class="s2main v"><video src="' + esc(d.mainReel) + '" controls playsinline preload="metadata"></video></div>' : '<div class="s2main"><span>' + T('Pas encore de reel principal. Ajoute-le dans le Studio.', 'No main reel yet. Add it in the Studio.') + '</span></div>') +
+        '<div data-hmx-s2p="pro"><div class="s2lb">' + T('Reel principal', 'Main reel') + '</div>' + (d.mainReel ? '<div class="s2main v"><video src="' + esc(d.mainReel) + '" controls playsinline preload="metadata"></video></div>' : '<div class="s2main"><span>' + ((MED()) ? T('Pas encore de reel principal. Ajoute-le dans Médias.', 'No main reel yet. Add it in Media.') : T('Pas encore de reel principal. Ajoute-le dans le Studio.', 'No main reel yet. Add it in the Studio.')) + '</span></div>') +
         '<div class="sab" style="margin:16px 18px"><h3>' + T('À propos de lui', 'About him') + '</h3>' +
         (pre ? '<div class="row"><span>💬</span><div><p>' + T('Présentation', 'About') + '</p><b>' + esc(pre) + '</b></div></div>' : '') +
         '<div class="row"><span>📍</span><div><p>' + T('L’essentiel', 'Basics') + '</p><b>' + (esc(d.location || '') || T('Pas encore renseigné', 'Not filled in yet')) + '</b></div></div>' +
@@ -10210,7 +10211,7 @@
       var mr = t.closest('#hmx-mpt [data-hmx-mr]'); if (mr && !t.closest('.hmx-ct')) { var v = mr.querySelector('video'); if (v && typeof openLightbox === 'function') { ev.preventDefault(); ev.stopPropagation(); openLightbox(String(v.getAttribute('src') || '').replace(/#t=[\d.]+$/, ''), 'video'); } }
     }, true);
     var mdCss = document.createElement('style'); mdCss.id = 'hmx-84t-css';
-    mdCss.textContent = '@media (min-width:1024px){' +
+    mdCss.textContent = '@media (min-width:' + (on('mobileV17') ? 0 : 1024) + 'px){' +
       '#hmx-mpt .ttabs.hmx-s1 [data-hmx-st2="rl"],#hmx-mpt .ttabs.hmx-s1 [data-hmx-st2="ph"]{display:none !important}#hmx-mpt .ttabs.hmx-s1{grid-template-columns:1fr !important}' +
       '#hmx-mpt [data-hmx-st2p="pro"] .sav2{display:none !important}' +
       '#hmx-mpt:has(.hmx-mtabs) .hmx-sft{display:none !important}html.hmx-dnav #hmx-e1u{display:none !important}' +
@@ -10258,7 +10259,7 @@
         '<div class="pg3 hmx-mg"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + mavHtml(2) + '</div>');
       return '<div class="h1"><span class="ic">' + MGRID + '</span>' + T('Médias', 'Media') + '</div>' + tabs + pp + mr + rl + phs + '<div class="hmx-mbase" style="display:none">' + base + '</div>';
     }
-    var MED = function () { return on('mediasMenu') && !MOB(); };
+    var MED = function () { return on('mediasMenu') && (!MOB() || on('mobileV17')); };
     function vibe2Html(d) {
       var v = vibeOf(d), td = today(), open1 = vsel;
       if (open1 === null) VIBE2.some(function (t, k) { var st = v[t[0]] || {}; if (st.last !== td && (st.a || []).length < 10) { open1 = k; return true; } return false; });
@@ -10619,7 +10620,7 @@
     function ico(n) { try { return typeof hmTabIco === 'function' ? hmTabIco(n) : ''; } catch (e) { return ''; } }
     function addBtns() {
       var pr = document.getElementById('member-tab-profile'), lg = document.getElementById('member-tab-legal');
-      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': T('Mon Spot', 'My Spot'), 'hmx-mt-studio': T('Studio', 'Studio'), 'hmx-mt-score': 'Score' };
+      var lbl = { 'hmx-mt-pub': T('Mon profil public', 'My public profile'), 'hmx-mt-pts': T('Mes points', 'My points'), 'hmx-mt-rules': T('Règles & droits', 'Rules & rights'), 'hmx-mt-spot': ((on('mobileV17') && MOB()) ? T('Spot public', 'Public Spot') : T('Mon Spot', 'My Spot')), 'hmx-mt-studio': T('Studio', 'Studio'), 'hmx-mt-score': 'Score' };
       var sdc = document.getElementById('member-tab-seducer');
       var msg0 = document.getElementById('member-tab-messages');
       [['hmx-mt-spot', sdc, 'before', 'profile'], ['hmx-mt-studio', sdc, 'before', 'profile'], ['hmx-mt-score', msg0, 'before', 'popularity'], ['hmx-mt-pub', pr, 'after', 'discover'], ['hmx-mt-pts', null, 'after', 'popularity'], ['hmx-mt-rules', lg, 'before', 'legal']].forEach(function (a) {
@@ -11201,7 +11202,7 @@
         var de = document.documentElement, vs = document.getElementById('vitrine-shell'), g = document.querySelector('#vitrine-shell main.hmx-ap-g');
         var vis = !MOB() && vs && getComputedStyle(vs).display !== 'none' && g;
         if (!vis || !on('vitrineEtape1')) { try { e1Hide(); } catch (x) {} }
-        if (!vis) { if (de.classList.contains('hmx-vx')) de.classList.remove('hmx-vx'); return; }
+        if (!vis) { if (de.classList.contains('hmx-vx')) de.classList.remove('hmx-vx'); if (on('mobileV17') && MOB() && vs && getComputedStyle(vs).display !== 'none') loadSpots(); return; }
         loadSpots(); crState();
         /* barre sous chaque FEED */
         document.querySelectorAll('#vitrine-teaser-row .teaser-strip-item').forEach(function (it, i) { if (!it.querySelector(':scope > .hmx-vxb')) it.insertAdjacentHTML('beforeend', vxBar('feed', i, 0, false, false)); });
@@ -11864,7 +11865,7 @@
         if (t.matches('[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }
         var id = (dfM && dfM.id) || (typeof dfMyId === 'function' ? dfMyId() : ''); return id ? { ow: 'c', k: 'c_' + id, cid: id } : null;
       };
-      var ctOn = function () { return on('presentationsStudio') && window.innerWidth >= 1024; };
+      var ctOn = function () { return on('presentationsStudio') && (window.innerWidth >= 1024 || (on('mobileV17') && document.documentElement.classList.contains('hmx-mpo'))); };
       var ctDeco = function () {
         var de = document.documentElement, o = ctOn(); if (de.classList.contains('hmx-ctx') !== o) de.classList.toggle('hmx-ctx', o); if (!o) return;
         Array.prototype.forEach.call(document.querySelectorAll(CTSEL), function (t) {
@@ -11913,7 +11914,7 @@
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.getElementById('hmx-ctw')) { ev.stopPropagation(); ctClose(); } }, true);
       var CB = 'background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;border-radius:999px !important;cursor:pointer;box-shadow:none !important;font-family:Inter,system-ui,sans-serif !important';
       var e10 = document.createElement('style'); e10.id = 'hmx-84s-css';
-      e10.textContent = '@media (min-width:1024px){' +
+      e10.textContent = '@media (min-width:' + (on('mobileV17') ? 0 : 1024) + 'px){' +
         'html.hmx-ctx #my-gallery-zone .hmx-df-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}' +
         'html.hmx-ctx .hmx-as-g{gap:10px !important}html.hmx-ctx .pg3,html.hmx-ctx [class*="pg3"]{gap:10px !important}' +
         'html.hmx-ctx .hmx-ctt:not(.hmx-ctr){aspect-ratio:auto !important;height:auto !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;border-radius:14px !important;background:rgba(255,255,255,.07) !important;border:1px solid rgba(233,213,255,.22) !important}' +
@@ -13251,6 +13252,58 @@
     tick();
   }
 
+  /* v85g : MOBILE — maquette 240 : sans clignotement (salon, sortie de la page créatrice), Spot public, Médias, Studio, Spots membres dans le flux */
+  function mob17Init() {
+    if (!on('mobileV17')) return;
+    var s = document.createElement('style'); s.id = 'hmx-m17css'; s.textContent = "@media (max-width:1023px){\nhtml #hmx-mpt .ttabs.hmx-mtabs{gap:0 !important}\nhtml #hmx-mpt .ttabs.hmx-mtabs button{flex-direction:column !important;gap:4px !important;padding:8px 2px 10px !important;height:auto !important;min-width:0 !important}\nhtml #hmx-mpt .ttabs.hmx-mtabs button svg{width:22px !important;height:22px !important}\nhtml #hmx-mpt .ttabs.hmx-mtabs small{display:flex !important;flex-direction:column;align-items:center;gap:3px;font:600 11px/1.15 Inter,system-ui,sans-serif !important;white-space:normal !important;text-align:center}\nhtml #hmx-mpt .ttabs.hmx-mtabs small .ptg{margin:0 !important}\nhtml #hmx-mpt .hmx-mchip span{font-size:11.5px !important;padding:4px 10px !important}\nhtml #hmx-mpt .pg3.hmx-mg{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}\n}\n.hmx-sp16{margin:10px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);display:flex;flex-direction:column;gap:3px;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:rgba(237,233,254,.85)}\n.hmx-sp16 b{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}\nhtml.hmx-t13c .hmx-sp16{background:rgba(255,255,255,.8);border-color:rgba(120,90,50,.14);color:#8a7660}html.hmx-t13c .hmx-sp16 b{color:#2b2116}\n" + '@media (min-width:1024px){.hmx-sp16,#hmx-mt-medias{display:none !important}}'; (document.head || document.documentElement).appendChild(s);
+    var MOBx = function () { return window.innerWidth < 1024; };
+    var FRx = function () { return typeof LANG === 'undefined' || LANG === 'fr'; };
+    var quiet = function () { window.hmQuiet = true; clearTimeout(window.__hmx85q); window.__hmx85q = setTimeout(function () { window.hmQuiet = false; }, 1500); };
+    /* 1 + 2 : pas d'écran de chargement en entrant dans le salon ni en quittant la page d'une créatrice */
+    window.addEventListener('click', function (e) {
+      if (!MOBx() || !e.target || !e.target.closest) return;
+      if (e.target.closest('#vitrine-room .fullpage-back-btn,#vitrine-room-close,#vitrine-backdrop,[data-ig="lounge"],.lg-enter,.lg-dopen,#hmx-lg-menu,#hmx-lounge .lg-rb[data-x]')) quiet();
+    }, true);
+    window.addEventListener('popstate', function () { if (MOBx() && document.querySelector('#vitrine-room.open,#hmx-lounge')) quiet(); }, true);
+    var MG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M15.5 14.5v5l4-2.5z"/></svg>';
+    var goMed = function () {
+      try { var mm = document.getElementById('hm-mmenu'); if (mm && mm.classList.contains('open')) { var ob = document.getElementById('hm-mmenu-open'); if (ob) ob.click(); } } catch (x) {}
+      try { window.hmxMemberPoints.open('studio'); } catch (x) {}
+      setTimeout(function () { var g = document.querySelector('#hmx-mpt [data-hmx-gomed]'); if (g) g.click(); }, 60);
+    };
+    var q = 0;
+    function tick() {
+      q = 0;
+      try {
+        /* menu : entrée « Médias » sous Studio */
+        var st = document.getElementById('hmx-mt-studio');
+        if (st && MOBx() && on('mediasMenu')) {
+          var md = document.getElementById('hmx-mt-medias');
+          if (!md) {
+            md = st.cloneNode(true); md.id = 'hmx-mt-medias'; md.classList.remove('active', 'on');
+            var ic = md.querySelector('.hm-tab-ico'); if (ic) ic.innerHTML = MG;
+            md.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); goMed(); }, true);
+          }
+          var lb = md.querySelector('.hm-tab-lbl'), t = FRx() ? 'M\u00e9dias' : 'Media'; if (lb && lb.textContent !== t) lb.textContent = t;
+          if (md.previousElementSibling !== st) st.after(md);
+        }
+        /* Spot public : encadré en haut de son Spot */
+        var el = document.getElementById('hmx-mpt');
+        if (el && el.classList.contains('hmx-spot') && MOBx()) {
+          var h = el.querySelector('.s2h');
+          if (h && !el.querySelector('.hmx-sp16')) {
+            var d = document.createElement('div'); d.className = 'hmx-sp16';
+            d.innerHTML = '<b>' + (FRx() ? 'Spot public' : 'Public Spot') + '</b><span>' + (FRx() ? 'Voici ta page telle que les cr\u00e9atrices et les membres la voient. Pour la modifier : Studio et M\u00e9dias dans le menu.' : 'This is your page as creators and members see it. To change it: Studio and Media in the menu.') + '</span>';
+            h.parentNode.insertBefore(d, h);
+          }
+        }
+      } catch (e) {}
+    }
+    if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { if (!q) q = requestAnimationFrame(tick); });
+    tick();
+  }
+
   function start() {
     css();
     unlockSignup();
@@ -13260,6 +13313,7 @@
     try { th13Init(); } catch (e) {}
     try { corr14Init(); } catch (e) {}
     try { vit15Init(); } catch (e) {}
+    try { mob17Init(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     /* v81k : le titre part en même temps que la page dès le clic sur une entrée du menu (sans attendre un autre changement de la page) */
     document.addEventListener('click', function (e) { if (!on('titreAnim')) return; var b = e.target && e.target.closest && e.target.closest('#hm-cmenu .my-tab-btn'); if (!b) return; [0, 40, 120].forEach(function (d) { setTimeout(function () { try { titreMenu(); } catch (er) {} }, d); }); }, true);
@@ -13267,5 +13321,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85f' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85g' };
 })();

@@ -299,7 +299,7 @@
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
     mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
-    mediasMenu: { bloque: true, nom: 'v84t : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Photos +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
+    mediasMenu: { bloque: true, nom: 'v84t/v84v : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Catalogue +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
     presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
     presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
     backStatique: { bloque: true, nom: 'v84q : ORDI — maquette 152 validée : le bouton « ← Retour » du Spot membre et des pages « à venir » reste en haut de la page (il défile avec elle) et ne chevauche plus rien ; étiquette Membre en texte blanc espacée' },
@@ -3327,7 +3327,7 @@
     var b = document.getElementById('my-tab-btn-content');
     var CMO = cmOn(); document.documentElement.classList.toggle('hmx-cmm', CMO);
     var lbl = CMO ? (LANG_FR() ? 'Médias' : 'Media') : (LANG_FR() ? 'Fil d’actualité' : 'News feed'), lk = LANG_FR() ? 'fr' : 'en';
-    if (b && b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = CMO ? '<span class="my-tab-icon">' + CM_ICO + '</span><span class="hmx-cml" data-sub="' + (LANG_FR() ? 'Couverture · Main reel · Reels · Photos · Teasers · News feed' : 'Cover · Main reel · Reels · Photos · Teasers · News feed') + '">' + lbl + '</span>' : '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
+    if (b && b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = CMO ? '<span class="my-tab-icon">' + CM_ICO + '</span><span class="hmx-cml" data-sub="' + (LANG_FR() ? 'Couverture · Main reel · Reels · Catalogue · Teasers · News feed' : 'Cover · Main reel · Reels · Catalogue · Teasers · News feed') + '">' + lbl + '</span>' : '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
     var z = document.getElementById('my-gallery-zone'), vz = document.getElementById('my-vault-zone');
     var needF = z && (!z.querySelector(':scope > .hmx-df') || z.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
     var needV = vz && (!vz.querySelector(':scope > .hmx-df') || vz.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
@@ -3370,7 +3370,7 @@
     var sig = [cmTab, fr ? 'f' : 'e', dfBusy ? 1 : 0, m.photo, m.bioCoverPhoto, m.teaserUrl, st.map(function (x) { return x.id || x.url; }).join(','), tz.map(function (x) { return x.docId; }).join(','), ph.map(function (x) { return x.docId; }).join(','), (m.privateVideos || []).length].join('|');
     if (box.getAttribute('data-s') === sig) return;
     box.setAttribute('data-s', sig);
-    var TB = [['cv', fr ? 'Couverture' : 'Cover'], ['mr', 'Main reel'], ['rl', 'Reels'], ['ph', 'Photos'], ['tz', 'Teasers'], ['nf', 'News feed']];
+    var TB = [['cv', fr ? 'Couverture' : 'Cover'], ['mr', 'Main reel'], ['rl', 'Reels'], ['ph', 'Catalogue'], ['tz', 'Teasers'], ['nf', 'News feed']];
     var chip = function (t) { return '<span>→ ' + t + '</span>'; };
     var k3 = function (a) { return '<div class="k3"><p>' + a[0] + '</p><div>' + a[1].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div></div>'; };
     var add = function (lab, inner) { return '<label class="ad">' + cmIc('plus', 26) + '<span>' + lab + '</span>' + (inner || '') + '</label>'; };
@@ -3387,7 +3387,7 @@
       body = '<div class="ch">' + chip(fr ? 'ta page · Reels' : 'your page · Reels') + chip('FEED') + '</div>' + k3(['Reels', [[st.length, 'Reels'], [Math.max(0, DF_MAX_R - st.length), fr ? 'Places libres' : 'Slots left'], [(m.privateVideos || []).length, fr ? 'Dans le coffre' : 'In vault']]]) +
         '<div class="g">' + add(A, '<input type="file" accept="video/*,image/*" multiple hidden data-cm-act="addReel">') + st.map(function (r) { return cmTile(r.url, 'delReel', r.id); }).join('') + cmMav(fr) + '</div>';
     } else if (cmTab === 'ph') {
-      body = '<div class="ch">' + chip(fr ? 'ta page · Photos' : 'your page · Photos') + chip(fr ? 'catalogue du salon' : 'lounge catalogue') + '</div>' + k3(['Photos', [[ph.length, 'Photos'], ['∞', fr ? 'Illimité' : 'Unlimited'], [ph.length + tz.length, 'Total']]]) +
+      body = '<div class="ch">' + chip(fr ? 'ta page · Catalogue' : 'your page · Catalogue') + chip(fr ? 'catalogue du salon' : 'lounge catalogue') + '</div>' + k3(['Catalogue', [[ph.length, 'Photos'], ['∞', fr ? 'Illimité' : 'Unlimited'], [ph.length + tz.length, 'Total']]]) +
         '<div class="g">' + add(A, '<input type="file" accept="image/*" multiple hidden data-act="addPhoto" data-cm-act="addPhoto">') + ph.map(function (x) { return cmTile(x.url, 'delPhoto', x.docId); }).join('') + cmMav(fr) + '</div>';
     } else if (cmTab === 'tz') {
       body = '<div class="ch">' + chip(fr ? 'ta page · Teasers' : 'your page · Teasers') + '</div>' + k3(['Teasers', [[tz.length, 'Teasers'], [Math.max(0, DF_MAX_T - tz.length), fr ? 'Places libres' : 'Slots left'], [DF_MAX_T + ' max', fr ? 'Limite' : 'Limit']]]) +
@@ -3397,7 +3397,7 @@
       body = '<div class="ch">' + chip(fr ? 'ta page · actus' : 'your page · news') + chip('FEED') + '</div>' +
         '<div class="nf"><div class="av">' + av + '</div><div class="q">' + (fr ? 'Quoi de neuf ?' : 'What’s new?') + '</div>' +
         '<label class="b">Reel<input type="file" accept="video/*,image/*" hidden data-cm-act="addReel"></label><label class="b">Teaser<input type="file" accept="video/*" hidden data-cm-act="addTeaser"></label><label class="b">Photo<input type="file" accept="image/*" hidden data-act="addPhoto" data-cm-act="addPhoto"></label></div>' +
-        '<p class="nfh">' + (fr ? 'Ta publication part dans le bon onglet (Reels, Teasers ou Photos), avec sa présentation.' : 'Your post goes to the right tab (Reels, Teasers or Photos), with its caption.') + '</p>';
+        '<p class="nfh">' + (fr ? 'Ta publication part dans le bon onglet (Reels, Teasers ou Catalogue), avec sa présentation.' : 'Your post goes to the right tab (Reels, Teasers or Catalogue), with its caption.') + '</p>';
     }
     box.innerHTML = '<div class="h1"><span class="ic">' + CM_ICO + '</span>' + (fr ? 'Médias' : 'Media') + (dfBusy ? '<small class="bz">' + (fr ? 'Envoi en cours…' : 'Uploading…') + '</small>' : '') + '</div>' +
       (dfBusy ? '<div class="bz2">' + (fr ? 'Envoi en cours…' : 'Uploading…') + '</div>' : '') + '<div class="tb">' + TB.map(function (t) { return '<button type="button" data-cm-tab="' + t[0] + '" class="' + (cmTab === t[0] ? 'on' : '') + '">' + cmIc(t[0], 20) + '<span>' + t[1] + '</span></button>'; }).join('') + '</div>' + body;
@@ -10205,7 +10205,7 @@
       var tab = /^(pp|mr|rl|ph)$/.test(keepTab || '') ? keepTab : 'ph'; sTab = tab;
       var ph = photosOf(d), rs = reelsOf(d), ini = esc(String(d.username || '?').charAt(0).toUpperCase());
       var chip = function (t) { return '<span>' + t + '</span>'; };
-      var TB = [['pp', 'user', T('Photo de profil', 'Profile photo'), 10], ['mr', 'reel', T('Main reel', 'Main reel'), 5], ['rl', 'reel', 'Reels', RP], ['ph', 'pic', 'Photos', 2]];
+      var TB = [['pp', 'user', T('Photo de profil', 'Profile photo'), 10], ['mr', 'reel', T('Main reel', 'Main reel'), 5], ['rl', 'reel', 'Reels', RP], ['ph', 'pic', 'Catalogue', 2]];
       var tabs = '<div class="ttabs hmx-mtabs">' + TB.map(function (x) { return '<button type="button" data-hmx-st2="' + x[0] + '" class="' + (tab === x[0] ? 'on' : '') + '">' + IC(x[1]) + '<small>' + x[2] + ' <span class="ptg">+' + x[3] + '</span></small></button>'; }).join('') + '</div>';
       var P = function (k, info, body) { return '<div data-hmx-st2p="' + k + '"' + (tab === k ? '' : ' style="display:none"') + '><div class="hmx-mchip">' + info + '</div>' + body + '</div>'; };
       var cnt = '<div class="card2"><p class="lb3">' + T('Mes publications', 'My posts') + '</p><div class="cnt3"><div><b>' + ph.length + '</b><span>Photos</span></div><div><b>' + rs.length + '</b><span>Reels</span></div><div><b>' + (ph.length + rs.length) + '</b><span>Total</span></div></div></div>';
@@ -10218,7 +10218,7 @@
       var rl = P('rl', chip('→ ' + T('Ton Spot · Reels', 'Your Spot · Reels')) + chip('→ FEED') + '<small>' + rs.length + ' / 15</small>', cnt +
         '<div class="pg3 hmx-mg">' + (rs.length < 15 ? '<button type="button" class="ad" data-hmx-reel="add">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+' + RP + '</span></button>' : '') + reelsGridHtml(d, true) + (rs.length < 15 ? mavHtml(RP) : '') + '</div><div class="rhint">' + T('60 secondes maximum · ★ = reel principal', '60 seconds max · ★ = main reel') + '</div>');
       var grid = ph.map(function (x) { return '<div data-hmx-ph="' + x.i + '"><img src="' + esc(x.u) + '" alt="" loading="lazy"></div>'; }).join('');
-      var phs = P('ph', chip('→ ' + T('Ton Spot · Photos', 'Your Spot · Photos')) + chip('→ ' + T('Posts de l’accueil', 'Home posts')), cnt +
+      var phs = P('ph', chip('→ ' + T('Ton Spot · Catalogue', 'Your Spot · Catalogue')) + chip('→ ' + T('Posts de l’accueil', 'Home posts')), cnt +
         '<div class="pg3 hmx-mg"><label class="ad">' + IC('plus', 26) + T('Ajouter', 'Add') + '<span class="ptg">+2</span><input type="file" accept="image/*" multiple data-hmx-add></label>' + grid + mavHtml(2) + '</div>');
       return '<div class="h1"><span class="ic">' + MGRID + '</span>' + T('Médias', 'Media') + '</div>' + tabs + pp + mr + rl + phs + '<div class="hmx-mbase" style="display:none">' + base + '</div>';
     }

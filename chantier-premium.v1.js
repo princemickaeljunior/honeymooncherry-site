@@ -298,6 +298,7 @@
     accueilPlein: { bloque: true, nom: 'v84l : ORDI — page d’accueil remplie pour un aperçu complet : colonne de gauche remplie d’emplacements Publicité / Partenaires à la file en face des posts ; s’il y a peu de créatrices ou de membres, des posts « Créatrice à venir » / « Membre à venir » (même modèle, Média à venir, salon ou décor transparent) complètent le fil jusqu’à 3 + 3 ; leur seul bouton ouvre la page « à venir »' },
     rechercheHero: { bloque: true, nom: 'v84m : ORDI — la barre de recherche quitte la barre du haut et se place DANS le Hero (en haut du Hero) ; le bouton ↑ reste dans la barre du haut' },
     etape1quater: { bloque: true, nom: 'v84n : ORDI — maquette 150 validée : page du média avec cadre FIXE et grand (photo entière + fond flouté) et bouton Retour au-dessus sans chevaucher ; même bouton Retour sur les pages « à venir » et le Spot ; salon : logo lilas et bouton transparents ; bouton Rejoindre transparent ; Signaler au style de « Se connecter » ; en fermant Signaler on revient au même endroit de la page' },
+    mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
     mediasMenu: { bloque: true, nom: 'v84t : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Photos +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
     presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
     presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
@@ -3324,8 +3325,9 @@
   function dfMenu() {
     if (!on('filActuDash')) return;
     var b = document.getElementById('my-tab-btn-content');
-    var lbl = LANG_FR() ? 'Fil d’actualité' : 'News feed', lk = LANG_FR() ? 'fr' : 'en';
-    if (b && b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
+    var CMO = cmOn(); document.documentElement.classList.toggle('hmx-cmm', CMO);
+    var lbl = CMO ? (LANG_FR() ? 'Médias' : 'Media') : (LANG_FR() ? 'Fil d’actualité' : 'News feed'), lk = LANG_FR() ? 'fr' : 'en';
+    if (b && b.getAttribute('data-hmx-df') !== lbl) { b.setAttribute('data-hmx-df', lbl); b.innerHTML = CMO ? '<span class="my-tab-icon">' + CM_ICO + '</span><span class="hmx-cml" data-sub="' + (LANG_FR() ? 'Couverture · Main reel · Reels · Photos · Teasers · News feed' : 'Cover · Main reel · Reels · Photos · Teasers · News feed') + '">' + lbl + '</span>' : '<span class="my-tab-icon">' + DF_ICO + '</span>' + lbl; }
     var z = document.getElementById('my-gallery-zone'), vz = document.getElementById('my-vault-zone');
     var needF = z && (!z.querySelector(':scope > .hmx-df') || z.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
     var needV = vz && (!vz.querySelector(':scope > .hmx-df') || vz.querySelector(':scope > .hmx-df').getAttribute('data-l') !== lk);
@@ -3334,6 +3336,99 @@
       if (dfM) { if (needF) dfRender(); if (needV) vRender(); }
     }
   }
+
+  /* ---------- v84u (mediasCreatrice) : menu « Médias » de la créatrice (maquette 158-7/8) ---------- */
+  var CM_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M15.5 14.5v5l4-2.5z"/></svg>';
+  var cmTab = 'ph';
+  function cmOn() { return on('mediasCreatrice') && window.innerWidth >= 1024; }
+  var CMI = {
+    cv: '<path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="2"/><path d="M20 16l-5-5-9 8"/>',
+    mr: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/><path d="M3 8h18"/>',
+    rl: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+    ph: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+    tz: '<rect x="2.5" y="6" width="14" height="12" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3z"/>',
+    nf: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  };
+  function cmIc(k, z) { return '<svg width="' + (z || 20) + '" height="' + (z || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (CMI[k] || '') + '</svg>'; }
+  function cmMav(fr) {
+    return '<div class="cmm hmx-ctt"><div class="mm">' + cmIc('clock', 22) + '<b>' + (fr ? 'Média à venir' : 'Media coming soon') + '</b></div><div class="hmx-ct hmx-ct0"><div class="no">' + (fr ? 'Ajoute un média pour écrire sa présentation' : 'Add a media to write its caption') + '</div><button type="button" disabled>＋ ' + (fr ? 'Ajouter un texte' : 'Add a caption') + '</button></div></div>';
+  }
+  function cmTile(url, del, id, extra) {
+    var v = dfIsVid(url);
+    return '<div class="cmt" data-open="' + esc(url) + '" data-ty="' + (v ? 'video' : 'image') + '">' + dfMedia(url, v) + (v ? '<i class="pl">▶</i>' : '') + (del ? '<button type="button" class="cx" data-cm-del="' + del + '" data-id="' + esc(id || '') + '" aria-label="Delete">✕</button>' : '') + (extra || '') + '</div>';
+  }
+  function cmRender() {
+    var de = document.documentElement, z = document.getElementById('my-gallery-zone');
+    var box = document.getElementById('hmx-cmd');
+    if (!cmOn() || !z || !dfM) { if (box) box.remove(); de.classList.remove('hmx-cmx'); return; }
+    var m = dfM, fr = LANG_FR();
+    if (!box) { box = document.createElement('div'); box.id = 'hmx-cmd'; z.parentNode.insertBefore(box, z); }
+    de.classList.add('hmx-cmx');
+    var st = (Array.isArray(m.stories) ? m.stories : []).filter(function (x) { return x && x.url; });
+    var tz = Array.isArray(m.galleryVideos) ? m.galleryVideos : [], ph = Array.isArray(m.galleryPhotos) ? m.galleryPhotos : [];
+    var sig = [cmTab, fr ? 'f' : 'e', dfBusy ? 1 : 0, m.photo, m.bioCoverPhoto, m.teaserUrl, st.map(function (x) { return x.id || x.url; }).join(','), tz.map(function (x) { return x.docId; }).join(','), ph.map(function (x) { return x.docId; }).join(','), (m.privateVideos || []).length].join('|');
+    if (box.getAttribute('data-s') === sig) return;
+    box.setAttribute('data-s', sig);
+    var TB = [['cv', fr ? 'Couverture' : 'Cover'], ['mr', 'Main reel'], ['rl', 'Reels'], ['ph', 'Photos'], ['tz', 'Teasers'], ['nf', 'News feed']];
+    var chip = function (t) { return '<span>→ ' + t + '</span>'; };
+    var k3 = function (a) { return '<div class="k3"><p>' + a[0] + '</p><div>' + a[1].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div></div>'; };
+    var add = function (lab, inner) { return '<label class="ad">' + cmIc('plus', 26) + '<span>' + lab + '</span>' + (inner || '') + '</label>'; };
+    var addB = function (lab, attr) { return '<button type="button" class="ad" ' + attr + '>' + cmIc('plus', 26) + '<span>' + lab + '</span></button>'; };
+    var A = fr ? 'Ajouter' : 'Add', C = fr ? 'Changer' : 'Change';
+    var body = '';
+    if (cmTab === 'cv') {
+      body = '<div class="ch">' + chip(fr ? 'ta carte sur l’accueil' : 'your card on the home page') + chip(fr ? 'haut de ta page' : 'top of your page') + '</div>' +
+        '<div class="g">' + addB(C, 'data-cm-go="edit"') + (m.photo ? cmTile(m.photo, '', '', '<em>' + (fr ? 'Couverture' : 'Cover') + '</em>') : cmMav(fr)) + (m.bioCoverPhoto ? cmTile(m.bioCoverPhoto, '', '', '<em>' + (fr ? 'Présentation' : 'Presentation') + '</em>') : cmMav(fr)) + '</div>';
+    } else if (cmTab === 'mr') {
+      body = '<div class="ch">' + chip(fr ? 'en grand en haut de ta page' : 'big at the top of your page') + chip('Cherry Teasers') + '</div>' +
+        '<div class="g">' + addB(m.teaserUrl ? C : A, 'data-cm-go="mr"') + (m.teaserUrl ? cmTile(m.teaserUrl) : cmMav(fr)) + '</div>';
+    } else if (cmTab === 'rl') {
+      body = '<div class="ch">' + chip(fr ? 'ta page · Reels' : 'your page · Reels') + chip('FEED') + '</div>' + k3(['Reels', [[st.length, 'Reels'], [Math.max(0, DF_MAX_R - st.length), fr ? 'Places libres' : 'Slots left'], [(m.privateVideos || []).length, fr ? 'Dans le coffre' : 'In vault']]]) +
+        '<div class="g">' + add(A, '<input type="file" accept="video/*,image/*" multiple hidden data-cm-act="addReel">') + st.map(function (r) { return cmTile(r.url, 'delReel', r.id); }).join('') + cmMav(fr) + '</div>';
+    } else if (cmTab === 'ph') {
+      body = '<div class="ch">' + chip(fr ? 'ta page · Photos' : 'your page · Photos') + chip(fr ? 'catalogue du salon' : 'lounge catalogue') + '</div>' + k3(['Photos', [[ph.length, 'Photos'], ['∞', fr ? 'Illimité' : 'Unlimited'], [ph.length + tz.length, 'Total']]]) +
+        '<div class="g">' + add(A, '<input type="file" accept="image/*" multiple hidden data-act="addPhoto" data-cm-act="addPhoto">') + ph.map(function (x) { return cmTile(x.url, 'delPhoto', x.docId); }).join('') + cmMav(fr) + '</div>';
+    } else if (cmTab === 'tz') {
+      body = '<div class="ch">' + chip(fr ? 'ta page · Teasers' : 'your page · Teasers') + '</div>' + k3(['Teasers', [[tz.length, 'Teasers'], [Math.max(0, DF_MAX_T - tz.length), fr ? 'Places libres' : 'Slots left'], [DF_MAX_T + ' max', fr ? 'Limite' : 'Limit']]]) +
+        '<div class="g">' + add(A, '<input type="file" accept="video/*" multiple hidden data-cm-act="addTeaser">') + tz.map(function (x) { return cmTile(x.url, 'delTeaser', x.docId); }).join('') + cmMav(fr) + '</div>';
+    } else {
+      var av = m.photo && !dfIsVid(m.photo) ? '<img src="' + esc(m.photo) + '" alt="">' : '';
+      body = '<div class="ch">' + chip(fr ? 'ta page · actus' : 'your page · news') + chip('FEED') + '</div>' +
+        '<div class="nf"><div class="av">' + av + '</div><div class="q">' + (fr ? 'Quoi de neuf ?' : 'What’s new?') + '</div>' +
+        '<label class="b">Reel<input type="file" accept="video/*,image/*" hidden data-cm-act="addReel"></label><label class="b">Teaser<input type="file" accept="video/*" hidden data-cm-act="addTeaser"></label><label class="b">Photo<input type="file" accept="image/*" hidden data-act="addPhoto" data-cm-act="addPhoto"></label></div>' +
+        '<p class="nfh">' + (fr ? 'Ta publication part dans le bon onglet (Reels, Teasers ou Photos), avec sa présentation.' : 'Your post goes to the right tab (Reels, Teasers or Photos), with its caption.') + '</p>';
+    }
+    box.innerHTML = '<div class="h1"><span class="ic">' + CM_ICO + '</span>' + (fr ? 'Médias' : 'Media') + (dfBusy ? '<small class="bz">' + (fr ? 'Envoi en cours…' : 'Uploading…') + '</small>' : '') + '</div>' +
+      (dfBusy ? '<div class="bz2">' + (fr ? 'Envoi en cours…' : 'Uploading…') + '</div>' : '') + '<div class="tb">' + TB.map(function (t) { return '<button type="button" data-cm-tab="' + t[0] + '" class="' + (cmTab === t[0] ? 'on' : '') + '">' + cmIc(t[0], 20) + '<span>' + t[1] + '</span></button>'; }).join('') + '</div>' + body;
+    box.querySelectorAll('[data-cm-tab]').forEach(function (b) { b.onclick = function () { cmTab = b.getAttribute('data-cm-tab'); cmRender(); }; });
+    box.querySelectorAll('input[data-cm-act]').forEach(function (inp) { inp.onchange = function () { var f = Array.prototype.slice.call(inp.files || []); inp.value = ''; if (f.length) dfAct(inp.getAttribute('data-cm-act'), null, f); }; });
+    box.querySelectorAll('[data-cm-del]').forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); if (!window.confirm(fr ? 'Supprimer ce média ?' : 'Delete this media?')) return; dfAct(b.getAttribute('data-cm-del'), b.getAttribute('data-id'), null); }; });
+    box.querySelectorAll('[data-cm-go]').forEach(function (b) { b.onclick = function () { var g = b.getAttribute('data-cm-go'); if (g === 'edit') { try { openMyProfileEdit(m); } catch (e) { var eb = document.getElementById('my-edit-btn'); if (eb) eb.click(); } } else { var tb = document.getElementById('my-tab-btn-teaser'); if (tb) tb.click(); } }; });
+    box.querySelectorAll('.cmt[data-open]').forEach(function (t) { t.onclick = function (ev) { if (ev.target.closest('.hmx-ct,.cx')) return; try { openLightbox(t.getAttribute('data-open'), t.getAttribute('data-ty')); } catch (e) {} }; });
+  }
+  setInterval(function () { try { if (cmOn() && dfM && document.getElementById('my-gallery-zone') && !document.getElementById('hmx-cmd')) cmRender(); if (!cmOn() && document.getElementById('hmx-cmd')) cmRender(); } catch (e) {} }, 700);
+  (function () {
+    var CB = 'background:rgba(255,255,255,.10) !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;border-radius:999px !important;box-shadow:none !important';
+    var st = document.createElement('style'); st.id = 'hmx-84u-css';
+    st.textContent = '@media (min-width:1024px){' +
+      'html.hmx-cmm #my-tab-btn-teaser{display:none !important}html.hmx-cmm #my-tab-btn-content .hmx-cml{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}html.hmx-cmm #my-tab-btn-content .hmx-cml::after{content:attr(data-sub);font:500 11px/1.3 Inter,system-ui,sans-serif;opacity:.7;margin-top:2px;white-space:normal;text-align:left}' +
+      'html.hmx-cmx #my-gallery-zone{display:none !important}' +
+      '#hmx-cmd{color:#fff;font-family:Inter,system-ui,sans-serif;margin:6px 0 30px;width:100%;box-sizing:border-box}#hmx-cmd .h1{display:none !important}#hmx-cmd .bz2{font:600 12.5px Inter;opacity:.85;margin:0 0 10px}' +
+      '#hmx-cmd .h1{display:flex;align-items:center;gap:12px;font:800 22px Inter,system-ui,sans-serif;margin-bottom:14px}#hmx-cmd .h1 .ic{width:40px;height:40px;border-radius:12px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}#hmx-cmd .h1 .ic svg{width:22px;height:22px}#hmx-cmd .h1 .bz{margin-left:auto;font:600 12.5px Inter;opacity:.8}' +
+      '#hmx-cmd .tb{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:14px}#hmx-cmd .tb button{background:none !important;border:0 !important;color:rgba(255,255,255,.7) !important;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;border-bottom:2px solid transparent !important;margin-bottom:-1px;white-space:nowrap;padding:0 4px}#hmx-cmd .tb button.on{color:#fff !important;border-bottom-color:#fff !important}' +
+      '#hmx-cmd .ch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#hmx-cmd .ch span{border:1px solid rgba(233,213,255,.35);border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.08);font:600 12px Inter,system-ui,sans-serif}' +
+      '#hmx-cmd .k3{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(233,213,255,.2);padding:10px 12px 12px;margin-bottom:12px}#hmx-cmd .k3 p{margin:0 0 8px;font:700 12px Inter;opacity:.85}#hmx-cmd .k3 > div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#hmx-cmd .k3 > div > div{border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.2);text-align:center;padding:9px 6px}#hmx-cmd .k3 b{display:block;font:800 18px Inter}#hmx-cmd .k3 span{font:500 11.5px Inter;opacity:.8}' +
+      '#hmx-cmd .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}' +
+      '#hmx-cmd .ad{aspect-ratio:1;border-radius:14px;border:1.5px dashed rgba(233,213,255,.45) !important;background:rgba(255,255,255,.04) !important;color:#fff !important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;padding:0;width:100%}' +
+      '#hmx-cmd .cmt{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#1a1030;cursor:pointer}#hmx-cmd .cmt > img,#hmx-cmd .cmt > video{width:100%;height:100%;object-fit:cover;display:block}' +
+      '#hmx-cmd .cmt .pl{position:absolute;left:8px;top:8px;font-style:normal;font-size:11px;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;z-index:2}#hmx-cmd .cmt em{position:absolute;left:8px;top:8px;font:700 10.5px Inter;font-style:normal;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 8px;z-index:2}' +
+      '#hmx-cmd .cmt .cx{position:absolute;right:8px;top:8px;width:28px;height:28px;' + CB + ';display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;z-index:4;padding:0}' +
+      '#hmx-cmd .cmm{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);display:flex;flex-direction:column}#hmx-cmd .cmm .mm{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 14px Inter;background:rgba(255,255,255,.04);border-bottom:1px dashed rgba(233,213,255,.3)}#hmx-cmd .cmm .hmx-ct{padding:8px 10px 10px;font:500 12px/1.4 Inter}#hmx-cmd .cmm .no{opacity:.6;margin:0 0 7px;font-size:11.5px}#hmx-cmd .cmm button{' + CB + ';height:26px;padding:0 10px;font:700 11px Inter !important;opacity:.5}' +
+      '#hmx-cmd .nf{display:flex;align-items:center;gap:10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:12px 14px}#hmx-cmd .nf .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);flex:none}#hmx-cmd .nf .av img{width:100%;height:100%;object-fit:cover}#hmx-cmd .nf .q{flex:1;opacity:.75;font:500 14px Inter}#hmx-cmd .nf .b{' + CB + ';height:34px;padding:0 14px;display:inline-flex;align-items:center;font:700 12.5px Inter;cursor:pointer}#hmx-cmd .nfh{font:500 12px Inter;opacity:.7;margin:10px 2px 0}' +
+      '}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
   /* ancienne liste d'archives (v62, champ feedArchive) : déplacée une fois dans le coffre privé */
   function dfMigrate(m) {
     if (dfMigFor === m.id) return; dfMigFor = m.id;
@@ -3365,7 +3460,8 @@
     m.privateVideos = (m.privateVideos || []).concat([{ docId: dr.id, url: url }]);
     return true;
   }
-  function dfRender() {
+  function dfRender() { dfRender0(); try { cmRender(); } catch (e) { console.error('chantier médias créatrice', e); } }
+  function dfRender0() {
     var z = document.getElementById('my-gallery-zone'); if (!z) return;
     if (!on('filActuDash')) { z.classList.remove('hmx-df-on'); return; }
     var m = dfM; if (!m) return;
@@ -11724,7 +11820,7 @@
       (document.head || document.documentElement).appendChild(e9st);
 
       /* ---------- 15. v84s (presentationsStudio) : présentations dans les tableaux de bord ---------- */
-      var CTSEL = '#my-gallery-zone .hmx-df-c[data-open],#my-gallery-zone .hmx-df-r[data-open],.hmx-as-g .t[data-i],[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]';
+      var CTSEL = '#my-gallery-zone .hmx-df-c[data-open],#my-gallery-zone .hmx-df-r[data-open],.hmx-as-g .t[data-i],[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr],#hmx-cmd .cmt[data-open]';
       var ctUrl = function (t) { var u = t.getAttribute('data-open'); if (!u) { var m = t.querySelector('img,video'); u = m ? m.getAttribute('src') : ''; } return String(u || '').replace(/#t=[\d.]+$/, ''); };
       var ctOwn = function (t) {
         if (t.matches('[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }

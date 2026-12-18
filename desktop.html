@@ -124,9 +124,9 @@ html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26
   var HM_CENTRE_MOBILE = true;
   /* v86b : maquette 261 — true = logo 3 bonshommes rouges dans le menu de gauche ; false = ancien logo */
   /* v86c : maquette 262 — true = menu de gauche centré en hauteur ; false = menu en haut */
-  var HM_MENU39 = false; /* en attente de validation (maquette 262) */ if (HM_MENU39) document.documentElement.classList.add('mn39');
+  var HM_MENU39 = true; if (HM_MENU39) document.documentElement.classList.add('mn39');
   /* v86c : maquette 262 — true = bordure fine autour du centre ; false = bordure noire d'avant */
-  var HM_BORD39 = false; /* en attente de validation (maquette 262) */ if (HM_BORD39) document.documentElement.classList.add('bd39');
+  var HM_BORD39 = true; if (HM_BORD39) document.documentElement.classList.add('bd39');
   /* v86d : maquette 263 (validée le 18/12) — true = « Accueil et profil » dans le menu de gauche créatrice (comme le menu du site) ; false = texte d'avant
      RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
   var HM_ACC40 = true;

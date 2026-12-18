@@ -365,7 +365,10 @@
     profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
-    textesMedias43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D1) : Médias créatrice mobile — textes bien cadrés (Média à venir centré avec marges, bouton Présentation sur une ligne, chiffres sans retour à la ligne). Retour arrière : bloque:false' },
+    boutonsViolet44: { bloque: true, nom: 'v86g : maquette 266 faite le 18/12, codée sur ordre « fais tous les points » (dossier D6) : dans Modifier mes infos et Mon abonnement Telegram, plus de bouton rouge ni doré : tous les boutons en violet transparent. Retour arrière : bloque:false' },
+    editSansClignote45: { bloque: true, nom: 'v86h : dossier point 23 — Modifier mes infos s’ouvre sans clignoter (ordi + mobile) : la mise en forme, les parties cachées et Mon univers sont posées avant le premier affichage. Retour arrière : bloque:false' },
+    perso44: { bloque: true, nom: 'v86g : maquette 266 faite le 18/12, codée sur ordre « fais tous les points » (dossier D7) : Mon univers — une question par trait, 5 réponses (Pas du tout, Plutôt, Plutôt bien, Bien, Très bien) ; chaque réponse remplit la jauge dans sa fourchette (20/40/60/80/100 %) et enregistre la vraie valeur. Retour arrière : bloque:false' },
+    textesMedias43: { bloque: true, nom: 'v86f + v86h (maquette 267, correction : en français le texte du bouton Présentation passe sur 2 lignes dans son bouton au lieu d’être coupé) : maquette 265 validée le 18/12 (dossier D1) : Médias créatrice mobile — textes bien cadrés (Média à venir centré avec marges, bouton Présentation sur une ligne, chiffres sans retour à la ligne). Retour arrière : bloque:false' },
     captionsCrea43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D2) : sous chaque photo/vidéo déjà postée de la créatrice (mobile), le cadre « Présentation » avec son bouton qui marche. Retour arrière : bloque:false' },
     newsfeed43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D3) : News feed — Reel, Teaser, Photo en 3 cadres l’un sous l’autre (façon réseau social), chacun avec son descriptif et son cadre Présentation ; les boutons envoient vraiment. Retour arrière : bloque:false' },
     violet42: { bloque: true, nom: 'v86e : maquette 264 validée le 18/12 (mobile + ordi) : fenêtres « Modifier mes informations » et « Mon abonnement Telegram » en violet dégradé (comme le site) au lieu du fond sombre. Retour arrière : bloque:false' },
@@ -3417,7 +3420,7 @@
       '}';
     (document.head || document.documentElement).appendChild(st);
     /* v86d : même menu Médias sur mobile (copie des règles ordi, rien d'autre) */
-    if (on('mediasCreaMob40')) { var st40 = document.createElement('style'); st40.id = 'hmx-86d-css'; st40.textContent = st.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); st40.textContent += (on('textesMedias43') ? '@media (max-width:1023px){#hmx-cmd .cmm .mm{padding:12px 12px !important;box-sizing:border-box;text-align:center}#hmx-cmd .cmm .mm b{display:block;width:100%;text-align:center;font-size:13.5px;line-height:1.25}#hmx-cmd .hmx-ct{padding:10px 10px 12px !important;box-sizing:border-box}#hmx-cmd .hmx-ct .no,#hmx-cmd .hmx-ct p{font-size:12px !important;line-height:1.4 !important;margin:0 0 8px !important;text-align:left}#hmx-cmd .hmx-ct button{display:flex !important;align-items:center;justify-content:center;width:100% !important;max-width:100%;height:32px !important;min-height:32px;padding:0 8px !important;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;font-size:12px !important;line-height:1 !important;box-sizing:border-box}#hmx-cmd .k3 > div > div{min-width:0;padding:8px 4px !important}#hmx-cmd .k3 > div > div b{white-space:nowrap;font-size:19px !important}#hmx-cmd .k3 > div > div span{white-space:nowrap;font-size:11.5px}}' : '') + (on('newsfeed43') ? '#hmx-cmd .nf3h{display:flex;align-items:center;gap:10px;margin:0 0 12px}#hmx-cmd .nf3h .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);flex:none}#hmx-cmd .nf3h .av img{width:100%;height:100%;object-fit:cover;display:block}#hmx-cmd .nf3h b{font:800 16px Inter,system-ui,sans-serif}#hmx-cmd .n3{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:12px 14px;margin:0 0 10px;cursor:pointer;color:#fff}#hmx-cmd .n3i{width:42px;height:42px;border-radius:12px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}#hmx-cmd .n3t{min-width:0}#hmx-cmd .n3t b{display:block;font:800 15px Inter,system-ui,sans-serif}#hmx-cmd .n3t small{display:block;font:500 12px/1.35 Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}#hmx-cmd .n3a{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.10);font:700 12.5px Inter,system-ui,sans-serif;white-space:nowrap}#hmx-cmd .n3c{grid-column:1 / -1;border:1px dashed rgba(233,213,255,.35);border-radius:12px;padding:8px 10px;font:500 11.5px/1.4 Inter,system-ui,sans-serif;opacity:.75}' : ''); st40.textContent += '@media (max-width:1023px){#hmx-cmd .tb{grid-template-columns:repeat(3,1fr) !important;row-gap:4px}#hmx-cmd .tb button{justify-content:center;min-width:0}#hmx-cmd .g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.hmx-acd.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b.hmx-as-b > .hmx-as-dash.hmx-as-dash.hmx-as-dash{margin-top:12px !important}#hmx-cmd .nf{flex-wrap:wrap}#hmx-cmd .nf .q{flex:1 1 calc(100% - 60px)}}'; (document.head || document.documentElement).appendChild(st40); }
+    if (on('mediasCreaMob40')) { var st40 = document.createElement('style'); st40.id = 'hmx-86d-css'; st40.textContent = st.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); st40.textContent += (on('textesMedias43') ? '@media (max-width:1023px){#hmx-cmd .cmm .mm{padding:12px 12px !important;box-sizing:border-box;text-align:center}#hmx-cmd .cmm .mm b{display:block;width:100%;text-align:center;font-size:13.5px;line-height:1.25}#hmx-cmd .hmx-ct{padding:10px 10px 12px !important;box-sizing:border-box}#hmx-cmd .hmx-ct .no,#hmx-cmd .hmx-ct p{font-size:12px !important;line-height:1.4 !important;margin:0 0 8px !important;text-align:left}#hmx-cmd .hmx-ct button{display:flex !important;align-items:center;justify-content:center;text-align:center;width:100% !important;max-width:100%;height:auto !important;min-height:32px;padding:6px 10px !important;white-space:normal !important;overflow:visible;font-size:12px !important;line-height:1.25 !important;box-sizing:border-box;border-radius:14px !important}#hmx-cmd .k3 > div > div{min-width:0;padding:8px 4px !important}#hmx-cmd .k3 > div > div b{white-space:nowrap;font-size:19px !important}#hmx-cmd .k3 > div > div span{white-space:nowrap;font-size:11.5px}}' : '') + (on('newsfeed43') ? '#hmx-cmd .nf3h{display:flex;align-items:center;gap:10px;margin:0 0 12px}#hmx-cmd .nf3h .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);flex:none}#hmx-cmd .nf3h .av img{width:100%;height:100%;object-fit:cover;display:block}#hmx-cmd .nf3h b{font:800 16px Inter,system-ui,sans-serif}#hmx-cmd .n3{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:12px 14px;margin:0 0 10px;cursor:pointer;color:#fff}#hmx-cmd .n3i{width:42px;height:42px;border-radius:12px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}#hmx-cmd .n3t{min-width:0}#hmx-cmd .n3t b{display:block;font:800 15px Inter,system-ui,sans-serif}#hmx-cmd .n3t small{display:block;font:500 12px/1.35 Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}#hmx-cmd .n3a{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.10);font:700 12.5px Inter,system-ui,sans-serif;white-space:nowrap}#hmx-cmd .n3c{grid-column:1 / -1;border:1px dashed rgba(233,213,255,.35);border-radius:12px;padding:8px 10px;font:500 11.5px/1.4 Inter,system-ui,sans-serif;opacity:.75}' : ''); st40.textContent += '@media (max-width:1023px){#hmx-cmd .tb{grid-template-columns:repeat(3,1fr) !important;row-gap:4px}#hmx-cmd .tb button{justify-content:center;min-width:0}#hmx-cmd .g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.hmx-acd.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b.hmx-as-b > .hmx-as-dash.hmx-as-dash.hmx-as-dash{margin-top:12px !important}#hmx-cmd .nf{flex-wrap:wrap}#hmx-cmd .nf .q{flex:1 1 calc(100% - 60px)}}'; (document.head || document.documentElement).appendChild(st40); }
   })();
   (function () {
     var st2 = document.createElement('style'); st2.id = 'hmx-84w-css';
@@ -5299,6 +5302,67 @@
      RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
   /* v86e : maquette 264 — fenêtres Modifier mes infos + Telegram en violet dégradé ; logo d'en-tête plus petit
      RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  /* v86g : maquette 266 — D6 boutons violet transparent ; D7 personnalité en questions
+     RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  var Q44 = {
+    flirt: ['Do you enjoy flirting?', 'Tu aimes flirter ?'], playful: ['Are you playful?', 'Tu es joueuse ?'], talkative: ['Do you love to chat?', 'Tu aimes discuter ?'],
+    seduction: ['Do you easily connect with people?', 'Tu vas facilement vers les autres ?'], humor: ['Do you have a good sense of humor?', 'Tu as de l’humour ?'],
+    travel: ['Do you love to travel?', 'Tu aimes voyager ?'], music: ['Is music a big part of your life?', 'La musique compte beaucoup pour toi ?'],
+    restaurants: ['Do you enjoy eating out?', 'Tu aimes sortir au restaurant ?'], movies: ['Are you into movies and series?', 'Tu es fan de films et séries ?'], food: ['Do you love food and cooking?', 'Tu aimes cuisiner et bien manger ?']
+  };
+  var A44 = [['Not at all', 'Pas du tout', '0–20 %'], ['Somewhat', 'Plutôt', '21–40 %'], ['Fairly well', 'Plutôt bien', '41–60 %'], ['Well', 'Bien', '61–80 %'], ['Very well', 'Très bien', '81–100 %']];
+  function v44Init() {
+    var de = document.documentElement;
+    if (!document.getElementById('hmx-v44')) {
+      var Z = 'html:not(#z1):not(#z2):not(#z3) ', VB = 'background:rgba(255,255,255,.10) !important;background-image:none !important;border:1px solid rgba(233,213,255,.35) !important;color:#fff !important;box-shadow:none !important', c = '';
+      if (on('boutonsViolet44')) c += Z + 'body #edit-modal button:not(.hmx-q44b),' + Z + 'body #edit-modal .btn,' + Z + 'body .hmx-tg-pop button{' + VB + '}' + Z + 'body #edit-modal input[type=range]{accent-color:#b794ff}';
+      if (on('perso44')) c += Z + 'body #edit-modal .desire-pct-row.hmx-q44 > input[type=range],' + Z + 'body #edit-modal .desire-pct-row.hmx-q44 > :not(label):not(.hmx-q44w){display:none !important}' +
+        '#edit-modal .hmx-q44w p{margin:2px 0 10px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#fff;opacity:.9}#edit-modal .hmx-q44w .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}' +
+        Z + 'body #edit-modal .hmx-q44b{height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08) !important;border:1px solid rgba(233,213,255,.30) !important;color:#fff !important;font:600 12px Inter,system-ui,sans-serif !important;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transform:none !important}' +
+        Z + 'body #edit-modal .hmx-q44b.on{background:rgba(183,148,255,.38) !important;border-color:#e9d5ff !important}' +
+        '#edit-modal .hmx-q44w .ga{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}#edit-modal .hmx-q44w .ga i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#d8b4fe);transition:width .2s}#edit-modal .hmx-q44w .rg{margin-top:6px;font:600 11px Inter,system-ui,sans-serif;opacity:.7}';
+      if (!c) return;
+      var st = document.createElement('style'); st.id = 'hmx-v44'; st.textContent = c; (document.head || de).appendChild(st);
+    }
+    /* v86h : point 23 — plus de clignotement à l'ouverture de Modifier mes infos : tout est mis en place avant le premier affichage */
+    if (on('editSansClignote45') && window.MutationObserver && !window.__hmx45) {
+      var em45 = document.getElementById('edit-modal');
+      if (em45) {
+        window.__hmx45 = true;
+        new MutationObserver(function () {
+          if (!em45.classList.contains('open')) return;
+          try { editDesign(); } catch (e) {}
+          try { editSocial(); } catch (e) {}
+          try { jaugesSocial(); } catch (e) {}
+          try { if (on('accueilAllege') && (window.innerWidth >= 1024 || on('mediasCreaMob40'))) { document.documentElement.classList.add('hmx-acd'); ['ed-drop', 'ed-bio-cover-drop'].forEach(function (id) { var d = document.getElementById(id), sc = d && d.closest('.hmx-sec'); if (sc && !sc.classList.contains('hmx-84xh')) sc.classList.add('hmx-84xh'); }); } } catch (e) {}
+          try { if (window.__hmxQ44) window.__hmxQ44(); } catch (e) {}
+        }).observe(em45, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+    if (!on('perso44')) return;
+    window.__hmxQ44 = function () {
+      var m = document.getElementById('edit-modal'); if (!m || !m.classList.contains('open')) return;
+      var fr = LANG_FR() ? 1 : 0;
+      Array.prototype.forEach.call(m.querySelectorAll('.desire-pct-row'), function (row) {
+        var inp = row.querySelector('input[type=range][id^="ed-bio-pct-"]'); if (!inp) return;
+        var k = inp.id.replace('ed-bio-pct-', ''), w = row.querySelector(':scope > .hmx-q44w');
+        if (!w || w.getAttribute('data-l') !== String(fr)) {
+          if (w) w.remove();
+          w = document.createElement('div'); w.className = 'hmx-q44w'; w.setAttribute('data-l', String(fr));
+          w.innerHTML = '<p>' + (Q44[k] ? Q44[k][fr] : '') + '</p><div class="ch">' + A44.map(function (a, i) { return '<button type="button" class="hmx-q44b" data-i="' + i + '">' + a[fr] + '</button>'; }).join('') + '</div><div class="ga"><i></i></div><div class="rg"></div>';
+          var lb = row.querySelector(':scope > label'); if (lb) lb.after(w); else row.appendChild(w);
+          row.classList.add('hmx-q44');
+          w.querySelectorAll('.hmx-q44b').forEach(function (b) { b.onclick = function (ev) { ev.preventDefault(); var i = +b.getAttribute('data-i'); inp.value = String((i + 1) * 20); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }; });
+        }
+        var v = parseInt(inp.value, 10) || 0, idx = v > 0 ? Math.min(4, Math.ceil(v / 20) - 1) : -1, sig = v + '|' + idx;
+        if (w.getAttribute('data-s') === sig) return; w.setAttribute('data-s', sig);
+        w.querySelector('.ga i').style.width = v + '%';
+        w.querySelector('.rg').textContent = idx >= 0 ? (fr ? 'Fourchette ' : 'Range ') + A44[idx][2] : (fr ? 'Choisis une réponse' : 'Pick an answer');
+        w.querySelectorAll('.hmx-q44b').forEach(function (b) { var o = +b.getAttribute('data-i') === idx; if (b.classList.contains('on') !== o) b.classList.toggle('on', o); });
+      });
+    };
+    setInterval(function () { try { window.__hmxQ44(); } catch (e) {} }, 300);
+  }
   function v42Init() {
     if (document.getElementById('hmx-v42')) return;
     var Z = 'html:not(#z1):not(#z2):not(#z3) ', G = 'linear-gradient(170deg,#3a1a86 0%,#27115f 48%,#160a38 100%)', c = '';
@@ -8732,6 +8796,7 @@
     try { chargementHC(); } catch (e) { console.error('chantier chargement v81zw', e); }
     try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
     try { v42Init(); } catch (e) {}
+    try { v44Init(); } catch (e) {}
     try { logo38(); if (!window.__hmx38T) window.__hmx38T = setInterval(function () { try { var l = document.querySelector('#vitrine-shell .topbar > .hmx-hlogo'); if (l && !l.querySelector('img.l38')) logo38(); } catch (e) {} }, 400); } catch (e) {}
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
@@ -13142,5 +13207,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86f' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86h' };
 })();

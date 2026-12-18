@@ -4544,7 +4544,7 @@
     var frame = function (now) {
       requestAnimationFrame(frame);
       var st = document.querySelector('html.hmx-ah .hmx-ah-st');
-      var ok = !!st && st.offsetParent !== null && !(mq && mq.matches) && !document.hidden; /* v83z : aussi sur ordinateur */
+      var ok = !!st && st.offsetParent !== null && !(mq && mq.matches) && !document.hidden && !document.querySelector('#vitrine-room.open, #hmx-mv'); /* v83z : aussi sur ordinateur ; v85r : en pause quand une page est ouverte par-dessus */
       if (!ok) { if (HE.classList.contains('hmx-orb')) reset(); return; }
       var rb = st.getBoundingClientRect(); if (rb.bottom < 0 || rb.top > window.innerHeight) return;
       HE.classList.add('hmx-orb');
@@ -6100,14 +6100,13 @@
     if (!box) { box = document.createElement('div'); box.id = 'hmx-su-meter-' + form; box.className = 'hmx-su-meter'; box.innerHTML = '<div class="bar"><b></b><b></b><b></b><b></b><b></b></div><span class="lv"></span><ul><li data-r="mine"></li><li data-r="simple"></li></ul>'; rules.insertAdjacentElement('afterend', box); }
     var probs = suPassProblems(pw.value, u ? u.value : '', e ? e.value : '');
     var sc = suScore(pw.value, probs);
-    box.setAttribute('data-s', String(sc));
+    if (box.getAttribute('data-s') !== String(sc)) box.setAttribute('data-s', String(sc));
     var LV = fr ? ['', 'Faible', 'Faible', 'Moyen', 'Fort', 'Très fort'] : ['', 'Weak', 'Weak', 'Medium', 'Strong', 'Very strong'];
-    box.querySelector('.lv').textContent = pw.value ? ((fr ? 'Force : ' : 'Strength: ') + LV[sc]) : '';
+    var lvT = pw.value ? ((fr ? 'Force : ' : 'Strength: ') + LV[sc]) : '', lvE = box.querySelector('.lv'); if (lvE.textContent !== lvT) lvE.textContent = lvT; /* v85r : plus de réécriture en boucle */
     var li = box.querySelectorAll('li');
-    li[0].className = !pw.value ? '' : (probs.indexOf('mine') >= 0 ? 'bad' : 'ok');
-    li[0].textContent = fr ? 'ne contient pas ton pseudo ni ton e-mail' : 'doesn’t contain your username or e-mail';
-    li[1].className = !pw.value ? '' : (probs.indexOf('simple') >= 0 ? 'bad' : 'ok');
-    li[1].textContent = fr ? 'pas de suite trop simple (1234, azerty, password…)' : 'no easy pattern (1234, qwerty, password…)';
+    var sl = function (el, c, t) { if (el.className !== c) el.className = c; if (el.textContent !== t) el.textContent = t; };
+    sl(li[0], !pw.value ? '' : (probs.indexOf('mine') >= 0 ? 'bad' : 'ok'), fr ? 'ne contient pas ton pseudo ni ton e-mail' : 'doesn’t contain your username or e-mail');
+    sl(li[1], !pw.value ? '' : (probs.indexOf('simple') >= 0 ? 'bad' : 'ok'), fr ? 'pas de suite trop simple (1234, azerty, password…)' : 'no easy pattern (1234, qwerty, password…)');
   }
   /* v50 — le pseudo est-il déjà utilisé ? (membres + modèles), vérifié en quittant la case */
   var suTaken = {};
@@ -9015,7 +9014,7 @@
     /* v83f : on retire du DOM toutes les pages du membre ; seul le menu (.member-tabs, déplacé dans le menu ≡) est gardé */
     function purge() {
       var mb = document.getElementById('member-modal-body'); if (!mb || !document.getElementById('member-tab-body') || !mb.contains(document.getElementById('member-tab-body'))) return false;
-      Array.prototype.slice.call(mb.children).forEach(function (c) { if (c.id === 'member-tab-body' || c.classList.contains('member-tabs') || c.querySelector('.member-tabs, #member-tab-body, #member-lang-select, #member-home-logout')) return; c.remove(); });
+      Array.prototype.slice.call(mb.children).forEach(function (c) { if (c.id === 'member-tab-body' || c.classList.contains('member-tabs') || c.classList.contains('hmx-cdl') || c.classList.contains('hmx-cdh') || c.querySelector('.member-tabs, #member-tab-body, #member-lang-select, #member-home-logout')) return; c.remove(); });
       var tb = document.getElementById('member-tab-body'); if (tb && tb.firstChild) tb.innerHTML = '';
       if (!on('pagesIg')) { var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null; }
       var de = document.documentElement; if (!de.classList.contains('hmx-mvx')) de.classList.add('hmx-mvx');
@@ -12132,8 +12131,7 @@
       var de = document.documentElement;
       if (!de.classList.contains('hmx-mv2m')) de.classList.add('hmx-mv2m');
       V2OFF.forEach(function (id) { var b = document.getElementById(id); if (b) b.remove(); });
-      var sd = document.querySelector('#member-tab-seducer .hm-tab-lbl'), nm = T('Ma personnalité', 'My personality');
-      if (sd && sd.textContent !== nm) sd.textContent = nm;
+      /* v85r : ligne retirée — elle se battait avec « My Vibe » (pagesIg) et réécrivait le menu en boucle ~120 fois/s */
       document.querySelectorAll('#hm-mmenu-bar .hm-mbar-tok').forEach(function (x) { x.remove(); });
       document.querySelectorAll('#hm-mmenu .hm-cat').forEach(function (c) { if (!c.querySelector('.member-tab')) c.remove(); });
     }
@@ -13063,5 +13061,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85o' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85r' };
 })();

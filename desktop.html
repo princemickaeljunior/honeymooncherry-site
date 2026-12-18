@@ -48,6 +48,42 @@ body{background:radial-gradient(60% 70% at 15% 20%,rgba(124,58,237,.55),transpar
 @media (prefers-reduced-motion:reduce){#hm-ph .v{animation-play-state:paused !important}}
 @media (max-height:620px){#hm-ph{--k:.85}}
 @media (max-width:1240px){#hm-ph{display:none}}
+
+/* ===== v85v « ordi ultra réel » — seulement si html.reel (interrupteur HM_REEL plus bas) ===== */
+html.reel body{background:
+ radial-gradient(42% 55% at 12% 14%,rgba(150,92,255,.42),transparent 72%),
+ radial-gradient(38% 50% at 88% 86%,rgba(236,72,153,.30),transparent 70%),
+ radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%),
+ linear-gradient(165deg,#261055 0%,#150735 48%,#09031a 100%)}
+html.reel body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* côté téléphone : dégradé vif qui respire lentement */
+html.reel body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:calc(50% - 280px);pointer-events:none;z-index:0;
+ background:radial-gradient(34% 26% at 46% 46%,rgba(255,110,190,.75),transparent 70%),radial-gradient(30% 24% at 58% 60%,rgba(120,90,255,.65),transparent 72%),radial-gradient(60% 45% at 50% 52%,rgba(255,79,160,.45),rgba(168,85,247,.30) 45%,rgba(56,189,248,.14) 70%,transparent 82%);
+ filter:blur(10px);animation:hmReelG 16s ease-in-out infinite alternate}
+@keyframes hmReelG{0%{opacity:.75;transform:translate(0,0) scale(1);filter:blur(10px) hue-rotate(0deg)}50%{opacity:1;transform:translate(-12px,10px) scale(1.06);filter:blur(12px) hue-rotate(-18deg)}100%{opacity:.85;transform:translate(8px,-8px) scale(1.02);filter:blur(10px) hue-rotate(14deg)}}
+html.reel #hm-ph,html.reel #hm-side,html.reel #hm-mf{z-index:1}
+/* page du centre : bord de lumière + ombre profonde, comme un vrai écran posé */
+html.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 7px rgba(8,3,20,.55),0 0 0 8px rgba(255,255,255,.06),0 40px 110px rgba(0,0,0,.75),0 0 90px rgba(140,80,255,.28)}
+/* menu gauche : verre dépoli */
+html.reel #hm-side{padding:14px 10px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+ border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.45);
+ -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+html.reel #hm-side .lg{filter:drop-shadow(0 4px 14px rgba(200,120,255,.45))}
+html.reel #hm-side .t{color:rgba(255,255,255,.62);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+html.reel #hm-side .it{position:relative;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s,border-color .22s,box-shadow .22s}
+html.reel #hm-side .it::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);opacity:0}
+html.reel #hm-side .it:hover{transform:translateX(3px);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border-color:rgba(255,255,255,.24);box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2)}
+html.reel #hm-side .it:hover::after{opacity:1;left:120%;transition:left .7s ease,opacity .2s}
+html.reel #hm-side .it:active{transform:translateX(3px) scale(.985)}
+html.reel #hm-side .it.on{border-color:rgba(255,255,255,.42);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 26px rgba(190,120,255,.30),inset 0 1px 0 rgba(255,255,255,.22)}
+html.reel #hm-side .ic{background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.28),rgba(255,255,255,.04) 55%,rgba(0,0,0,.15));border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.35)}
+html.reel #hm-side .ic svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+/* téléphone : ombre au sol + reflet */
+html.reel #hm-ph::after{content:"";position:absolute;left:70px;top:330px;width:170px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:0}
+html.reel #hm-ph .ph{box-shadow:0 40px 60px rgba(0,0,0,.6),0 10px 18px rgba(0,0,0,.45),0 0 60px rgba(255,90,170,.25)}
+@media (prefers-reduced-motion:reduce){html.reel body::after{animation:none}}
+@media (max-width:1240px){html.reel body::after{display:none}}
 </style>
 </head>
 <body>
@@ -66,6 +102,14 @@ body{background:radial-gradient(60% 70% at 15% 20%,rgba(124,58,237,.55),transpar
   var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
   fr.src = PAGE + '?' + ['app=1'].concat(keep).join('&') + location.hash;
+
+  /* v85v « ordi ultra réel » : false = on revient à l'ordi d'avant */
+  var HM_REEL = true;
+  if (HM_REEL) {
+    document.documentElement.classList.add('reel');
+    var REEL_IN = 'html.hm-reel-in{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}\nhtml.hm-reel-in img:not([src*="logo"]):not([src$=".svg"]),html.hm-reel-in video{filter:contrast(1.05) saturate(1.1)}\nhtml.hm-reel-in button,html.hm-reel-in [role=button],html.hm-reel-in a.btn,html.hm-reel-in .btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background-color .18s,border-color .18s,filter .18s}\nhtml.hm-reel-in button:not([disabled]):hover,html.hm-reel-in [role=button]:hover,html.hm-reel-in a.btn:hover,html.hm-reel-in .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);filter:brightness(1.08)}\nhtml.hm-reel-in button:not([disabled]):active,html.hm-reel-in .btn:active{transform:translateY(0) scale(.98);box-shadow:0 2px 6px rgba(0,0,0,.35)}\nhtml.hm-reel-in a:not(.btn):hover img,html.hm-reel-in [data-ig]:hover img{filter:contrast(1.06) saturate(1.16) brightness(1.06)}\nhtml.hm-reel-in *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}';
+    fr.addEventListener('load', function () { try { var d = fr.contentDocument; if (!d || d.getElementById('hm-reel-in')) return; var st = d.createElement('style'); st.id = 'hm-reel-in'; st.textContent = REEL_IN; (d.head || d.documentElement).appendChild(st); d.documentElement.classList.add('hm-reel-in'); } catch (e) {} });
+  }
   /* secours : si la page ne se charge pas dans le cadre, on ouvre le site normal */
   var ok = false; fr.addEventListener('load', function () { try { ok = !!(fr.contentDocument && fr.contentDocument.body); } catch (e) { ok = false; } });
   setTimeout(function () { if (!ok) location.replace(PAGE + '?full=1' + location.hash); }, 15000);

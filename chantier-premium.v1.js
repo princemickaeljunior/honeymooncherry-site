@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    abonnementOnglet34: { bloque: true, nom: 'v85v (18/12) : ORDI — « Son abonnement » ouvre la page abonnement dans un NOUVEL onglet (comme les autres boutons abonnement) ; dans cet onglet, pas de bouton « Retour au site » (inutile). Mobile inchangé.' },
     chatFluide33: { bloque: true, nom: 'v85u (18/12) : MOBILE (et ordi en version mobile) — message privé ouvert depuis la page d’une créatrice : plus de grand chargement à l’entrée ni de fondu ; à la sortie on revient directement sur la créatrice, sans repasser par l’accueil (plus d’ancienne version qui apparaît)' },
     signalementsV32: { bloque: true, nom: 'v85t (18/12) : MOBILE + ORDI — tous les signalements ouvrent la fiche SVG (10 motifs + explication) ; si aucun profil n’est connu (menu « Signaler »), une case « Quel profil ? » est ajoutée' },
     boutonsV18: { bloque: true, nom: 'v85h : maquette 241 + règles des boutons (17/12) — MOBILE + ORDI : 2 pastilles communes (confirmation ✓ en haut : Like/Follow ajouté ou retiré, Lien copié, Signalement envoyé ; invitation « Inscris-toi » en bas pour les visiteurs, sans les envoyer sur l’inscription), visiteurs peuvent liker (compte invisible) ; MOBILE : Médias sans saut, bouton Ajouter des hobbies dans le cadre, ⋯ de Mes créatrices (Ne plus suivre / Signaler en fiche SVG), trait du MP retiré, lune du salon retirée, sortie du MP = retour sur la créatrice, page d’un média refaite' },
@@ -6492,6 +6493,7 @@
     var t = e.target && e.target.closest ? e.target.closest('#room-subscribe-btn') : null;
     if (!t || !on('pageModele')) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if (on('abonnementOnglet34') && (window.top !== window || (window.innerWidth || 0) >= 1024)) { try { window.open(PREMIUM_URL + '?nt=1', '_blank', 'noopener'); return; } catch (x) {} }
     window.location.href = PREMIUM_URL;
   }, true);
 
@@ -8942,7 +8944,7 @@
     if (on('abonnement') && t0.closest('#chat-subscribe-member-btn')) {
       e.preventDefault(); e.stopImmediatePropagation();
       var mm = document.getElementById('chat-modal'); if (mm) mm.classList.remove('hmcn-menu-on');
-      window.open(PREMIUM_URL, '_blank', 'noopener');
+      window.open(PREMIUM_URL + (on('abonnementOnglet34') ? '?nt=1' : ''), '_blank', 'noopener');
       return;
     }
     if (on('faq') && t0.closest('#faq-body .faq-item.hmcn-faq')) {
@@ -8957,7 +8959,7 @@
     }
     if (on('abonnement') && t0.closest('#my-subscription-btn')) {
       e.preventDefault(); e.stopImmediatePropagation();
-      window.open(PREMIUM_URL, '_blank', 'noopener');
+      window.open(PREMIUM_URL + (on('abonnementOnglet34') ? '?nt=1' : ''), '_blank', 'noopener');
       return;
     }
     for (var i = 0; i < ITEMS.length; i++) {
@@ -13080,5 +13082,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85u' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85v' };
 })();

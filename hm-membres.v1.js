@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   var SW = {
+    mediasMembres36: { bloque: true, nom: 'v85z : MOBILE — partie B Médias membres (maquette 258, validée le 18/12) : « Médias » revient dans le menu Mon espace ; « Mes créatrices » reste caché. Retour arrière : bloque:false' },
+    mediasActif36: { bloque: true, nom: 'v85z : maquette 258 (validée le 18/12) : sur la page Médias, c’est « Médias » qui est allumé dans le menu (mobile et menu de gauche ordi), plus « Studio ». Retour arrière : bloque:false' },
     menuV19: { bloque: true, nom: 'v85i : MOBILE — maquette 243 (validée le 17/12) : menu Mon espace sans « Mes créatrices » ni « Médias » (doublons ; cachés, pas supprimés ; Médias reste dans Studio) — ordi inchangé' },
     ordiV20: { bloque: true, nom: 'v85k : ORDI — ménage (validé le 17/12) : l’espace membre déjà ouvert n’est plus redessiné quand la connexion se recharge (plus de retour sur Mon Spot ni de grand chargement) ; en revenant d’une créatrice on retrouve sa dernière page — mobile inchangé' },
     membresOrdi24: { bloque: true, nom: 'v85n : PARTIE 1 — MENU DES MEMBRES (ORDI) : (1) un membre qui ouvre une créatrice depuis son espace revient sur SA page avec Retour (plus sur l’accueil visiteur) ; (2) message privé fermé = vraiment caché et inactif (plus de morceau du chat qui reste) ; (3) page remise droite en sortant du chat ; (4) maquette 244 : bouton « Mon espace » en haut à droite d’Explorer pour un membre connecté (retour sur sa dernière page) — mobile inchangé' },
@@ -13,8 +15,26 @@
   function menu19Init() {
     if (!on('menuV19') || document.getElementById('hmx-menu19')) return;
     var s = document.createElement('style'); s.id = 'hmx-menu19';
-    s.textContent = '@media (max-width:1023px){html body #hm-mmenu #hmx-mt-fcr,html body #hm-mmenu #hmx-mt-medias{display:none !important}}';
+    /* RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+    s.textContent = on('mediasMembres36') ? '@media (max-width:1023px){html body #hm-mmenu #hmx-mt-fcr{display:none !important}}' : '@media (max-width:1023px){html body #hm-mmenu #hmx-mt-fcr,html body #hm-mmenu #hmx-mt-medias{display:none !important}}';
     (document.head || document.documentElement).appendChild(s);
+  }
+  /* v85z : maquette 258 — sur la page Médias, « Médias » allumé dans le menu au lieu de « Studio »
+     RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  function actif36Init() {
+    if (!on('mediasActif36') || window.__hmx36a || !window.MutationObserver) return; window.__hmx36a = true;
+    var q = 0;
+    function cl(e, c, v) { if (e && e.classList.contains(c) !== v) e.classList.toggle(c, v); }
+    function tick() {
+      q = 0;
+      try {
+        var md = document.getElementById('hmx-mt-medias'), st = document.getElementById('hmx-mt-studio'); if (!md || !st) return;
+        var p = document.getElementById('hmx-mpt'), med = !!(p && p.classList.contains('hmx-stu') && p.querySelector('.hmx-mtabs') && getComputedStyle(p).display !== 'none');
+        cl(md, 'active', med); if (med) cl(st, 'active', false);
+      } catch (e) {}
+    }
+    new MutationObserver(function () { if (!q) q = requestAnimationFrame(tick); }).observe(document.body, { childList: true, subtree: true });
+    tick();
   }
   /* v85k : ménage ORDI — espace membre stable (pas de re-dessin ni de retour sur Mon Spot quand la connexion se recharge ; dernière page retrouvée) */
   function ord20Init() {
@@ -155,9 +175,10 @@
   }
   function start() {
     try { menu19Init(); } catch (e) {}
+    try { actif36Init(); } catch (e) {}
     try { ord20Init(); } catch (e) {}
     try { membres24Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '85o' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '85z' };
 })();

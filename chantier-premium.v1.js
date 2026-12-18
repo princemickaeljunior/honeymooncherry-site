@@ -314,6 +314,7 @@
     accueilAllege: { bloque: true, nom: 'v84x : ORDI — maquette 157-5 (demande du 17/12) : accueil créatrice (Home & profile) sans les onglets Catalogue/Reels/Fan lounge/Messages ni leurs grilles, remplacés par « Your dashboard » (niveau et règles) ouvert ; Edit my information sans les blocs photo de couverture et photo/vidéo de présentation (cachés, passés dans Médias)' },
     correctifs84w: { bloque: true, nom: 'v84w : ORDI — 4 correctifs : (1) menu membre : la boucle qui re-rangeait les catégories des centaines de fois par seconde (icônes qui sautent, page qui clignote) est arrêtée ; (2) Signaler : la page ne réapparaît plus en grand au moment de quitter ; (3) la barre de recherche ne chevauche plus le titre HoneymoonCherry du hero ; (4) moins de réécritures inutiles du menu créatrice' },
     mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
+    studioRetour36: { bloque: true, nom: 'v85z : maquette 258 (validée le 18/12) : après la page Médias, le bouton « Studio » du menu rouvre bien le Studio (il restait bloqué sur Médias). Retour arrière : bloque:false' },
     mediasMenu: { bloque: true, nom: 'v84t/v84v : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Catalogue +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
     presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
     presentations: { bloque: true, nom: 'v84r : ORDI — Étape 2a : chaque photo/vidéo a sa présentation (500 car., sans liens/numéros/e-mails) ; publier une photo depuis le Studio ouvre la page « Publier » (aperçu + présentation) ; « Ajouter / Modifier la présentation » sur la page du média pour son propriétaire ; collection captions/{clé du média}' },
@@ -9785,6 +9786,8 @@
     IP.clock = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
     document.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target : null; if (!t || !MED()) return;
+      /* RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+      if (on('studioRetour36') && sMode === 'medias' && t.closest('#hmx-mt-studio')) { sMode = 'studio'; sTab = null; }
       if (t.closest('#hmx-mpt [data-hmx-gomed]')) { ev.preventDefault(); ev.stopPropagation(); sMode = 'medias'; sTab = null; open('studio'); render(false); try { if (window.__hmxDnTick) window.__hmxDnTick(); } catch (x) {} return; }
       var mr = t.closest('#hmx-mpt [data-hmx-mr]'); if (mr && !t.closest('.hmx-ct')) { var v = mr.querySelector('video'); if (v && typeof openLightbox === 'function') { ev.preventDefault(); ev.stopPropagation(); openLightbox(String(v.getAttribute('src') || '').replace(/#t=[\d.]+$/, ''), 'video'); } }
     }, true);
@@ -13084,5 +13087,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85y' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85z' };
 })();

@@ -11,8 +11,8 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(60% 70% at 15% 20%,rgba(124,58,237,.55),transparent 70%),radial-gradient(50% 60% at 85% 80%,rgba(219,39,119,.35),transparent 70%),linear-gradient(160deg,#2a1260,#12062e 60%,#0b0420);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#fff}
-#hm-mf{position:fixed;top:0;height:100vh;left:50%;transform:translateX(-50%);width:500px;border:0;background:#160a33;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.55)}
-#hm-side{position:fixed;top:24px;bottom:24px;left:max(20px,calc(50% - 250px - 300px));width:260px;display:flex;flex-direction:column}
+#hm-mf{position:fixed;top:0;height:100vh;left:50%;transform:translateX(-50%);width:560px;border:0;background:#160a33;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.55)}
+#hm-side{position:fixed;top:24px;bottom:24px;left:max(20px,calc(50% - 280px - 300px));width:260px;display:flex;flex-direction:column}
 #hm-side .lg{display:block;width:190px;margin:4px 8px 18px}
 #hm-side .t{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.16em;color:#e9d5ff;margin:4px 12px 8px;text-transform:uppercase}
 #hm-side .sc{overflow:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;padding-right:4px}
@@ -22,7 +22,7 @@ body{background:radial-gradient(60% 70% at 15% 20%,rgba(124,58,237,.55),transpar
 #hm-side .ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
 #hm-side .ic svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #hm-side .ic svg [fill="currentColor"]{fill:#fff}
-#hm-ph{position:fixed;top:50%;left:calc(50% + 250px + (50% - 250px) / 2);width:300px;height:420px;margin:-210px 0 0 -150px;transform:scale(var(--k,1))}
+#hm-ph{position:fixed;top:50%;left:calc(50% + 280px + (50% - 280px) / 2);width:300px;height:420px;margin:-210px 0 0 -150px;transform:scale(var(--k,1))}
 #hm-ph .ph{position:absolute;left:96px;top:60px;width:110px;height:252px;transform:rotate(6deg);border-radius:22px;background:linear-gradient(90deg,#6e6878 0%,#e9e4f0 7%,#9a93a6 17%,#8a8396 50%,#bdb6c8 83%,#e9e4f0 93%,#6e6878 100%);box-shadow:0 34px 50px rgba(0,0,0,.55),0 8px 14px rgba(0,0,0,.4)}
 #hm-ph .ph::after{content:"";position:absolute;inset:2.5px;border-radius:20px;background:#050307}
 #hm-ph .ph i{position:absolute;inset:6px;border-radius:17px;z-index:1;background:#1b0d22 url(hm-ordi-ecran.jpg) center top/cover no-repeat}
@@ -47,7 +47,7 @@ body{background:radial-gradient(60% 70% at 15% 20%,rgba(124,58,237,.55),transpar
 #hm-ph .ph{z-index:1}
 @media (prefers-reduced-motion:reduce){#hm-ph .v{animation-play-state:paused !important}}
 @media (max-height:620px){#hm-ph{--k:.85}}
-@media (max-width:1180px){#hm-ph{display:none}}
+@media (max-width:1240px){#hm-ph{display:none}}
 </style>
 </head>
 <body>

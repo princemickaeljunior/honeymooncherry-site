@@ -8,6 +8,7 @@
     ordiV22: { bloque: true, nom: 'v85m : ORDI — page d’une créatrice : s’ouvre et se ferme d’un coup, sans fondu (plus de double image accueil + créatrice vue dans la vidéo du 18/12) — mobile inchangé' },
     pageStable26: { bloque: true, nom: 'v85p : ORDI — page d’une créatrice : plus de tremblement/clignotement à l’arrivée (le rafraîchissement silencieux des données ne refait plus le fondu du contenu (cause du clignotement))' },
     visionneuse27: { bloque: true, nom: 'v85p : ORDI — visionneuse d’un média : quand on ouvre les commentaires (icône message), la photo et ses icônes se décalent à gauche et ne sont plus couvertes par le panneau' },
+    salonSansDecor30: { bloque: true, nom: 'v85t : MOBILE + ORDI — salon des fans : bouton flèche « Décor de mon salon » en haut à droite retiré (caché, pas supprimé)' },
     diag29: { bloque: true, nom: 'v85q : outil de diagnostic, actif SEULEMENT avec ?diag=1 dans l’adresse : note pendant 12 s tout ce qui bouge sur la page (sans rien changer) et affiche un rapport à copier' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -86,7 +87,15 @@
       sd.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (!b) return; if (b.getAttribute('data-d') === 'x') { sd.remove(); return; } var ta = sd.querySelector('textarea'); ta.select(); try { navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copié ✓'; }, function () { document.execCommand('copy'); b.textContent = 'Copié ✓'; }); } catch (x) { document.execCommand('copy'); b.textContent = 'Copié ✓'; } });
     }, 12000);
   }
+  /* v85t : salon sans la flèche du décor en haut à droite */
+  function salon30Init() {
+    if (!on('salonSansDecor30') || document.getElementById('hmx-o30')) return;
+    var s = document.createElement('style'); s.id = 'hmx-o30';
+    s.textContent = 'html body #hmx-lounge .lg-dcb{display:none !important}';
+    (document.head || document.documentElement).appendChild(s);
+  }
   function start() {
+    try { salon30Init(); } catch (e) {}
     try { ord21Init(); } catch (e) {}
     try { ord22Init(); } catch (e) {}
     try { diag29Init(); } catch (e) {}
@@ -94,5 +103,5 @@
     try { mv27Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '85q' };
+  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '85t' };
 })();

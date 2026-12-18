@@ -97,6 +97,10 @@ html.lg38 #hm-side .lg{display:none}
 #hm-side .lg38 img{height:34px;width:auto;display:block}
 #hm-side .lg38 b{font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 #hm-side .lg38 b i{font-style:normal;color:#b794ff}
+/* v86c : maquette 262 — K : menu de gauche au milieu de son espace ; L : bordure noire du centre remplacée par une bordure fine et élégante ; interrupteurs HM_MENU39 / HM_BORD39
+   RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+html.mn39 #hm-side{justify-content:center}
+html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26),0 0 24px rgba(183,148,255,.22),0 40px 110px rgba(0,0,0,.55) !important}
 </style>
 </head>
 <body>
@@ -119,6 +123,13 @@ html.lg38 #hm-side .lg{display:none}
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;
   /* v86b : maquette 261 — true = logo 3 bonshommes rouges dans le menu de gauche ; false = ancien logo */
+  /* v86c : maquette 262 — true = menu de gauche centré en hauteur ; false = menu en haut */
+  var HM_MENU39 = false; /* en attente de validation (maquette 262) */ if (HM_MENU39) document.documentElement.classList.add('mn39');
+  /* v86c : maquette 262 — true = bordure fine autour du centre ; false = bordure noire d'avant */
+  var HM_BORD39 = false; /* en attente de validation (maquette 262) */ if (HM_BORD39) document.documentElement.classList.add('bd39');
+  /* v86d : maquette 263 (validée le 18/12) — true = « Accueil et profil » dans le menu de gauche créatrice (comme le menu du site) ; false = texte d'avant
+     RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  var HM_ACC40 = true;
   var HM_LOGO38 = true;
   if (HM_LOGO38) { document.documentElement.classList.add('lg38'); var o38 = document.querySelector('#hm-side .lg'); if (o38 && !document.querySelector('#hm-side .lg38')) { var n38 = document.createElement('div'); n38.className = 'lg38'; n38.innerHTML = '<img src="hmx-salon-bonshommes.webp" alt="HoneymoonCherry"><b>Honeymoon<i>Cherry</i></b>'; o38.after(n38); } }
   if (HM_CENTRE_MOBILE) document.documentElement.classList.add('cm39');
@@ -144,7 +155,7 @@ html.lg38 #hm-side .lg{display:none}
     var w = d.defaultView, L = [], t = 'Menu', en = d.documentElement.lang === 'en' || (w.LANG === 'en');
     if (vis(d, 'my-profile-shell')) {
       t = en ? 'My space' : 'Mon espace';
-      d.querySelectorAll('.my-tab-btn').forEach(function (b) { if (!b.id || b.id.indexOf('my-tab-btn-') !== 0 || w.getComputedStyle(b).display === 'none') return; var ic = b.querySelector('.my-tab-icon svg') || b.querySelector('svg'); var lb = b.querySelector('.my-tab-label'); L.push({ el: b, lb: txt(lb || b).slice(0, 42), ic: ic ? ic.outerHTML : '', on: b.classList.contains('active') }); });
+      d.querySelectorAll('.my-tab-btn').forEach(function (b) { if (!b.id || b.id.indexOf('my-tab-btn-') !== 0 || w.getComputedStyle(b).display === 'none') return; var ic = b.querySelector('.my-tab-icon svg') || b.querySelector('svg'); var lb = b.querySelector('.my-tab-label'); var hl = HM_ACC40 && b.querySelector('.hm-home-lbl[data-hmx-lbl]'); /* v86d maquette 263 : « Accueil et profil » comme dans le menu du site */ L.push({ el: b, lb: (hl ? hl.getAttribute('data-hmx-lbl') : txt(lb || b)).slice(0, 42), ic: ic ? ic.outerHTML : '', on: b.classList.contains('active') }); });
     } else if (vis(d, 'member-shell') && d.getElementById('member-tab-body')) {
       t = en ? 'My space' : 'Mon espace';
       d.querySelectorAll('#hm-mmenu .member-tab').forEach(function (b) { if (!b.id || w.getComputedStyle(b).display === 'none') return; var ic = b.querySelector('.hm-tab-ico svg') || b.querySelector('svg'); L.push({ el: b, lb: txt(b.querySelector('.hm-tab-lbl') || b).slice(0, 42), ic: ic ? ic.outerHTML : '', on: b.classList.contains('active') || b.classList.contains('on') }); });

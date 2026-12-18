@@ -314,6 +314,7 @@
     accueilAllege: { bloque: true, nom: 'v84x : ORDI — maquette 157-5 (demande du 17/12) : accueil créatrice (Home & profile) sans les onglets Catalogue/Reels/Fan lounge/Messages ni leurs grilles, remplacés par « Your dashboard » (niveau et règles) ouvert ; Edit my information sans les blocs photo de couverture et photo/vidéo de présentation (cachés, passés dans Médias)' },
     correctifs84w: { bloque: true, nom: 'v84w : ORDI — 4 correctifs : (1) menu membre : la boucle qui re-rangeait les catégories des centaines de fois par seconde (icônes qui sautent, page qui clignote) est arrêtée ; (2) Signaler : la page ne réapparaît plus en grand au moment de quitter ; (3) la barre de recherche ne chevauche plus le titre HoneymoonCherry du hero ; (4) moins de réécritures inutiles du menu créatrice' },
     mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
+    mediasCreaMob40: { bloque: true, nom: 'v86d : MOBILE + centre ordi — maquette 263 (validée le 18/12, partie A Médias créatrices) : le menu Médias créatrice (v84u) et l’accueil allégé (v84x) passent aussi sur mobile : « Fil d’actualité » devient « Médias » (Couverture, Main reel, Reels, Catalogue, Teasers, News feed), « Reel principal » caché du menu, « Live et profil » devient « Accueil et profil », onglets Catalogue/Teasers cachés de l’accueil, Modifier mes infos sans import couverture ni mini vidéo. Retour arrière : bloque:false' },
     mediasInstant37: { bloque: true, nom: 'v86a : maquette 260 (validée le 18/12) : « Médias » du menu ouvre la page Médias instantanément (plus de passage par Studio ni de fondu vide). Retour arrière : bloque:false' },
     studioRetour36: { bloque: true, nom: 'v85z : maquette 258 (validée le 18/12) : après la page Médias, le bouton « Studio » du menu rouvre bien le Studio (il restait bloqué sur Médias). Retour arrière : bloque:false' },
     mediasMenu: { bloque: true, nom: 'v84t/v84v : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Catalogue +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
@@ -3311,7 +3312,8 @@
   /* ---------- v84u (mediasCreatrice) : menu « Médias » de la créatrice (maquette 158-7/8) ---------- */
   var CM_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M15.5 14.5v5l4-2.5z"/></svg>';
   var cmTab = 'ph';
-  function cmOn() { return on('mediasCreatrice') && window.innerWidth >= 1024; }
+  /* RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  function cmOn() { return on('mediasCreatrice') && (window.innerWidth >= 1024 || on('mediasCreaMob40')); }  /* v86d : aussi sur mobile */
   var CMI = {
     cv: '<path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="2"/><path d="M20 16l-5-5-9 8"/>',
     mr: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/><path d="M3 8h18"/>',
@@ -3399,6 +3401,8 @@
       '#hmx-cmd .nf{display:flex;align-items:center;gap:10px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:12px 14px}#hmx-cmd .nf .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);flex:none}#hmx-cmd .nf .av img{width:100%;height:100%;object-fit:cover}#hmx-cmd .nf .q{flex:1;opacity:.75;font:500 14px Inter}#hmx-cmd .nf .b{' + CB + ';height:34px;padding:0 14px;display:inline-flex;align-items:center;font:700 12.5px Inter;cursor:pointer}#hmx-cmd .nfh{font:500 12px Inter;opacity:.7;margin:10px 2px 0}' +
       '}';
     (document.head || document.documentElement).appendChild(st);
+    /* v86d : même menu Médias sur mobile (copie des règles ordi, rien d'autre) */
+    if (on('mediasCreaMob40')) { var st40 = document.createElement('style'); st40.id = 'hmx-86d-css'; st40.textContent = st.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); st40.textContent += '@media (max-width:1023px){#hmx-cmd .tb{grid-template-columns:repeat(3,1fr) !important;row-gap:4px}#hmx-cmd .tb button{justify-content:center;min-width:0}#hmx-cmd .g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.hmx-acd.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b.hmx-as-b > .hmx-as-dash.hmx-as-dash.hmx-as-dash{margin-top:12px !important}#hmx-cmd .nf{flex-wrap:wrap}#hmx-cmd .nf .q{flex:1 1 calc(100% - 60px)}}'; (document.head || document.documentElement).appendChild(st40); }
   })();
   (function () {
     var st2 = document.createElement('style'); st2.id = 'hmx-84w-css';
@@ -3418,8 +3422,9 @@
       'html.hmx-acd:has(#edit-modal.open) #my-profile-body.hm-cview-home > .hmx-as-b{visibility:hidden !important}' +
       '}';
     (document.head || document.documentElement).appendChild(st3);
+    if (on('mediasCreaMob40')) { var st41 = document.createElement('style'); st41.id = 'hmx-86d2-css'; st41.textContent = st3.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); (document.head || document.documentElement).appendChild(st41); }  /* v86d */
     setInterval(function () {
-      var o3 = on('accueilAllege') && window.innerWidth >= 1024, de3 = document.documentElement;
+      var o3 = on('accueilAllege') && (window.innerWidth >= 1024 || on('mediasCreaMob40')), de3 = document.documentElement;
       if (de3.classList.contains('hmx-acd') !== o3) de3.classList.toggle('hmx-acd', o3);
       if (!o3) return;
       var em = document.getElementById('edit-modal'); if (!em || !em.classList.contains('open')) return;
@@ -4388,7 +4393,7 @@
     var sect = body.classList.contains('hm-cview-section'), pn = sect ? body.querySelector(':scope > .my-tab-panel.active') : null;
     if (sect && (!pn || pn.id === 'my-tab-panel-empty')) { if (tb) tb.remove(); return; }
     var fr = LANG_FR(), title = '', ico = '', name = 'home';
-    if (!sect) { title = fr ? 'Live et profil' : 'Live & profile'; ico = AS_I.grid; }
+    if (!sect) { title = on('mediasCreaMob40') ? (fr ? 'Accueil et profil' : 'Home & profile') : (fr ? 'Live et profil' : 'Live & profile'); ico = AS_I.grid; }  /* v86d */
     else {
       name = pn.id.replace('my-tab-panel-', '');
       var btn = document.getElementById('my-tab-btn-' + name);
@@ -13108,5 +13113,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86b' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86d' };
 })();

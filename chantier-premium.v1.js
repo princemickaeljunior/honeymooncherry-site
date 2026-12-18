@@ -286,6 +286,7 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    membresOrdi24: { bloque: true, nom: 'v85n : PARTIE 1 — MENU DES MEMBRES (ORDI) : (1) un membre qui ouvre une créatrice depuis son espace revient sur SA page avec Retour (plus sur l’accueil visiteur) ; (2) message privé fermé = vraiment caché et inactif (plus de morceau du chat qui reste) ; (3) page remise droite en sortant du chat ; (4) maquette 244 : bouton « Mon espace » en haut à droite d’Explorer pour un membre connecté (retour sur sa dernière page) — mobile inchangé' },
     ordiV23: { bloque: true, nom: 'v85m : ORDI — dashboard créatrice : l’ancienne page « Hello, … » ne réapparaît plus une fraction de seconde quand le tableau de bord se recharge (vu dans la vidéo du 18/12) — mobile inchangé' },
     ordiV22: { bloque: true, nom: 'v85m : ORDI — page d’une créatrice : s’ouvre et se ferme d’un coup, sans fondu (plus de double image accueil + créatrice vue dans la vidéo du 18/12) — mobile inchangé' },
     ordiV21: { bloque: true, nom: 'v85l : ORDI — ménage Explorer : la page ne saute plus à l’ouverture (le haut descendait puis remontait pendant que les chaînes se construisaient) — mobile inchangé' },
@@ -13154,6 +13155,91 @@
     for (var k in o) { try { w[k] = o[k]; } catch (e) {} }
     try { window.renderMyProfile = w; } catch (e) {}
   }
+  /* v85n : PARTIE 1 — menu des membres (ORDI) */
+  function membres24Init() {
+    if (!on('membresOrdi24') || window.__hmx24) return; window.__hmx24 = true;
+    var DK = function () { return window.innerWidth >= 1024; };
+    var H = document.documentElement;
+    var st = document.createElement('style'); st.id = 'hmx-m24';
+    st.textContent = '@media (min-width:1024px){html body #chat-modal:not(.open){visibility:hidden !important;pointer-events:none !important}html.hmx-bk24 #vitrine-shell,html.hmx-bk24 #vitrine-room{visibility:hidden !important}}';
+    (document.head || document.documentElement).appendChild(st);
+    var vis = function (id) { var e = document.getElementById(id); return !!(e && e.style.display !== 'none' && e.getClientRects().length); };
+    var memberOk = function () { var u = null; try { u = memberAuth && memberAuth.currentUser; } catch (e) {} return !!(u && !u.isAnonymous && document.getElementById('member-tab-body')); };
+    /* (1) créatrice ouverte depuis l'espace membre : Retour => on revient sur sa page */
+    var from = null, last = null;
+    var snap = function () { var on1 = document.querySelector('.hmx-dn.on'), all = document.querySelectorAll('.hmx-dn'); return { nav: on1 ? Array.prototype.indexOf.call(all, on1) : 0, hash: location.hash, t: Date.now() }; };
+    document.addEventListener('click', function () { try { last = (DK() && vis('member-shell') && memberOk()) ? snap() : null; } catch (e) {} }, true);
+    var ovr = window.openVitrineRoom;
+    if (typeof ovr === 'function') {
+      var w = function () {
+        try { if (DK() && vis('member-shell') && memberOk()) from = snap(); else if (last && Date.now() - last.t < 2000) from = last; else if (!(arguments[1])) from = null; } catch (e) {}
+        return ovr.apply(this, arguments);
+      };
+      for (var k in ovr) { try { w[k] = ovr[k]; } catch (e) {} }
+      try { window.openVitrineRoom = w; } catch (e) {}
+    }
+    var restore = function () {
+      var f = from; from = null; if (!f || !DK() || !memberOk()) return;
+      H.classList.add('hmx-bk24');
+      var t0 = Date.now();
+      var go = function () {
+        try {
+          var r = document.getElementById('vitrine-room'); if (r && r.classList.contains('open')) { if (Date.now() - t0 < 1500) return requestAnimationFrame(go); H.classList.remove('hmx-bk24'); return; }
+          var q = window.hmQuiet; window.hmQuiet = true;
+          if (typeof hideAllShells === 'function') hideAllShells();
+          var sh = document.getElementById('member-shell'); if (sh) sh.style.display = 'block';
+          try { history.replaceState(null, '', location.pathname + location.search + (f.hash && !/^#vitrine/.test(f.hash) ? f.hash : '')); } catch (e) {}
+          var dn = document.querySelectorAll('.hmx-dn'); if (dn[f.nav]) dn[f.nav].click();
+          window.hmQuiet = q;
+        } catch (e) {}
+        if (Date.now() - t0 < 700) { if (vis('vitrine-shell')) { return requestAnimationFrame(go); } requestAnimationFrame(go2); } else H.classList.remove('hmx-bk24');
+      };
+      var n2 = 0, go2 = function () { if (vis('vitrine-shell') && Date.now() - t0 < 700) return go(); if (++n2 < 20) return requestAnimationFrame(go2); H.classList.remove('hmx-bk24'); };
+      requestAnimationFrame(go);
+    };
+    document.addEventListener('click', function (e) { if (from && e.target && e.target.closest && e.target.closest('#vitrine-room-close')) setTimeout(restore, 0); }, true);
+    window.addEventListener('popstate', function () { if (from && DK()) setTimeout(function () { var r = document.getElementById('vitrine-room'); if (!r || !r.classList.contains('open')) restore(); }, 0); });
+    /* (4) maquette 244 : bouton « Mon espace » sur Explorer (membre connecté, ordi) */
+    var lastNav = 0;
+    document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('.hmx-dn'); if (!b) return; var i = Array.prototype.indexOf.call(document.querySelectorAll('.hmx-dn'), b); if (i !== 1 && i >= 0) lastNav = i; }, true);
+    var ME = null;
+    var meTick = function () {
+      try {
+        var r = document.getElementById('vitrine-room'), up = document.getElementById('hmx-e1u');
+        var show = DK() && memberOk() && vis('vitrine-shell') && !(r && r.classList.contains('open')) && up && up.getClientRects().length;
+        if (!show) { if (ME && ME.style.display !== 'none') ME.style.display = 'none'; return; }
+        if (!ME) {
+          ME = document.createElement('button'); ME.id = 'hmx-me25'; ME.type = 'button';
+          ME.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span></span>';
+          ME.style.cssText = 'position:fixed;z-index:60;width:128px;height:38px;display:none;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0;margin:0;box-shadow:none';
+          ME.addEventListener('click', function (e) {
+            e.preventDefault(); e.stopPropagation(); ME.style.display = 'none';
+            var q = window.hmQuiet; window.hmQuiet = true;
+            try {
+              if (document.getElementById('member-tab-body')) {
+                if (typeof hideAllShells === 'function') hideAllShells();
+                var sh = document.getElementById('member-shell'); if (sh) sh.style.display = 'block';
+                try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+                var dn = document.querySelectorAll('.hmx-dn'); if (dn[lastNav]) dn[lastNav].click();
+              } else if (typeof openMemberModal === 'function') openMemberModal();
+            } catch (x) {}
+            setTimeout(function () { window.hmQuiet = q; }, 600);
+          });
+          document.body.appendChild(ME);
+        }
+        var lb = ME.querySelector('span'), tx = (typeof LANG !== 'undefined' && LANG === 'en') ? 'My space' : 'Mon espace'; if (lb.textContent !== tx) lb.textContent = tx;
+        var b = up.getBoundingClientRect(), top = Math.round(b.top + (b.height - 38) / 2) + 'px', left = Math.round(b.left - 12 - 128) + 'px';
+        if (ME.style.top !== top) ME.style.top = top; if (ME.style.left !== left) ME.style.left = left;
+        if (ME.style.display !== 'flex') ME.style.display = 'flex';
+      } catch (e) {}
+    };
+    setInterval(meTick, 400); window.addEventListener('resize', meTick); document.addEventListener('click', function () { setTimeout(meTick, 30); setTimeout(meTick, 300); });
+    /* (3) en sortant du chat : page remise droite */
+    document.addEventListener('click', function (e) {
+      if (!DK() || !e.target || !e.target.closest || !e.target.closest('#chat-back-btn')) return;
+      setTimeout(function () { try { if (window.scrollX) window.scrollTo(0, window.scrollY); var se = document.scrollingElement; if (se && se.scrollLeft) se.scrollLeft = 0; if (document.body.scrollLeft) document.body.scrollLeft = 0; ['hmx-mpt', 'member-shell', 'hm-mem-scroller'].forEach(function (id) { var x = document.getElementById(id); if (x && x.scrollLeft) x.scrollLeft = 0; }); } catch (x) {} }, 60);
+    }, true);
+  }
   function start() {
     css();
     unlockSignup();
@@ -13170,10 +13256,11 @@
     try { ord21Init(); } catch (e) {}
     try { ord22Init(); } catch (e) {}
     try { ord23Init(); } catch (e) {}
+    try { membres24Init(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85m' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85n' };
 })();

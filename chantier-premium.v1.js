@@ -365,6 +365,11 @@
     profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
+    textesMedias43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D1) : Médias créatrice mobile — textes bien cadrés (Média à venir centré avec marges, bouton Présentation sur une ligne, chiffres sans retour à la ligne). Retour arrière : bloque:false' },
+    captionsCrea43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D2) : sous chaque photo/vidéo déjà postée de la créatrice (mobile), le cadre « Présentation » avec son bouton qui marche. Retour arrière : bloque:false' },
+    newsfeed43: { bloque: true, nom: 'v86f : maquette 265 validée le 18/12 (dossier D3) : News feed — Reel, Teaser, Photo en 3 cadres l’un sous l’autre (façon réseau social), chacun avec son descriptif et son cadre Présentation ; les boutons envoient vraiment. Retour arrière : bloque:false' },
+    violet42: { bloque: true, nom: 'v86e : maquette 264 validée le 18/12 (mobile + ordi) : fenêtres « Modifier mes informations » et « Mon abonnement Telegram » en violet dégradé (comme le site) au lieu du fond sombre. Retour arrière : bloque:false' },
+    logoPetit42: { bloque: true, nom: 'v86e : maquette 264 validée le 18/12 (mobile + ordi) : logo HoneymoonCherry de l’en-tête un peu plus petit, pour ne plus toucher le bouton de langue (EN comme FR). Retour arrière : bloque:false' },
     logo38: { bloque: true, nom: 'v86b : maquette 261 (validée le 18/12, mobile + ordi) : logo officiel 3 bonshommes rouges + « HoneymoonCherry » dans l’en-tête ; en-tête en dégradé violet foncé → bleu. Retour arrière : bloque:false' },
     cherryViolet: { bloque: true, nom: 'Accueil v81zy (ordi + mobile) : logo HoneymoonCherry dans l\'en-tête à gauche, « Cherry » en violet dans le grand titre et la pastille de bienvenue (maquette 62)' },
     chargementHC: { bloque: true, nom: 'Chargement v81zw (ordi + mobile) : nouveau logo + lumière qui tourne sur le cercle autour de la flèche ; pas de chargement à l\'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60) — ancien logo masqué, pas supprimé' },
@@ -3365,6 +3370,16 @@
     } else if (cmTab === 'tz') {
       body = '<div class="ch">' + chip(fr ? 'ta page · Teasers' : 'your page · Teasers') + '</div>' + k3(['Teasers', [[tz.length, 'Teasers'], [Math.max(0, DF_MAX_T - tz.length), fr ? 'Places libres' : 'Slots left'], [DF_MAX_T + ' max', fr ? 'Limite' : 'Limit']]]) +
         '<div class="g">' + add(A, '<input type="file" accept="video/*" multiple hidden data-cm-act="addTeaser">') + tz.map(function (x) { return cmTile(x.url, 'delTeaser', x.docId); }).join('') + cmMav(fr) + '</div>';
+    } else if (on('newsfeed43')) {
+      /* v86f D3 (maquette 265) : 3 cadres l'un sous l'autre — RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+      var av3 = m.photo && !dfIsVid(m.photo) ? '<img src="' + esc(m.photo) + '" alt="">' : '';
+      var nf3 = function (ic, tt, ds, inp) { return '<label class="n3"><span class="n3i">' + cmIc(ic, 20) + '</span><span class="n3t"><b>' + tt + '</b><small>' + ds + '</small></span><span class="n3a">' + cmIc('plus', 18) + A + '</span>' + inp + '<span class="n3c">' + (fr ? 'Présentation · vide pour l’instant — tu l’écris sous ton média une fois publié' : 'Caption · empty for now — write it under your media once posted') + '</span></label>'; };
+      body = '<div class="ch">' + chip(fr ? 'ta page · actus' : 'your page · news') + chip('FEED') + '</div>' +
+        '<div class="nf3h"><div class="av">' + av3 + '</div><b>' + (fr ? 'Quoi de neuf ?' : 'What’s new?') + '</b></div>' +
+        nf3('rl', 'Reel', fr ? 'Vidéo courte en haut de ta page et dans le FEED · 15 max' : 'Short video at the top of your page and in the FEED · 15 max', '<input type="file" accept="video/*,image/*" hidden data-cm-act="addReel">') +
+        nf3('tz', 'Teaser', fr ? 'Un avant-goût de ton contenu, dans l’onglet Teasers · 15 max' : 'A taste of your content, in the Teasers tab · 15 max', '<input type="file" accept="video/*" hidden data-cm-act="addTeaser">') +
+        nf3('ph', 'Photo', fr ? 'Une photo dans ton Catalogue · illimité' : 'A photo in your Catalogue · unlimited', '<input type="file" accept="image/*" hidden data-act="addPhoto" data-cm-act="addPhoto">') +
+        '<p class="nfh">' + (fr ? 'Ta publication part dans le bon onglet (Reels, Teasers ou Catalogue), avec sa présentation.' : 'Your post goes to the right tab (Reels, Teasers or Catalogue), with its caption.') + '</p>';
     } else {
       var av = m.photo && !dfIsVid(m.photo) ? '<img src="' + esc(m.photo) + '" alt="">' : '';
       body = '<div class="ch">' + chip(fr ? 'ta page · actus' : 'your page · news') + chip('FEED') + '</div>' +
@@ -3402,7 +3417,7 @@
       '}';
     (document.head || document.documentElement).appendChild(st);
     /* v86d : même menu Médias sur mobile (copie des règles ordi, rien d'autre) */
-    if (on('mediasCreaMob40')) { var st40 = document.createElement('style'); st40.id = 'hmx-86d-css'; st40.textContent = st.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); st40.textContent += '@media (max-width:1023px){#hmx-cmd .tb{grid-template-columns:repeat(3,1fr) !important;row-gap:4px}#hmx-cmd .tb button{justify-content:center;min-width:0}#hmx-cmd .g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.hmx-acd.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b.hmx-as-b > .hmx-as-dash.hmx-as-dash.hmx-as-dash{margin-top:12px !important}#hmx-cmd .nf{flex-wrap:wrap}#hmx-cmd .nf .q{flex:1 1 calc(100% - 60px)}}'; (document.head || document.documentElement).appendChild(st40); }
+    if (on('mediasCreaMob40')) { var st40 = document.createElement('style'); st40.id = 'hmx-86d-css'; st40.textContent = st.textContent.replace('@media (min-width:1024px){', '@media (max-width:1023px){'); st40.textContent += (on('textesMedias43') ? '@media (max-width:1023px){#hmx-cmd .cmm .mm{padding:12px 12px !important;box-sizing:border-box;text-align:center}#hmx-cmd .cmm .mm b{display:block;width:100%;text-align:center;font-size:13.5px;line-height:1.25}#hmx-cmd .hmx-ct{padding:10px 10px 12px !important;box-sizing:border-box}#hmx-cmd .hmx-ct .no,#hmx-cmd .hmx-ct p{font-size:12px !important;line-height:1.4 !important;margin:0 0 8px !important;text-align:left}#hmx-cmd .hmx-ct button{display:flex !important;align-items:center;justify-content:center;width:100% !important;max-width:100%;height:32px !important;min-height:32px;padding:0 8px !important;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;font-size:12px !important;line-height:1 !important;box-sizing:border-box}#hmx-cmd .k3 > div > div{min-width:0;padding:8px 4px !important}#hmx-cmd .k3 > div > div b{white-space:nowrap;font-size:19px !important}#hmx-cmd .k3 > div > div span{white-space:nowrap;font-size:11.5px}}' : '') + (on('newsfeed43') ? '#hmx-cmd .nf3h{display:flex;align-items:center;gap:10px;margin:0 0 12px}#hmx-cmd .nf3h .av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);flex:none}#hmx-cmd .nf3h .av img{width:100%;height:100%;object-fit:cover;display:block}#hmx-cmd .nf3h b{font:800 16px Inter,system-ui,sans-serif}#hmx-cmd .n3{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(233,213,255,.22);padding:12px 14px;margin:0 0 10px;cursor:pointer;color:#fff}#hmx-cmd .n3i{width:42px;height:42px;border-radius:12px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}#hmx-cmd .n3t{min-width:0}#hmx-cmd .n3t b{display:block;font:800 15px Inter,system-ui,sans-serif}#hmx-cmd .n3t small{display:block;font:500 12px/1.35 Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}#hmx-cmd .n3a{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(233,213,255,.35);background:rgba(255,255,255,.10);font:700 12.5px Inter,system-ui,sans-serif;white-space:nowrap}#hmx-cmd .n3c{grid-column:1 / -1;border:1px dashed rgba(233,213,255,.35);border-radius:12px;padding:8px 10px;font:500 11.5px/1.4 Inter,system-ui,sans-serif;opacity:.75}' : ''); st40.textContent += '@media (max-width:1023px){#hmx-cmd .tb{grid-template-columns:repeat(3,1fr) !important;row-gap:4px}#hmx-cmd .tb button{justify-content:center;min-width:0}#hmx-cmd .g{grid-template-columns:repeat(2,minmax(0,1fr)) !important}html.hmx-acd.hmx-acd.hmx-acd #my-profile-shell #my-profile-body.hm-cview-home > .hmx-as-b.hmx-as-b > .hmx-as-dash.hmx-as-dash.hmx-as-dash{margin-top:12px !important}#hmx-cmd .nf{flex-wrap:wrap}#hmx-cmd .nf .q{flex:1 1 calc(100% - 60px)}}'; (document.head || document.documentElement).appendChild(st40); }
   })();
   (function () {
     var st2 = document.createElement('style'); st2.id = 'hmx-84w-css';
@@ -5282,6 +5297,18 @@
      et dans la pastille « Welcome, visitor, to HoneymoonCherry ». Rien d'autre ne change. Retour arrière : SW.cherryViolet.bloque = false */
   /* v86b : maquette 261 — en-tête : logo officiel 3 bonshommes rouges + dégradé violet foncé → bleu
      RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  /* v86e : maquette 264 — fenêtres Modifier mes infos + Telegram en violet dégradé ; logo d'en-tête plus petit
+     RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  function v42Init() {
+    if (document.getElementById('hmx-v42')) return;
+    var Z = 'html:not(#z1):not(#z2):not(#z3) ', G = 'linear-gradient(170deg,#3a1a86 0%,#27115f 48%,#160a38 100%)', c = '';
+    if (on('violet42')) c += Z + 'body #edit-modal.modal-box.modal-box{background:' + G + ' !important;border-color:rgba(196,170,255,.30) !important}' +
+      Z + 'body .hmx-tg-ov .hmx-tg-pop.hmx-tg-pop{background:' + G + ' !important;border:1px solid rgba(196,170,255,.35) !important}';
+    if (on('logoPetit42')) c += 'html.hmx-l38:not(#z1):not(#z2):not(#z3):not(#z4) #vitrine-shell .topbar > .hmx-hlogo img.l38{height:26px !important}' +
+      'html.hmx-l38:not(#z1):not(#z2):not(#z3):not(#z4) #vitrine-shell .topbar > .hmx-hlogo .l38t{font-size:14.5px !important;margin-left:6px !important}' + '@media (max-width:350px){html.hmx-l38:not(#z1):not(#z2):not(#z3):not(#z4) #vitrine-shell .topbar > .hmx-hlogo img.l38{height:22px !important}html.hmx-l38:not(#z1):not(#z2):not(#z3):not(#z4) #vitrine-shell .topbar > .hmx-hlogo .l38t{font-size:13px !important}}';
+    if (!c) return;
+    var st = document.createElement('style'); st.id = 'hmx-v42'; st.textContent = c; (document.head || document.documentElement).appendChild(st);
+  }
   function logo38() {
     if (!on('logo38')) return;
     var H = document.documentElement;
@@ -8704,6 +8731,7 @@
     try { connexionSecurite(); } catch (e) { console.error('chantier connexions securite v81zv', e); }
     try { chargementHC(); } catch (e) { console.error('chantier chargement v81zw', e); }
     try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
+    try { v42Init(); } catch (e) {}
     try { logo38(); if (!window.__hmx38T) window.__hmx38T = setInterval(function () { try { var l = document.querySelector('#vitrine-shell .topbar > .hmx-hlogo'); if (l && !l.querySelector('img.l38')) logo38(); } catch (e) {} }, 400); } catch (e) {}
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
@@ -11476,7 +11504,8 @@
         if (t.matches('[data-hmx-ph],[data-hmx-rv],[data-hmx-pp],[data-hmx-mr]')) { var v = viewer(); return v ? { ow: 'm', k: 'm_' + v.uid } : null; }
         var id = (dfM && dfM.id) || (typeof dfMyId === 'function' ? dfMyId() : ''); return id ? { ow: 'c', k: 'c_' + id, cid: id } : null;
       };
-      var ctOn = function () { return on('presentationsStudio') && (window.innerWidth >= 1024 || (on('mobileV17') && document.documentElement.classList.contains('hmx-mpo'))); };
+      /* v86f D2 : aussi pour les médias de la créatrice sur mobile — RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+      var ctOn = function () { var de = document.documentElement; return on('presentationsStudio') && (window.innerWidth >= 1024 || (on('mobileV17') && de.classList.contains('hmx-mpo')) || (on('captionsCrea43') && de.classList.contains('hmx-cmx'))); };
       var ctDeco = function () {
         var de = document.documentElement, o = ctOn(); if (de.classList.contains('hmx-ctx') !== o) de.classList.toggle('hmx-ctx', o); if (!o) return;
         Array.prototype.forEach.call(document.querySelectorAll(CTSEL), function (t) {
@@ -13113,5 +13142,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86d' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86f' };
 })();

@@ -286,6 +286,8 @@
     pagesV4: { bloque: true, nom: 'v83l : ORDI + MOBILE — membre : menu en catégories (Explorer, Abonnements, Créer, Fun, Inbox, Safety, Boost), Mes créatrices, Mes membres, reels branchés, photo du Studio au toucher, bio jamais coupée, onglets du Spot immobiles (maquettes 212-215)' },
     pagesV5: { bloque: true, nom: 'v83m : ORDI + MOBILE — membre : menu qui ne se vide plus après déconnexion/reconnexion, icônes du menu en tuiles réseaux sociaux, Mes créatrices / Mes membres style Instagram, fenêtre de déconnexion violet transparent, nouvelles icônes du menu dans les ronds (maquettes 216-220)' },
     coachCompact: { bloque: true, nom: 'v83o : MOBILE — Coach créatrice : source, boutons ‹ ❚❚ › et pastilles de thèmes réduits au maximum pour laisser la place au texte (maquette 221)' },
+    ordiV23: { bloque: true, nom: 'v85m : ORDI — dashboard créatrice : l’ancienne page « Hello, … » ne réapparaît plus une fraction de seconde quand le tableau de bord se recharge (vu dans la vidéo du 18/12) — mobile inchangé' },
+    ordiV22: { bloque: true, nom: 'v85m : ORDI — page d’une créatrice : s’ouvre et se ferme d’un coup, sans fondu (plus de double image accueil + créatrice vue dans la vidéo du 18/12) — mobile inchangé' },
     ordiV21: { bloque: true, nom: 'v85l : ORDI — ménage Explorer : la page ne saute plus à l’ouverture (le haut descendait puis remontait pendant que les chaînes se construisaient) — mobile inchangé' },
     ordiV20: { bloque: true, nom: 'v85k : ORDI — ménage (validé le 17/12) : l’espace membre déjà ouvert n’est plus redessiné quand la connexion se recharge (plus de retour sur Mon Spot ni de grand chargement) ; en revenant d’une créatrice on retrouve sa dernière page — mobile inchangé' },
     menuV19: { bloque: true, nom: 'v85i : MOBILE — maquette 243 (validée le 17/12) : menu Mon espace sans « Mes créatrices » ni « Médias » (doublons ; cachés, pas supprimés ; Médias reste dans Studio) — ordi inchangé' },
@@ -13116,6 +13118,42 @@
     s.textContent = '@keyframes hmx21v{to{visibility:visible}}@media (min-width:1024px){html:not(.hmx-ach) #vitrine-shell main.hmx-ap-g{visibility:hidden !important;animation:hmx21v 0s linear .9s forwards !important}}';
     (document.head || document.documentElement).appendChild(s);
   }
+  /* v85m : ménage ORDI — page d'une créatrice sans fondu (plus de double image) */
+  function ord22Init() {
+    if (!on('ordiV22') || document.getElementById('hmx-o22')) return;
+    var s = document.createElement('style'); s.id = 'hmx-o22';
+    s.textContent = '@media (min-width:1024px){html body #vitrine-room,html body #vitrine-room.open{transition:none !important}}';
+    (document.head || document.documentElement).appendChild(s);
+  }
+  /* v85m : ménage ORDI — dashboard créatrice caché le temps d'être habillé (plus de flash de l'ancienne page « Hello ») */
+  function ord23Init() {
+    if (!on('ordiV23') || window.__hmx23) return; window.__hmx23 = true;
+    var s = document.createElement('style'); s.id = 'hmx-o23';
+    s.textContent = '@media (min-width:1024px){html.hmx-rp23 #my-profile-body{visibility:hidden !important}}';
+    (document.head || document.documentElement).appendChild(s);
+    var H = document.documentElement, tk = 0;
+    var raw = function () {
+      var b = document.getElementById('my-profile-body'); if (!b) return false;
+      var h = b.querySelector(':scope > div > h1.display'); if (!h) return false;
+      var x = h; while (x && x !== b) { if (getComputedStyle(x).display === 'none') return false; x = x.parentElement; }
+      return true;
+    };
+    var o = window.renderMyProfile; if (typeof o !== 'function') return;
+    var w = function () {
+      var dk = window.innerWidth >= 1024;
+      if (dk) H.classList.add('hmx-rp23');
+      var r; try { r = o.apply(this, arguments); } finally {
+        if (dk) {
+          var t0 = Date.now(), n = 0, my = ++tk;
+          var f = function () { if (my !== tk) return; n++; if ((n > 1 && !raw()) || Date.now() - t0 > 700) { H.classList.remove('hmx-rp23'); return; } requestAnimationFrame(f); };
+          requestAnimationFrame(f);
+        }
+      }
+      return r;
+    };
+    for (var k in o) { try { w[k] = o[k]; } catch (e) {} }
+    try { window.renderMyProfile = w; } catch (e) {}
+  }
   function start() {
     css();
     unlockSignup();
@@ -13130,10 +13168,12 @@
     try { menu19Init(); } catch (e) {}
     try { ord20Init(); } catch (e) {}
     try { ord21Init(); } catch (e) {}
+    try { ord22Init(); } catch (e) {}
+    try { ord23Init(); } catch (e) {}
     if (window.MutationObserver) new MutationObserver(function () { try { amFill(); } catch (e) {} try { chatThemes(); } catch (e) {} try { chatTopicsDesign(); } catch (e) {} try { chatPermFix(); } catch (e) {} try { hostSync(); } catch (e) {} try { modelPage(); } catch (e) {} try { toolsDesign(); } catch (e) {} try { editDesign(); } catch (e) {} try { membersDesign(); } catch (e) {} try { framesDesign(); } catch (e) {} schedule(); }).observe(document.body, { childList: true, subtree: true });
     setTimeout(loadDashboard, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85l' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85m' };
 })();

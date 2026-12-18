@@ -314,6 +314,7 @@
     accueilAllege: { bloque: true, nom: 'v84x : ORDI — maquette 157-5 (demande du 17/12) : accueil créatrice (Home & profile) sans les onglets Catalogue/Reels/Fan lounge/Messages ni leurs grilles, remplacés par « Your dashboard » (niveau et règles) ouvert ; Edit my information sans les blocs photo de couverture et photo/vidéo de présentation (cachés, passés dans Médias)' },
     correctifs84w: { bloque: true, nom: 'v84w : ORDI — 4 correctifs : (1) menu membre : la boucle qui re-rangeait les catégories des centaines de fois par seconde (icônes qui sautent, page qui clignote) est arrêtée ; (2) Signaler : la page ne réapparaît plus en grand au moment de quitter ; (3) la barre de recherche ne chevauche plus le titre HoneymoonCherry du hero ; (4) moins de réécritures inutiles du menu créatrice' },
     mediasCreatrice: { bloque: true, nom: 'v84u : ORDI — maquette 158 validée (partie créatrice) : menu ☰ « Médias » (remplace Fil d’actualité + Main reel) avec 6 onglets Couverture, Main reel, Reels, Photos, Teasers, News feed ; présentation sous chaque média ; une carte « Média à venir » par onglet ; mêmes outils qu’avant (dfAct, Edit info, éditeur Main reel)' },
+    mediasInstant37: { bloque: true, nom: 'v86a : maquette 260 (validée le 18/12) : « Médias » du menu ouvre la page Médias instantanément (plus de passage par Studio ni de fondu vide). Retour arrière : bloque:false' },
     studioRetour36: { bloque: true, nom: 'v85z : maquette 258 (validée le 18/12) : après la page Médias, le bouton « Studio » du menu rouvre bien le Studio (il restait bloqué sur Médias). Retour arrière : bloque:false' },
     mediasMenu: { bloque: true, nom: 'v84t/v84v : ORDI — maquette 158 validée (partie membre) : nouveau menu « Médias » (Photo de profil +10, Main reel +5, Reels +5, Catalogue +2) avec la présentation sous chaque média et une carte « Média à venir » par onglet ; le Studio ne garde que le profil (bio, à propos, hobbies) ; +1 point par présentation écrite (ligne ajoutée dans Score)' },
     presentationsStudio: { bloque: true, nom: 'v84s : ORDI — maquette 154 validée : sous chaque photo/vidéo/reel des tableaux de bord (créatrice : reels, teasers, catalogue, grille d’accueil ; membre : photos, reels du Studio), sa présentation + « ✎ Modifier » / « ＋ Ajouter une présentation » qui ouvre la fenêtre pour écrire (médias publics seulement, pas le coffre privé)' },
@@ -363,6 +364,7 @@
     profilViolet: { bloque: true, nom: 'Profil de la modèle v82b (ordi + mobile) : couleurs de l’accueil — fond violet en dégradé progressif vers plus sombre (photos mises en valeur), cadre « About her » au contour doré, boutons sombres en violet, textes gris éclaircis ; seules les couleurs changent (maquette 73)' },
     decorSalon: { bloque: true, nom: 'Salon des fans v82a (ordi + mobile) : décor au choix de la créatrice — 3 bonshommes (par défaut) ou cerises ; bouton flèche à côté de la lune + rubrique du tableau de bord (maquette 70)' },
     feedsDecor: { bloque: true, nom: 'Accueil v81zz (ordi + mobile) : rangée Feeds + Our creators, vignettes +30 %, motifs façon WhatsApp, Profile coming soon, boutons transparents, page créatrice Coming soon (maquettes 63-64)' },
+    logo38: { bloque: true, nom: 'v86b : maquette 261 (validée le 18/12, mobile + ordi) : logo officiel 3 bonshommes rouges + « HoneymoonCherry » dans l’en-tête ; en-tête en dégradé violet foncé → bleu. Retour arrière : bloque:false' },
     cherryViolet: { bloque: true, nom: 'Accueil v81zy (ordi + mobile) : logo HoneymoonCherry dans l\'en-tête à gauche, « Cherry » en violet dans le grand titre et la pastille de bienvenue (maquette 62)' },
     chargementHC: { bloque: true, nom: 'Chargement v81zw (ordi + mobile) : nouveau logo + lumière qui tourne sur le cercle autour de la flèche ; pas de chargement à l\'entrée des pages de connexion, chargement puis Menu à la sortie (maquette 60) — ancien logo masqué, pas supprimé' },
     connexionSecurite: { bloque: true, nom: 'Connexions v81zv (ordi + mobile) : bouton Copy / Copier dans chaque case, cadre « Par mesure de sécurité » en bas des pages Membre et Créatrice, menu des langues English puis Français (maquette 58)' },
@@ -5273,6 +5275,23 @@
 
   /* v81zy — accueil (maquette 62 validée) : logo HoneymoonCherry dans l'en-tête à gauche ; « Cherry » en violet dans le grand titre
      et dans la pastille « Welcome, visitor, to HoneymoonCherry ». Rien d'autre ne change. Retour arrière : SW.cherryViolet.bloque = false */
+  /* v86b : maquette 261 — en-tête : logo officiel 3 bonshommes rouges + dégradé violet foncé → bleu
+     RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  function logo38() {
+    if (!on('logo38')) return;
+    var H = document.documentElement;
+    if (!document.getElementById('hmx-l38')) {
+      var Z = 'html.hmx-l38:not(#z1):not(#z2):not(#z3) ', st = document.createElement('style'); st.id = 'hmx-l38';
+      st.textContent = Z + '#vitrine-shell .topbar{background:linear-gradient(100deg,#1d0a45 0%,#2b1173 48%,#1a2f92 100%) !important;border-bottom:1px solid rgba(255,255,255,.10) !important}' +
+        Z + '#vitrine-shell .topbar > .hmx-hlogo img.l38{height:32px !important;width:auto !important;max-width:none !important;flex:none}' +
+        Z + '#vitrine-shell .topbar > .hmx-hlogo .l38t{margin-left:8px;font:800 17px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}' +
+        Z + '#vitrine-shell .topbar > .hmx-hlogo .l38t i{font-style:normal;color:#b794ff}';
+      (document.head || H).appendChild(st);
+    }
+    if (!H.classList.contains('hmx-l38')) H.classList.add('hmx-l38');
+    var lg = document.querySelector('#vitrine-shell .topbar > .hmx-hlogo');
+    if (lg && !lg.querySelector('img.l38')) lg.innerHTML = '<img class="l38" src="/hmx-salon-bonshommes.webp" alt="HoneymoonCherry" width="900" height="598" decoding="async"><b class="l38t">Honeymoon<i>Cherry</i></b>';
+  }
   function cherryViolet() {
     var o = on('cherryViolet'); document.documentElement.classList.toggle('hmx-cv', o); if (!o) return;
     /* logo dans l'en-tête de l'accueil */
@@ -8680,6 +8699,7 @@
     try { connexionSecurite(); } catch (e) { console.error('chantier connexions securite v81zv', e); }
     try { chargementHC(); } catch (e) { console.error('chantier chargement v81zw', e); }
     try { cherryViolet(); } catch (e) { console.error('chantier cherry violet v81zy', e); }
+    try { logo38(); if (!window.__hmx38T) window.__hmx38T = setInterval(function () { try { var l = document.querySelector('#vitrine-shell .topbar > .hmx-hlogo'); if (l && !l.querySelector('img.l38')) logo38(); } catch (e) {} }, 400); } catch (e) {}
     try { motSecuriteSupprime(); } catch (e) { console.error('chantier mot securite v81zr', e); }
     try { accueilHero(); } catch (e) { console.error('chantier accueil hero v81w', e); }
     try { document.documentElement.classList.toggle('hmx-pv', on('profilViolet')); } catch (e) {}
@@ -9788,6 +9808,7 @@
       var t = ev.target && ev.target.closest ? ev.target : null; if (!t || !MED()) return;
       /* RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
       if (on('studioRetour36') && sMode === 'medias' && t.closest('#hmx-mt-studio')) { sMode = 'studio'; sTab = null; }
+      if (on('mediasInstant37') && t.closest('#hmx-mt-medias')) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); try { var mm7 = document.getElementById('hm-mmenu'); if (mm7 && mm7.classList.contains('open')) { var ob7 = document.getElementById('hm-mmenu-open'); if (ob7) ob7.click(); } } catch (x) {} sMode = 'medias'; sTab = null; open('studio'); render(false); try { if (window.__hmxDnTick) window.__hmxDnTick(); } catch (x) {} return; }
       if (t.closest('#hmx-mpt [data-hmx-gomed]')) { ev.preventDefault(); ev.stopPropagation(); sMode = 'medias'; sTab = null; open('studio'); render(false); try { if (window.__hmxDnTick) window.__hmxDnTick(); } catch (x) {} return; }
       var mr = t.closest('#hmx-mpt [data-hmx-mr]'); if (mr && !t.closest('.hmx-ct')) { var v = mr.querySelector('video'); if (v && typeof openLightbox === 'function') { ev.preventDefault(); ev.stopPropagation(); openLightbox(String(v.getAttribute('src') || '').replace(/#t=[\d.]+$/, ''), 'video'); } }
     }, true);
@@ -13087,5 +13108,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '85z' };
+  window.hmChantier = { interrupteurs: SW, estBloque: on, version: '86b' };
 })();

@@ -16,6 +16,7 @@
     lot86o: { bloque: true, nom: 'v86o : MOBILE + ORDI — header réduit (56 px) avec le logo des 3 bonshommes ; croix pour fermer l’annonce du salon ; casque retiré de « Crafted for our first members » ; Coach HoneymoonCherry retiré du menu créatrice ; sur ordinateur, liens du bas (CGU…) déplacés sous le téléphone. Retour arrière : bloque:false' },
     lot86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : style Crème retiré (Violet seul, bouton Crème/Violet caché) ; sur l’accueil, les infos et boutons sous chaque vignette sont dans le cadre de la vignette ; Médias > Photo de profil : petit guide pour ajouter une photo et sa légende. Retour arrière : bloque:false' },
     lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
+    lot86w: { bloque: true, nom: 'v86w : MOBILE + ORDI (validé par Michael le 20/12) : fenêtre de déconnexion (créatrices et membres) avec le logo des 3 bonshommes ; page d’une photo sans la flèche de partage. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -495,6 +496,24 @@
     var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
     tick();
   }
+
+  /* v86w : logo des 3 bonshommes dans la fenêtre de déconnexion ; page photo sans flèche de partage (validé le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function lot86wInit() {
+    if (!on('lot86w') || document.getElementById('hmx-l86w')) return;
+    var s = document.createElement('style'); s.id = 'hmx-l86w';
+    s.textContent = 'html body #hm-dialog .hm-dialog-logo.hmx-lo86{height:64px !important;width:auto !important;max-width:none !important}html body #hmx-mv#hmx-mv#hmx-mv [data-mv="share"]{display:none !important}';
+    (document.head || document.documentElement).appendChild(s);
+    var LOGO = '/hmx-salon-bonshommes.webp';
+    var tick = function () {
+      var dg = document.getElementById('hm-dialog'); if (!dg) return;
+      var lg = dg.querySelector('.hm-dialog-logo'); if (!lg) return;
+      var out = /log out|d\u00e9connecter|deconnecter/i.test(dg.textContent || '');
+      if (out) { if (lg.getAttribute('src') !== LOGO) lg.setAttribute('src', LOGO); if (!lg.classList.contains('hmx-lo86')) lg.classList.add('hmx-lo86'); }
+      else if (lg.classList.contains('hmx-lo86')) lg.classList.remove('hmx-lo86');
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    tick();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -507,7 +526,8 @@
     try { lot86oInit(); } catch (e) {}
     try { lot86sInit(); } catch (e) {}
     try { lot86vInit(); } catch (e) {}
+    try { lot86wInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86v' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86w' };
 })();

@@ -353,7 +353,9 @@
       B + ' #creator-logout{width:36px !important;min-width:36px !important;height:36px !important;padding:0 !important;font-size:0 !important;' + GL + ';background-image:' + LO + ' !important;background-repeat:no-repeat !important;background-position:center !important;background-size:18px 18px !important}',
       B + ' #creator-logout *{display:none !important}',
       /* v86u : menu « Salon des fans / Fan lounge » retiré (caché, pas supprimé) — ordi + mobile */
-      'html body #hmx-lg-menu#hmx-lg-menu{display:none !important}'
+      'html body #hmx-lg-menu#hmx-lg-menu{display:none !important}',
+      /* v86w : sans la liste des plateformes sous le lien */
+      'html body #hmx-plq .ln.bl > small{display:none !important}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
   }
@@ -364,5 +366,5 @@
     try { barre86sInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86u' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86w' };
 })();

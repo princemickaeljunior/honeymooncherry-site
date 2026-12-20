@@ -101,10 +101,30 @@ html.lg38 #hm-side .lg{display:none}
    RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
 html.mn39 #hm-side{justify-content:center}
 html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26),0 0 24px rgba(183,148,255,.22),0 40px 110px rgba(0,0,0,.55) !important}
+/* v86m (20/12/2026, validé par Michael) : ORDI — menu de gauche en haut ; page du milieu élargie de 33 % (390 → 520 px) ; fonds de couleur autour du téléphone adoucis ; interrupteur HM_ORDI86
+   RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+html.dk86 #hm-side,html.dk86.mn39 #hm-side{justify-content:flex-start}
+html.dk86.cm39 #hm-mf{width:520px}
+html.dk86.cm39 #hm-side{left:max(20px,calc(50% - 260px - 300px))}
+html.dk86.cm39 #hm-ph{left:calc(50% + 260px + (50% - 260px) / 2)}
+html.dk86.cm39.reel body::after{width:calc(50% - 260px)}
+html.dk86.reel body::after{opacity:.35 !important;animation:none !important;filter:blur(14px) !important}
+html.dk86.reel #hm-ph .ph{box-shadow:0 40px 60px rgba(0,0,0,.6),0 10px 18px rgba(0,0,0,.45),0 0 30px rgba(255,90,170,.10)}
+/* v86m (20/12/2026, Michael) : ORDI — menu en pleine colonne tout à gauche ; espace du téléphone encadré pareil ; grande phrase au-dessus du téléphone (FR / EN) ; interrupteur HM_ORDI86M
+   RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+html.dk86m #hm-side,html.dk86m.cm39 #hm-side,html.dk86m.reel #hm-side{left:0 !important;top:0 !important;bottom:0 !important;width:calc(50% - 260px) !important;box-sizing:border-box;border-radius:0 !important;border-width:0 1px 0 0 !important;padding:24px 22px !important}
+#hm-right{display:none}
+html.dk86m #hm-right{display:block;position:fixed;right:0;top:0;bottom:0;width:calc(50% - 260px);box-sizing:border-box;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border-left:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+html.dk86m #hm-right h2{position:absolute;left:28px;right:28px;top:56px;margin:0;font:900 clamp(26px,2.4vw,38px)/1.12 Georgia,"Times New Roman",serif;color:#fff;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+html.dk86m #hm-right h2 em{font-style:normal;color:#f0a4c8}
+html.dk86m #hm-ph{z-index:2;top:58%}
+@media (max-width:1240px){html.dk86m #hm-right{display:none}}
 </style>
 </head>
 <body>
 <div id="hm-side"><img class="lg" src="logo-honeymooncherry-hc.webp" alt="HoneymoonCherry"><div class="t"></div><div class="sc"></div></div>
+<div id="hm-right" aria-hidden="true"><h2></h2></div>
 <div id="hm-ph" aria-hidden="true"><div class="ph"><i></i><b></b></div>
   <div class="v a1"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
   <div class="v a2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="9" x2="21" y2="9"/><polygon points="10 12 16 15.5 10 19" fill="currentColor"/></svg></div>
@@ -118,7 +138,7 @@ html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26
   var PAGE = /[?&]p=agence\b/.test(location.search) ? 'agence.html' : 'index.html';
   var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
-  fr.src = PAGE + '?' + ['app=1', 'v=86j'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
+  fr.src = PAGE + '?' + ['app=1', 'v=86n'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
 
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;
@@ -127,6 +147,8 @@ html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26
   var HM_MENU39 = true; if (HM_MENU39) document.documentElement.classList.add('mn39');
   /* v86c : maquette 262 — true = bordure fine autour du centre ; false = bordure noire d'avant */
   var HM_BORD39 = true; if (HM_BORD39) document.documentElement.classList.add('bd39');
+  var HM_ORDI86 = true; if (HM_ORDI86) document.documentElement.classList.add('dk86');
+  var HM_ORDI86M = true; if (HM_ORDI86M) document.documentElement.classList.add('dk86m');   /* v86m : menu pleine colonne, cadre à droite, grande phrase */   /* v86m : menu en haut, centre 520 px, fonds du téléphone adoucis */
   /* v86d : maquette 263 (validée le 18/12) — true = « Accueil et profil » dans le menu de gauche créatrice (comme le menu du site) ; false = texte d'avant
      RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
   var HM_ACC40 = true;
@@ -176,6 +198,9 @@ html.bd39 #hm-mf,html.bd39.reel #hm-mf{box-shadow:0 0 0 1px rgba(255,255,255,.26
     });
   }
   setInterval(draw, 700);
+  /* v86m : grande phrase au-dessus du téléphone, dans la langue du site */
+  setInterval(function () { try { var h = document.querySelector('#hm-right h2'); if (!h) return; var d = fr.contentDocument, w = d && d.defaultView, en = !!(d && (d.documentElement.lang === 'en' || (w && w.LANG === 'en')));
+    var t = en ? 'Come and follow the live shows of your <em>favourite creators</em>.' : 'Venez suivre le live de vos <em>créatrices préférées</em>.'; if (h.innerHTML !== t) h.innerHTML = t; } catch (e) {} }, 700);
   /* téléphone : 2 tours puis il s'arrête ; repart au passage de la souris */
   var ph = document.getElementById('hm-ph'); ph.addEventListener('mouseenter', function () { ph.classList.add('re'); }); ph.addEventListener('mouseleave', function () { ph.classList.remove('re'); });
 })();

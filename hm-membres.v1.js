@@ -11,6 +11,7 @@
     membresOrdi24: { bloque: true, nom: 'v85n : PARTIE 1 — MENU DES MEMBRES (ORDI) : (1) un membre qui ouvre une créatrice depuis son espace revient sur SA page avec Retour (plus sur l’accueil visiteur) ; (2) message privé fermé = vraiment caché et inactif (plus de morceau du chat qui reste) ; (3) page remise droite en sortant du chat ; (4) maquette 244 : bouton « Mon espace » en haut à droite d’Explorer pour un membre connecté (retour sur sa dernière page) — mobile inchangé' },
     simple86: { bloque: true, nom: 'v86i : MOBILE + ORDI — app simplifiée (validé par Michael le 20/12) : accueil sans publicités ni encarts Créatrices / Membres ; Score et Coach HoneymoonCherry retirés (pages + menu) ; plus de points (chiffre Points, badge de niveau, pastilles +N) ; Media sans Main reel ni Reels ; « Rules & rights » + « Legal framework » réunis en une seule page « Règles du site » façon recueil de lois. Tout est caché, rien n’est supprimé. Retour arrière : bloque:false' },
     simple86b: { bloque: true, nom: 'v86j : MOBILE + ORDI — suite (validé par Michael le 20/12) : accueil sans la phrase des points ni « The first reels will appear here » ; plus de mot « reels » dans Studio et dans l’article 4 ; « My members » retiré du menu ; Popularity, Favorites, Purchases, Tickets et Amicable retirés côté membre. My Vibe, « Show my fan clubs » et la carte « Media coming soon » gardés. Retour arrière : bloque:false' },
+    barre86: { bloque: true, nom: 'v86k : MOBILE + ORDI — barre du haut façon Instagram (validé par Michael le 20/12) : menu à gauche, icônes Créatrices et Membres au milieu, langue à droite ; l’accueil garde seulement la barre et le flux (recherche, carte HoneymoonCherry, Latest reels et titre Channels cachés). Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -276,6 +277,65 @@
     new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     go();
   }
+
+  /* v86k : barre du haut façon Instagram + flux Créatrices / Membres (validé le 20/12/2026) */
+  function barre86Init() {
+    if (!on('barre86') || document.getElementById('hmx-b86-css')) return;
+    var H = document.documentElement, TB = 'html body #vitrine-shell#vitrine-shell > .topbar', G = 'html body #vitrine-shell#vitrine-shell #hmx-ach#hmx-ach#hmx-ach#hmx-ach';
+    var s = document.createElement('style'); s.id = 'hmx-b86-css';
+    s.textContent = [
+      TB + '{display:flex !important;align-items:center !important;gap:10px !important}',
+      TB + ' > .hmx-hlogo, ' + TB + ' > .topbar-left{display:none !important}',
+      TB + ' > .right{display:contents !important}',
+      TB + ' .burger-btn{order:-1 !important;margin:0 !important}',
+      TB + ' > #hmx-b86{order:0;flex:1 1 auto;display:flex;justify-content:center;gap:6px;min-width:0}',
+      TB + ' .hm-lang, ' + TB + ' .topbar-member-badge, ' + TB + ' .topbar-msg-btn{order:1}',
+      '#hmx-b86 button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px 0;color:rgba(233,213,255,.7);font:700 11px/1.1 Inter,system-ui,sans-serif}',
+      '#hmx-b86 button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '#hmx-b86 button i{display:block;width:100%;height:3px;border-radius:2px;margin-top:4px;background:transparent}',
+      '#hmx-b86 button.on{color:#fff} #hmx-b86 button.on i{background:linear-gradient(90deg,#ec4899,#a855f7)}',
+      /* accueil : seulement la barre et le flux */
+      'html body #vitrine-shell#vitrine-shell #hmx-achs#hmx-achs#hmx-achs#hmx-achs, html:not(.hmx-b86t) body #vitrine-shell#vitrine-shell#vitrine-shell #hm-vit-scroller#hm-vit-scroller main.hmx-ap-g.hmx-ap-g > .hero.hero, ' + G + ' > .h2, ' + G + ' > .emp, ' + G + ' > .rl, ' + G + ' > .lg{display:none !important}',
+      /* flux : une seule famille à la fois */
+      'html.hmx-b86c body #vitrine-shell#vitrine-shell #hmx-ach#hmx-ach#hmx-ach#hmx-ach .gr > .cd:has(> .th:not(.cr)), html.hmx-b86m body #vitrine-shell#vitrine-shell #hmx-ach#hmx-ach#hmx-ach#hmx-ach .gr > .cd:has(> .th.cr){display:none !important}',
+      'html.hmx-b86t body #vitrine-shell#vitrine-shell #hm-vit-scroller main.hmx-ap-g > .hero{margin-top:14px !important;height:auto !important;min-height:0 !important}html.hmx-b86t body #vitrine-shell#vitrine-shell#vitrine-shell #hm-vit-scroller#hm-vit-scroller main.hmx-ap-g.hmx-ap-g > .hero.hero > .hmx-b86s.hmx-b86s{display:block !important}.hmx-b86s{margin:0 18px 18px;text-align:center;font:900 20px/1.2 Georgia,"Times New Roman",serif;color:#fff}.hmx-b86s em{font-style:normal;color:#f0a4c8}',
+      '#hmx-b86e{grid-column:1 / -1;text-align:center;padding:28px 12px;color:rgba(233,213,255,.75);font:600 13px/1.4 Inter,system-ui,sans-serif}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); };
+    var IC = { c: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>', m: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2c2 .8 3.2 2.9 3.5 5.8"/></svg>' };
+    var cur = 'c'; try { cur = sessionStorage.getItem('hmx_b86') === 'm' ? 'm' : 'c'; } catch (e) {}
+    var setCls = function () { if (cur === 'm') { H.classList.add('hmx-b86m'); H.classList.remove('hmx-b86c'); } else { H.classList.add('hmx-b86c'); H.classList.remove('hmx-b86m'); } };
+    setCls();
+    var lab = function (k) { return k === 'c' ? (FR() ? 'Créatrices' : 'Creators') : (FR() ? 'Membres' : 'Members'); };
+    var tick = function () {
+      var tb = document.querySelector('#vitrine-shell > .topbar'); if (!tb) return;
+      var b = document.getElementById('hmx-b86');
+      if (!b || b.parentNode !== tb) {
+        if (b) b.remove(); b = document.createElement('div'); b.id = 'hmx-b86'; b.setAttribute('role', 'tablist');
+        ['c', 'm'].forEach(function (k) { var x = document.createElement('button'); x.type = 'button'; x.setAttribute('role', 'tab'); x.setAttribute('data-b86', k); x.innerHTML = IC[k] + '<span></span><i></i>';
+          x.onclick = function () { cur = k; try { sessionStorage.setItem('hmx_b86', k); } catch (e) {} setCls(); tick(); var sc = document.getElementById('hm-vit-scroller'); if (sc) sc.scrollTop = 0; }; b.appendChild(x); });
+        tb.insertBefore(b, tb.querySelector(':scope > .right'));
+      }
+      [].forEach.call(b.children, function (x) { var k = x.getAttribute('data-b86'), on = k === cur; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); var sp = x.querySelector('span'), t = lab(k); if (sp.textContent !== t) sp.textContent = t; });
+      /* v86m : sur mobile (pas dans le cadre de l'ordinateur), la grande phrase dans un hero au-dessus du flux */
+      /* v86n : sur mobile, le hero d'origine (avec le téléphone) revient en haut, avec le slogan en plus */
+      if (window.top === window) { H.classList.add('hmx-b86t');
+        var hw = document.querySelector('#hm-vit-scroller main.hmx-ap-g > .hero > .hmx-ah-w');
+        if (hw) { var sg = hw.parentNode.querySelector(':scope > .hmx-b86s'); if (!sg) { sg = document.createElement('span'); sg.className = 'hmx-b86s'; hw.after(sg); }
+          var ht = FR() ? 'Venez suivre le live de vos <em>créatrices préférées</em>.' : 'Come and follow the live shows of your <em>favourite creators</em>.'; if (sg.innerHTML !== ht) sg.innerHTML = ht; } }
+      /* message si la famille choisie est vide */
+      var gr = document.querySelector('#hmx-ach .gr'); if (!gr) return;
+      var n = gr.querySelectorAll(cur === 'm' ? ':scope > .cd:has(> .th:not(.cr))' : ':scope > .cd:has(> .th.cr)').length, e = document.getElementById('hmx-b86e');
+      if (n) { if (e) e.remove(); return; }
+      if (!e || e.parentNode !== gr) { if (e) e.remove(); e = document.createElement('div'); e.id = 'hmx-b86e'; gr.appendChild(e); }
+      var et = cur === 'm' ? (FR() ? 'Aucun membre dans le flux pour le moment.' : 'No members in the feed yet.') : (FR() ? 'Aucune créatrice pour le moment.' : 'No creators yet.');
+      if (e.textContent !== et) e.textContent = et;
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
+    go();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -283,7 +343,8 @@
     try { membres24Init(); } catch (e) {}
     try { simple86Init(); } catch (e) {}
     try { simple86bInit(); } catch (e) {}
+    try { barre86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86j' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86n' };
 })();

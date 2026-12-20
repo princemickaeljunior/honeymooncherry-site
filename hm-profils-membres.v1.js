@@ -45,7 +45,10 @@
       P + ' .bt2{display:none !important}',
       'html body #hmx-mv#hmx-mv [data-mv="cm"]{display:none !important}',
       /* v86v : barre de commentaires retirée de la page d’une photo */
-      'html body #hmx-mv#hmx-mv#hmx-mv .cl, html body #hmx-mv#hmx-mv#hmx-mv .ck, html body #hmx-mv#hmx-mv#hmx-mv form.hmx-e2f{display:none !important}'
+      'html body #hmx-mv#hmx-mv#hmx-mv .cl, html body #hmx-mv#hmx-mv#hmx-mv .ck, html body #hmx-mv#hmx-mv#hmx-mv form.hmx-e2f{display:none !important}',
+      /* v86x : plus de messages privés entre membres (on reste centré sur les créatrices) — bouton Message retiré des Spots des membres */
+      P + ' [data-ps="msg"]{display:none !important}',
+      'html body .hmx-vxb[data-vx-k="m"] [data-vx="msg"]{display:none !important}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
     var tick = function () {
@@ -60,5 +63,5 @@
     try { spot86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsMembres = { interrupteurs: SW, estBloque: on, version: '86v' };
+  window.hmProfilsMembres = { interrupteurs: SW, estBloque: on, version: '86x' };
 })();

@@ -6,7 +6,8 @@
   var SW = {
     ordiV23: { bloque: true, nom: 'v85m : ORDI — dashboard créatrice : l’ancienne page « Hello, … » ne réapparaît plus une fraction de seconde quand le tableau de bord se recharge (vu dans la vidéo du 18/12) — mobile inchangé' },
     dash86: { bloque: true, nom: 'v86p : MOBILE + ORDI (validé par Michael le 20/12, maquette C5) : menu « Mes jours de live / My live days » (planning affiché sur sa page) ; bouton rond LIVE avec croix dans Messages et le salon du tableau de bord ; cadre blanc « règle » retiré ; chaque page s’ouvre tout en haut. Retour arrière : bloque:false' },
-    dash86q: { bloque: true, nom: 'v86q : MOBILE + ORDI (validé par Michael le 20/12, maquettes D4 D6 D7) : menu « Messages et salon » ; LIVE sous « Message all my fans » ; invitations PM à accepter ; liste « My private members » ; listes au design réseau social ; « Mes jours de live » en design Apple premium ; boutons Edit my info / Telegram en violet transparent. Retour arrière : bloque:false' }
+    dash86q: { bloque: true, nom: 'v86q : MOBILE + ORDI (validé par Michael le 20/12, maquettes D4 D6 D7) : menu « Messages et salon » ; LIVE sous « Message all my fans » ; invitations PM à accepter ; liste « My private members » ; listes au design réseau social ; « Mes jours de live » en design Apple premium ; boutons Edit my info / Telegram en violet transparent. Retour arrière : bloque:false' },
+    barre86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : barre du haut du tableau de bord créatrice comme celle des membres (boutons ronds Menu, langue, déconnexion). Retour arrière : bloque:false' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85m : ménage ORDI — dashboard créatrice caché le temps d'être habillé (plus de flash de l'ancienne page « Hello ») */
@@ -331,11 +332,32 @@
     new MutationObserver(function () { go(false); }).observe(document.documentElement, { childList: true, subtree: true });
     go(true);
   }
+
+  /* v86s : barre du haut créatrice comme celle des membres (validé le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function barre86sInit() {
+    if (!on('barre86s') || document.getElementById('hmx-b86s')) return;
+    var B = 'html body #my-profile-shell#my-profile-shell .topbar';
+    var GL = 'background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important;border-radius:999px !important';
+    var LO = "url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4%27/%3E%3Cpath d=%27M10 16l-4-4 4-4M6 12h9%27/%3E%3C/svg%3E\")";
+    var s = document.createElement('style'); s.id = 'hmx-b86s';
+    s.textContent = [
+      B + '{justify-content:flex-start !important;gap:8px !important}',
+      B + ' #hm-cmenu-open{width:40px !important;min-width:40px !important;height:40px !important;padding:0 !important;flex:none !important;justify-content:center !important;' + GL + '}',
+      B + ' #hm-cmenu-open .hm-smenu-word, ' + B + ' #hm-cmenu-open .hm-smenu-cur{display:none !important}',
+      B + ' .hm-lang-pill{height:36px !important;padding:0 9px !important;font-size:12.5px !important;' + GL + '}',
+      B + ' .hm-lang-pill .hm-lang-chev{display:none !important}',
+      B + ' .lang-group, ' + B + ' .right{margin:0 !important;flex:none !important}',
+      B + ' #creator-logout{width:36px !important;min-width:36px !important;height:36px !important;padding:0 !important;font-size:0 !important;' + GL + ';background-image:' + LO + ' !important;background-repeat:no-repeat !important;background-position:center !important;background-size:18px 18px !important}',
+      B + ' #creator-logout *{display:none !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+  }
   function start() {
     try { ord23Init(); } catch (e) {}
     try { dash86Init(); } catch (e) {}
     try { dash86qInit(); } catch (e) {}
+    try { barre86sInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86r' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86s' };
 })();

@@ -14,6 +14,7 @@
     barre86: { bloque: true, nom: 'v86k : MOBILE + ORDI — barre du haut façon Instagram (validé par Michael le 20/12) : menu à gauche, icônes Créatrices et Membres au milieu, langue à droite ; l’accueil garde seulement la barre et le flux (recherche, carte HoneymoonCherry, Latest reels et titre Channels cachés). Retour arrière : bloque:false' },
     connexion86: { bloque: true, nom: 'v86o : MOBILE + ORDI — pages de connexion Créatrice et Membre aux couleurs du site (violet nuit) et sur toute la largeur (plus de bandes noires sur ordinateur). Retour arrière : bloque:false' },
     lot86o: { bloque: true, nom: 'v86o : MOBILE + ORDI — header réduit (56 px) avec le logo des 3 bonshommes ; croix pour fermer l’annonce du salon ; casque retiré de « Crafted for our first members » ; Coach HoneymoonCherry retiré du menu créatrice ; sur ordinateur, liens du bas (CGU…) déplacés sous le téléphone. Retour arrière : bloque:false' },
+    lot86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : style Crème retiré (Violet seul, bouton Crème/Violet caché) ; sur l’accueil, les infos et boutons sous chaque vignette sont dans le cadre de la vignette ; Médias > Photo de profil : petit guide pour ajouter une photo et sa légende. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -423,6 +424,45 @@
     new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
     go();
   }
+
+  /* v86s : Crème retiré, vignettes encadrées, guide photo (validé le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function lot86sInit() {
+    if (!on('lot86s') || document.getElementById('hmx-l86s')) return;
+    try { if (localStorage.getItem('hmx_pg_theme') === 'c') localStorage.setItem('hmx_pg_theme', 'v'); } catch (e) {}
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var A = 'html body #hmx-ach#hmx-ach .gr > .cd';
+    var s = document.createElement('style'); s.id = 'hmx-l86s';
+    s.textContent = [
+      'html body #hmx-tog#hmx-tog{display:none !important}',
+      /* vignettes : nom + boutons dans le cadre */
+      A + ':not(:has(> .th.dr)){background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:22px !important;overflow:hidden !important;padding:0 0 14px !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25) !important}',
+      A + ':not(:has(> .th.dr)) > .th{border-radius:0 !important;margin:0 !important;border:0 !important;width:100% !important}',
+      A + ':not(:has(> .th.dr)) > .me{padding:12px 14px 0 !important;margin:0 !important}',
+      A + ':not(:has(> .th.dr)) > .ac{padding:12px 14px 0 !important;margin:0 !important}',
+      A + ':not(:has(> .th.dr)) > .ac > button:first-child{background:#fff !important;color:#2a1660 !important;border-color:#fff !important}',
+      A + ':not(:has(> .th.dr)) > .ac > button:first-child.on{background:rgba(255,255,255,.14) !important;color:#fff !important;border-color:rgba(255,255,255,.3) !important}',
+      /* guide photo de profil */
+      '.hmx-gd86{margin:0 0 14px;border-radius:22px;padding:18px;background:linear-gradient(135deg,rgba(244,114,182,.28),rgba(99,102,241,.22));border:1px solid rgba(255,255,255,.18);color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      '.hmx-gd86 b.t{display:block;font:800 20px/1.2 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.01em}',
+      '.hmx-gd86 ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}',
+      '.hmx-gd86 li{display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.35}',
+      '.hmx-gd86 li i{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#2a1660;display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;font-style:normal}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var tick = function () {
+      var pp = document.querySelector('#hmx-mpt [data-hmx-st2p="pp"]'); if (!pp) return;
+      var k = FR() ? 'fr' : 'en', g = pp.querySelector(':scope > .hmx-gd86');
+      if (g && g.getAttribute('data-k') === k) return;
+      if (!g) { g = document.createElement('div'); g.className = 'hmx-gd86'; pp.insertBefore(g, pp.firstChild); }
+      g.setAttribute('data-k', k);
+      g.innerHTML = '<b class="t">' + T('Ta photo de profil en 2 gestes', 'Your profile photo in 2 steps') + '</b><ol>' +
+        '<li><i>1</i>' + T('Appuie sur « Ajouter » et choisis ta photo.', 'Tap “Add” and choose your photo.') + '</li>' +
+        '<li><i>2</i>' + T('Appuie sur « ＋ Ajouter une légende » et écris quelques mots.', 'Tap “＋ Add a caption” and write a few words.') + '</li>' +
+        '<li><i>✓</i>' + T('C’est tout : elle s’affiche sur ton Spot.', 'That’s it: it shows on your Spot.') + '</li></ol>';
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+    tick();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -433,7 +473,8 @@
     try { barre86Init(); } catch (e) {}
     try { connexion86Init(); } catch (e) {}
     try { lot86oInit(); } catch (e) {}
+    try { lot86sInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86p' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86s' };
 })();

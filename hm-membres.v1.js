@@ -17,6 +17,7 @@
     lot86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : style Crème retiré (Violet seul, bouton Crème/Violet caché) ; sur l’accueil, les infos et boutons sous chaque vignette sont dans le cadre de la vignette ; Médias > Photo de profil : petit guide pour ajouter une photo et sa légende. Retour arrière : bloque:false' },
     lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
     lot86w: { bloque: true, nom: 'v86w : MOBILE + ORDI (validé par Michael le 20/12) : fenêtre de déconnexion (créatrices et membres) avec le logo des 3 bonshommes ; page d’une photo sans la flèche de partage. Retour arrière : bloque:false' },
+    inscription86: { bloque: true, nom: 'v86z : MOBILE + ORDI (validé par Michael le 20/12, maquettes S1 S2 Q1–Q5) : inscription membre en design Apple (pleine largeur sur ordi), « Créer un compte membre » dans le menu, 5 questions avant le formulaire (anniversaire 18+, créatrices aimées, comment il a connu le site, ce qu’il cherche, rappels de live), rappel d’anniversaire dans son compte. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -514,6 +515,209 @@
     var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     tick();
   }
+
+  /* v86z : inscription membre (design Apple + 5 questions) — validé le 20/12/2026. RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function inscription86Init() {
+    if (!on('inscription86') || document.getElementById('hmx-i86')) return;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var SV = function (d, c, w) { return '<svg width="' + (w || 20) + '" height="' + (w || 20) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var BG = 'radial-gradient(120% 60% at 50% 0%,#5b33b5,#22104d 70%)', SUB = '#c9b8f2', GL = 'rgba(255,255,255,.08)', BR = '1px solid rgba(255,255,255,.14)';
+    var M = 'html body #member-shell #member-modal-body#member-modal-body:has(#member-su-username)';
+    var s = document.createElement('style'); s.id = 'hmx-i86';
+    s.textContent = [
+      /* formulaire : design Apple, pleine largeur */
+      'html body #member-shell:has(#member-su-username){background:' + BG + ' !important}',
+      M + '{max-width:none !important;width:100% !important;box-sizing:border-box !important;padding:14px 20px 34px !important;background:transparent !important;color:#fff !important;font-family:-apple-system,Inter,system-ui,sans-serif !important}',
+      M + ' .hmx-cdl, ' + M + ' .hmx-cdh, ' + M + ' .member-note{display:none !important}',
+      'html body:has(#member-su-username) #hmx-qm{background:' + BG + ' !important}',
+      'html body:has(#member-su-username) #hmx-qm .hmx-qhero{display:none !important}',
+      'html body:has(#member-su-username) #hmx-qm .hmx-qhd{background:transparent !important;border:0 !important;box-shadow:none !important}',
+      'html body:has(#member-su-username) #hmx-qm .hmx-qbk{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important}',
+      'html body:has(#member-su-username) #hmx-qm .hmx-cxpb{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important}',
+      M + ' h3{display:block !important}',
+      'html body:has(#member-su-username) #hmx-qm .hmx-qbk *{border-color:rgba(255,255,255,.25) !important;background:transparent !important;box-shadow:none !important;color:#fff !important}',
+      M + ' input[type=checkbox]{border:1.5px solid rgba(255,255,255,.55) !important;background:transparent !important;border-radius:7px !important;accent-color:#a855f7 !important}',
+      M + ' .hm-consent-row, ' + M + ' .hm-consent-row *{color:#fff !important}',
+      M + ' #member-signup-back{width:38px !important;height:38px !important;padding:0 !important;border-radius:50% !important;background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;font-size:0 !important;justify-content:center !important}',
+      M + ' #member-signup-back svg{width:18px !important;height:18px !important}',
+      M + ' .hmx-i86l{display:block;height:44px;width:auto;margin:14px 0 8px}',
+      M + ' h3{font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:-.02em !important;color:#fff !important;margin:0 0 6px !important;text-align:left !important}',
+      M + ' .member-badge{display:inline-block !important;margin:0 0 6px !important;background:none !important;border:0 !important;padding:0 !important;color:' + SUB + ' !important;font:600 14px Inter,system-ui,sans-serif !important}',
+      M + ' .member-welcome-line{color:' + SUB + ' !important;font-size:15px !important;margin:0 0 14px !important;text-align:left !important}',
+      M + ' .hmx-qfc{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;padding:12px 16px 14px !important;box-shadow:none !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}',
+      M + ' label{color:' + SUB + ' !important;font:600 12px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.02em !important;text-transform:none !important;margin:10px 2px 6px !important}',
+      M + ' input[type=text], ' + M + ' input:not([type]), ' + M + ' input[type=email], ' + M + ' input[type=password]{background:rgba(0,0,0,.22) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:14px !important;color:#fff !important;height:48px !important;box-shadow:none !important;font:500 16px -apple-system,Inter,system-ui,sans-serif !important;padding-left:14px !important;background-image:none !important}',
+      M + ' input::placeholder{color:#8f7fb8 !important}',
+      M + ' .member-eye-toggle{color:#fff !important;background:none !important;border:0 !important}',
+      M + ' .btn.btn-ghost{width:100% !important;border-radius:99px !important;background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important;justify-content:center !important;height:48px !important}',
+      M + ' .hm-consent-box{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;padding:6px 16px !important;margin-top:12px !important;box-shadow:none !important}',
+      M + ' .hm-consent-row{padding:10px 0 !important;color:#fff !important;font-size:14px !important;line-height:1.45 !important;border-bottom:1px solid rgba(255,255,255,.1) !important}',
+      M + ' .hm-consent-row:last-child{border-bottom:0 !important}',
+      M + ' .hm-consent-row a{color:#fff !important}',
+      M + ' #member-su-submit{background:#fff !important;color:#2a1660 !important;border:0 !important;border-radius:99px !important;height:52px !important;font:700 16px -apple-system,Inter,system-ui,sans-serif !important;box-shadow:none !important;background-image:none !important}',
+      M + ' #member-su-submit *{color:#2a1660 !important}',
+      M + ' .member-switch-row{color:' + SUB + ' !important;justify-content:center !important} ' + M + ' .member-switch-row button{color:#fff !important;font-weight:700 !important}',
+      /* les 5 questions */
+      '#hmx-q86{position:fixed;inset:0;z-index:2147482500;overflow:auto;background:' + BG + ';color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      '#hmx-q86 .w{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 22px 22px;box-sizing:border-box}',
+      '#hmx-q86 .tp{display:flex;align-items:center;gap:12px}',
+      '#hmx-q86 .bk{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}',
+      '#hmx-q86 .pg{flex:1;display:flex;gap:6px} #hmx-q86 .pg i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)} #hmx-q86 .pg i.on{background:#fff}',
+      '#hmx-q86 .nb{color:' + SUB + ';font-size:13px;font-weight:600}',
+      '#hmx-q86 .ey{color:' + SUB + ';font-size:13px;font-weight:600;margin-top:22px} #hmx-q86 h1{margin:2px 0 6px;font:800 30px/1.12 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em}',
+      '#hmx-q86 .sb{color:' + SUB + ';font-size:15px;margin:0 0 20px;line-height:1.45}',
+      '#hmx-q86 .g{background:' + GL + ';border:' + BR + ';border-radius:22px;overflow:hidden;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}',
+      '#hmx-q86 .ln{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}',
+      '#hmx-q86 .ln:last-child{border:0} #hmx-q86 .ln > span{width:70px;color:' + SUB + '}',
+      '#hmx-q86 select{flex:1;background:transparent;border:0;color:#fff;font:700 16px -apple-system,Inter,system-ui,sans-serif;color-scheme:dark;min-width:0}',
+      '#hmx-q86 .ag{margin-top:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px}',
+      '#hmx-q86 .ag.no{color:#fca5a5}',
+      '#hmx-q86 .nt{color:' + SUB + ';font-size:12.5px;margin-top:10px}',
+      '#hmx-q86 .ch{display:flex;flex-wrap:wrap;gap:10px}',
+      '#hmx-q86 .ch button{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 16px;font:600 15px -apple-system,Inter,system-ui,sans-serif;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer}',
+      '#hmx-q86 .ch button.on{background:#fff;color:#2a1660;border-color:#fff}',
+      '#hmx-q86 .rd{width:100%;background:none;border:0;color:#fff;cursor:pointer;text-align:left;font:700 16px -apple-system,Inter,system-ui,sans-serif}',
+      '#hmx-q86 .rd i{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-style:normal;font-size:13px}',
+      '#hmx-q86 .rd.on i{background:#fff;border-color:#fff;color:#2a1660}',
+      '#hmx-q86 .sw{margin-left:auto;position:relative;width:52px;height:32px;border-radius:99px;border:0;background:rgba(255,255,255,.2);cursor:pointer;flex:none}',
+      '#hmx-q86 .sw i{position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}',
+      '#hmx-q86 .sw.on{background:#34c759} #hmx-q86 .sw.on i{left:22px}',
+      '#hmx-q86 .ft{margin-top:auto;padding-top:24px}',
+      '#hmx-q86 .go{width:100%;border:0;border-radius:99px;padding:15px;background:#fff;color:#2a1660;font:700 16px -apple-system,Inter,system-ui,sans-serif;cursor:pointer}',
+      '#hmx-q86 .go:disabled{opacity:.45;cursor:default}',
+      '#hmx-q86 .sk{display:block;margin:12px auto 0;background:none;border:0;color:' + SUB + ';font:600 15px Inter,system-ui,sans-serif;cursor:pointer}',
+      /* rappel d’anniversaire */
+      '.hmx-bd86{margin:0 0 14px;border-radius:22px;padding:16px 18px;background:linear-gradient(135deg,rgba(244,114,182,.35),rgba(99,102,241,.3));border:1px solid rgba(255,255,255,.2);color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif;display:flex;gap:12px;align-items:center}',
+      '.hmx-bd86 b{display:block;font-size:17px} .hmx-bd86 span{font-size:14px;color:#f3e8ff}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+
+    /* ---------- 5 questions ---------- */
+    var A = {}; try { A = JSON.parse(sessionStorage.getItem('hmx_q86') || '{}') || {}; } catch (e) { A = {}; }
+    var keep = function () { try { sessionStorage.setItem('hmx_q86', JSON.stringify(A)); } catch (e) {} };
+    var I = {
+      cake: '<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2 1.5 4 1.5 7 0s5-1.5 7 0M12 12V8"/>',
+      bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',
+      back: '<path d="M15 5l-7 7 7 7"/>',
+      mo: '<circle cx="12" cy="7" r="3.5"/><path d="M6 21l2-8h8l2 8"/>', inf: '<path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/>',
+      fa: '<path d="M9 3l3 3 3-3M7 6l5 3 5-3-1 15H8z"/>', mu: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+      sp: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', ot: '<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>'
+    };
+    var LIKES = [['models', 'Modèles', 'Models', 'mo'], ['influencers', 'Influenceuses', 'Influencers', 'inf'], ['fashion', 'Mannequins', 'Fashion models', 'fa'], ['music', 'Musique', 'Music', 'mu'], ['sport', 'Sport', 'Sport', 'sp'], ['other', 'Autres', 'Other', 'ot']];
+    var HEARD = [['creator', 'Une créatrice', 'A creator'], ['tiktok', 'TikTok', 'TikTok'], ['instagram', 'Instagram', 'Instagram'], ['friend', 'Un ami', 'A friend'], ['search', 'Moteur de recherche', 'Search engine'], ['other', 'Autre', 'Other']];
+    var LOOK = [['lives', 'Suivre ses lives', 'Follow her lives'], ['lounges', 'Discuter dans les salons', 'Chat in the lounges'], ['pm', 'Chat privé avec les créatrices', 'Private chat with creators'], ['discover', 'Découvrir de nouvelles créatrices', 'Discover new creators']];
+    var MOIS = function (i) { try { return new Date(2000, i, 1).toLocaleDateString(FR() ? 'fr-FR' : 'en-GB', { month: 'long' }); } catch (e) { return String(i + 1); } };
+    var age = function () { if (!A.d || !A.m || !A.y) return null; var n = new Date(), a = n.getFullYear() - A.y; if (n.getMonth() + 1 < A.m || (n.getMonth() + 1 === +A.m && n.getDate() < A.d)) a--; return a; };
+    var step = 1, Q = null;
+    var draw = function () {
+      var h = '', ok = true, skip = step > 1;
+      if (step === 1) {
+        var ys = '', cy = new Date().getFullYear(); for (var y = cy - 18; y >= cy - 100; y--) ys += '<option value="' + y + '"' + (+A.y === y ? ' selected' : '') + '>' + y + '</option>';
+        var ds = ''; for (var d = 1; d <= 31; d++) ds += '<option value="' + d + '"' + (+A.d === d ? ' selected' : '') + '>' + d + '</option>';
+        var ms = ''; for (var m = 0; m < 12; m++) ms += '<option value="' + (m + 1) + '"' + (+A.m === m + 1 ? ' selected' : '') + '>' + esc(MOIS(m)) + '</option>';
+        var ag = age();
+        ok = ag !== null && ag >= 18;
+        h = '<h1>' + T('Quelle est ta date d’anniversaire ?', 'When is your birthday?') + '</h1><p class="sb">' + T('Tu dois avoir 18 ans ou plus. Le jour de ton anniversaire, une petite surprise t’attend dans ton compte.', 'You must be 18 or older. On your birthday, a little surprise waits in your account.') + '</p>' +
+          '<div class="g"><label class="ln"><span>' + T('Jour', 'Day') + '</span><select data-q="d"><option value="">—</option>' + ds + '</select></label><label class="ln"><span>' + T('Mois', 'Month') + '</span><select data-q="m"><option value="">—</option>' + ms + '</select></label><label class="ln"><span>' + T('Année', 'Year') + '</span><select data-q="y"><option value="">—</option>' + ys + '</select></label></div>' +
+          (ag === null ? '' : '<div class="g ag' + (ok ? '' : ' no') + '">' + SV(I.cake, ok ? '#f472b6' : '#fca5a5', 22) + '<div>' + (ok ? T(ag + ' ans · ✓ 18+', ag + ' years old · ✓ 18+') : T('Tu dois avoir 18 ans ou plus pour t’inscrire.', 'You must be 18 or older to sign up.')) + '</div></div>') +
+          '<p class="nt">' + T('Ta date d’anniversaire n’est jamais affichée sur ton Spot public.', 'Your birthday is never shown on your public Spot.') + '</p>';
+      } else if (step === 2) {
+        var L = A.likes || [];
+        h = '<h1>' + T('Quelles créatrices aimes-tu suivre ?', 'Which creators do you like to follow?') + '</h1><p class="sb">' + T('Choisis-en autant que tu veux.', 'Pick as many as you want.') + '</p><div class="ch">' + LIKES.map(function (x) { var o = L.indexOf(x[0]) >= 0; return '<button type="button" data-l="' + x[0] + '" class="' + (o ? 'on' : '') + '">' + SV(I[x[3]], o ? '#2a1660' : '#fff', 18) + T(x[1], x[2]) + '</button>'; }).join('') + '</div>';
+      } else if (step === 3) {
+        h = '<h1>' + T('Comment as-tu connu le site ?', 'How did you hear about us?') + '</h1><p class="sb">' + T('Une seule réponse suffit.', 'One answer is enough.') + '</p><div class="g">' + HEARD.map(function (x) { var o = A.heard === x[0]; return '<button type="button" class="ln rd' + (o ? ' on' : '') + '" data-h="' + x[0] + '">' + T(x[1], x[2]) + '<i>' + (o ? '✓' : '') + '</i></button>'; }).join('') + '</div>';
+      } else if (step === 4) {
+        var K = A.look || [];
+        h = '<h1>' + T('Que recherches-tu ?', 'What are you looking for?') + '</h1><p class="sb">' + T('Choisis-en autant que tu veux.', 'Pick as many as you want.') + '</p><div class="ch">' + LOOK.map(function (x) { return '<button type="button" data-k="' + x[0] + '" class="' + (K.indexOf(x[0]) >= 0 ? 'on' : '') + '">' + T(x[1], x[2]) + '</button>'; }).join('') + '</div>';
+      } else {
+        if (A.rem === undefined) A.rem = true;
+        h = '<h1>' + T('Être prévenu quand elle passe en live ?', 'Be told when she goes live?') + '</h1><p class="sb">' + T('On te prévient quand les créatrices que tu suis prévoient un live.', 'We let you know when the creators you follow plan a live.') + '</p><div class="g"><div class="ln">' + SV(I.bell, '#f472b6', 24) + '<div style="flex:1"><b>' + T('Rappels de live', 'Live reminders') + '</b><div style="color:' + SUB + ';font-size:13px">' + T('Des créatrices que tu suis', 'From the creators you follow') + '</div></div><button type="button" class="sw' + (A.rem ? ' on' : '') + '" aria-label="' + T('Rappels de live', 'Live reminders') + '"><i></i></button></div></div>';
+      }
+      Q.innerHTML = '<div class="w"><div class="tp"><button type="button" class="bk" aria-label="' + T('Retour', 'Back') + '">' + SV(I.back, '#fff', 18) + '</button><div class="pg">' + [1, 2, 3, 4, 5].map(function (k) { return '<i class="' + (k <= step ? 'on' : '') + '"></i>'; }).join('') + '</div><span class="nb">' + step + '/5</span></div>' +
+        '<div class="ey">' + T('QUESTION ', 'QUESTION ') + step + '</div>' + h +
+        '<div class="ft"><button type="button" class="go"' + (ok ? '' : ' disabled') + '>' + (step === 5 ? T('Continuer vers l’inscription', 'Continue to sign up') : T('Continuer', 'Continue')) + '</button>' + (skip ? '<button type="button" class="sk">' + T('Passer', 'Skip') + '</button>' : '') + '</div></div>';
+      Q.querySelectorAll('select[data-q]').forEach(function (x) { x.onchange = function () { A[x.getAttribute('data-q')] = x.value ? +x.value : null; keep(); draw(); }; });
+      Q.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { var L = A.likes || [], k = b.getAttribute('data-l'), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); else L.push(k); A.likes = L; keep(); draw(); }; });
+      Q.querySelectorAll('[data-h]').forEach(function (b) { b.onclick = function () { A.heard = b.getAttribute('data-h'); keep(); draw(); }; });
+      Q.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { var K = A.look || [], k = b.getAttribute('data-k'), i = K.indexOf(k); if (i >= 0) K.splice(i, 1); else K.push(k); A.look = K; keep(); draw(); }; });
+      var sw = Q.querySelector('.sw'); if (sw) sw.onclick = function () { A.rem = !A.rem; keep(); draw(); };
+      Q.querySelector('.bk').onclick = function () { if (step > 1) { step--; draw(); } else { closeQ(); var b = document.getElementById('member-signup-back'); if (b) b.click(); } };
+      Q.querySelector('.go').onclick = function () { if (step === 1 && !(age() >= 18)) return; if (step < 5) { step++; draw(); } else { A.done = 1; keep(); closeQ(); } };
+      var sk = Q.querySelector('.sk'); if (sk) sk.onclick = function () { if (step < 5) { step++; draw(); } else { A.done = 1; keep(); closeQ(); } };
+      Q.scrollTop = 0;
+    };
+    var closeQ = function () { if (Q) { Q.remove(); Q = null; } };
+    var openQ = function () { if (Q) return; Q = document.createElement('div'); Q.id = 'hmx-q86'; Q.setAttribute('role', 'dialog'); document.body.appendChild(Q); step = 1; draw(); };
+
+    /* ---------- après la création du compte : on garde les réponses ---------- */
+    var saved = false;
+    var saveA = function (u) {
+      if (saved || !A.done || !u) return; saved = true;
+      var m2 = function (x) { return (x < 10 ? '0' : '') + x; };
+      var o = { onboarding: { likes: A.likes || [], heard: A.heard || '', lookingFor: A.look || [], liveReminders: !!A.rem, at: firebase.firestore.FieldValue.serverTimestamp() } };
+      if (A.y && A.m && A.d) { o.birthDate = A.y + '-' + m2(+A.m) + '-' + m2(+A.d); o.birthYear = +A.y; }
+      try { memberDb.collection('members').doc(u.uid).set(o, { merge: true }).then(function () { try { sessionStorage.removeItem('hmx_q86'); } catch (e) {} A = {}; }).catch(function () { saved = false; }); } catch (e) { saved = false; }
+    };
+
+    /* ---------- rappel d’anniversaire dans le compte ---------- */
+    var bdChecked = '', bdIs = false, bdName = '';
+    var bdTick = function (u) {
+      var sc = document.querySelector('#hmx-mpt .fr > .sc'); if (!sc || !u) return;
+      var key = u.uid + '|' + new Date().toDateString();
+      if (bdChecked !== key) {
+        bdChecked = key; bdIs = false;
+        try { memberDb.collection('members').doc(u.uid).get().then(function (d) { var x = (d && d.exists && d.data()) || {}; var bd = String(x.birthDate || ''); var n = new Date(); bdName = x.username || u.displayName || ''; bdIs = bd.length === 10 && +bd.slice(5, 7) === n.getMonth() + 1 && +bd.slice(8, 10) === n.getDate(); go(); }).catch(function () {}); } catch (e) {}
+      }
+      var b = sc.querySelector(':scope > .hmx-bd86');
+      if (!bdIs) { if (b) b.remove(); return; }
+      var k = FR() ? 'fr' : 'en';
+      if (b && b.getAttribute('data-k') === k) return;
+      if (!b) { b = document.createElement('div'); b.className = 'hmx-bd86'; sc.insertBefore(b, sc.firstChild); }
+      b.setAttribute('data-k', k);
+      b.innerHTML = SV(I.cake, '#fff', 30) + '<div><b>' + T('Joyeux anniversaire', 'Happy birthday') + (bdName ? ', ' + esc(bdName) : '') + ' !</b><span>' + T('Toute l’équipe HoneymoonCherry te souhaite une très belle journée.', 'The whole HoneymoonCherry team wishes you a wonderful day.') + '</span></div>';
+    };
+
+    /* ---------- menu : Créer un compte membre ---------- */
+    var menuTick = function () {
+      var rows = document.querySelector('#burger-panel .bs-rows'), join = rows && rows.querySelector('[data-bs="burger-become-member"]');
+      if (!rows || !join) return;
+      var r = rows.querySelector('[data-bs="hmx-signup86"]');
+      var logged = false; try { logged = !!(typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser && !memberAuth.currentUser.isAnonymous); } catch (e) {}
+      if (!r) {
+        r = join.cloneNode(true); r.setAttribute('data-bs', 'hmx-signup86'); r.removeAttribute('id');
+        var st = r.querySelector('.bs-st'); if (st) { st.style.background = 'linear-gradient(145deg,#a78bfa,#6366f1)'; st.innerHTML = SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 3v4M17 5h4"/>', '#fff', 20); }
+        r.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          try { if (typeof closeBurgerMenu === 'function') closeBurgerMenu(); } catch (er) {}
+          try { openMemberModal(); } catch (er) {}
+          setTimeout(function () { try { if (typeof renderMemberSignup === 'function' && document.getElementById('member-modal-body')) renderMemberSignup(); } catch (er) {} }, 60);
+        }, true);
+        join.after(r);
+      }
+      var want = logged ? 'none' : '';
+      if (r.style.display !== want) r.style.display = want;
+      var b = r.querySelector('.bs-tx b'), sp = r.querySelector('.bs-tx span');
+      var t1 = T('Créer un compte membre', 'Create a member account'), t2 = T('Gratuit, en 1 minute', 'Free, in 1 minute');
+      if (b && b.textContent !== t1) b.textContent = t1;
+      if (sp && sp.textContent !== t2) sp.textContent = t2;
+    };
+
+    var tick = function () {
+      menuTick();
+      var su = document.getElementById('member-su-username');
+      if (su) {
+        var body = document.getElementById('member-modal-body');
+        if (body && !body.querySelector('.hmx-i86l')) { var h3 = body.querySelector('h3'); if (h3) { var im = document.createElement('img'); im.className = 'hmx-i86l'; im.src = '/hmx-salon-bonshommes.webp'; im.alt = 'HoneymoonCherry'; h3.parentNode.insertBefore(im, h3); } }
+        if (!A.done && !Q && !su.__hmxQ86) { su.__hmxQ86 = 1; openQ(); }
+      } else if (Q && !document.getElementById('member-shell')) closeQ();
+      var u = null; try { u = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser && !memberAuth.currentUser.isAnonymous) ? memberAuth.currentUser : null; } catch (e) {}
+      if (u) { saveA(u); bdTick(u); }
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
+    go();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -527,7 +731,8 @@
     try { lot86sInit(); } catch (e) {}
     try { lot86vInit(); } catch (e) {}
     try { lot86wInit(); } catch (e) {}
+    try { inscription86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86w' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z' };
 })();

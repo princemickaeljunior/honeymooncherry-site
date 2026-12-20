@@ -299,6 +299,10 @@
       '.hmx-pl86.hmx-pl86 .nt{margin:10px 4px 0 !important;text-align:left !important;font-size:13px !important;line-height:1.5 !important;color:#c9b8f2 !important}',
       '#hmx-pm86 .pl.er{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.6);color:#fca5a5}',
       /* v86v : badge membre privé dans le salon */
+      '#hmx-lounge .hmx-tg86{color:#f472b6;font-weight:800}',
+      '#hmx-lounge .lg-row.me .hmx-tg86, #hmx-lounge .lg-row.cr .hmx-tg86{color:#fff;text-decoration:underline}',
+      '#hmx-lounge .hmx-tgp86{display:flex;align-items:center;gap:10px;margin:8px 16px;padding:10px 14px;border-radius:16px;background:rgba(244,114,182,.18);border:1px solid rgba(244,114,182,.5);color:#fff;font:600 14px Inter,system-ui,sans-serif}',
+      '#hmx-lounge .hmx-tgp86 span{flex:1} #hmx-lounge .hmx-tgp86 button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}',
       '#hmx-lounge .lg-who .hmx-pvb86{display:inline-flex;vertical-align:middle;margin:0 4px 0 6px} #hmx-lounge .lg-who .hmx-pvb86 svg{width:20px;height:20px;display:block}',
       '#hmx-pm86 .ba2{margin-top:10px;width:100%;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:13px;background:rgba(255,255,255,.1);color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}'
     ].join('');
@@ -313,6 +317,27 @@
       if (cid && cid !== BG.id) {
         if (BG.un) { try { BG.un(); } catch (e) {} } BG.id = cid; BG.names = {};
         try { BG.un = db.collection('pmInvites').where('creatorId', '==', cid).where('status', '==', 'accepted').onSnapshot(function (q) { BG.names = {}; (q && q.docs || []).forEach(function (d) { var n = String((d.data() || {}).memberName || '').trim().toLowerCase(); if (n) BG.names[n] = 1; }); lgGo(); }, function () {}); } catch (e) {}
+      }
+      /* v86z : tag @pseudo dans le salon */
+      var me = ''; try { var mu = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser && !memberAuth.currentUser.isAnonymous) ? memberAuth.currentUser : null; me = mu ? String(mu.displayName || '').trim().toLowerCase() : ''; } catch (e) {}
+      var tagged = false;
+      lg.querySelectorAll('.lg-bub').forEach(function (bu) {
+        var raw = bu.getAttribute('data-tg86');
+        if (raw === null) {
+          var txt = bu.textContent || '';
+          bu.setAttribute('data-tg86', '1');
+          if (/@[A-Za-z0-9_.\-]{2,30}/.test(txt) && !bu.querySelector('*')) {
+            bu.innerHTML = esc(txt).replace(/@([A-Za-z0-9_.\-]{2,30})/g, '<span class="hmx-tg86">@$1</span>');
+          }
+        }
+        if (me && bu.closest('.lg-row.them')) bu.querySelectorAll('.hmx-tg86').forEach(function (t) { if (t.textContent.slice(1).toLowerCase() === me) tagged = true; });
+      });
+      var ch = lg.querySelector('.lg-chat'), pill = lg.querySelector('.hmx-tgp86');
+      if (tagged && ch && !pill && !lg.__hmxTgX) {
+        pill = document.createElement('div'); pill.className = 'hmx-tgp86';
+        pill.innerHTML = '<span>🔔 ' + T('Tu as été tagué dans le salon', 'You were tagged in the lounge') + '</span><button type="button" aria-label="' + T('Fermer', 'Close') + '">✕</button>';
+        pill.querySelector('button').onclick = function () { lg.__hmxTgX = 1; pill.remove(); };
+        var lb = ch.querySelector('.lg-lbl'); if (lb) lb.after(pill); else ch.insertBefore(pill, ch.firstChild);
       }
       lg.querySelectorAll('.lg-row:not(.cr) .lg-who').forEach(function (w) {
         var t = w.firstChild && w.firstChild.nodeType === 3 ? w.firstChild.nodeValue.trim().toLowerCase() : '';
@@ -389,5 +414,5 @@
     try { salonChat86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '86v' };
+  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '86z' };
 })();

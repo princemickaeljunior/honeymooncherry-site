@@ -341,14 +341,19 @@
     var LO = "url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4%27/%3E%3Cpath d=%27M10 16l-4-4 4-4M6 12h9%27/%3E%3C/svg%3E\")";
     var s = document.createElement('style'); s.id = 'hmx-b86s';
     s.textContent = [
-      B + '{justify-content:flex-start !important;gap:8px !important}',
+      B + '{display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important}',
+      B + ' > .hmx-cb{flex:0 0 100% !important}',
       B + ' #hm-cmenu-open{width:40px !important;min-width:40px !important;height:40px !important;padding:0 !important;flex:none !important;justify-content:center !important;' + GL + '}',
       B + ' #hm-cmenu-open .hm-smenu-word, ' + B + ' #hm-cmenu-open .hm-smenu-cur{display:none !important}',
       B + ' .hm-lang-pill{height:36px !important;padding:0 9px !important;font-size:12.5px !important;' + GL + '}',
       B + ' .hm-lang-pill .hm-lang-chev{display:none !important}',
       B + ' .lang-group, ' + B + ' .right{margin:0 !important;flex:none !important}',
+      B + ' > *, ' + B + ' .right > *{margin-left:0 !important;margin-right:0 !important;flex-grow:0 !important}',
+      B + ' .right{display:flex !important;align-items:center !important;gap:8px !important;margin-left:0 !important;justify-content:flex-start !important;width:auto !important}',
       B + ' #creator-logout{width:36px !important;min-width:36px !important;height:36px !important;padding:0 !important;font-size:0 !important;' + GL + ';background-image:' + LO + ' !important;background-repeat:no-repeat !important;background-position:center !important;background-size:18px 18px !important}',
-      B + ' #creator-logout *{display:none !important}'
+      B + ' #creator-logout *{display:none !important}',
+      /* v86u : menu « Salon des fans / Fan lounge » retiré (caché, pas supprimé) — ordi + mobile */
+      'html body #hmx-lg-menu#hmx-lg-menu{display:none !important}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
   }
@@ -359,5 +364,5 @@
     try { barre86sInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86s' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86u' };
 })();

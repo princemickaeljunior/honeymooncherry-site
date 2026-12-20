@@ -7,7 +7,8 @@
     ordiV23: { bloque: true, nom: 'v85m : ORDI — dashboard créatrice : l’ancienne page « Hello, … » ne réapparaît plus une fraction de seconde quand le tableau de bord se recharge (vu dans la vidéo du 18/12) — mobile inchangé' },
     dash86: { bloque: true, nom: 'v86p : MOBILE + ORDI (validé par Michael le 20/12, maquette C5) : menu « Mes jours de live / My live days » (planning affiché sur sa page) ; bouton rond LIVE avec croix dans Messages et le salon du tableau de bord ; cadre blanc « règle » retiré ; chaque page s’ouvre tout en haut. Retour arrière : bloque:false' },
     dash86q: { bloque: true, nom: 'v86q : MOBILE + ORDI (validé par Michael le 20/12, maquettes D4 D6 D7) : menu « Messages et salon » ; LIVE sous « Message all my fans » ; invitations PM à accepter ; liste « My private members » ; listes au design réseau social ; « Mes jours de live » en design Apple premium ; boutons Edit my info / Telegram en violet transparent. Retour arrière : bloque:false' },
-    barre86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : barre du haut du tableau de bord créatrice comme celle des membres (boutons ronds Menu, langue, déconnexion). Retour arrière : bloque:false' }
+    barre86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : barre du haut du tableau de bord créatrice comme celle des membres (boutons ronds Menu, langue, déconnexion). Retour arrière : bloque:false' },
+    formCr86: { bloque: true, nom: 'v86z4 : MOBILE + ORDI (validé par Michael le 21/12) : connexion créatrice et formulaire « Devenir modèle » au design Apple des membres, pleine largeur du cadre sur ordi, œil du mot de passe (barré = caché). Textes et conditions inchangés. Retour arrière : bloque:false' }
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85m : ménage ORDI — dashboard créatrice caché le temps d'être habillé (plus de flash de l'ancienne page « Hello ») */
@@ -359,12 +360,92 @@
     ].join('');
     (document.head || document.documentElement).appendChild(s);
   }
+
+  /* v86z4 : connexion créatrice + formulaire Devenir modèle, design Apple comme les membres (validé le 21/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function formCr86Init() {
+    if (!on('formCr86') || document.getElementById('hmx-fc86')) return;
+    var BG = 'radial-gradient(120% 60% at 50% 0%,#5b33b5,#22104d 70%)', SUB = '#c9b8f2', GL = 'rgba(255,255,255,.08)', BR = '1px solid rgba(255,255,255,.14)';
+    var CK = "url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E\")";
+    var GB = 'background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important';
+    var INP = 'background-color:rgba(0,0,0,.22) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:14px !important;color:#fff !important;box-shadow:none !important;font:500 16px -apple-system,Inter,system-ui,sans-serif !important';
+    var CG = 'html body #creator-gate#creator-gate', AP = 'html body #apply-modal#apply-modal';
+    var s = document.createElement('style'); s.id = 'hmx-fc86';
+    s.textContent = [
+      /* connexion créatrice */
+      CG + ', ' + CG + ' #creator-login-view{background:' + BG + ' !important;color:#fff !important;font-family:-apple-system,Inter,system-ui,sans-serif !important}',
+      CG + ' #creator-login-view{max-width:none !important;width:100% !important;box-sizing:border-box !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}',
+      CG + ' .hmx-cxtop, ' + CG + ' .hmx-cxhd{background:transparent !important;border:0 !important;box-shadow:none !important}',
+      CG + ' .hmx-cxbk .b, ' + CG + ' .hmx-cxpb{' + GB + '}',
+      CG + ' .hmx-cxhero .av{background:url(/hmx-salon-bonshommes.webp) center/contain no-repeat !important;border:0 !important;box-shadow:none !important;border-radius:0 !important}',
+      CG + ' .hmx-cxhero .av > *{display:none !important}',
+      CG + ' .hmx-cxhero .eb{color:' + SUB + ' !important;font:600 13px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.02em !important}',
+      CG + ' .hmx-cxhero .h2{font:800 28px/1.1 -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:-.02em !important;color:#fff !important}',
+      CG + ' .hmx-cxchip{background:none !important;border:0 !important;padding:0 !important;color:' + SUB + ' !important;justify-content:flex-start !important;font:600 14px Inter,system-ui,sans-serif !important}',
+      CG + ' .hmx-cxcard{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;box-shadow:none !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}',
+      CG + ' .hmx-cxlb{color:' + SUB + ' !important;font:600 12px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.02em !important;text-transform:none !important}',
+      CG + ' input::placeholder{color:#8f7fb8 !important}',
+      CG + ' .hmx-cpb{' + GB + ';border-radius:99px !important}',
+      CG + ' .hmx-cxnote{color:' + SUB + ' !important}',
+      CG + ' #creator-submit#creator-submit#creator-submit{background:#fff !important;background-image:none !important;color:#2a1660 !important;border:0 !important;border-radius:99px !important;height:52px !important;box-shadow:none !important;font:700 16px -apple-system,Inter,system-ui,sans-serif !important}',
+      CG + ' #creator-submit *{color:#2a1660 !important}',
+      CG + ' #creator-forgot-link, ' + CG + ' #creator-forgot-link *{color:#fff !important}',
+      CG + ' #show-creator-signup, ' + CG + ' #show-creator-signup *{color:#fff !important} ' + CG + ' .hmx-cxpre{color:' + SUB + ' !important}',
+      CG + ' .hmx-csec{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;box-shadow:none !important}',
+      /* formulaire Devenir modèle */
+      AP + '{background:' + BG + ' !important;color:#fff !important;max-width:none !important;width:100% !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;font-family:-apple-system,Inter,system-ui,sans-serif !important}',
+      AP + ' .hmx-qhd{background:transparent !important;border:0 !important;box-shadow:none !important}',
+      AP + ' #apply-back-btn, ' + AP + ' #apply-back-btn *{color:#fff !important} ' + AP + ' #apply-back-btn .hmx-bk{' + GB + '}',
+      AP + ' .hmx-qhero .hmx-qav{background:url(/hmx-salon-bonshommes.webp) center/contain no-repeat !important;border:0 !important;box-shadow:none !important;border-radius:0 !important}',
+      AP + ' .hmx-qhero .hmx-qav > *{display:none !important}',
+      AP + ' .hmx-qeb{color:' + SUB + ' !important;font:600 13px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.02em !important}',
+      AP + ' .hmx-qh2{font:800 23px/1.15 -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:-.02em !important;color:#fff !important}',
+      AP + ' #apply-modal-body{max-width:none !important;width:100% !important;box-sizing:border-box !important}',
+      AP + ' #apply-modal-body p, ' + AP + ' #apply-modal-body p *{color:' + SUB + ' !important}',
+      AP + ' #apply-modal-body > p:first-child, ' + AP + ' #apply-modal-body > p:first-child *{color:#fff !important}',
+      AP + ' .hmx-qfc{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;box-shadow:none !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}',
+      AP + ' label{color:' + SUB + ' !important;font:600 12px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.02em !important;text-transform:none !important}',
+      AP + ' input:not([type=checkbox]), ' + AP + ' textarea{' + INP + '}',
+      AP + ' input::placeholder, ' + AP + ' textarea::placeholder{color:#8f7fb8 !important}',
+      AP + ' .apply-toggle-row button{' + GB + ';border-radius:99px !important;background-image:none !important}',
+      AP + ' .apply-toggle-row button.active{background:#fff !important;color:#2a1660 !important;border-color:#fff !important}',
+      AP + ' .apply-legal-box{background:' + GL + ' !important;border:' + BR + ' !important;border-radius:22px !important;box-shadow:none !important;color:#fff !important}',
+      AP + ' .apply-legal-box *{color:#fff !important}',
+      AP + ' .member-check-row, ' + AP + ' .member-check-row *{color:#fff !important}',
+      AP + ' input[type=checkbox]{-webkit-appearance:none !important;appearance:none !important;width:22px !important;height:22px !important;border:1.5px solid rgba(255,255,255,.6) !important;background-color:transparent !important;background-image:none !important;border-radius:7px !important;cursor:pointer !important}',
+      AP + ' input[type=checkbox]:checked{background-color:#a855f7 !important;border-color:#a855f7 !important;background-image:' + CK + ' !important;background-position:center !important;background-repeat:no-repeat !important;background-size:16px 16px !important}',
+      AP + ' button[role=checkbox]{border:1.5px solid rgba(255,255,255,.6) !important;border-radius:7px !important;background:transparent !important;color:#fff !important}',
+      AP + ' button[role=checkbox][aria-checked=true]{background:#a855f7 !important;border-color:#a855f7 !important;color:#fff !important}',
+      AP + ' #apply-cancel{' + GB + ';border-radius:99px !important;background-image:none !important}',
+      AP + ' #apply-send#apply-send#apply-send{background:#fff !important;background-image:none !important;color:#2a1660 !important;border:0 !important;border-radius:99px !important;box-shadow:none !important;font:700 16px -apple-system,Inter,system-ui,sans-serif !important}',
+      AP + ' #apply-send *{color:#2a1660 !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var SV = function (d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var EYE_O = SV('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+    var EYE_X = SV('<path d="M2 12s3.5-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.5 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>');
+    var tick = function () {
+      /* œil : barré = mot de passe caché, ouvert = visible */
+      var inp = document.getElementById('creator-pass');
+      if (inp) {
+        var w = inp.closest('.member-pass-wrap') || inp.parentNode;
+        w.querySelectorAll('.member-eye-toggle').forEach(function (b) {
+          if (getComputedStyle(b).display === 'none') return;
+          var st = inp.type === 'password' ? 'x' : 'o';
+          if (b.getAttribute('data-e86') !== st) { b.setAttribute('data-e86', st); b.innerHTML = st === 'x' ? EYE_X : EYE_O; }
+          if (!b.__hmxE86) { b.__hmxE86 = 1; b.addEventListener('click', function () { setTimeout(function () { b.removeAttribute('data-e86'); tick(); }, 0); }); }
+        });
+      }
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+    tick();
+  }
   function start() {
     try { ord23Init(); } catch (e) {}
     try { dash86Init(); } catch (e) {}
     try { dash86qInit(); } catch (e) {}
     try { barre86sInit(); } catch (e) {}
+    try { formCr86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86w' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z4' };
 })();

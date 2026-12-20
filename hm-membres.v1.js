@@ -537,7 +537,8 @@
       'html body:has(#member-su-username) #hmx-qm .hmx-cxpb{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;box-shadow:none !important}',
       M + ' h3{display:block !important}',
       'html body:has(#member-su-username) #hmx-qm .hmx-qbk *{border-color:rgba(255,255,255,.25) !important;background:transparent !important;box-shadow:none !important;color:#fff !important}',
-      M + ' input[type=checkbox]{border:1.5px solid rgba(255,255,255,.55) !important;background:transparent !important;border-radius:7px !important;accent-color:#a855f7 !important}',
+      M + ' input[type=checkbox]{-webkit-appearance:none !important;appearance:none !important;border:1.5px solid rgba(255,255,255,.6) !important;background-color:transparent !important;background-image:none !important;border-radius:7px !important;cursor:pointer !important}',
+      M + ' input[type=checkbox]:checked{background-color:#a855f7 !important;border-color:#a855f7 !important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E") !important;background-position:center !important;background-repeat:no-repeat !important;background-size:16px 16px !important}',
       M + ' .hm-consent-row, ' + M + ' .hm-consent-row *{color:#fff !important}',
       M + ' #member-signup-back{width:38px !important;height:38px !important;padding:0 !important;border-radius:50% !important;background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;font-size:0 !important;justify-content:center !important}',
       M + ' #member-signup-back svg{width:18px !important;height:18px !important}',
@@ -703,14 +704,33 @@
       if (sp && sp.textContent !== t2) sp.textContent = t2;
     };
 
+    /* v86z2 : un clic dans un menu ferme les pages posées par-dessus (sinon la nouvelle page s’ouvre derrière) */
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('.member-tab, .my-tab-btn, #burger-panel .bs-row, #burger-panel .bs-home, #hm-mmenu-open, #hm-cmenu-open, #burger-menu-btn');
+      if (!t || t.getAttribute('data-bs') === 'hmx-signup86') return;
+      closeQ(); ['hmx-pm86', 'hmx-plq', 'hmx-pl86p'].forEach(function (x) { var o = document.getElementById(x); if (o) o.remove(); });
+    }, true);
+    /* v86z2 : œil du mot de passe — œil ouvert = mot de passe visible, œil barré = caché */
+    var EYE_O = SV('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', 'currentColor', 18);
+    var EYE_X = SV('<path d="M2 12s3.5-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.5 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>', 'currentColor', 18);
+    var eyes = function () {
+      document.querySelectorAll('#member-modal-body .member-pass-wrap').forEach(function (w) {
+        var inp = w.querySelector('input'), b = w.querySelector('.member-eye-toggle'); if (!inp || !b) return;
+        var st = inp.type === 'password' ? 'x' : 'o';
+        if (b.getAttribute('data-e86') !== st) { b.setAttribute('data-e86', st); b.innerHTML = st === 'x' ? EYE_X : EYE_O; }
+        if (!b.__hmxE86) { b.__hmxE86 = 1; b.addEventListener('click', function () { setTimeout(function () { b.removeAttribute('data-e86'); eyes(); }, 0); }); }
+      });
+    };
     var tick = function () {
       menuTick();
+      eyes();
+      if (Q && !document.getElementById('member-su-username')) closeQ();
       var su = document.getElementById('member-su-username');
       if (su) {
         var body = document.getElementById('member-modal-body');
         if (body && !body.querySelector('.hmx-i86l')) { var h3 = body.querySelector('h3'); if (h3) { var im = document.createElement('img'); im.className = 'hmx-i86l'; im.src = '/hmx-salon-bonshommes.webp'; im.alt = 'HoneymoonCherry'; h3.parentNode.insertBefore(im, h3); } }
         if (!A.done && !Q && !su.__hmxQ86) { su.__hmxQ86 = 1; openQ(); }
-      } else if (Q && !document.getElementById('member-shell')) closeQ();
+      }
       var u = null; try { u = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser && !memberAuth.currentUser.isAnonymous) ? memberAuth.currentUser : null; } catch (e) {}
       if (u) { saveA(u); bdTick(u); }
     };
@@ -734,5 +754,5 @@
     try { inscription86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z2' };
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>/* v86y : mise à jour forcée — si /version.json annonce une version plus récente que cette page, la page se recharge avec ?v= (méthode v). */(function(){var V='86z4';try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+<script>/* v86y : mise à jour forcée — si /version.json annonce une version plus récente que cette page, la page se recharge avec ?v= (méthode v). */(function(){var V='86z5';try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>HoneymoonCherry</title>
 <meta name="robots" content="noindex">
@@ -126,11 +126,30 @@ html.dk86m #hm-right .lk button{background:none;border:0;padding:0 4px;color:#d8
 html.dk86m #hm-right .lk button:hover{color:#fff;text-decoration:underline}
 html.dk86m #hm-right .lk i{font-style:normal;color:rgba(216,200,255,.5)}
 @media (max-width:1240px){html.dk86m #hm-right{display:none}}
+/* v86z5 (21/12/2026, validé par Michael) : ORDI — liens du bas (CGU…) + HONEYMOONCHERRY 2026 en bas du menu de gauche ; téléphone et phrase réduits en haut à droite ; teasers des créatrices dans la colonne de droite ; interrupteur HM_ORDI86Z5
+   RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+html.dk86z5 #hm-side{display:flex !important;flex-direction:column !important}
+html.dk86z5 #hm-side .lk{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;line-height:1.9;text-align:left}
+html.dk86z5 #hm-side .lk button{background:none;border:0;padding:0 3px;color:#d8c8ff;font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+html.dk86z5 #hm-side .lk button:hover{color:#fff;text-decoration:underline}
+html.dk86z5 #hm-side .lk i{font-style:normal;color:rgba(216,200,255,.5)}
+html.dk86z5 #hm-side .yr{margin-top:10px;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.18em;color:#fff}
+html.dk86z5 #hm-right{pointer-events:auto}
+html.dk86z5 #hm-right h2{top:22px !important;left:96px !important;right:20px !important;font:900 16px/1.25 Georgia,"Times New Roman",serif !important;text-align:left !important}
+html.dk86z5 #hm-ph{top:16px !important;left:calc(50% + 260px + 18px) !important;margin:0 !important;transform:scale(.26) !important;transform-origin:top left !important;animation:none !important}
+html.dk86z5 #hm-tz{position:absolute;left:20px;right:20px;top:118px;bottom:18px;overflow:auto;scrollbar-width:thin}
+html.dk86z5 #hm-tz .k{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#c9b8f2;margin:0 2px 10px}
+html.dk86z5 #hm-tz .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.dk86z5 #hm-tz .c{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/14;background:#2a1660;border:1px solid rgba(255,255,255,.14);cursor:pointer;padding:0}
+html.dk86z5 #hm-tz .c video,html.dk86z5 #hm-tz .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+html.dk86z5 #hm-tz .c b{position:absolute;left:8px;right:8px;bottom:8px;font:700 13px Inter,system-ui,sans-serif;color:#fff;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+html.dk86z5 #hm-tz .c i{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px}
+html.dk86z5 #hm-tz .no{color:#c9b8f2;font:500 14px Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
 <div id="hm-side"><img class="lg" src="logo-honeymooncherry-hc.webp" alt="HoneymoonCherry"><div class="t"></div><div class="sc"></div></div>
-<div id="hm-right"><h2 aria-hidden="true"></h2><div class="lk"></div></div>
+<div id="hm-right"><h2 aria-hidden="true"></h2><div class="lk"></div><div id="hm-tz"></div></div>
 <div id="hm-ph" aria-hidden="true"><div class="ph"><i></i><b></b></div>
   <div class="v a1"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
   <div class="v a2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="9" x2="21" y2="9"/><polygon points="10 12 16 15.5 10 19" fill="currentColor"/></svg></div>
@@ -144,7 +163,7 @@ html.dk86m #hm-right .lk i{font-style:normal;color:rgba(216,200,255,.5)}
   var PAGE = /[?&]p=agence\b/.test(location.search) ? 'agence.html' : 'index.html';
   var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
-  fr.src = PAGE + '?' + ['app=1', 'v=86z4'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
+  fr.src = PAGE + '?' + ['app=1', 'v=86z5'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
 
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;
@@ -206,12 +225,29 @@ html.dk86m #hm-right .lk i{font-style:normal;color:rgba(216,200,255,.5)}
   setInterval(draw, 700);
   /* v86o : liens du bas du site recopiés sous le téléphone (un clic = le vrai lien du site) */
   var lkSig = '';
-  setInterval(function () { try { var box = document.querySelector('#hm-right .lk'); if (!box) return; var d = fr.contentDocument; if (!d) return;
+  setInterval(function () { try { var box = document.querySelector('#hm-side .lk') || document.querySelector('#hm-right .lk'); if (!box) return; var d = fr.contentDocument; if (!d) return;
     var row = d.querySelector('#vitrine-shell .vitrine-legal-row') || d.querySelector('.vitrine-legal-row'); var L = row ? [].slice.call(row.querySelectorAll('.vitrine-legal-link')).filter(function (b) { return d.defaultView.getComputedStyle(b).display !== 'none'; }) : []; var sig = L.map(function (b) { return (b.textContent || '').trim(); }).join('|'); if (sig === lkSig) return; lkSig = sig; box.textContent = '';
     L.forEach(function (b, i) { if (i) { var dot = document.createElement('i'); dot.textContent = ' · '; box.appendChild(dot); } var x = document.createElement('button'); x.type = 'button'; x.textContent = (b.textContent || '').trim(); x.addEventListener('click', function () { try { b.click(); } catch (e) {} }); box.appendChild(x); }); } catch (e) {} }, 700);
   /* v86m : grande phrase au-dessus du téléphone, dans la langue du site */
   setInterval(function () { try { var h = document.querySelector('#hm-right h2'); if (!h) return; var d = fr.contentDocument, w = d && d.defaultView, en = !!(d && (d.documentElement.lang === 'en' || (w && w.LANG === 'en')));
     var t = en ? 'Come and follow the live shows of your <em>favourite creators</em>.' : 'Venez suivre le live de vos <em>créatrices préférées</em>.'; if (h.innerHTML !== t) h.innerHTML = t; } catch (e) {} }, 700);
+
+  /* v86z5 : liens du bas dans le menu de gauche + HONEYMOONCHERRY 2026 ; teasers des créatrices à droite */
+  var HM_ORDI86Z5 = true;
+  if (HM_ORDI86Z5) {
+    document.documentElement.classList.add('dk86z5');
+    (function () { var lk = document.querySelector('#hm-right .lk'), side = document.getElementById('hm-side'); if (lk && side) { side.appendChild(lk); var yr = document.createElement('div'); yr.className = 'yr'; yr.textContent = 'HONEYMOONCHERRY 2026'; side.appendChild(yr); } })();
+    var tzSig = '';
+    setInterval(function () { try {
+      var box = document.getElementById('hm-tz'); if (!box) return; var w = fr.contentWindow, d = fr.contentDocument; if (!w || !d) return;
+      var en = d.documentElement.lang === 'en' || w.LANG === 'en';
+      var R = []; try { R = (w.eval('typeof roster !== "undefined" ? roster : []') || []).filter(function (m) { return m && m.teaserUrl && m.teaserVisible; }); } catch (e) { R = []; }
+      var sig = (en ? 'en' : 'fr') + '|' + R.map(function (m) { return m.id + ':' + m.teaserUrl; }).join(','); if (sig === tzSig) return; tzSig = sig;
+      var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      box.innerHTML = '<div class="k">' + (en ? 'CREATORS’ TEASERS' : 'TEASERS DES CRÉATRICES') + '</div>' + (R.length ? '<div class="gr">' + R.map(function (m) { var u = esc(m.teaserUrl); return '<button type="button" class="c" data-id="' + esc(m.id) + '">' + (m.teaserType === 'photo' ? '<img src="' + u + '" alt="" loading="lazy">' : '<video src="' + u + '" muted playsinline loop autoplay preload="metadata"></video>') + '<i>▶</i><b>' + esc(m.name || '') + '</b></button>'; }).join('') + '</div>' : '<div class="no">' + (en ? 'Creators’ teasers are coming soon.' : 'Les teasers des créatrices arrivent bientôt.') + '</div>');
+      box.querySelectorAll('.c').forEach(function (c) { c.addEventListener('click', function () { try { w.openVitrine(c.getAttribute('data-id')); } catch (e) {} }); });
+    } catch (e) {} }, 1500);
+  }
   /* téléphone : 2 tours puis il s'arrête ; repart au passage de la souris */
   var ph = document.getElementById('hm-ph'); ph.addEventListener('mouseenter', function () { ph.classList.add('re'); }); ph.addEventListener('mouseleave', function () { ph.classList.remove('re'); });
 })();

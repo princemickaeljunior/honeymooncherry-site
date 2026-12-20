@@ -18,6 +18,7 @@
     lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
     lot86w: { bloque: true, nom: 'v86w : MOBILE + ORDI (validé par Michael le 20/12) : fenêtre de déconnexion (créatrices et membres) avec le logo des 3 bonshommes ; page d’une photo sans la flèche de partage. Retour arrière : bloque:false' },
     inscription86: { bloque: true, nom: 'v86z : MOBILE + ORDI (validé par Michael le 20/12, maquettes S1 S2 Q1–Q5) : inscription membre en design Apple (pleine largeur sur ordi), « Créer un compte membre » dans le menu, 5 questions avant le formulaire (anniversaire 18+, créatrices aimées, comment il a connu le site, ce qu’il cherche, rappels de live), rappel d’anniversaire dans son compte. Retour arrière : bloque:false' },
+    teasers86: { bloque: true, nom: 'v86z5 : MOBILE (validé par Michael le 21/12) : bouton « Teasers » à la place du bouton de langue dans le header (ouvre les teasers des créatrices) ; bouton de langue déplacé dans le hero, au-dessus du téléphone. Sur ordi, les teasers sont dans la colonne de droite. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -698,6 +699,19 @@
       }
       var want = logged ? 'none' : '';
       if (r.style.display !== want) r.style.display = want;
+      /* v86z5 : « Devenir modèle » réapparaît dans le menu */
+      var ra = rows.querySelector('[data-bs="hmx-apply86"]');
+      if (!ra) {
+        ra = join.cloneNode(true); ra.setAttribute('data-bs', 'hmx-apply86'); ra.removeAttribute('id'); ra.style.display = '';
+        var st2 = ra.querySelector('.bs-st'); if (st2) { st2.style.background = 'linear-gradient(145deg,#f8c96a,#d28a22)'; st2.innerHTML = SV('<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>', '#fff', 20); }
+        ra.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); try { if (typeof closeBurgerMenu === 'function') closeBurgerMenu(); } catch (er) {} var o = document.getElementById('burger-apply-model'); if (o) o.click(); else { try { openApplyModal(); } catch (er) {} } }, true);
+        r.after(ra);
+      }
+      if (ra.style.display !== want) ra.style.display = want;
+      var ab = ra.querySelector('.bs-tx b'), as = ra.querySelector('.bs-tx span');
+      var a1 = T('Devenir modèle', 'Apply to become a model'), a2 = T('Postuler pour rejoindre les créatrices', 'Apply to join the creators');
+      if (ab && ab.textContent !== a1) ab.textContent = a1;
+      if (as && as.textContent !== a2) as.textContent = a2;
       var b = r.querySelector('.bs-tx b'), sp = r.querySelector('.bs-tx span');
       var t1 = T('Créer un compte membre', 'Create a member account'), t2 = T('Gratuit, en 1 minute', 'Free, in 1 minute');
       if (b && b.textContent !== t1) b.textContent = t1;
@@ -810,6 +824,66 @@
     new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
     go();
   }
+
+  /* v86z5 : teasers des créatrices (mobile) + langue dans le hero — validé le 21/12/2026. RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function teasers86Init() {
+    if (!on('teasers86') || document.getElementById('hmx-tz86css')) return;
+    var desk = false; try { desk = window.parent !== window && !!window.parent.document.getElementById('hm-right'); } catch (e) {}
+    if (desk) return; /* sur ordi : teasers dans la colonne de droite (desktop.html) */
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>';
+    var s = document.createElement('style'); s.id = 'hmx-tz86css';
+    s.textContent = [
+      '@media (max-width:1023px){',
+      'html body #vitrine-shell .topbar .hm-lang.hm-lang-topbar{display:none !important}',
+      'html body #vitrine-shell .hero.hmx-ah-h{position:relative}',
+      'html body #vitrine-shell#vitrine-shell .hero.hmx-ah-h > .hm-lang.hm-lang-topbar.hmx-lh86{display:block !important;visibility:visible !important;opacity:1 !important;position:absolute !important;top:2px;right:12px;z-index:6;margin:0 !important}',
+      'html body #vitrine-shell .hero.hmx-ah-h > .hm-lang.hmx-lh86 .hm-lang-pill{height:28px !important;min-height:0 !important;padding:0 10px !important;font-size:12px !important}',
+      '#hmx-tzb86{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;margin-left:auto}',
+      '}',
+      '@media (min-width:1024px){#hmx-tzb86{display:none !important}}',
+      '#hmx-tz86{position:fixed;inset:0;z-index:2147482300;overflow:auto;background:radial-gradient(120% 60% at 50% 0%,#5b33b5,#22104d 70%);color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      '#hmx-tz86 .hd{display:flex;align-items:center;gap:12px;padding:14px 16px}',
+      '#hmx-tz86 .bk{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}',
+      '#hmx-tz86 h1{margin:0;font:800 20px -apple-system,Inter,system-ui,sans-serif}',
+      '#hmx-tz86 .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 24px}',
+      '.hmx-tzc{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/14;background:#2a1660;border:1px solid rgba(255,255,255,.14);cursor:pointer;padding:0}',
+      '.hmx-tzc video, .hmx-tzc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
+      '.hmx-tzc b{position:absolute;left:8px;right:8px;bottom:8px;font:700 13px Inter,system-ui,sans-serif;color:#fff;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.6)}',
+      '.hmx-tzc i{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px}',
+      '#hmx-tz86 .no{padding:20px 16px;color:#c9b8f2;font-size:15px}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var list = function () { return (typeof roster !== 'undefined' && roster || []).filter(function (m) { return m && m.teaserUrl && m.teaserVisible; }); };
+    window.hmxTeaserCards = function (L) {
+      return L.map(function (m) { var u = esc(m.teaserUrl); return '<button type="button" class="hmx-tzc" data-tz="' + esc(m.id) + '">' + (m.teaserType === 'photo' ? '<img src="' + u + '" alt="" loading="lazy">' : '<video src="' + u + '" muted playsinline loop preload="metadata"></video>') + '<i>▶</i><b>' + esc(m.name || '') + '</b></button>'; }).join('');
+    };
+    var openTz = function () {
+      var o = document.getElementById('hmx-tz86'); if (o) o.remove();
+      o = document.createElement('div'); o.id = 'hmx-tz86'; o.setAttribute('role', 'dialog');
+      var L = list();
+      o.innerHTML = '<div class="hd"><button type="button" class="bk" aria-label="' + T('Retour', 'Back') + '">‹</button><h1>' + T('Teasers des créatrices', 'Creators’ teasers') + '</h1></div>' + (L.length ? '<div class="gr">' + window.hmxTeaserCards(L) + '</div>' : '<div class="no">' + T('Les teasers des créatrices arrivent bientôt.', 'Creators’ teasers are coming soon.') + '</div>');
+      document.body.appendChild(o);
+      o.querySelector('.bk').onclick = function () { o.remove(); };
+      o.querySelectorAll('.hmx-tzc').forEach(function (c) {
+        var v = c.querySelector('video'); if (v) { try { v.play().catch(function () {}); } catch (e) {} }
+        c.onclick = function () { var id = c.getAttribute('data-tz'); o.remove(); try { if (typeof openVitrine === 'function') openVitrine(id); } catch (e) {} };
+      });
+    };
+    var tick = function () {
+      var tb = document.querySelector('#vitrine-shell .topbar'); if (!tb) return;
+      var b = document.getElementById('hmx-tzb86');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'hmx-tzb86'; b.onclick = openTz; tb.appendChild(b); }
+      var lb = PLAY + '<span>' + T('Teasers', 'Teasers') + '</span>'; if (b.getAttribute('data-k') !== (FR() ? 'fr' : 'en')) { b.setAttribute('data-k', FR() ? 'fr' : 'en'); b.innerHTML = lb; }
+      if (window.innerWidth < 1024) {
+        var lg = document.querySelector('#vitrine-shell .hm-lang.hm-lang-topbar'), hero = document.querySelector('#vitrine-shell .hero.hmx-ah-h');
+        if (lg && hero && lg.parentNode !== hero) { lg.classList.add('hmx-lh86'); hero.appendChild(lg); }
+      }
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+    tick();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -824,7 +898,8 @@
     try { lot86vInit(); } catch (e) {}
     try { lot86wInit(); } catch (e) {}
     try { inscription86Init(); } catch (e) {}
+    try { teasers86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z3' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z5' };
 })();

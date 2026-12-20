@@ -199,6 +199,7 @@
       /* Spot public : sans Reels ni Main reel */
       M + ' [data-hmx-s2="rl"], ' + M + ' [data-hmx-s2p="pro"] > .s2lb, ' + M + ' [data-hmx-s2p="pro"] > .s2main{display:none !important}',
       /* Règles du site : recueil de lois */
+      'html body #hmx-mt-rules.hmx-l86 > .hm-tab-lbl, html body #hmx-mt-rules.hmx-l86 .hm-tab-lbl{display:none !important} html body #hmx-mt-rules .hmx-lbl86{flex:1 1 auto;min-width:0;text-align:left}',
       M + ' .hmx-lc86 .ti{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#f0a4c8;margin:18px 2px 8px}',
       M + ' .hmx-lc86 .ar{border:1px solid rgba(233,213,255,.16);background:rgba(255,255,255,.06);border-radius:16px;padding:12px 14px;margin:0 0 10px}',
       M + ' .hmx-lc86 .ar b{display:block;font-size:.95rem;margin:0 0 4px} ' + M + ' .hmx-lc86 .ar p{margin:0;line-height:1.55;text-align:justify;hyphens:auto;opacity:.9}',
@@ -239,7 +240,9 @@
         '<div class="ti">' + T('TITRE II · CADRE LÉGAL ET PRATIQUES INTERDITES', 'TITLE II · LEGAL FRAMEWORK AND PROHIBITED PRACTICES') + '</div>' + B.map(art).join('') +
         '<div class="lgd">' + T('Textes officiels', 'Official texts') + ' : ' + D.map(function (x) { return '<button type="button" data-hmx-doc86="' + x[0] + '">' + x[1] + '</button>'; }).join(' · ') + '</div></div>';
     };
-    var lbl = function () { var l = document.querySelector('#hmx-mt-rules .hm-tab-lbl'), t = T('Règles du site', 'Site rules'); if (l && l.textContent !== t) l.textContent = t; };
+    /* v86p : le libellé d'origine n'est plus réécrit (il était remis par un autre script → boucle sans fin = pages qui tremblent) ; un libellé à part est affiché à sa place */
+    var lbl = function () { var b = document.getElementById('hmx-mt-rules'); if (!b) return; var o = b.querySelector('.hm-tab-lbl'); if (!o) return; var n = b.querySelector('.hmx-lbl86');
+      if (!n) { n = document.createElement('span'); n.className = 'hmx-lbl86'; o.parentNode.insertBefore(n, o.nextSibling); } var t = T('Règles du site', 'Site rules'); if (n.textContent !== t) n.textContent = t; if (!b.classList.contains('hmx-l86')) b.classList.add('hmx-l86'); };
     var swap = function () {
       lbl();
       var el = document.getElementById('hmx-mpt'); if (!el) return;
@@ -432,5 +435,5 @@
     try { lot86oInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86o' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86p' };
 })();

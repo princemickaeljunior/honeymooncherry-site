@@ -10,6 +10,7 @@
     visionneuse27: { bloque: true, nom: 'v85p : ORDI — visionneuse d’un média : quand on ouvre les commentaires (icône message), la photo et ses icônes se décalent à gauche et ne sont plus couvertes par le panneau' },
     salonSansDecor30: { bloque: true, nom: 'v85t : MOBILE + ORDI — salon des fans : bouton flèche « Décor de mon salon » en haut à droite retiré (caché, pas supprimé)' },
     diag29: { bloque: true, nom: 'v85q : outil de diagnostic, actif SEULEMENT avec ?diag=1 dans l’adresse : note pendant 12 s tout ce qui bouge sur la page (sans rien changer) et affiche un rapport à copier' },
+    profil86: { bloque: true, nom: 'v86p : MOBILE + ORDI (validé par Michael le 20/12, maquettes C1 à C4) : page de la créatrice sans « Talk to her », « Her subscription » ni Reels ; Follow + Like sous le texte ; planning de ses lives dessous ; salon : titres en blanc, bouton « PM her » + page d’attente, accueil du salon aux couleurs du site, bande du lien et décor retirés pour les visiteurs, entrée sans clignotement. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85l : ménage ORDI — Explorer reste caché le temps de se construire (plus de saut du haut de page) */
@@ -94,6 +95,104 @@
     s.textContent = 'html body #hmx-lounge .lg-dcb{display:none !important}';
     (document.head || document.documentElement).appendChild(s);
   }
+
+  /* v86p : page de la créatrice + salon (validé le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function profil86Init() {
+    if (!on('profil86') || document.getElementById('hmx-p86-css')) return;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var G = 'linear-gradient(90deg,#ec4899,#8b5cf6)', SUB = '#c9b8f2', BRD = 'rgba(233,213,255,.18)';
+    var s = document.createElement('style'); s.id = 'hmx-p86-css';
+    s.textContent = [
+      /* page de la créatrice */
+      '#vitrine-room-body .hmx-ig{display:flex !important;flex-direction:column !important}',
+      '#vitrine-room-body .hmx-ig > .hmx-ig-hd{order:1} #vitrine-room-body .hmx-ig > .hmx-ig-bio{order:2} #vitrine-room-body .hmx-ig > .hmx-ig-bn{order:3} #vitrine-room-body .hmx-ig > .hmx-pl86{order:4} #vitrine-room-body .hmx-ig > .hmx-ig-hl{order:5} #vitrine-room-body .hmx-ig > .hmx-ig-ch{order:6}',
+      '#vitrine-room-body .hmx-ig [data-ig="sub"], #vitrine-room-body .hmx-ig [data-ig="chat"], #vitrine-room-body .hmx-ig [data-ig="reels"]{display:none !important}',
+      'html body #vitrine-room #vitrine-room-body .hmx-ig .hmx-ig-ch button[data-ig="sub"], html body #vitrine-room #vitrine-room-body .hmx-ig .hmx-ig-bn button[data-ig="chat"]{display:none !important}',
+      'html body #vitrine-room #vitrine-room-body .hmx-ig > .hmx-ig-bn > button.f{background:' + G + ' !important;border:0 !important;color:#fff !important}',
+      '#vitrine-room-body .hmx-ly-act [data-go="sub"], #vitrine-room-body .hmx-ly-act [data-go="chat"]{display:none !important} #vitrine-room-body .hmx-ly-act:not(:has(> :not([data-go="sub"]):not([data-go="chat"]))){display:none !important}',
+      '#vitrine-room-body .hmx-ig .hmx-ig-ch:not(:has(> button:not([data-ig="sub"]):not([hidden]))){display:none !important}',
+      '#vitrine-room-body .hmx-ig > .hmx-ig-bn{display:grid !important;grid-template-columns:minmax(0,1fr) 52px !important;gap:10px !important;align-items:stretch}',
+      '#vitrine-room-body .hmx-ig > .hmx-ig-bn > .lk{width:52px !important;min-width:52px !important}',
+      '.hmx-pl86{margin:16px 0 0;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid ' + BRD + ';padding:16px;color:#fff;font-family:Inter,system-ui,sans-serif}',
+      '.hmx-pl86 .k{font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#f0a4c8}',
+      '.hmx-pl86 .ls{display:grid;gap:8px;margin-top:12px}',
+      '.hmx-pl86 .r{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#2a1660;border-radius:12px;padding:10px 12px;font-size:14px}',
+      '.hmx-pl86 .r small{color:' + SUB + ';white-space:nowrap} .hmx-pl86 .ok{font-size:11px;font-weight:800;color:#34d399;border:1px solid #34d399;border-radius:99px;padding:3px 8px;white-space:nowrap}',
+      '.hmx-pl86 .no{font-size:14px;color:' + SUB + ';margin-top:10px} .hmx-pl86 .nt{margin:12px 0 0;font-size:13px;line-height:1.5;color:' + SUB + ';text-align:justify;hyphens:auto}',
+      /* salon : titres blancs, PM, accueil aux couleurs du site */
+      '#hmx-lounge .lg-rph em, #hmx-lounge .lg-lbl{color:#fff !important}',
+      '#hmx-lounge{animation:hmxLg86 .26s ease .1s both} @keyframes hmxLg86{from{opacity:0}to{opacity:1}}',
+      '#hmx-lounge:not(:has(.lg-pin-ed)) .lg-pin.hmx-pin2{display:none !important}',
+      '#hmx-lounge:not(:has(.lg-pin-ed))::before{display:none !important}',
+      '.hmx-pm86b{flex:none;margin-left:auto;border:0;border-radius:99px;padding:9px 16px;background:' + G + ';color:#fff;font:800 13px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}',
+      '#hmx-pm86{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(170deg,#2a1260,#160a33);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:auto}',
+      '#hmx-pm86 .hd{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;background:#24124f;border-bottom:1px solid rgba(255,255,255,.12)}',
+      '#hmx-pm86 .bk{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:18px;cursor:pointer}',
+      '#hmx-pm86 .bd{max-width:420px;margin:90px auto 0;padding:0 24px;text-align:center}',
+      '#hmx-pm86 .av{width:84px;height:84px;border-radius:50%;border:3px solid #f472b6;display:inline-flex;align-items:center;justify-content:center;font:900 32px Georgia,serif;background:#5b2f9e}',
+      '#hmx-pm86 h2{font:900 24px/1.2 Georgia,"Times New Roman",serif;margin:18px 0 8px} #hmx-pm86 p{color:' + SUB + ';line-height:1.6;font-size:15px}',
+      '#hmx-pm86 .ba{margin-top:22px;width:100%;border:1px solid rgba(233,213,255,.35);border-radius:99px;padding:13px;background:none;color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}',
+      '#room-tab-panel-chat .lg-hero{background:linear-gradient(160deg,rgba(124,58,237,.45),rgba(236,72,153,.12) 60%,rgba(255,255,255,.03)) !important;border:1px solid rgba(233,213,255,.16) !important;color:#fff !important;box-shadow:none !important}',
+      '#room-tab-panel-chat .lg-hero h3, #room-tab-panel-chat .lg-hero li, #room-tab-panel-chat .lg-hero li span{color:#fff !important}',
+      '#room-tab-panel-chat .lg-hero .lg-hs, #room-tab-panel-chat .lg-hero .lg-hrt, #room-tab-panel-chat .lg-hero .lg-hpm{color:' + SUB + ' !important}',
+      '#room-tab-panel-chat .lg-hero .lg-hbadge{background:rgba(255,255,255,.05) !important;border:1px solid ' + BRD + ' !important;color:' + SUB + ' !important}',
+      '#room-tab-panel-chat .lg-hero .lg-enter{background:' + G + ' !important;color:#fff !important;border:0 !important;box-shadow:0 8px 20px rgba(236,72,153,.25) !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var fmtD = function (d) { try { var x = new Date(d + 'T12:00:00'); return x.toLocaleDateString(FR() ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
+    var cache = {};
+    var planH = function (m, L) {
+      var nm = esc(m.name || ''), now = new Date().toISOString().slice(0, 10);
+      var F = (L || []).filter(function (x) { return x && x.d && x.d >= now; }).sort(function (a, b) { return (a.d + a.a).localeCompare(b.d + b.a); }).slice(0, 8);
+      return '<div class="k">📅 ' + T('MES JOURS DE LIVE', 'MY LIVE DAYS') + '</div>' +
+        (F.length ? '<div class="ls">' + F.map(function (x) { return '<div class="r"><span><b>' + esc(fmtD(x.d)) + '</b> · ' + esc(x.a || '') + (x.b ? ' – ' + esc(x.b) : '') + '</span>' + (x.ok ? '<span class="ok">✓ ' + T('Confirmé par ', 'Confirmed by ') + nm + '</span>' : '<small>' + esc(x.p || '') + '</small>') + '</div>'; }).join('') + '</div>'
+          : '<div class="no">' + T('Aucun live prévu pour le moment.', 'No live scheduled yet.') + '</div>') +
+        '<p class="nt">' + (FR() ? 'Ceci est un planning. En cas d’imprévu, ' + nm + ' vous préviendra dans le chat du salon.' : 'This is a schedule. If anything unexpected comes up, ' + nm + ' will let you know in the lounge chat.') + '</p>';
+    };
+    var load = function (id, cb) {
+      if (cache[id] && Date.now() - cache[id].t < 60000) return cb(cache[id].L);
+      try { db.collection('profiles').doc(id).get().then(function (d) { var L = (d && d.exists && (d.data() || {}).liveSchedule) || []; cache[id] = { t: Date.now(), L: L }; cb(L); }).catch(function () { cb([]); }); } catch (e) { cb([]); }
+    };
+    window.__hmxPlanCache = cache;
+    var pmOpen = function (m) {
+      var o = document.getElementById('hmx-pm86'); if (o) o.remove();
+      o = document.createElement('div'); o.id = 'hmx-pm86'; o.setAttribute('role', 'dialog');
+      var nm = esc(m.name || '');
+      o.innerHTML = '<div class="hd"><button type="button" class="bk" aria-label="' + T('Retour', 'Back') + '">‹</button><b>PM · ' + nm + '</b></div><div class="bd"><span class="av">' + esc(String(m.name || '?').charAt(0).toUpperCase()) + '</span>' +
+        '<h2>' + (FR() ? 'En attente de l’autorisation de ' + nm : 'Waiting for ' + nm + '’s permission') + '</h2>' +
+        '<p>' + T('Attends l’autorisation de la modèle pour lui parler en privé. Tu seras prévenu dès qu’elle accepte.', 'Please wait for the model’s permission to talk to her in private. You will be notified as soon as she accepts.') + '</p>' +
+        '<button type="button" class="ba">' + T('Retour au salon', 'Back to the lounge') + '</button></div>';
+      var cl = function () { o.remove(); };
+      o.querySelector('.bk').onclick = cl; o.querySelector('.ba').onclick = cl;
+      document.body.appendChild(o);
+    };
+    var tick = function () {
+      /* page de la créatrice : planning sous Follow + Like */
+      var ig = document.querySelector('#vitrine-room-body .hmx-ig');
+      if (ig) {
+        var id = String(ig.getAttribute('data-k') || '').split('|')[0], m = (typeof roster !== 'undefined' && roster || []).find(function (x) { return x && x.id === id; }) || {};
+        var pl = ig.querySelector(':scope > .hmx-pl86');
+        if (!pl) { pl = document.createElement('div'); pl.className = 'hmx-pl86'; ig.appendChild(pl); }
+        var key = id + '|' + FR() + '|' + (cache[id] ? cache[id].t : 0);
+        if (pl.getAttribute('data-k') !== key) { pl.setAttribute('data-k', key); pl.innerHTML = planH(m, cache[id] ? cache[id].L : []); if (!cache[id] && id) load(id, function () { go(); }); }
+      }
+      /* PM her dans la barre du salon (visiteurs et membres) */
+      var lg = document.getElementById('hmx-lounge');
+      if (lg && !lg.querySelector('.lg-pin-ed')) {
+        var bar = lg.querySelector('.lg-bar');
+        if (bar && !bar.querySelector('.hmx-pm86b')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'hmx-pm86b'; b.textContent = '✉ ' + T('PM', 'PM her'); bar.appendChild(b);
+          b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var fav = document.querySelector('#vitrine-room-body .room-fav-btn'), pid = fav && fav.getAttribute('data-id'); var mm = (typeof roster !== 'undefined' && roster || []).find(function (x) { return x && x.id === pid; }) || { name: (lg.querySelector('.lg-tt') || {}).textContent || '' }; pmOpen(mm); }; }
+        var pb = bar && bar.querySelector('.hmx-pm86b'); if (pb) { var pt = '✉ ' + T('PM', 'PM her'); if (pb.textContent !== pt) pb.textContent = pt; }
+      }
+      /* accueil du salon : « PM » au lieu de « Talk to her » */
+      var hp = document.querySelector('#room-tab-panel-chat .lg-hero .lg-hpm');
+      if (hp) { var ht = T('Envie d’un moment rien qu’à vous ? « PM » dans le salon : elle te répond en privé.', 'Want a moment just between you two? “PM her” in the lounge: she replies in private.'); if (hp.textContent !== ht) hp.textContent = ht; }
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
+    go();
+  }
   function start() {
     try { salon30Init(); } catch (e) {}
     try { ord21Init(); } catch (e) {}
@@ -101,7 +200,8 @@
     try { diag29Init(); } catch (e) {}
     try { page26Init(); } catch (e) {}
     try { mv27Init(); } catch (e) {}
+    try { profil86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '85t' };
+  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '86p' };
 })();

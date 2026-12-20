@@ -9143,7 +9143,7 @@
       if (!on('pagesIg')) { var dsc = document.getElementById('member-tab-discover'); if (dsc && dsc.onclick) dsc.onclick = null; }
       var de = document.documentElement; if (!de.classList.contains('hmx-mvx')) de.classList.add('hmx-mvx');
       var sh = document.getElementById('member-shell'), bg = document.getElementById('hmx-mbg');
-      if (sh && (!bg || bg.parentNode !== sh)) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
+      if (sh && (!bg || (bg.parentNode !== sh && bg.parentNode !== document.getElementById('hm-mem-scroller')))) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }   /* v86p (20/12/2026) : le fond n'est plus remis en place sans arrêt (il était déplacé dans le cadre qui défile puis remis = page qui tremble) */
       return true;
     }
 
@@ -12238,7 +12238,7 @@
         if (bg) bg.remove();
         return;
       }
-      if (!bg || bg.parentNode !== sh) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }
+      if (!bg || (bg.parentNode !== sh && bg.parentNode !== document.getElementById('hm-mem-scroller'))) { if (bg) bg.remove(); bg = document.createElement('div'); bg.id = 'hmx-mbg'; sh.insertBefore(bg, sh.firstChild); }   /* v86p : idem */
       if (!de.classList.contains('hmx-mvs')) de.classList.add('hmx-mvs');
       var hero = mb.querySelector('.home-photo-row');
       if (hero && hero.parentElement && hero.parentElement !== mb && !hero.parentElement.classList.contains('hmx-mhero')) hero.parentElement.classList.add('hmx-mhero');

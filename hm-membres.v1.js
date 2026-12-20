@@ -9,6 +9,8 @@
     menuV19: { bloque: true, nom: 'v85i : MOBILE — maquette 243 (validée le 17/12) : menu Mon espace sans « Mes créatrices » ni « Médias » (doublons ; cachés, pas supprimés ; Médias reste dans Studio) — ordi inchangé' },
     ordiV20: { bloque: true, nom: 'v85k : ORDI — ménage (validé le 17/12) : l’espace membre déjà ouvert n’est plus redessiné quand la connexion se recharge (plus de retour sur Mon Spot ni de grand chargement) ; en revenant d’une créatrice on retrouve sa dernière page — mobile inchangé' },
     membresOrdi24: { bloque: true, nom: 'v85n : PARTIE 1 — MENU DES MEMBRES (ORDI) : (1) un membre qui ouvre une créatrice depuis son espace revient sur SA page avec Retour (plus sur l’accueil visiteur) ; (2) message privé fermé = vraiment caché et inactif (plus de morceau du chat qui reste) ; (3) page remise droite en sortant du chat ; (4) maquette 244 : bouton « Mon espace » en haut à droite d’Explorer pour un membre connecté (retour sur sa dernière page) — mobile inchangé' },
+    simple86: { bloque: true, nom: 'v86i : MOBILE + ORDI — app simplifiée (validé par Michael le 20/12) : accueil sans publicités ni encarts Créatrices / Membres ; Score et Coach HoneymoonCherry retirés (pages + menu) ; plus de points (chiffre Points, badge de niveau, pastilles +N) ; Media sans Main reel ni Reels ; « Rules & rights » + « Legal framework » réunis en une seule page « Règles du site » façon recueil de lois. Tout est caché, rien n’est supprimé. Retour arrière : bloque:false' },
+    simple86b: { bloque: true, nom: 'v86j : MOBILE + ORDI — suite (validé par Michael le 20/12) : accueil sans la phrase des points ni « The first reels will appear here » ; plus de mot « reels » dans Studio et dans l’article 4 ; « My members » retiré du menu ; Popularity, Favorites, Purchases, Tickets et Amicable retirés côté membre. My Vibe, « Show my fan clubs » et la carte « Media coming soon » gardés. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -173,12 +175,115 @@
       setTimeout(function () { try { if (window.scrollX) window.scrollTo(0, window.scrollY); var se = document.scrollingElement; if (se && se.scrollLeft) se.scrollLeft = 0; if (document.body.scrollLeft) document.body.scrollLeft = 0; ['hmx-mpt', 'member-shell', 'hm-mem-scroller'].forEach(function (id) { var x = document.getElementById(id); if (x && x.scrollLeft) x.scrollLeft = 0; }); } catch (x) {} }, 60);
     }, true);
   }
+
+  /* v86i : app simplifiée (maquette validée le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande, sans toucher à aucun autre élément. */
+  function simple86Init() {
+    if (!on('simple86') || document.getElementById('hmx-s86')) return;
+    var M = 'html body #hmx-mpt';
+    var s = document.createElement('style'); s.id = 'hmx-s86';
+    s.textContent = [
+      /* accueil : publicités, partenaires, encarts Créatrices / Membres */
+      'html body #hmx-ach2#hmx-ach2#hmx-ach2#hmx-ach2, html body #hmx-ach#hmx-ach#hmx-ach#hmx-ach .gr > .cd:has(> .th.dr), html body .hmx-ap-ad, html body #hmx-vx-par, html body .hmx-e5s{display:none !important}',
+      /* menu : Score, Coach, Legal framework (réuni dans Règles du site) ; catégorie BOOST vide */
+      'html body #hmx-mt-score, html body #member-tab-tools, html body #member-tab-legal, html body .hmx-cat:has(> .hmx-cat-g > #member-tab-tools){display:none !important}',
+      /* points : chiffre Points, badge de niveau, pastilles +N */
+      M + ' .hd .tc, ' + M + ' .hd .ss > div:has(> .hmx-pv), ' + M + ' .ptg, ' + M + ' .s2h .vb, ' + M + ' .s2st > div:nth-child(3){display:none !important}',
+      /* Media : sans Main reel ni Reels ; « Mes publications » : photos seulement */
+      M + ' .hmx-mtabs [data-hmx-st2="mr"], ' + M + ' .hmx-mtabs [data-hmx-st2="rl"], ' + M + ' .cnt3 > div:nth-child(n+2){display:none !important}',
+      M + ' .cnt3{grid-template-columns:1fr !important}',
+      'html body #hmx-mpt#hmx-mpt#hmx-mpt .ttabs.hmx-mtabs.hmx-mtabs{grid-template-columns:repeat(2,minmax(0,1fr)) !important}',
+      M + ' .hd .ss{justify-content:space-around !important}',
+      /* Spot public : sans Reels ni Main reel */
+      M + ' [data-hmx-s2="rl"], ' + M + ' [data-hmx-s2p="pro"] > .s2lb, ' + M + ' [data-hmx-s2p="pro"] > .s2main{display:none !important}',
+      /* Règles du site : recueil de lois */
+      M + ' .hmx-lc86 .ti{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#f0a4c8;margin:18px 2px 8px}',
+      M + ' .hmx-lc86 .ar{border:1px solid rgba(233,213,255,.16);background:rgba(255,255,255,.06);border-radius:16px;padding:12px 14px;margin:0 0 10px}',
+      M + ' .hmx-lc86 .ar b{display:block;font-size:.95rem;margin:0 0 4px} ' + M + ' .hmx-lc86 .ar p{margin:0;line-height:1.55;text-align:justify;hyphens:auto;opacity:.9}',
+      M + ' .hmx-lc86 .lg2{opacity:.75;font-size:.82rem;margin:2px 2px 12px} ' + M + ' .hmx-lc86 .lgd{margin-top:14px;line-height:1.8} ' + M + ' .hmx-lc86 .lgd button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0 2px;font:inherit}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); };
+    var T = function (f, e) { return FR() ? f : e; };
+    /* textes repris tels quels de « Rules & rights » et « Legal framework » (sans la partie points) */
+    var code = function () {
+      var A = FR() ? [
+        ['Les règles du site', '18 ans minimum. Pas de nudité dans tes publications, pas de numéro, pas de lien, pas d’insulte.'],
+        ['Tes droits', 'Voir, corriger ou supprimer tes données. Choisir qui voit tes photos. Supprimer ton compte quand tu veux.'],
+        ['Si ça se passe mal', 'Signale une publication ou un message. Réponse sous 7 jours.']
+      ] : [
+        ['Site rules', '18+ only. No nudity in your posts, no numbers, no links, no insults.'],
+        ['Your rights', 'See, correct or delete your data. Choose who sees your photos. Delete your account whenever you want.'],
+        ['If something goes wrong', 'Report a post or a message. Answer within 7 days.']
+      ];
+      var B = FR() ? [
+        ['Ce qui est permis — et ce qui ne l’est pas', 'Tu peux publier des photos et des réponses sans nudité. Interdit : nudité, contenu sexuel, violence, haine, harcèlement, contenu impliquant une personne de moins de 18 ans, publicité, liens, numéros et e-mails.'],
+        ['Tes données et ta vie privée', 'Tes données sont protégées par le RGPD. Tu peux les voir, les corriger ou les supprimer à tout moment, et choisir qui voit tes photos. Ne publie jamais de données personnelles (adresse, téléphone) ni celles des autres.'],
+        ['Respect des créatrices et des membres', 'Pas d’insulte, de menace, de chantage ni d’insistance. Ne publie jamais la photo de quelqu’un sans son accord : le droit à l’image s’applique à tous.'],
+        ['Signaler un abus', 'Signale toute publication ou tout message qui te semble interdit. L’équipe répond sous 7 jours. En cas de danger, contacte aussi les autorités.'],
+        ['Ce que risque une infraction', 'Suppression du contenu, suspension ou fermeture du compte. Les faits graves (harcèlement, menace, contenu illégal) peuvent être signalés à la police et entraîner des poursuites.']
+      ] : [
+        ['What is allowed — and what is not', 'You can post photos and answers without nudity. Forbidden: nudity, sexual content, violence, hate, harassment, any content involving a person under 18, advertising, links, numbers and e-mails.'],
+        ['Your data and privacy', 'Your data is protected under the GDPR. You can see, correct or delete it at any time and choose who sees your photos. Never post personal details (address, phone), yours or others’.'],
+        ['Respect for creators and members', 'No insults, threats, blackmail or pestering. Never post someone’s photo without their consent: image rights apply to everyone.'],
+        ['Report abuse', 'Report any post or message that seems forbidden. The team answers within 7 days. If someone is in danger, also contact the authorities.'],
+        ['What a breach can lead to', 'Content removal, account suspension or closure. Serious acts (harassment, threats, illegal content) may be reported to the police and prosecuted.']
+      ];
+      var D = [['terms', T('Conditions d’utilisation', 'Terms of use')], ['privacy', T('Confidentialité', 'Privacy')], ['cookies', 'Cookies'], ['imprint', T('Mentions légales', 'Legal notice')], ['removal', T('Retrait de contenu', 'Content removal')]];
+      var n = 0, art = function (x) { n++; return '<div class="ar"><b>' + T('Article ', 'Article ') + n + ' · ' + x[0] + '</b><p>' + x[1] + '</p></div>'; };
+      return '<div class="hmx-lc86"><div class="h1"><span class="ic">⚖</span>' + T('Règles du site', 'Site rules') + '</div>' +
+        '<div class="lg2">' + T('Lois françaises, européennes et internationales applicables aux membres · v2026-12-15', 'French, European and international laws applicable to members · v2026-12-15') + '</div>' +
+        '<div class="ti">' + T('TITRE I · RÈGLES ET DROITS', 'TITLE I · RULES AND RIGHTS') + '</div>' + A.map(art).join('') +
+        '<div class="ti">' + T('TITRE II · CADRE LÉGAL ET PRATIQUES INTERDITES', 'TITLE II · LEGAL FRAMEWORK AND PROHIBITED PRACTICES') + '</div>' + B.map(art).join('') +
+        '<div class="lgd">' + T('Textes officiels', 'Official texts') + ' : ' + D.map(function (x) { return '<button type="button" data-hmx-doc86="' + x[0] + '">' + x[1] + '</button>'; }).join(' · ') + '</div></div>';
+    };
+    var lbl = function () { var l = document.querySelector('#hmx-mt-rules .hm-tab-lbl'), t = T('Règles du site', 'Site rules'); if (l && l.textContent !== t) l.textContent = t; };
+    var swap = function () {
+      lbl();
+      var el = document.getElementById('hmx-mpt'); if (!el) return;
+      var sc = el.querySelector('.fr > .sc'); if (!sc || sc.querySelector('.hmx-lc86')) return;
+      var h = sc.querySelector(':scope > .h1'); if (!h) return;
+      var t = (h.textContent || '').trim();
+      if (!/^(⚖|)\s*(Règles & droits|Rules & rights)$/.test(t.replace(/^\S+\s/, '').trim()) && !/Règles & droits|Rules & rights/.test(t)) return;
+      sc.innerHTML = code();
+      sc.querySelectorAll('[data-hmx-doc86]').forEach(function (b) { b.onclick = function () { try { openLegalDoc(b.getAttribute('data-hmx-doc86'), false); } catch (x) {} }; });
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { swap(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
+    go();
+  }
+
+  /* v86j : suite de l'app simplifiée (validé le 20/12/2026) — textes et éléments cachés, rien de supprimé */
+  function simple86bInit() {
+    if (!on('simple86b') || document.getElementById('hmx-s86b')) return;
+    var s = document.createElement('style'); s.id = 'hmx-s86b';
+    s.textContent = 'html body #hmx-ach#hmx-ach#hmx-ach .emp, html body #hmx-mt-fmb, html body .hmx-cat:has(> .hmx-cat-g > #hmx-mt-fmb), html body #member-tab-popularity, html body #member-tab-favorites, html body #member-tab-purchases, html body #member-tab-tickets, html body #member-tab-tickets-badge, html body #member-tab-amicable, html body #member-tab-amicable-badge{display:none !important}';   /* point 7 : Popularity, Favorites, Purchases, Tickets, Amicable retirés côté membre (fichiers gardés : l\'administration s\'en sert) */
+    (document.head || document.documentElement).appendChild(s);
+    var TX = [
+      ['Ta photo de profil, tes reels et tes photos sont maintenant dans « Médias ».', 'Ta photo de profil et tes photos sont maintenant dans « Médias ».'],
+      ['Your profile photo, reels and photos are now in “Media”.', 'Your profile photo and photos are now in “Media”.'],
+      ['photo, pseudo, bio et reels visibles', 'photo, pseudo et bio visibles'],
+      ['photo, username, bio and reels visible', 'photo, username and bio visible']
+    ];
+    var fix = function () {
+      /* accueil : seulement « Be more than a follower. » (la phrase des points est retirée) */
+      document.querySelectorAll('p.hmx-ph').forEach(function (p) { [].slice.call(p.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.data.trim()) n.remove(); }); });
+      var el = document.getElementById('hmx-mpt'); if (!el) return;
+      el.querySelectorAll('.hmx-s1n, .hmx-sft .tx span').forEach(function (z) {
+        [].forEach.call(z.childNodes, function (n) { if (n.nodeType !== 3) return; var v = n.data; TX.forEach(function (t) { if (v.indexOf(t[0]) > -1) v = v.split(t[0]).join(t[1]); }); if (v !== n.data) n.data = v; });
+      });
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { fix(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    go();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
     try { ord20Init(); } catch (e) {}
     try { membres24Init(); } catch (e) {}
+    try { simple86Init(); } catch (e) {}
+    try { simple86bInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '85z' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86j' };
 })();

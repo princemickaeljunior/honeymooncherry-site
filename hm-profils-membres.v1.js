@@ -43,7 +43,9 @@
       /* v86s : sans Beginner, Fan club ni Share ; visionneuse sans l’icône commentaires */
       P + ' .hd .lv{display:none !important}',
       P + ' .bt2{display:none !important}',
-      'html body #hmx-mv#hmx-mv [data-mv="cm"]{display:none !important}'
+      'html body #hmx-mv#hmx-mv [data-mv="cm"]{display:none !important}',
+      /* v86v : barre de commentaires retirée de la page d’une photo */
+      'html body #hmx-mv#hmx-mv#hmx-mv .cl, html body #hmx-mv#hmx-mv#hmx-mv .ck, html body #hmx-mv#hmx-mv#hmx-mv form.hmx-e2f{display:none !important}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
     var tick = function () {
@@ -58,5 +60,5 @@
     try { spot86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsMembres = { interrupteurs: SW, estBloque: on, version: '86s' };
+  window.hmProfilsMembres = { interrupteurs: SW, estBloque: on, version: '86v' };
 })();

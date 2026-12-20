@@ -143,7 +143,7 @@ html.dk86m #hm-right .lk i{font-style:normal;color:rgba(216,200,255,.5)}
   var PAGE = /[?&]p=agence\b/.test(location.search) ? 'agence.html' : 'index.html';
   var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
-  fr.src = PAGE + '?' + ['app=1', 'v=86u'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
+  fr.src = PAGE + '?' + ['app=1', 'v=86v'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
 
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;

@@ -147,9 +147,11 @@
     var planH = function (m, L) {
       var nm = esc(m.name || ''), now = new Date().toISOString().slice(0, 10);
       var F = (L || []).filter(function (x) { return x && x.d && x.d >= now; }).sort(function (a, b) { return (a.d + a.a).localeCompare(b.d + b.a); }).slice(0, 8);
-      return '<div class="k">📅 ' + T('MES JOURS DE LIVE', 'MY LIVE DAYS') + '</div>' +
-        (F.length ? '<div class="ls">' + F.map(function (x) { return '<div class="r"><span><b>' + esc(fmtD(x.d)) + '</b> · ' + esc(x.a || '') + (x.b ? ' – ' + esc(x.b) : '') + '</span>' + (x.u && /^https:\/\//i.test(x.u) ? '<a class="pk" href="' + esc(x.u) + '" target="_blank" rel="noopener nofollow">' + esc(x.p || '') + ' ↗</a>' : '<small>' + esc(x.p || '') + '</small>') + (x.ok ? '<span class="ok">✓ ' + T('Confirmé par ', 'Confirmed by ') + nm + '</span>' : '') + '</div>'; }).join('') + '</div>'
-          : '<div class="no">' + T('Aucun live prévu pour le moment.', 'No live scheduled yet.') + '</div>') +
+      var dd = function (d) { try { var x = new Date(d + 'T12:00:00'); return [x.toLocaleDateString(FR() ? 'fr-FR' : 'en-GB', { weekday: 'short' }).replace('.', '').toUpperCase(), x.getDate()]; } catch (e) { return ['', d]; } };
+      /* v86v : carte « Mes jours de live » en design Apple */
+      return '<div class="k">' + T('MES JOURS DE LIVE', 'MY LIVE DAYS') + '</div>' +
+        (F.length ? '<div class="ls">' + F.map(function (x) { var q = dd(x.d); return '<div class="r"><span class="dt"><small>' + esc(q[0]) + '</small><b>' + esc(q[1]) + '</b></span><span class="tx"><b>' + esc(x.a || '') + (x.b ? ' – ' + esc(x.b) : '') + '</b>' + (x.u && /^https:\/\//i.test(x.u) ? '<a class="pk" href="' + esc(x.u) + '" target="_blank" rel="noopener nofollow">' + esc(x.p || '') + ' ↗</a>' : '<small>' + esc(x.p || '') + '</small>') + '</span>' + (x.ok ? '<span class="ok">✓ ' + T('Confirmé', 'Confirmed') + '</span>' : '<span class="pl">' + T('Prévu', 'Planned') + '</span>') + '</div>'; }).join('') + '</div>'
+          : '<div class="ls"><div class="no">' + T('Aucun live prévu pour le moment.', 'No live scheduled yet.') + '</div></div>') +
         '<p class="nt">' + (FR() ? 'Ceci est un planning. En cas d’imprévu, ' + nm + ' vous préviendra dans le chat du salon.' : 'This is a schedule. If anything unexpected comes up, ' + nm + ' will let you know in the lounge chat.') + '</p>';
     };
     var load = function (id, cb) {
@@ -283,9 +285,44 @@
       '#hmx-pm86 .stp i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,system-ui,sans-serif;font-style:normal;background:rgba(255,255,255,.15)}',
       '#hmx-pm86 .stp i.ok{background:#34c759}',
       '#hmx-pm86 .ba{border:0 !important;background:#fff !important;color:#2a1660 !important;margin-top:20px !important}',
+      /* v86v : carte Mes jours de live (design Apple) */
+      '#vitrine-room-body .hmx-ig > .hmx-pl86.hmx-pl86{background:none !important;border:0 !important;padding:0 !important;margin:18px 0 0 !important;font-family:-apple-system,Inter,system-ui,sans-serif !important}',
+      '.hmx-pl86.hmx-pl86 .k{font:600 13px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.04em !important;color:#c9b8f2 !important;margin:0 4px 8px !important}',
+      '.hmx-pl86.hmx-pl86 .ls{display:block !important;margin:0 !important;background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14) !important;border-radius:22px !important;overflow:hidden !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}',
+      '.hmx-pl86.hmx-pl86 .r{display:flex !important;align-items:center !important;gap:12px !important;background:none !important;border-radius:0 !important;padding:12px 16px !important;border-bottom:1px solid rgba(255,255,255,.1) !important}',
+      '.hmx-pl86.hmx-pl86 .r:last-child{border-bottom:0 !important}',
+      '.hmx-pl86.hmx-pl86 .dt{flex:none;width:44px;text-align:center} .hmx-pl86.hmx-pl86 .dt small{display:block;font:700 11px Inter,system-ui,sans-serif;color:#f472b6} .hmx-pl86.hmx-pl86 .dt b{display:block;font:800 22px/1 -apple-system,Inter,system-ui,sans-serif;color:#fff}',
+      '.hmx-pl86.hmx-pl86 .tx{flex:1;min-width:0} .hmx-pl86.hmx-pl86 .tx b{display:block;font-size:16px;color:#fff} .hmx-pl86.hmx-pl86 .tx small{color:#c9b8f2;font-size:13px}',
+      '.hmx-pl86.hmx-pl86 .pk{display:inline-block;margin-top:2px;border:0 !important;padding:0 !important;color:#c9b8f2 !important;font:500 13px Inter,system-ui,sans-serif !important}',
+      '.hmx-pl86.hmx-pl86 .ok{border:0 !important;padding:0 !important;color:#34d399 !important;font:700 12px Inter,system-ui,sans-serif !important} .hmx-pl86.hmx-pl86 .pl{color:#c9b8f2;font:700 12px Inter,system-ui,sans-serif;white-space:nowrap}',
+      '.hmx-pl86.hmx-pl86 .no{padding:16px !important;margin:0 !important;color:#c9b8f2 !important;font-size:15px !important}',
+      '.hmx-pl86.hmx-pl86 .nt{margin:10px 4px 0 !important;text-align:left !important;font-size:13px !important;line-height:1.5 !important;color:#c9b8f2 !important}',
+      '#hmx-pm86 .pl.er{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.6);color:#fca5a5}',
+      /* v86v : badge membre privé dans le salon */
+      '#hmx-lounge .lg-who .hmx-pvb86{display:inline-flex;vertical-align:middle;margin:0 4px 0 6px} #hmx-lounge .lg-who .hmx-pvb86 svg{width:20px;height:20px;display:block}',
       '#hmx-pm86 .ba2{margin-top:10px;width:100%;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:13px;background:rgba(255,255,255,.1);color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
+    /* v86v : badge membre privé à côté du nom des membres acceptés, dans le salon de la créatrice */
+    var ROS86 = '<svg class="hmx-ros" width="55" height="55" viewBox="0 0 100 100" role="img" aria-label="Priority fan"><title>Priority fan</title><path d="M30 68 L20 98 L31 92 L37 100 L46 72 Z" fill="url(#hmxRr)" stroke="#ecd29a" stroke-opacity=".8" stroke-width="1.2"></path><path d="M70 68 L80 98 L69 92 L63 100 L54 72 Z" fill="url(#hmxRr)" stroke="#ecd29a" stroke-opacity=".8" stroke-width="1.2"></path><polygon points="92.0,42.0 87.3,49.4 88.8,58.1 81.6,63.1 79.7,71.7 71.1,73.6 66.1,80.8 57.4,79.3 50.0,84.0 42.6,79.3 33.9,80.8 28.9,73.6 20.3,71.7 18.4,63.1 11.2,58.1 12.7,49.4 8.0,42.0 12.7,34.6 11.2,25.9 18.4,20.9 20.3,12.3 28.9,10.4 33.9,3.2 42.6,4.7 50.0,0.0 57.4,4.7 66.1,3.2 71.1,10.4 79.7,12.3 81.6,20.9 88.8,25.9 87.3,34.6" fill="url(#hmxRa)"></polygon><circle cx="50" cy="42" r="33" fill="url(#hmxRv)" stroke="#c9a35c" stroke-opacity=".6" stroke-width="1"></circle><g transform="translate(9 -12) scale(.82)" stroke="#7a5a2a" stroke-opacity=".35" stroke-width="1.1"><g fill="url(#hmxRk)"><circle cx="30" cy="44" r="7"></circle><path d="M17 68c0-9 6-14 13-14s13 5 13 14z"></path><circle cx="70" cy="44" r="7"></circle><path d="M57 68c0-9 6-14 13-14s13 5 13 14z"></path></g><g fill="url(#hmxRm)" stroke="#7c2d3a" stroke-opacity=".5" stroke-width="1.4"><circle cx="50" cy="37" r="9.5"></circle><path d="M33 70c0-12 7.5-18 17-18s17 6 17 18z"></path></g></g><ellipse cx="50" cy="26" rx="26" ry="14" fill="url(#hmxRl)"></ellipse></svg>';
+    var BG = { id: '', names: {}, un: null };
+    var lgTick = function () {
+      var lg = document.getElementById('hmx-lounge');
+      if (!lg) { if (BG.un) { try { BG.un(); } catch (e) {} BG.un = null; BG.id = ''; } return; }
+      var fav = document.querySelector('#vitrine-room-body .room-fav-btn'), cid = (fav && fav.getAttribute('data-id')) || '';
+      if (cid && cid !== BG.id) {
+        if (BG.un) { try { BG.un(); } catch (e) {} } BG.id = cid; BG.names = {};
+        try { BG.un = db.collection('pmInvites').where('creatorId', '==', cid).where('status', '==', 'accepted').onSnapshot(function (q) { BG.names = {}; (q && q.docs || []).forEach(function (d) { var n = String((d.data() || {}).memberName || '').trim().toLowerCase(); if (n) BG.names[n] = 1; }); lgGo(); }, function () {}); } catch (e) {}
+      }
+      lg.querySelectorAll('.lg-row:not(.cr) .lg-who').forEach(function (w) {
+        var t = w.firstChild && w.firstChild.nodeType === 3 ? w.firstChild.nodeValue.trim().toLowerCase() : '';
+        var has = w.querySelector('.hmx-pvb86'), want = !!(t && BG.names[t]);
+        if (want && !has) { var b = document.createElement('span'); b.className = 'hmx-pvb86'; b.title = T('Membre privé', 'Private member'); b.innerHTML = ROS86; w.insertBefore(b, w.firstChild.nextSibling); }
+        else if (!want && has) has.remove();
+      });
+    };
+    var lgK = 0, lgGo = function () { if (lgK) return; lgK = requestAnimationFrame(function () { lgK = 0; try { lgTick(); } catch (e) {} }); };
+    new MutationObserver(lgGo).observe(document.documentElement, { childList: true, subtree: true });
     var unsub = null;
     window.__hmxPm86 = function (m) {
       var o = document.getElementById('hmx-pm86'); if (o) o.remove(); if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
@@ -299,6 +336,13 @@
       var draw = function (st) {
         /* st : 'login' | 'send' | 'pending' | 'accepted' | 'err' */
         var ok = st === 'pending' || st === 'accepted', ac = st === 'accepted';
+        if (st === 'err') {
+          o.innerHTML = '<div class="hd"><button type="button" class="bk" aria-label="' + T('Retour', 'Back') + '">‹</button></div><div class="bd"><span class="av">' + esc(String((m && m.name) || '?').charAt(0).toUpperCase()) + '</span><div><span class="pl er">! ' + T('Non envoyée', 'Not sent') + '</span></div><h2>' + T('Invitation non envoyée', 'Invitation not sent') + '</h2><p>' + T('Ton invitation à ' + nm + ' n’a pas pu être envoyée. Vérifie ta connexion et réessaie.', 'Your invitation to ' + nm + ' could not be sent. Check your connection and try again.') + '</p><button type="button" class="ba" data-a="again">' + T('Renvoyer l’invitation', 'Send the invitation again') + '</button><button type="button" class="ba2" data-a="back">' + T('Retour au salon', 'Back to the lounge') + '</button></div>';
+          o.querySelector('.bk').onclick = close;
+          o.querySelector('[data-a="back"]').onclick = close;
+          o.querySelector('[data-a="again"]').onclick = function () { close(); window.__hmxPm86(m); };
+          return;
+        }
         var pill = st === 'login' ? '' : (ac ? '<span class="pl">✓ ' + T('Invitation acceptée', 'Invitation accepted') + '</span>' : ok ? '<span class="pl">✓ ' + T('Invitation envoyée', 'Invitation sent') + '</span>' : '<span class="pl wt">… ' + T('Envoi de l’invitation', 'Sending the invitation') + '</span>');
         var h = ac ? T(nm + ' a accepté', nm + ' accepted') : st === 'login' ? T('Parler en privé avec ' + nm, 'Talk in private with ' + nm) : T('En attente de ' + nm, 'Waiting for ' + nm);
         var p = st === 'login' ? T('Connecte-toi ou crée ton compte gratuit pour envoyer une invitation en privé à ' + nm + '.', 'Log in or create your free account to send a PM invitation to ' + nm + '.')
@@ -345,5 +389,5 @@
     try { salonChat86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '86r' };
+  window.hmProfilsCreatrices = { interrupteurs: SW, estBloque: on, version: '86v' };
 })();

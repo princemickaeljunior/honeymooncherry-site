@@ -15,6 +15,7 @@
     connexion86: { bloque: true, nom: 'v86o : MOBILE + ORDI — pages de connexion Créatrice et Membre aux couleurs du site (violet nuit) et sur toute la largeur (plus de bandes noires sur ordinateur). Retour arrière : bloque:false' },
     lot86o: { bloque: true, nom: 'v86o : MOBILE + ORDI — header réduit (56 px) avec le logo des 3 bonshommes ; croix pour fermer l’annonce du salon ; casque retiré de « Crafted for our first members » ; Coach HoneymoonCherry retiré du menu créatrice ; sur ordinateur, liens du bas (CGU…) déplacés sous le téléphone. Retour arrière : bloque:false' },
     lot86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : style Crème retiré (Violet seul, bouton Crème/Violet caché) ; sur l’accueil, les infos et boutons sous chaque vignette sont dans le cadre de la vignette ; Médias > Photo de profil : petit guide pour ajouter une photo et sa légende. Retour arrière : bloque:false' },
+    lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -463,6 +464,37 @@
     var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
     tick();
   }
+
+  /* v86v : logo dans le hero, flèche Join, règle badge membre privé, liste sans saut (validé le 20/12/2026). RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande. */
+  function lot86vInit() {
+    if (!on('lot86v') || document.getElementById('hmx-l86v')) return;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var s = document.createElement('style'); s.id = 'hmx-l86v';
+    s.textContent = [
+      '@media (max-width:1023px){html body #vitrine-shell .topbar img.hmx-o86l{display:none !important}}',
+      '.hmx-hlg86{display:none}',
+      '@media (max-width:1023px){html body #vitrine-shell .hmx-ah-tx .hmx-hlg86{display:block;height:40px;width:auto;margin:0 0 8px}}',
+      'html body.hmx-v45 .hmx-ah-st .vitrine-hero-cta::after, html body .hmx-ah-st .vitrine-hero-cta.vitrine-hero-cta::after{width:22px !important;height:22px !important}',
+      'html body #hmx-mpt.hmx-m7w .m7r{opacity:0 !important}',
+      'html body #hmx-mpt .m7r{transition:opacity .25s ease}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var tick = function () {
+      /* logo dans le hero (affiché sur mobile seulement) */
+      var tx = document.querySelector('#vitrine-shell .hmx-ah-tx');
+      if (tx && !tx.querySelector(':scope > .hmx-hlg86')) { var im = document.createElement('img'); im.className = 'hmx-hlg86'; im.src = '/hmx-salon-bonshommes.webp'; im.alt = 'HoneymoonCherry'; im.decoding = 'async'; tx.insertBefore(im, tx.firstChild); }
+      /* page Messages du membre : règle du badge membre privé (le badge reste le même) */
+      var mpt = document.getElementById('hmx-mpt'), ri = mpt && mpt.querySelector('.m7i');
+      if (ri) {
+        var sp = ri.querySelector(':scope > span');
+        var html = '<b>' + T('Badge membre privé.', 'Private member badge.') + '</b> ' + T('Quand une créatrice accepte ton invitation au chat privé, tu reçois ce badge. Il s’affiche à côté de ton nom dans son salon.', 'When a creator accepts your private chat invitation, you get this badge. It shows next to your name in her lounge.');
+        if (sp && sp.getAttribute('data-k86') !== (FR() ? 'fr' : 'en')) { sp.innerHTML = html; sp.setAttribute('data-k86', FR() ? 'fr' : 'en'); }
+        if (!ri.__hmx86v) { ri.__hmx86v = 1; mpt.classList.add('hmx-m7w'); setTimeout(function () { mpt.classList.remove('hmx-m7w'); }, 450); }
+      }
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
+    tick();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -474,7 +506,8 @@
     try { connexion86Init(); } catch (e) {}
     try { lot86oInit(); } catch (e) {}
     try { lot86sInit(); } catch (e) {}
+    try { lot86vInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86s' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86v' };
 })();

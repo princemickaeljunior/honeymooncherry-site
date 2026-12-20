@@ -721,6 +721,78 @@
         if (!b.__hmxE86) { b.__hmxE86 = 1; b.addEventListener('click', function () { setTimeout(function () { b.removeAttribute('data-e86'); eyes(); }, 0); }); }
       });
     };
+    /* v86z3 : vérification de l’e-mail (page après inscription, bandeau dans le compte, bandeau « confirmé ») — validé le 21/12/2026 */
+    var es = document.createElement('style'); es.id = 'hmx-ev86';
+    es.textContent = [
+      '#hmx-evp{position:fixed;inset:0;z-index:2147482600;overflow:auto;background:' + BG + ';color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      '#hmx-evp .w{max-width:520px;margin:0 auto;padding:60px 24px 30px;text-align:center}',
+      '#hmx-evp .ic{width:96px;height:96px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}',
+      '#hmx-evp h1{font:800 28px/1.15 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:18px 0 8px}',
+      '#hmx-evp p{color:' + SUB + ';font-size:15px;line-height:1.55;margin:0} #hmx-evp p b{color:#fff}',
+      '#hmx-evp .g{text-align:left;margin-top:18px;background:' + GL + ';border:' + BR + ';border-radius:22px;overflow:hidden}',
+      '#hmx-evp .g div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px} #hmx-evp .g div:last-child{border:0}',
+      '#hmx-evp .g i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,system-ui,sans-serif;font-style:normal;background:rgba(255,255,255,.15)} #hmx-evp .g i.ok{background:#34c759}',
+      '#hmx-evp .b1{width:100%;margin-top:20px;border:0;border-radius:99px;padding:14px;background:#fff;color:#2a1660;font:700 16px -apple-system,Inter,system-ui,sans-serif;cursor:pointer}',
+      '#hmx-evp .b2{width:100%;margin-top:10px;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:13px;background:rgba(255,255,255,.12);color:#fff;font:700 15px -apple-system,Inter,system-ui,sans-serif;cursor:pointer}',
+      '#hmx-evp .ms{min-height:20px;margin-top:12px;font-size:14px;color:#fde68a} #hmx-evp .sp{font-size:12.5px;margin-top:6px}',
+      '.hmx-evb{margin:0 0 12px;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-family:-apple-system,Inter,system-ui,sans-serif;color:#fff}',
+      '.hmx-evb.wt{background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55)} .hmx-evb.wt small{color:#fde68a}',
+      '.hmx-evb.ok{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.55)} .hmx-evb.ok small{color:#a7f3d0}',
+      '.hmx-evb > div{flex:1;min-width:0} .hmx-evb b{display:block;font-size:15px} .hmx-evb small{display:block;font-size:13px;overflow-wrap:anywhere}',
+      '.hmx-evb button{flex:none;border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#2a1660;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}',
+      'html body .hmx-evb.hmx-evb > button:not(.x){color:#2a1660 !important;background:#fff !important;-webkit-text-fill-color:#2a1660 !important}',
+      /* plus de messages privés entre membres : bouton Message retiré aussi de l’aperçu de son Spot */
+      'html body #hmx-mpt .s2btn > div[role="button"]:not(:first-child):not(:last-child){display:none !important}',
+      '.hmx-evb button.x{width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(es);
+    var EM = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>', OKI = '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>';
+    var ssg = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, sss = function (k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} };
+    var lsg = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, lss = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+    document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#member-su-submit')) sss('hmx_su86', '1'); }, true);
+    var lastSend = 0;
+    var resend = function (u, out) {
+      if (Date.now() - lastSend < 60000) { if (out) out.textContent = T('Patiente une minute avant de renvoyer l’e-mail.', 'Please wait a minute before resending the email.'); return; }
+      lastSend = Date.now();
+      try { u.sendEmailVerification().then(function () { var m = T('E-mail renvoyé. Regarde ta boîte de réception.', 'Email sent again. Check your inbox.'); if (out) out.textContent = m; else try { toast(m); } catch (e) {} }).catch(function () { var m = T('Envoi impossible pour le moment, réessaie plus tard.', 'Could not send right now, try again later.'); if (out) out.textContent = m; else try { toast(m); } catch (e) {} }); } catch (e) {}
+    };
+    var evOpen = function (u) {
+      if (document.getElementById('hmx-evp')) return;
+      var o = document.createElement('div'); o.id = 'hmx-evp'; o.setAttribute('role', 'dialog');
+      o.innerHTML = '<div class="w"><div class="ic">' + SV(EM, '#f472b6', 44) + '</div><h1>' + T('Confirme ton e-mail', 'Confirm your email') + '</h1><p>' + T('Nous avons envoyé un lien de confirmation à', 'We sent a confirmation link to') + '<br><b>' + esc(u.email || '') + '</b><br>' + T('Ouvre l’e-mail et appuie sur le lien pour activer ton compte.', 'Open the email and tap the link to activate your account.') + '</p>' +
+        '<div class="g"><div><i class="ok">✓</i>' + T('Compte créé', 'Account created') + '</div><div><i>2</i>' + T('Ouvre l’e-mail de HoneymoonCherry', 'Open the email from HoneymoonCherry') + '</div><div><i>3</i>' + T('Appuie sur le lien : ton e-mail est confirmé', 'Tap the link — your email is confirmed') + '</div></div>' +
+        '<button type="button" class="b1">' + T('J’ai confirmé mon e-mail', 'I have confirmed my email') + '</button><button type="button" class="b2">' + T('Renvoyer l’e-mail', 'Resend the email') + '</button><div class="ms"></div><p class="sp">' + T('Pas dans ta boîte de réception ? Regarde dans les spams.', 'Not in your inbox? Check your spam folder.') + '</p></div>';
+      document.body.appendChild(o);
+      var ms = o.querySelector('.ms');
+      o.querySelector('.b2').onclick = function () { resend(u, ms); };
+      o.querySelector('.b1').onclick = function () {
+        ms.textContent = '…';
+        try { u.reload().then(function () { var cu = memberAuth.currentUser || u; if (cu.emailVerified) { o.remove(); sss('hmx_su86', null); go(); } else ms.textContent = T('Pas encore confirmé : appuie sur le lien dans l’e-mail, puis réessaie.', 'Not confirmed yet: tap the link in the email, then try again.'); }).catch(function () { ms.textContent = T('Vérification impossible, réessaie.', 'Could not check, try again.'); }); } catch (e) {}
+      };
+    };
+    var reloaded = '';
+    var evTick = function (u) {
+      var k = 'hmx_evp_' + u.uid, kd = 'hmx_evok_' + u.uid;
+      if (!u.emailVerified) {
+        lss(k, '1');
+        if (ssg('hmx_su86')) evOpen(u);
+        if (reloaded !== u.uid) { reloaded = u.uid; try { u.reload().then(function () { go(); }).catch(function () {}); } catch (e) {} }
+      } else { var p0 = document.getElementById('hmx-evp'); if (p0) p0.remove(); sss('hmx_su86', null); }
+      var sc = document.querySelector('#hmx-mpt .fr > .sc'); if (!sc) return;
+      var b = sc.querySelector(':scope > .hmx-evb'), want = !u.emailVerified ? 'wt' : (lsg(k) && !lsg(kd) ? 'ok' : '');
+      var key = want + '|' + (FR() ? 'fr' : 'en');
+      if (!want) { if (b) b.remove(); return; }
+      if (b && b.getAttribute('data-k') === key) return;
+      if (!b) { b = document.createElement('div'); sc.insertBefore(b, sc.firstChild); }
+      b.className = 'hmx-evb ' + want; b.setAttribute('data-k', key);
+      if (want === 'wt') {
+        b.innerHTML = SV(EM, '#fbbf24', 26) + '<div><b>' + T('Confirme ton e-mail', 'Confirm your email') + '</b><small>' + T('Appuie sur le lien envoyé à ', 'Tap the link we sent to ') + esc(u.email || '') + '</small></div><button type="button">' + T('Renvoyer', 'Resend') + '</button>';
+        b.querySelector('button').onclick = function () { resend(u, null); };
+      } else {
+        b.innerHTML = SV(OKI, '#34d399', 26) + '<div><b>' + T('E-mail confirmé', 'Email confirmed') + '</b><small>' + T('Ton compte est actif. Bienvenue !', 'Your account is active. Welcome!') + '</small></div><button type="button" class="x" aria-label="' + T('Fermer', 'Close') + '">✕</button>';
+        b.querySelector('button').onclick = function () { lss(kd, '1'); b.remove(); };
+      }
+    };
     var tick = function () {
       menuTick();
       eyes();
@@ -732,7 +804,7 @@
         if (!A.done && !Q && !su.__hmxQ86) { su.__hmxQ86 = 1; openQ(); }
       }
       var u = null; try { u = (typeof memberAuth !== 'undefined' && memberAuth && memberAuth.currentUser && !memberAuth.currentUser.isAnonymous) ? memberAuth.currentUser : null; } catch (e) {}
-      if (u) { saveA(u); bdTick(u); }
+      if (u) { saveA(u); bdTick(u); evTick(u); }
     };
     var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); };
     new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
@@ -754,5 +826,5 @@
     try { inscription86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z2' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z3' };
 })();

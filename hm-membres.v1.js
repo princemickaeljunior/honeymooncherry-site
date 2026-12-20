@@ -12,6 +12,8 @@
     simple86: { bloque: true, nom: 'v86i : MOBILE + ORDI — app simplifiée (validé par Michael le 20/12) : accueil sans publicités ni encarts Créatrices / Membres ; Score et Coach HoneymoonCherry retirés (pages + menu) ; plus de points (chiffre Points, badge de niveau, pastilles +N) ; Media sans Main reel ni Reels ; « Rules & rights » + « Legal framework » réunis en une seule page « Règles du site » façon recueil de lois. Tout est caché, rien n’est supprimé. Retour arrière : bloque:false' },
     simple86b: { bloque: true, nom: 'v86j : MOBILE + ORDI — suite (validé par Michael le 20/12) : accueil sans la phrase des points ni « The first reels will appear here » ; plus de mot « reels » dans Studio et dans l’article 4 ; « My members » retiré du menu ; Popularity, Favorites, Purchases, Tickets et Amicable retirés côté membre. My Vibe, « Show my fan clubs » et la carte « Media coming soon » gardés. Retour arrière : bloque:false' },
     barre86: { bloque: true, nom: 'v86k : MOBILE + ORDI — barre du haut façon Instagram (validé par Michael le 20/12) : menu à gauche, icônes Créatrices et Membres au milieu, langue à droite ; l’accueil garde seulement la barre et le flux (recherche, carte HoneymoonCherry, Latest reels et titre Channels cachés). Retour arrière : bloque:false' },
+    connexion86: { bloque: true, nom: 'v86o : MOBILE + ORDI — pages de connexion Créatrice et Membre aux couleurs du site (violet nuit) et sur toute la largeur (plus de bandes noires sur ordinateur). Retour arrière : bloque:false' },
+    lot86o: { bloque: true, nom: 'v86o : MOBILE + ORDI — header réduit (56 px) avec le logo des 3 bonshommes ; croix pour fermer l’annonce du salon ; casque retiré de « Crafted for our first members » ; Coach HoneymoonCherry retiré du menu créatrice ; sur ordinateur, liens du bas (CGU…) déplacés sous le téléphone. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85i : maquette 243 — MOBILE : menu Mon espace sans les doublons « Mes créatrices » et « Médias » (cachés, pas supprimés) */
@@ -336,6 +338,88 @@
     new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
     go();
   }
+
+  /* v86o : connexion Créatrice et Membre aux couleurs du site (validé le 20/12/2026) */
+  function connexion86Init() {
+    if (!on('connexion86') || document.getElementById('hmx-c86-css')) return;
+    document.documentElement.classList.add('hmx-c86');
+    var C = 'html.hmx-c86 body #creator-gate#creator-gate.hmx-cxg', M = 'html.hmx-c86 body #member-shell#member-shell.hmx-ql', Q = 'html.hmx-c86 body #hmx-qm#hmx-qm';
+    var BG = 'linear-gradient(170deg,#2a1260 0%,#1c0d44 45%,#12062e 100%)', TX = '#fff', SUB = '#c9b8f2', BOX = 'rgba(255,255,255,.05)', BRD = 'rgba(233,213,255,.18)', INP = '#2a1660', LNK = '#f0a4c8';
+    var s = document.createElement('style'); s.id = 'hmx-c86-css';
+    s.textContent = [
+      /* fonds : toute la largeur, couleurs du site */
+      C + '{background:' + BG + ' !important}',
+      C + ' #creator-login-view{width:100% !important;max-width:none !important;background:transparent !important;color:' + TX + ' !important}',
+      C + ' .hmx-cxtop{left:0 !important;transform:none !important;width:100% !important;background:#1c0d44 !important;border-bottom:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important}',
+      C + ' .hmx-cxhd, ' + Q + ' > .hmx-qhd{background:#24124f !important;border-bottom:1px solid rgba(255,255,255,.12) !important;box-shadow:none !important}',
+      M + ', ' + M + ' #hm-mem-scroller{background:' + BG + ' !important}',
+      M + ' #hm-mem-scroller > main{background:transparent !important;color:' + TX + ' !important;max-width:none !important;width:100% !important}',
+      Q + ' > .hmx-qhd{background:linear-gradient(180deg,#24124f 0,#24124f 64px,#1c0d44 64px) !important;left:0 !important;right:0 !important;transform:none !important;width:100% !important;max-width:none !important}',
+      /* en-tête : retour, langue, titre */
+      C + ' .hmx-cxbk, ' + Q + ' .hmx-qbk{color:' + TX + ' !important}',
+      C + ' .hmx-cxbk .b, ' + Q + ' .hmx-qbk .hmx-bk{background:rgba(255,255,255,.08) !important;color:' + TX + ' !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2) !important}',
+      'html.hmx-c86 .hmx-cxpill .hmx-cxpb{background:rgba(0,0,0,.25) !important;color:' + TX + ' !important;border-color:rgba(255,255,255,.3) !important}',
+      C + ' .hmx-cxhero .eb, ' + Q + ' .hmx-cxeb, ' + Q + ' .hmx-qeb{color:' + SUB + ' !important}',
+      C + ' .hmx-cxhero .h2, ' + Q + ' .hmx-cxh2{color:' + TX + ' !important}',
+      /* puce, carte, champs */
+      C + ' .hmx-cxchip, ' + M + ' #member-modal-body .member-badge{background:' + BOX + ' !important;border:1px solid ' + BRD + ' !important;color:' + LNK + ' !important}',
+      C + ' .hmx-cxcard, ' + M + ' #member-modal-body .hmx-qfc{background:' + BOX + ' !important;border:1px solid ' + BRD + ' !important;box-shadow:none !important}',
+      C + ' .hmx-cxlb, ' + M + ' #member-modal-body .hmx-qfc label:not([for]){color:' + SUB + ' !important}',
+      C + ' #creator-email, ' + C + ' #creator-pass, ' + M + ' #member-modal-body #member-login-id, ' + M + ' #member-modal-body #member-login-pass{background-color:' + INP + ' !important;color:' + TX + ' !important;border-color:' + BRD + ' !important}',
+      C + ' .hmx-cxcard ::placeholder, ' + M + ' #member-modal-body .hmx-qfc ::placeholder{color:rgba(233,213,255,.55) !important}',
+      C + ' .hmx-cxcard button:not(.hmx-cxbk), ' + M + ' #member-modal-body .member-eye-toggle{color:#e9d5ff !important}',
+      C + ' .hmx-cxcard button.hmx-cpb.hmx-cpb, ' + M + ' #member-modal-body button.hmx-cpb.hmx-cpb{background:transparent !important;color:#e9d5ff !important;border:1px solid rgba(233,213,255,.3) !important;box-shadow:none !important}',
+      C + ' .hmx-cxnote, ' + M + ' #member-modal-body .hmx-qfc .member-note{color:' + SUB + ' !important}',
+      /* bouton et liens */
+      C + ' #creator-submit, ' + M + ' #member-modal-body .modal-actions #member-login-submit{background:linear-gradient(90deg,#ec4899,#8b5cf6) !important;color:#fff !important;border:0 !important;box-shadow:0 8px 20px rgba(236,72,153,.25) !important}',
+      C + ' #creator-forgot-link, ' + M + ' #member-modal-body .member-forgot-link{color:#e9d5ff !important}',
+      C + ' #show-creator-signup, ' + C + ' #show-creator-signup .hmx-cxpre, ' + M + ' #member-modal-body .member-switch-row{color:' + SUB + ' !important}',
+      C + ' #show-creator-signup u, ' + M + ' #member-modal-body .member-switch-row button{color:' + LNK + ' !important}',
+      /* cadre « Par mesure de sécurité » */
+      'html.hmx-c86 .hmx-csec{background:' + BOX + ' !important;border-color:' + BRD + ' !important;color:' + SUB + ' !important}',
+      'html.hmx-c86 .hmx-csec b{color:' + TX + ' !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* v86o : lot validé le 20/12/2026 (maquettes taille réelle) */
+  function lot86oInit() {
+    if (!on('lot86o') || document.getElementById('hmx-o86-css')) return;
+    var H = document.documentElement, TB = 'html body #vitrine-shell#vitrine-shell > .topbar';
+    var ORDI = (function () { try { return window.top !== window && !!window.top.document.getElementById('hm-right'); } catch (e) { return false; } })();
+    if (ORDI) H.classList.add('hmx-o86d');
+    var s = document.createElement('style'); s.id = 'hmx-o86-css';
+    s.textContent = [
+      TB + '{height:56px !important;min-height:56px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important}',
+      TB + ' .burger-btn{order:-2 !important;width:40px !important;height:40px !important}',
+      TB + ' > .hmx-o86l{order:-1;height:30px;width:auto;display:block;flex:none}',
+      /* annonce du salon : croix pour fermer */
+      '.lg-pin{position:relative !important} .lg-pin > em{padding-right:44px !important;box-sizing:border-box}',
+      '.lg-pin > .hmx-o86x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;background:#3a2405;color:#f3d79a;display:flex;align-items:center;justify-content:center;font:800 15px/1 Inter,system-ui,sans-serif;cursor:pointer;z-index:2}',
+      'html.hmx-o86px .lg-pin{display:none !important}',
+      /* casque retiré du tiroir « Crafted for our first members » ; Coach retiré du menu créatrice */
+      '.hmcn-dh > img{display:none !important}',
+      'html body #my-tab-btn-coach{display:none !important}',
+      /* ordinateur : liens du bas affichés sous le téléphone (colonne de droite) */
+      'html.hmx-o86d .vitrine-legal-row{display:none !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var pinKey = function () { var p = document.querySelector('.lg-pin'); return p ? 'hmx_pinx_' + String(p.textContent || '').slice(0, 120) : ''; };
+    var tick = function () {
+      var tb = document.querySelector('#vitrine-shell > .topbar');
+      if (tb && !tb.querySelector(':scope > .hmx-o86l')) { var im = document.createElement('img'); im.className = 'hmx-o86l'; im.src = '/hmx-salon-bonshommes.webp'; im.alt = 'HoneymoonCherry'; tb.insertBefore(im, tb.firstChild); }
+      var pin = document.querySelector('.lg-pin');
+      if (pin) {
+        var k = pinKey(), hid = false; try { hid = sessionStorage.getItem(k) === '1'; } catch (e) {}
+        if (hid) H.classList.add('hmx-o86px'); else H.classList.remove('hmx-o86px');
+        if (!pin.querySelector(':scope > .hmx-o86x')) { var x = document.createElement('button'); x.type = 'button'; x.className = 'hmx-o86x'; x.setAttribute('aria-label', 'Close'); x.textContent = '✕';
+          x.onclick = function (e) { e.stopPropagation(); try { sessionStorage.setItem(pinKey(), '1'); } catch (z) {} H.classList.add('hmx-o86px'); }; pin.appendChild(x); }
+      }
+    };
+    var tk = 0, go = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); };
+    new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
+    go();
+  }
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -344,7 +428,9 @@
     try { simple86Init(); } catch (e) {}
     try { simple86bInit(); } catch (e) {}
     try { barre86Init(); } catch (e) {}
+    try { connexion86Init(); } catch (e) {}
+    try { lot86oInit(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86n' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86o' };
 })();

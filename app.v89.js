@@ -1523,7 +1523,7 @@ function ensureLangLoaded(lang){
   if(LOADED_EXTRA_LANGS[lang] || I18N[lang]) return Promise.resolve();
   return new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = 'i18n-' + lang + '.js?v=86z14'; // version : force le nouveau fichier après une mise à jour
+    script.src = 'i18n-' + lang + '.js?v=86z16'; // version : force le nouveau fichier après une mise à jour
     script.onload = () => { LOADED_EXTRA_LANGS[lang] = true; resolve(); };
     script.onerror = () => { console.error('language file failed to load:', lang); resolve(); };
     document.head.appendChild(script);
@@ -13548,115 +13548,87 @@ const WARDROBE_ADVICE_TEXT = {
 /* ================= DEVISES ================= */
 const FAQ_ITEMS = {
   fr: [
-    { q: "Comment débloquer un contenu payant ?", a: "Clique sur le contenu verrouillé dans la page de la créatrice, remplis le formulaire, puis suis les instructions de paiement envoyées. Le contenu t'est transmis une fois le paiement confirmé." },
     { q: "Comment devenir créatrice sur HoneymoonCherry ?", a: "Utilise le lien \"Postuler pour être modèle\" dans ce menu. L'équipe HoneymoonCherry étudie chaque candidature et te recontacte." },
     { q: "Le site est-il réservé aux adultes ?", a: "Oui. L'accès est strictement réservé aux personnes de 18 ans ou plus, avec vérification d'âge avant tout accès au contenu." },
     { q: "Comment signaler un contenu problématique ?", a: "Utilise le bouton \"Signaler un contenu\" dans ce menu, ou le drapeau 🚩 présent sur chaque commentaire et chaque page de créatrice." },
-    { q: "Comment sont réparties les recettes des contenus payants ?", a: "60% du montant revient à la créatrice, 40% à HoneymoonCherry pour la gestion de la plateforme." },
     { q: "Comment contacter l'équipe HoneymoonCherry ?", a: "Par email à contact@honeymooncherry.com, ou via le bouton de contact en bas de la page principale." },
   ],
   en: [
-    { q: "How do I unlock paid content?", a: "Tap the locked content on the creator's page, fill in the form, then follow the payment instructions sent to you. Content is delivered once payment is confirmed." },
     { q: "How do I become a creator on HoneymoonCherry?", a: "Use the \"Apply to become a creator\" link in this menu. The HoneymoonCherry team reviews every application and gets back to you." },
     { q: "Is the site adults-only?", a: "Yes. Access is strictly limited to people aged 18 or older, with age verification before accessing any content." },
     { q: "How do I report problematic content?", a: "Use the \"Report content\" button in this menu, or the 🚩 flag on every comment and every creator page." },
-    { q: "How is paid content revenue split?", a: "60% of the amount goes to the creator, 40% to HoneymoonCherry for platform management." },
     { q: "How do I contact the HoneymoonCherry team?", a: "By email at contact@honeymooncherry.com, or via the contact button at the bottom of the main page." },
   ],
   es: [
-    { q: "¿Cómo desbloqueo contenido de pago?", a: "Toca el contenido bloqueado en la página de la creadora, completa el formulario y sigue las instrucciones de pago enviadas. El contenido se entrega tras confirmar el pago." },
     { q: "¿Cómo me convierto en creadora en HoneymoonCherry?", a: "Usa el enlace \"Postular para ser modelo\" en este menú. El equipo de HoneymoonCherry revisa cada solicitud y se pondrá en contacto contigo." },
     { q: "¿El sitio es solo para adultos?", a: "Sí. El acceso está estrictamente limitado a personas de 18 años o más, con verificación de edad antes de acceder a cualquier contenido." },
     { q: "¿Cómo denuncio contenido problemático?", a: "Usa el botón \"Denunciar contenido\" en este menú, o la bandera 🚩 presente en cada comentario y cada página de creadora." },
-    { q: "¿Cómo se reparten los ingresos del contenido de pago?", a: "El 60% del importe va a la creadora, el 40% a HoneymoonCherry por la gestión de la plataforma." },
     { q: "¿Cómo contacto al equipo de HoneymoonCherry?", a: "Por correo a contact@honeymooncherry.com, o mediante el botón de contacto al final de la página principal." },
   ],
   it: [
-    { q: "Come sblocco un contenuto a pagamento?", a: "Tocca il contenuto bloccato nella pagina della creatrice, compila il modulo e segui le istruzioni di pagamento inviate. Il contenuto viene consegnato dopo la conferma del pagamento." },
     { q: "Come divento creatrice su HoneymoonCherry?", a: "Usa il link \"Candidati per diventare modella\" in questo menu. Il team HoneymoonCherry esamina ogni candidatura e ti ricontatta." },
     { q: "Il sito è riservato agli adulti?", a: "Sì. L'accesso è strettamente limitato a persone di almeno 18 anni, con verifica dell'età prima di accedere a qualsiasi contenuto." },
     { q: "Come segnalo un contenuto problematico?", a: "Usa il pulsante \"Segnala un contenuto\" in questo menu, oppure la bandierina 🚩 presente su ogni commento e su ogni pagina delle creatrici." },
-    { q: "Come vengono ripartiti i ricavi dei contenuti a pagamento?", a: "Il 60% dell'importo va alla creatrice, il 40% a HoneymoonCherry per la gestione della piattaforma." },
     { q: "Come contatto il team HoneymoonCherry?", a: "Via email a contact@honeymooncherry.com, oppure tramite il pulsante di contatto in fondo alla pagina principale." },
   ],
   pt: [
-    { q: "Como desbloqueio conteúdo pago?", a: "Toca no conteúdo bloqueado na página da criadora, preenche o formulário e segue as instruções de pagamento enviadas. O conteúdo é entregue após a confirmação do pagamento." },
     { q: "Como me torno criadora na HoneymoonCherry?", a: "Usa o link \"Candidatar para ser modelo\" neste menu. A equipa HoneymoonCherry analisa cada candidatura e entra em contacto contigo." },
     { q: "O site é apenas para adultos?", a: "Sim. O acesso é estritamente limitado a pessoas com 18 anos ou mais, com verificação de idade antes de aceder a qualquer conteúdo." },
     { q: "Como denuncio conteúdo problemático?", a: "Usa o botão \"Denunciar conteúdo\" neste menu, ou a bandeira 🚩 presente em cada comentário e em cada página de criadora." },
-    { q: "Como é dividida a receita do conteúdo pago?", a: "60% do valor vai para a criadora, 40% para a HoneymoonCherry pela gestão da plataforma." },
     { q: "Como contacto a equipa HoneymoonCherry?", a: "Por email para contact@honeymooncherry.com, ou através do botão de contacto no final da página principal." },
   ],
   sw: [
-    { q: "Ninafunguaje maudhui yanayolipiwa?", a: "Gusa maudhui yaliyofungwa kwenye ukurasa wa muundaji, jaza fomu kisha fuata maelekezo ya malipo yaliyotumwa. Maudhui hutolewa baada ya malipo kuthibitishwa." },
     { q: "Ninawezaje kuwa muundaji kwenye HoneymoonCherry?", a: "Tumia kiungo \"Omba kuwa muundaji\" kwenye menyu hii. Timu ya HoneymoonCherry inapitia kila ombi na itawasiliana nawe." },
     { q: "Je, tovuti ni kwa watu wazima tu?", a: "Ndiyo. Ufikiaji umezuiliwa kabisa kwa watu wenye miaka 18 au zaidi, na uthibitisho wa umri kabla ya kufikia maudhui yoyote." },
     { q: "Ninaripotije maudhui yenye tatizo?", a: "Tumia kitufe cha \"Ripoti maudhui\" kwenye menyu hii, au bendera 🚩 iliyopo kwenye kila maoni na kila ukurasa wa muundaji." },
-    { q: "Mapato ya maudhui yanayolipiwa yanagawanywaje?", a: "60% ya kiasi huenda kwa muundaji, 40% kwa HoneymoonCherry kwa ajili ya usimamizi wa jukwaa." },
     { q: "Ninawasilianaje na timu ya HoneymoonCherry?", a: "Kwa barua pepe contact@honeymooncherry.com, au kupitia kitufe cha mawasiliano chini ya ukurasa mkuu." },
   ],
   zu: [
-    { q: "Ngivula kanjani okuqukethwe okukhokhelwayo?", a: "Thepha okuqukethwe okuvaliwe ekhasini lomdali, ugcwalise ifomu bese ulandela imiyalelo yenkokhelo ethunyelwe. Okuqukethwe kulethwa uma inkokhelo isiqinisekisiwe." },
     { q: "Ngiba kanjani umdali ku-HoneymoonCherry?", a: "Sebenzisa isixhumanisi \"Faka isicelo sokuba yimodeli\" kule menyu. Ithimba le-HoneymoonCherry libuyekeza sonke isicelo bese lixhumana nawe." },
     { q: "Ingabe le sayithi eyabantu abadala kuphela?", a: "Yebo. Ukufinyelela kukhawulelwe kuphela kubantu abaneminyaka engu-18 noma ngaphezulu, ngokuqinisekiswa kweminyaka ngaphambi kokufinyelela noma yikuphi okuqukethwe." },
     { q: "Ngibika kanjani okuqukethwe okunenkinga?", a: "Sebenzisa inkinobho \"Bika okuqukethwe\" kule menyu, noma ifulege 🚩 ekhona kuwo wonke amazwana nasekhasini ngalinye lomdali." },
-    { q: "Imali engenayo yokuqukethwe okukhokhelwayo yahlukaniswa kanjani?", a: "60% yenani liya kumdali, 40% ku-HoneymoonCherry ngenxa yokuphathwa kwepulatifomu." },
     { q: "Ngixhumana kanjani nethimba le-HoneymoonCherry?", a: "Nge-imeyili ku-contact@honeymooncherry.com, noma ngenkinobho yokuxhumana ngezansi kwekhasi eliyinhloko." },
   ],
   st: [
-    { q: "Ke ntshua jwang diteng tse lefellwang?", a: "Tobetsa diteng tse notletsweng leqepheng la mmopi, tlatsa foromo ebe o latela ditaelo tsa tefo tse rometsweng. Diteng di fanwe ha tefo e netefaditswe." },
     { q: "Ke ba mmopi jwang ho HoneymoonCherry?", a: "Sebedisa link ya \"Kopa ho ba mmopi\" lenaneng lena. Sehlopha sa HoneymoonCherry se hlahloba kopo ka nngwe mme se tla ikopanya le wena." },
     { q: "Na sethala ke sa batho ba baholo feela?", a: "E. Phihlello e thibetswe ka ho qapha ho batho ba dilemo tse 18 kapa ho feta, ka netefatso ya dilemo pele ho fihlella diteng dife kapa dife." },
     { q: "Ke tlaleha jwang diteng tse nang le bothata?", a: "Sebedisa konopo ya \"Tlaleha diteng\" lenaneng lena, kapa folaga 🚩 e leng teng maikutlong a mang le a mang le leqepheng la mmopi ka mong." },
-    { q: "Lekeno la diteng tse lefellwang le arolwa jwang?", a: "60% ya chelete e ya ho mmopi, 40% e ya ho HoneymoonCherry bakeng sa tsamaiso ya sethala." },
     { q: "Ke ikopanya jwang le sehlopha sa HoneymoonCherry?", a: "Ka imeile ho contact@honeymooncherry.com, kapa ka konopo ya puisano tlasa leqephe le kgolo." },
   ],
   ln: [
-    { q: "Ndenge nini nakoki kofungola bikuma ya lifuti?", a: "Finela bikuma ekangami na page ya mokeli, tondisa formulaire mpe landa malako ya paiement etindami. Bikuma epesamaka soki paiement endimami." },
     { q: "Ndenge nini nakoki kokoma mokeli na HoneymoonCherry?", a: "Sala formulaire \"Sengaka kokoma modèle\" na menu oyo. Lisanga ya HoneymoonCherry etalaka demande moko na moko mpe ekosolola na yo." },
     { q: "Site ezali ya bato minene kaka?", a: "Iyo. Kokota ekangami kaka na bato ya mibu 18 to koleka, na bosolo ya mibu liboso ya kokota na eloko nyonso." },
     { q: "Ndenge nini nakoki koyebisa likambo ya mbulu?", a: "Sala bouton \"Yebisa likambo\" na menu oyo, to drapeau 🚩 oyo ezali na commentaire moko na moko mpe na page ya mokeli moko na moko." },
-    { q: "Mbongo ya bikuma ya lifuti ekabolamaka ndenge nini?", a: "60% ya montant ekeyi epai ya mokeli, 40% epai ya HoneymoonCherry mpo na kobongisa plateforme." },
     { q: "Ndenge nini nakoki kosolola na lisanga ya HoneymoonCherry?", a: "Na email contact@honeymooncherry.com, to na bouton ya boyokani na se ya page monene." },
   ],
   kg: [
-    { q: "Inki mutindu mono lenda kufungula bima ya lifuta?", a: "Fina bima yina kekangama na page ya metila, fulusa formulaire ye landa malongi ya paiement yina metindusama. Bima kepesamaka kana paiement mendimama." },
     { q: "Inki mutindu mono lenda kuvanda metila na HoneymoonCherry?", a: "Sadila lien \"Lomba kuvanda mutindu\" na menu yayi. Dibundu ya HoneymoonCherry ketala demande konso ye tasolula ye nge." },
     { q: "Site kele ya bantu ya nene kaka?", a: "Ee. Kukota kekangama kaka na bantu ya mvula 18 to zulu, na kieleka ya mvula na ntwala ya kukota na kima konso." },
     { q: "Inki mutindu mono lenda kuzabisa dyambu ya mbi?", a: "Sadila bouton \"Zabisa dyambu\" na menu yayi, to drapeau 🚩 yina kevanda na commentaire konso ye na page ya metila konso." },
-    { q: "Mbongo ya bima ya lifuta kekabwanaka inki mutindu?", a: "60% ya montant kekwenda epai ya metila, 40% epai ya HoneymoonCherry mpo na kubongisa plateforme." },
     { q: "Inki mutindu mono lenda kusolula ye dibundu ya HoneymoonCherry?", a: "Na email contact@honeymooncherry.com, to na bouton ya kuwakana na nsi ya page ya nene." },
   ],
   ar: [
-    { q: "كيف أفتح محتوى مدفوعًا؟", a: "اضغطي على المحتوى المقفل في صفحة المنشئة، املئي النموذج ثم اتبعي تعليمات الدفع المُرسلة. يُسلَّم المحتوى بعد تأكيد الدفع." },
     { q: "كيف أصبح منشئة على HoneymoonCherry؟", a: "استخدمي رابط \"التقدم لتكوني عارضة\" في هذه القائمة. يراجع فريق HoneymoonCherry كل طلب ويتواصل معك." },
     { q: "هل الموقع مخصص للبالغين فقط؟", a: "نعم. الوصول مقتصر بشكل صارم على من هم 18 عامًا فأكثر، مع التحقق من العمر قبل الوصول إلى أي محتوى." },
     { q: "كيف أبلغ عن محتوى إشكالي؟", a: "استخدمي زر \"الإبلاغ عن محتوى\" في هذه القائمة، أو علامة 🚩 الموجودة على كل تعليق وكل صفحة منشئة." },
-    { q: "كيف يتم تقسيم إيرادات المحتوى المدفوع؟", a: "60% من المبلغ يذهب إلى المنشئة، و40% إلى HoneymoonCherry مقابل إدارة المنصة." },
     { q: "كيف أتواصل مع فريق HoneymoonCherry؟", a: "عبر البريد الإلكتروني contact@honeymooncherry.com، أو عبر زر التواصل أسفل الصفحة الرئيسية." },
   ],
   zh: [
-    { q: "如何解锁付费内容？", a: "点击创作者页面上的锁定内容，填写表单，然后按照发送的付款说明操作。付款确认后即可获得内容。" },
     { q: "如何成为 HoneymoonCherry 的创作者？", a: "使用本菜单中的“申请成为模特”链接。HoneymoonCherry 团队会审核每一份申请并与你联系。" },
     { q: "本网站仅限成人使用吗？", a: "是的。访问权限严格限于年满18周岁及以上的人士，访问任何内容前均需进行年龄验证。" },
     { q: "如何举报有问题的内容？", a: "使用本菜单中的“举报内容”按钮，或每条评论和每个创作者页面上的 🚩 标志。" },
-    { q: "付费内容的收益如何分配？", a: "60%归创作者所有，40%归 HoneymoonCherry 用于平台管理。" },
     { q: "如何联系 HoneymoonCherry 团队？", a: "通过邮箱 contact@honeymooncherry.com，或通过主页底部的联系按钮。" },
   ],
   ja: [
-    { q: "有料コンテンツはどうやって解除しますか？", a: "クリエイターのページでロックされたコンテンツをタップし、フォームに入力してから送られてきた支払い案内に従ってください。支払いが確認されるとコンテンツが届きます。" },
     { q: "HoneymoonCherryのクリエイターになるには？", a: "このメニューの「モデルに応募する」リンクを使ってください。HoneymoonCherryチームがすべての応募を確認し、ご連絡します。" },
     { q: "このサイトは成人限定ですか？", a: "はい。アクセスは18歳以上の方に厳しく限定されており、コンテンツにアクセスする前に年齢確認が必要です。" },
     { q: "問題のあるコンテンツはどう報告しますか？", a: "このメニューの「コンテンツを報告」ボタン、またはすべてのコメントとクリエイターページにある🚩マークを使ってください。" },
-    { q: "有料コンテンツの収益はどう分配されますか？", a: "金額の60%がクリエイターに、40%がプラットフォーム運営費としてHoneymoonCherryに配分されます。" },
     { q: "HoneymoonCherryチームへの連絡方法は？", a: "contact@honeymooncherry.com へのメール、またはメインページ下部の連絡ボタンからご連絡ください。" },
   ],
   ru: [
-    { q: "Как разблокировать платный контент?", a: "Нажми на заблокированный контент на странице создательницы, заполни форму и следуй присланным инструкциям по оплате. Контент передаётся после подтверждения оплаты." },
     { q: "Как стать создательницей на HoneymoonCherry?", a: "Используй ссылку «Подать заявку, чтобы стать моделью» в этом меню. Команда HoneymoonCherry рассматривает каждую заявку и свяжется с тобой." },
     { q: "Сайт только для взрослых?", a: "Да. Доступ строго ограничен лицами от 18 лет, с проверкой возраста перед доступом к любому контенту." },
     { q: "Как сообщить о проблемном контенте?", a: "Используй кнопку «Пожаловаться на контент» в этом меню или значок 🚩 на каждом комментарии и каждой странице создательницы." },
-    { q: "Как распределяется доход от платного контента?", a: "60% суммы получает создательница, 40% — HoneymoonCherry за управление платформой." },
     { q: "Как связаться с командой HoneymoonCherry?", a: "По email contact@honeymooncherry.com или через кнопку контакта внизу главной страницы." },
   ],
 };

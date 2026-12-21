@@ -1,0 +1,15 @@
+# HoneymoonCherry — v86z16 : mise à jour forcée (règle obligatoire)
+# Les pages HTML et version.json ne sont jamais gardées en cache : le navigateur et l'hébergeur
+# redemandent toujours la dernière version. Les scripts/images restent en cache (ils changent de ?v= à chaque mise à jour).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$|^version\.json$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+<IfModule LiteSpeed>
+  <FilesMatch "\.(html|htm)$|^version\.json$">
+    Header set X-LiteSpeed-Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

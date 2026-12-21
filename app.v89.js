@@ -1523,7 +1523,7 @@ function ensureLangLoaded(lang){
   if(LOADED_EXTRA_LANGS[lang] || I18N[lang]) return Promise.resolve();
   return new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = 'i18n-' + lang + '.js?v=86z12'; // version : force le nouveau fichier après une mise à jour
+    script.src = 'i18n-' + lang + '.js?v=86z13'; // version : force le nouveau fichier après une mise à jour
     script.onload = () => { LOADED_EXTRA_LANGS[lang] = true; resolve(); };
     script.onerror = () => { console.error('language file failed to load:', lang); resolve(); };
     document.head.appendChild(script);
@@ -18213,6 +18213,8 @@ function hmAlert(msg){ return hmDialog(msg, { alert: true }); }
   sync();
   setInterval(sync, 150);
   try{ mq.addEventListener('change', sync); }catch(e){}
+  // v86z13 : mise en place dans la même image que l'ouverture de la page (avant : jusqu'à 150 ms plus tard → la page sautait)
+  try{ const mo = new MutationObserver(sync); SPACES.forEach(sp => { const v = document.getElementById(sp.shell); if(v) mo.observe(v, { attributes: true, attributeFilter: ['style', 'class'] }); }); }catch(e){}
   window.hmVitScroller = () => document.getElementById('hm-vit-scroller');
 
   /* Le code existant fait défiler « la fenêtre » : quand un cadre est actif,

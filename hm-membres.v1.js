@@ -704,7 +704,8 @@
           e.preventDefault(); e.stopPropagation();
           try { if (typeof closeBurgerMenu === 'function') closeBurgerMenu(); } catch (er) {}
           try { openMemberModal(); } catch (er) {}
-          setTimeout(function () { try { if (typeof renderMemberSignup === 'function' && document.getElementById('member-modal-body')) renderMemberSignup(); } catch (er) {} }, 60);
+          /* v86z13 : l’inscription s’affiche tout de suite (avant : la page de connexion passait d’abord) */
+          try { if (typeof renderMemberSignup === 'function' && document.getElementById('member-modal-body')) renderMemberSignup(); } catch (er) {}
         }, true);
         join.after(r);
       }
@@ -911,11 +912,17 @@
     var H = document.documentElement;
     var ORDI = (function () { try { return window.top !== window && !!window.top.document.getElementById('hm-right'); } catch (e) { return false; } })();
     var s = document.createElement('style'); s.id = 'hmx-nav86css';
-    s.textContent = 'html.hmx-nq86 #hm-loader{display:none !important}';
+    s.textContent = 'html.hmx-nq86 #hm-loader{display:none !important}' +
+      /* v86z13 : changement de page net — l’ancienne page ne s’efface plus en fondu par-dessus la nouvelle */
+      /* v86z13 : la barre du haut de l’espace membre disparaît en même temps que l’espace (avant : elle restait sur l’accueil un instant) */
+      'body:has(> #member-shell[style*="display: none"]) > #hm-mmenu-bar{display:none !important}' +
+      /* v86z13 : pages nettes — plus de fondu ni de glissement à l’arrivée d’une page ou d’un onglet (ordi + mobile) */
+      'html body .my-tab-panel.active, html body .tab-fade-in, html body #member-shell .tab-fade-in, html body #member-subtab-body.hm-sub-in, html body .hm-zone-in, html body #vitrine-room .my-tab-panel.active, html body #my-profile-body.hm-cview-section > .my-tab-panel.active, html body #vitrine-room.hm-portal-enter #vitrine-room-body > *, html body .hm-luxe-done > :not(.hm-luxe-ld), html body #vitrine-shell .hero > *{animation:none !important}' +
+      'html.hmx-nt86 .modal-box, html.hmx-nt86 .modal-backdrop, html.hmx-nt86 .fullpage-modal, html.hmx-nt86 #creator-gate, html.hmx-nt86 #member-shell, html.hmx-nt86 #vitrine-shell, html.hmx-nt86 #my-profile-shell{transition:none !important;animation:none !important}';
     (document.head || H).appendChild(s);
     var qT = 0;
     /* pas d’écran de chargement pendant un retour ou un changement de menu */
-    var quiet = function () { window.hmQuiet = true; H.classList.add('hmx-nq86'); clearTimeout(qT); qT = setTimeout(function () { window.hmQuiet = false; H.classList.remove('hmx-nq86'); }, 1400); };
+    var quiet = function () { window.hmQuiet = true; H.classList.add('hmx-nq86'); H.classList.add('hmx-nt86'); clearTimeout(qT); qT = setTimeout(function () { window.hmQuiet = false; H.classList.remove('hmx-nq86'); H.classList.remove('hmx-nt86'); }, 1400); };
     var BACK = '.hmx-qbk, #member-login-back, #member-signup-back, #member-forgot-back-site, .hmx-cxbk, #show-agency-gate, #apply-back-btn, #faq-back-btn, #legal-back-btn';
     var MENU = '#burger-panel .bs-row, #burger-panel .bs-home, .member-tab, .my-tab-btn, #hmx-b86 button';
     document.addEventListener('click', function (e) {
@@ -953,5 +960,5 @@
     try { nav86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z11' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z13' };
 })();

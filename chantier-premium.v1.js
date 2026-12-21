@@ -5297,21 +5297,7 @@
         try { window.openMemberModal = w2; openMemberModal = w2; } catch (e) { }
       }
       /* Sortie des pages de connexion (« Retour au site ») : écran de chargement puis le Menu s'ouvre */
-      document.addEventListener('click', function (e) {
-        if (!on('chargementHC')) return;
-        var t = e.target && e.target.closest && e.target.closest('#member-login-back, #show-agency-gate');
-        if (!t) return;
-        if (t.id === 'member-login-back' && !document.getElementById('member-login-id')) return;
-        setTimeout(function () {
-          var bp = document.getElementById('burger-panel');
-          var isOpen = function () { var p = document.getElementById('burger-panel'); return !!(p && p.classList.contains('open')); };
-          try { if (window.hmProgress && window.hmProgress.page) window.hmProgress.page(isOpen, { min: 600, max: 6000 }); } catch (e2) { console.error('chargement sortie connexion', e2); }
-          setTimeout(function () {
-            if (isOpen()) return;
-            var mb = document.getElementById('burger-menu-btn'); if (mb) mb.click();
-          }, 120);
-        }, 0);
-      }, true);
+      /* v86z13 : ancien retour « page de chargement + menu burger » supprimé (doublon : le retour au menu est géré par hm-membres, sans burger sur ordi) */
     }
     ldDecor();
   }
@@ -11943,6 +11929,8 @@
           setTimeout(function () { lastA = ''; achTick(); }, 900);
         }, true);
         setInterval(achTick, 700); window.addEventListener('resize', achTick); achTick();
+        /* v86z13 : l'accueil prend son nouveau design dans la même image que son ouverture (avant : jusqu'à 0,7 s plus tard → l'ancien accueil apparaissait) */
+        (function () { var vsx = document.getElementById('vitrine-shell'); if (vsx && window.MutationObserver) new MutationObserver(function () { try { achTick(); } catch (e) {} }).observe(vsx, { attributes: true, attributeFilter: ['style', 'class'] }); })();
       })();
       /* ---------- v85a (correctifs85a) ---------- */
       if (on('correctifs85a')) (function () {

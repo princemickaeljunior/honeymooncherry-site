@@ -174,7 +174,6 @@
       Z + ' > .gallery-empty{order:10}',
       '.hmx-lvq .w{position:relative;width:62px;height:62px}',
       '.hmx-lvq .b{width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8fb0,#d1214a);box-shadow:0 0 0 3px #fff,0 10px 26px rgba(209,33,74,.5);color:#fff;font:900 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}',
-      '.hmx-lvq .x{position:absolute;top:-6px;right:-10px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:#2a1160;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}',
       Z + ' .hmx-msec, ' + Z + ' > .hmx-pvh, .hmx-ivq .h{color:' + SUB + ' !important;font:600 13px -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:.06em !important;padding:18px 4px 8px !important;display:flex;justify-content:space-between}',
       '.hmx-ivq .c, ' + Z + ' > .hmx-pvl{background:' + GL + ';border:' + BR + ';border-radius:22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:hidden}',
       '.hmx-ivq .r{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)}',
@@ -291,14 +290,11 @@
       if (ph) { var pt = T('Messages et salon', 'Messages & lounge'); if (ph.textContent !== pt) ph.textContent = pt; }
       var z = document.getElementById('my-messages-zone'); if (!z) return;
       watch();
-      var hide = false; try { hide = sessionStorage.getItem('hmx_lv86') === '1'; } catch (e) {}
-      /* LIVE sous « Message all my fans » */
+      /* LIVE sous « Message all my fans » — v86z19 : croix retirée (demande de Prince), le LIVE reste toujours affiché */
       var lv = z.querySelector(':scope > .hmx-lvq');
-      if (hide) { if (lv) lv.remove(); }
-      else if (!lv) {
+      if (!lv) {
         lv = document.createElement('div'); lv.className = 'hmx-lvq';
-        lv.innerHTML = '<div class="w"><button type="button" class="b">LIVE</button><button type="button" class="x" aria-label="' + T('Fermer', 'Close') + '">✕</button></div>';
-        lv.querySelector('.x').onclick = function (e) { e.stopPropagation(); try { sessionStorage.setItem('hmx_lv86', '1'); } catch (er) {} lv.remove(); };
+        lv.innerHTML = '<div class="w"><button type="button" class="b">LIVE</button></div>';
         lv.querySelector('.b').onclick = function (e) { e.stopPropagation(); var id = myId(); try { if (id && typeof openVitrine === 'function') { openVitrine(id); setTimeout(function () { var t = document.querySelector('#vitrine-room-body [data-ig="lounge"]'); if (t) t.click(); }, 400); } } catch (er) {} };
         z.appendChild(lv);
       }
@@ -626,9 +622,13 @@
       /* pas de grand cadre autour de la page : le contenu est posé sur le fond, comme Mes jours de live */
       'html.hmx-pg86 ' + S + ' #hm-cr-scroller{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}'
     ];
+    /* v86z19 : les pages cachées restent prêtes hors écran (images et vidéos déjà affichées) : au clic, la page apparaît entière, sans clignotement */
+    var OFF = '{display:block !important;position:fixed !important;left:-300vw !important;top:0 !important;width:480px !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important}';
+    css.push('html.hmx-pg86 ' + S + ' #hm-cr-scroller{overflow-x:hidden !important}');
     Object.keys(PG).forEach(function (k) {
-      if (k === 'home') css.push('html.hmx-pg86[data-hmx-pg="home"] ' + S + ' #my-profile-body > .my-tab-panel{display:none !important}');
-      else css.push('html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > :not(#my-tab-panel-' + k + '){display:none !important}',
+      if (k === 'home') css.push('html.hmx-pg86[data-hmx-pg="home"] ' + S + ' #my-profile-body > .my-tab-panel' + OFF);
+      else css.push('html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > :not(.my-tab-panel){display:none !important}',
+        'html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > .my-tab-panel:not(#my-tab-panel-' + k + ')' + OFF,
         'html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > #my-tab-panel-' + k + '{display:block !important}');
     });
     var s = document.createElement('style'); s.id = 'hmx-pg86css'; s.textContent = css.join(''); (document.head || H).appendChild(s);
@@ -674,8 +674,10 @@
       if (!cur || (cur !== k && Date.now() - lockT > 1000)) set(PG[k] ? k : '');
       else set(cur);
     };
-    new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { sync(); } catch (e) {} }); }).observe(H, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-    sync();
+    /* v86z19 : images des pages chargées tout de suite et affichées sans attente (pas d’image vide au changement de page) */
+    var imgs = function () { var b = document.getElementById('my-profile-body'); if (!b) return; Array.prototype.forEach.call(b.querySelectorAll('img[loading="lazy"], img[decoding="async"]'), function (im) { im.loading = 'eager'; im.decoding = 'sync'; }); };
+    new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { sync(); } catch (e) {} try { imgs(); } catch (e) {} }); }).observe(H, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    sync(); imgs();
   }
 
   function start() {
@@ -688,5 +690,5 @@
     try { pages86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z18' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z19' };
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>/* v86z16 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). */(function(){var V='86z16';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>/* v86z17 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). */(function(){var V='86z17';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
 <meta charset="utf-8">
 <title>HoneymoonCherry</title>
 <meta name="robots" content="noindex">
@@ -146,7 +146,7 @@ html.dk86z5 #hm-tz .c b{position:absolute;left:8px;right:8px;bottom:8px;font:700
 html.dk86z5 #hm-tz .c i{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px}
 html.dk86z5 #hm-tz .no{color:#c9b8f2;font:500 14px Inter,system-ui,sans-serif}
 </style>
-<style id="hm-ordi86z16">/* v86z16 : traits supprimés, fondu, mêmes couleurs, fonce vers le bas */
+<style id="hm-ordi86z17">/* v86z17 : traits supprimés, fondu, mêmes couleurs, fonce vers le bas */
 html body,html.reel body{background:linear-gradient(180deg,#3b1e8a 0%,#211056 45%,#120634 75%,#08021c 100%) !important;background-attachment:fixed !important}
 html body::before,html body::after{display:none !important}
 html body #hm-mf#hm-mf{background:transparent !important;box-shadow:none !important;border:0 !important}
@@ -170,7 +170,7 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
   var PAGE = /[?&]p=agence\b/.test(location.search) ? 'agence.html' : 'index.html';
   var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
-  fr.src = PAGE + '?' + ['app=1', 'v=86z16'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
+  fr.src = PAGE + '?' + ['app=1', 'v=86z17'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
 
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;
@@ -210,9 +210,9 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
     var w = d.defaultView, L = [], t = 'Menu', en = d.documentElement.lang === 'en' || (w.LANG === 'en');
     if (vis(d, 'my-profile-shell')) {
       t = en ? 'My space' : 'Mon espace';
-      d.querySelectorAll('.my-tab-btn').forEach(function (b) { if (!b.id || (b.id.indexOf('my-tab-btn-') !== 0 && b.id !== 'hmx-lg-menu' && b.id !== 'hmx-pl86-menu') || w.getComputedStyle(b).display === 'none') return; /* v86s : Fan lounge et Mes jours de live aussi dans le menu de gauche */ var ic = b.querySelector('.my-tab-icon svg') || b.querySelector('svg'); var lb = b.querySelector('.my-tab-label'); var hl = HM_ACC40 && b.querySelector('.hm-home-lbl[data-hmx-lbl]'); /* v86d maquette 263 : « Accueil et profil » comme dans le menu du site */ L.push({ el: b, lb: (hl ? hl.getAttribute('data-hmx-lbl') : txt(lb || b)).slice(0, 42), ic: ic ? ic.outerHTML : '', on: d.getElementById('hmx-plq') ? b.id === 'hmx-pl86-menu' : b.classList.contains('active') }); /* v86z16 : « Mes jours de live » allumé quand sa page est ouverte */ });
+      d.querySelectorAll('.my-tab-btn').forEach(function (b) { if (!b.id || (b.id.indexOf('my-tab-btn-') !== 0 && b.id !== 'hmx-lg-menu' && b.id !== 'hmx-pl86-menu') || w.getComputedStyle(b).display === 'none') return; /* v86s : Fan lounge et Mes jours de live aussi dans le menu de gauche */ var ic = b.querySelector('.my-tab-icon svg') || b.querySelector('svg'); var lb = b.querySelector('.my-tab-label'); var hl = HM_ACC40 && b.querySelector('.hm-home-lbl[data-hmx-lbl]'); /* v86d maquette 263 : « Accueil et profil » comme dans le menu du site */ L.push({ el: b, lb: (hl ? hl.getAttribute('data-hmx-lbl') : txt(lb || b)).slice(0, 42), ic: ic ? ic.outerHTML : '', on: d.getElementById('hmx-plq') ? b.id === 'hmx-pl86-menu' : b.classList.contains('active') }); /* v86z17 : « Mes jours de live » allumé quand sa page est ouverte */ });
     } else if (d.getElementById('member-tab-body') && (vis(d, 'member-shell') || memberIn(w))) {
-      /* v86z16 : membre connecté = toujours son menu, même sur l'accueil (avant : l'ancien menu burger revenait) */
+      /* v86z17 : membre connecté = toujours son menu, même sur l'accueil (avant : l'ancien menu burger revenait) */
       t = en ? 'My space' : 'Mon espace';
       var inSp = vis(d, 'member-shell');
       d.querySelectorAll('#hm-mmenu .member-tab').forEach(function (b) { if (!b.id || w.getComputedStyle(b).display === 'none') return; var ic = b.querySelector('.hm-tab-ico svg') || b.querySelector('svg'); L.push({ el: b, lb: txt(b.querySelector('.hmx-lbl86') || b.querySelector('.hm-tab-lbl') || b).slice(0, 42), ic: ic ? ic.outerHTML : '', on: inSp ? (b.classList.contains('active') || b.classList.contains('on')) : (b.id === 'member-tab-discover' && vis(d, 'vitrine-shell')), mb: !inSp }); });
@@ -231,7 +231,7 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
       b.addEventListener('click', function () {
         try {
           if (x.mb && x.el.id !== 'member-tab-discover') {
-            /* v86z16 : depuis l'accueil, l'espace membre s'ouvre directement sur la bonne page, sans page de chargement ni autre page avant */
+            /* v86z17 : depuis l'accueil, l'espace membre s'ouvre directement sur la bonne page, sans page de chargement ni autre page avant */
             var w2 = fr.contentWindow, d2 = fr.contentDocument, H2 = d2.documentElement, id = x.el.id, t0 = Date.now();
             w2.hmQuiet = true; H2.classList.add('hmx-nq86', 'hmx-nt86', 'hmx-mbw86');
             if (!d2.getElementById('hmx-mbw86css')) { var st = d2.createElement('style'); st.id = 'hmx-mbw86css'; st.textContent = 'html.hmx-mbw86 #member-shell, html.hmx-mbw86 #hmx-mpt, html.hmx-mbw86 #hm-mmenu-bar{visibility:hidden !important}'; d2.head.appendChild(st); }
@@ -246,7 +246,7 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
     });
   }
   setInterval(draw, 700);
-  /* v86z16 : le menu de gauche suit le cadre tout de suite (avant : jusqu'à 0,7 s de retard) */
+  /* v86z17 : le menu de gauche suit le cadre tout de suite (avant : jusqu'à 0,7 s de retard) */
   var dObs = null, dTk = 0; var hookD = function () { try { var dd = fr.contentDocument; if (!dd || !dd.documentElement || (dObs && dObs.__d === dd)) return; if (dObs) dObs.disconnect(); dObs = new MutationObserver(function () { if (dTk) return; dTk = requestAnimationFrame(function () { dTk = 0; draw(); }); }); dObs.__d = dd; dObs.observe(dd.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) {} };
   fr.addEventListener('load', hookD); setInterval(hookD, 1000); hookD();
   /* v86o : liens du bas du site recopiés sous le téléphone (un clic = le vrai lien du site) */

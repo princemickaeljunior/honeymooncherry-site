@@ -613,7 +613,11 @@
       '#hmx-pg86h small{display:block;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#c9b8f2}',
       '#hmx-pg86h b{display:block;margin:2px 0 6px;font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em}',
       '#hmx-pg86h p{margin:0;color:#d9ccf7;font-size:15px;line-height:1.45}',
-      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' .topbar .hmx-cb{display:none !important}',
+      /* v86z17 (option 1 validée) : page pleine comme Mes jours de live — barre du haut retirée, en-tête fixe, seul le contenu défile dessous */
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' > .topbar{display:none !important}',
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hmx-pg86h{position:fixed !important;top:0;left:0;right:0;z-index:50;margin:0 !important;padding:14px 20px 14px !important;box-sizing:border-box}',
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hm-cr-scroller{top:var(--hmx-pgh,170px) !important;left:0 !important;right:0 !important;bottom:0 !important;margin:0 !important;padding:0 !important;border-radius:0 !important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}',
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hm-cr-scroller > main{padding-top:4px !important;margin-top:0 !important}',
       /* pas de grand cadre autour de la page : le contenu est posé sur le fond, comme Mes jours de live */
       'html.hmx-pg86 ' + S + ' #hm-cr-scroller{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}'
     ];
@@ -636,8 +640,12 @@
       /* le haut de la page suit tout de suite la barre du haut (pas de saut) */
       try { var tb = document.querySelector('#my-profile-shell > .topbar'); if (tb) { var hv = Math.round(tb.getBoundingClientRect().bottom) + 'px'; if (H.style.getPropertyValue('--hm-cr-top') !== hv) H.style.setProperty('--hm-cr-top', hv); } } catch (e) {}
       var h = head(); if (!h) return;
-      var sig = k + '|' + (FR() ? 'fr' : 'en'); if (h.__k === sig) return; h.__k = sig;
+      var sig = k + '|' + (FR() ? 'fr' : 'en'); if (h.__k === sig) return;
+      var changed = (h.__k || '').split('|')[0] !== k; h.__k = sig;
       h.firstChild.style.display = k === 'home' ? 'none' : ''; h.children[1].textContent = T('ESPACE CRÉATRICE', 'CREATOR SPACE'); h.children[2].textContent = T(PG[k][0][0], PG[k][0][1]); h.children[3].textContent = T(PG[k][1][0], PG[k][1][1]);
+      /* hauteur de l’en-tête fixe : la zone qui défile commence juste dessous (même image, pas de saut) ; nouvelle page = haut de page */
+      if (k !== 'home') { var hh = h.offsetHeight + 'px'; if (H.style.getPropertyValue('--hmx-pgh') !== hh) H.style.setProperty('--hmx-pgh', hh); }
+      if (changed) { var scx = document.getElementById('hm-cr-scroller'); if (scx) scx.scrollTop = 0; }
     };
     /* au clic : la page change tout de suite */
     var lockT = 0;
@@ -675,5 +683,5 @@
     try { pages86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z14' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z17' };
 })();

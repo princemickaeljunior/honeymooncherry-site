@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>/* v86z17 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). */(function(){var V='86z17';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
+<script>/* v86z17 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). *//* RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON — monter version.json, var V, la redirection v, l'iframe v et le ?v= de TOUS les scripts. Aucune livraison sans forçage. */(function(){var V='86z18';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
 <meta charset="UTF-8">
-<script>/* v85s (18/12/2026, maquette 246) : sur ORDINATEUR le site s'ouvre dans desktop.html (version mobile au milieu, menu à gauche, téléphone à droite). Retour arrière : HM_ORDI_MOBILE = false */var HM_ORDI_MOBILE = true;(function(){try{if(!HM_ORDI_MOBILE||window.top!==window)return;var q=location.search.replace(/^\?/,'');if(/(^|&)(app|full)=1(&|$)/.test(q))return;var w=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0);if(w<1024)return;var a=/agence\.html$/i.test(location.pathname);var p=[];if(a)p.push('p=agence');if(q)p.push(q);p.push('v=86z17');location.replace('desktop.html?'+p.join('&')+location.hash);}catch(e){}})();</script>
+<script>/* v85s (18/12/2026, maquette 246) : sur ORDINATEUR le site s'ouvre dans desktop.html (version mobile au milieu, menu à gauche, téléphone à droite). Retour arrière : HM_ORDI_MOBILE = false */var HM_ORDI_MOBILE = true;(function(){try{if(!HM_ORDI_MOBILE||window.top!==window)return;var q=location.search.replace(/^\?/,'');if(/(^|&)(app|full)=1(&|$)/.test(q))return;var w=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0);if(w<1024)return;var a=/agence\.html$/i.test(location.pathname);var p=[];if(a)p.push('p=agence');if(q)p.push(q);p.push('v=86z18');location.replace('desktop.html?'+p.join('&')+location.hash);}catch(e){}})();</script>
 <!-- 16/12/2026 : forcer la mise à jour — le téléphone recharge toujours la page neuve (version 83v) -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -17,18 +17,18 @@
 <script>try{document.documentElement.setAttribute('data-theme', '');}catch(e){}</script>
 
 <!-- Polices hébergées sur notre serveur (plus de Google Fonts : aucune IP envoyée à Google) -->
-<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fonts.css?v=86z18">
 
-<script src="hm-stabilite.v1.js?v=85r"></script>
+<script src="hm-stabilite.v1.js?v=86z18"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-storage-compat.js"></script>
 
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=86z18">
 <!-- Look premium (partie 3, 10/11/2026) : retirer cette ligne pour revenir à l’ancien look -->
-<link rel="stylesheet" href="premium.v1.css?v=28">
-<!-- 10/12/2026 : espace membre au design Apple (pages seulement, menu inchangé). RÈGLE D'OR : ne touche à rien d'autre. --><link rel="stylesheet" href="membre-apple.v1.css?v=3">
+<link rel="stylesheet" href="premium.v1.css?v=86z18">
+<!-- 10/12/2026 : espace membre au design Apple (pages seulement, menu inchangé). RÈGLE D'OR : ne touche à rien d'autre. --><link rel="stylesheet" href="membre-apple.v1.css?v=86z18">
 <style id="hm-ld85x">/* 85y : page de chargement du site = seulement les 3 bonshommes ROUGES, pas de trait violet */#hm-loader .hm-ld-logo{width:150px;height:100px;background:url(/hmx-salon-bonshommes.webp) center/contain no-repeat;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}#hm-loader .hm-ld-logo:before,#hm-loader .hm-ld-logo:after,#hm-loader .hm-ld-logo .hmx-ldl,#hm-loader .hm-ld-track{display:none !important}#hm-loader .hm-ld-logo img{opacity:0 !important;width:150px !important;height:100px !important;object-fit:contain}</style>
 </head>
 <body>
@@ -657,42 +657,42 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="chatguard.v1.js" defer></script>
-<script src="reportchat.v1.js" defer></script>
+<script src="chatguard.v1.js?v=86z18" defer></script>
+<script src="reportchat.v1.js?v=86z18" defer></script>
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : cherryteam.v1.js -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : welcomebot.v1.js -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : gamesimg.v3.js -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : dicescene.v1.js -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : games.v6.js -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : cherrylive.v1.js -->
-<script src="live.v24.js" defer></script>
-<script src="legal.v5.js?v=311026f" defer></script>
-<script src="tickets.v4.js?v=111126a" defer></script>
-<script src="legalbot.v1.js?v=121126b" defer></script>
-<script src="director.v5.js?v=121126f" defer></script>
-<script src="app.v89.js?v=86z17" defer></script>
+<script src="live.v24.js?v=86z18" defer></script>
+<script src="legal.v5.js?v=86z18" defer></script>
+<script src="tickets.v4.js?v=86z18" defer></script>
+<script src="legalbot.v1.js?v=86z18" defer></script>
+<script src="director.v5.js?v=86z18" defer></script>
+<script src="app.v89.js?v=86z18" defer></script>
 <!-- Conformité (consentements, cookies, CGU créatrices, registre RGPD, anti-robots, limites, filigrane, journal de connexion) -->
-<script src="conformite.v1.js?v=031126a" defer></script>
+<script src="conformite.v1.js?v=86z18" defer></script>
 <!-- Liens protégés : contenus payants, contrats, signalements, commandes perso (stockage privé + liens temporaires) -->
-<script src="liens-proteges.v1.js?v=2" defer></script>
+<script src="liens-proteges.v1.js?v=86z18" defer></script>
 <!-- Vérification manuelle de l’identité des créatrices (FR / EN) -->
-<script src="kyc.v1.js?v=5" defer></script>
+<script src="kyc.v1.js?v=86z18" defer></script>
 <!-- Go.cam (vérification d'âge) : remplace TON_ID et TA_CLE par les valeurs de la page Go.cam (clé de production). Même chose dans index.html ET agence.html. -->
 <script>window.HM_GOCAM = { id: '1300', key: 'ax2nh4lcmDjPWalPHHH1B6sZCxjSncn6vgF2jp8Oho' };</script>
-<script src="verif-age.v1.js?v=7" defer></script>
+<script src="verif-age.v1.js?v=86z18" defer></script>
 <!-- Messages Premium : 2e tableau de bord admin (messages de la page vitrine /premium) -->
 <!-- 16/11/2026 : Guest Universe retiré (guestgames.v3.js n’est plus chargé). Démo des jeux du live : -->
 <!-- 16/12/2026 ménage : live en pause, plus chargé (fichier rangé dans archives/) : livedemo.v1.js -->
 <!-- 10/12/2026 : chantier non nude — fonctionnalités en préparation (bandeau « Crafted for our first members »). Chargé après app.v89.js. -->
-<script src="chantier-premium.v1.js?v=86z17" defer></script>
-<script src="hm-membres.v1.js?v=86z17" defer></script>
-<script src="hm-profils-membres.v1.js?v=86y" defer></script>
-<script src="hm-creatrices.v1.js?v=86z17" defer></script>
-<script src="hm-profils-creatrices.v1.js?v=86z" defer></script>
+<script src="chantier-premium.v1.js?v=86z18" defer></script>
+<script src="hm-membres.v1.js?v=86z18" defer></script>
+<script src="hm-profils-membres.v1.js?v=86z18" defer></script>
+<script src="hm-creatrices.v1.js?v=86z18" defer></script>
+<script src="hm-profils-creatrices.v1.js?v=86z18" defer></script>
 <!-- 14/12/2026 : nouveaux textes juridiques (site gratuit, sans nudité, 18+). Les anciens textes restent dans app.v89.js / legal.v5.js / legalbot.v1.js. Retour arrière : retirer cette ligne. -->
-<script src="lois-v2.v1.js?v=4" defer></script>
+<script src="lois-v2.v1.js?v=86z18" defer></script>
 <!-- Doit rester APRÈS app.js : ce module réutilise l'app Firebase déjà
      initialisée par app.js (voir totp.js pour le détail). -->
-<script type="module" src="totp.js?v=1"></script>
+<script type="module" src="totp.js?v=86z18"></script>
 </body>
 </html>

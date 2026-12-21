@@ -1,3 +1,4 @@
+/* RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON — monter version.json, var V, la redirection v, l'iframe v et le ?v= de TOUS les scripts. Aucune livraison sans forçage. */
 /* HoneymoonCherry — PARTIE 3 — MENU DES CRÉATRICES (dashboard créatrice, toutes ses pages, connexion)
    Fichier séparé (18/12/2026) : toutes les corrections de cette partie vont ICI et seulement ici.
    Chargé juste après chantier-premium.v1.js. Chaque correction a son interrupteur : bloque:false = coupée. */
@@ -618,6 +619,10 @@
       'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hmx-pg86h{position:fixed !important;top:0;left:0;right:0;z-index:50;margin:0 !important;padding:14px 20px 14px !important;box-sizing:border-box}',
       'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hm-cr-scroller{top:var(--hmx-pgh,170px) !important;left:0 !important;right:0 !important;bottom:0 !important;margin:0 !important;padding:0 !important;border-radius:0 !important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}',
       'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #hm-cr-scroller > main{padding-top:4px !important;margin-top:0 !important}',
+      /* v86z18 : contenu collé sous le titre (plus de grand vide) + aucune transition dans les pages (rien ne clignote au changement) */
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #my-profile-body{padding-top:0 !important;margin-top:0 !important}',
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' .my-tab-panel.active > :first-child, html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' .my-tab-panel.active > h2.display + *, html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' #my-tab-panel-messages > h2.display + p + *{margin-top:0 !important}',
+      'html.hmx-pg86 ' + S + ' .my-tab-panel, html.hmx-pg86 ' + S + ' .my-tab-panel *, html.hmx-pg86 ' + S + ' #hmx-pg86h, html.hmx-pg86 ' + S + ' #hmx-pg86h *, html.hmx-pg86 ' + S + ' .my-tab-btn{transition:none !important}',
       /* pas de grand cadre autour de la page : le contenu est posé sur le fond, comme Mes jours de live */
       'html.hmx-pg86 ' + S + ' #hm-cr-scroller{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}'
     ];
@@ -683,5 +688,5 @@
     try { pages86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z17' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z18' };
 })();

@@ -18,6 +18,7 @@
     lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
     lot86w: { bloque: true, nom: 'v86w : MOBILE + ORDI (validé par Michael le 20/12) : fenêtre de déconnexion (créatrices et membres) avec le logo des 3 bonshommes ; page d’une photo sans la flèche de partage. Retour arrière : bloque:false' },
     inscription86: { bloque: true, nom: 'v86z : MOBILE + ORDI (validé par Michael le 20/12, maquettes S1 S2 Q1–Q5) : inscription membre en design Apple (pleine largeur sur ordi), « Créer un compte membre » dans le menu, 5 questions avant le formulaire (anniversaire 18+, créatrices aimées, comment il a connu le site, ce qu’il cherche, rappels de live), rappel d’anniversaire dans son compte. Retour arrière : bloque:false' },
+    nav86: { bloque: true, nom: 'v86z10 : MOBILE + ORDI (demandé par Michael le 21/12) : les boutons retour des pages du menu ramènent au menu principal sans page de chargement (mobile : menu burger ; ordi : menu de gauche) ; changement de page du menu en fondu, sans voir l’ancienne page. Retour arrière : bloque:false' },
     teasers86: { bloque: true, nom: 'v86z6 : MOBILE (validé par Michael le 21/12) : teasers des créatrices en colonne verticale à droite, alignés sur le haut du hero ; bouton de langue à sa place d’origine dans le header. Sur ordi, les teasers sont dans la colonne de droite. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -904,6 +905,43 @@
     tick();
   }
 
+  /* v86z10 : retours et changements de page fluides (validé par Michael le 21/12) */
+  function nav86Init() {
+    if (!on('nav86') || window.__hmxNav86) return; window.__hmxNav86 = 1;
+    var H = document.documentElement;
+    var ORDI = (function () { try { return window.top !== window && !!window.top.document.getElementById('hm-right'); } catch (e) { return false; } })();
+    var s = document.createElement('style'); s.id = 'hmx-nav86css';
+    s.textContent = 'html.hmx-fd86 body > :not(#burger-panel):not(#burger-backdrop):not(#hm-dialog):not(#hm-loader){opacity:0 !important;transition:none !important}' +
+      'html.hmx-fd86b body > :not(#burger-panel):not(#burger-backdrop):not(#hm-dialog):not(#hm-loader){transition:opacity .25s ease !important}' +
+      'html.hmx-nq86 #hm-loader{display:none !important}';
+    (document.head || H).appendChild(s);
+    var qT = 0, fT = 0, fT2 = 0;
+    /* pas d’écran de chargement pendant un retour ou un changement de menu */
+    var quiet = function () { window.hmQuiet = true; H.classList.add('hmx-nq86'); clearTimeout(qT); qT = setTimeout(function () { window.hmQuiet = false; H.classList.remove('hmx-nq86'); }, 1400); };
+    /* la nouvelle page arrive en fondu : l’ancienne ne se voit plus pendant le changement */
+    var fade = function () {
+      clearTimeout(fT); clearTimeout(fT2); H.classList.remove('hmx-fd86b'); H.classList.add('hmx-fd86');
+      fT = setTimeout(function () { H.classList.add('hmx-fd86b'); H.classList.remove('hmx-fd86'); fT2 = setTimeout(function () { H.classList.remove('hmx-fd86b'); }, 300); }, 220);
+    };
+    var BACK = '.hmx-qbk, #member-login-back, #member-signup-back, #member-forgot-back-site, .hmx-cxbk, #show-agency-gate, #apply-back-btn, #faq-back-btn, #legal-back-btn';
+    var MENU = '#burger-panel .bs-row, #burger-panel .bs-home, .member-tab, .my-tab-btn, #hmx-b86 button';
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest; if (!t) return;
+      if (e.target.closest(BACK)) {
+        quiet(); fade();
+        /* mobile : retour au menu principal ; ordi : le menu est déjà à gauche */
+        if (!ORDI) setTimeout(function () { try { if (typeof openBurgerMenu === 'function' && !document.getElementById('burger-panel').classList.contains('open')) openBurgerMenu(); } catch (er) {} }, 30);
+        return;
+      }
+      if (e.target.closest(MENU)) { quiet(); fade(); }
+    }, true);
+    /* ordi : pas de menu burger dans le cadre (le menu est à gauche) */
+    if (ORDI) {
+      var ob = window.openBurgerMenu;
+      if (typeof ob === 'function') window.openBurgerMenu = function () { try { if (typeof closeBurgerMenu === 'function') closeBurgerMenu(); } catch (e) {} };
+    }
+  }
+
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -919,7 +957,8 @@
     try { lot86wInit(); } catch (e) {}
     try { inscription86Init(); } catch (e) {}
     try { teasers86Init(); } catch (e) {}
+    try { nav86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z8' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z10' };
 })();

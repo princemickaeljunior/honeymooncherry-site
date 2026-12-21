@@ -524,7 +524,7 @@
     'html.hmx-t13c body #hmx-mpt .sav2 button.hmx-rlb{background:rgba(139,92,246,.14) !important;color:#5b21b6 !important;border-color:rgba(124,58,237,.45) !important}';
     (document.head || document.documentElement).appendChild(hmxR5); } catch (e) {} }
 
-  var PREMIUM_URL = 'https://honeymooncherry.com/premium';
+  var PREMIUM_URL = 'https://honeymooncherry.com/'; /* v86z11 : page /premium supprimée */
   var HELMET = 'casque-chantier-or.png?v=1';
   var LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 
@@ -3121,7 +3121,8 @@
      POUR DÉBLOQUER : passer chatBoutons à false (les boutons
      reviennent dans le menu, les onglets reviennent dans le chat).
      ========================================================== */
-  var PADLOCK_IMG = 'cadenas-argent-rouge.png';
+  /* v86z11 : cadenas en SVG intégré (le fichier cadenas-argent-rouge.png est supprimé) */
+  var PADLOCK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='3'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E";
   var CHAT_SOON = [
     { cat: 'Chat',       id: 'chat-mod-btn',  fb: 'Tips & rules' },
     { cat: 'Chat',       id: 'chat-subpack-btn', fb: 'Subscription offer', k: 'chatLienSite' },   /* v45 : sous cadenas pour le moment */
@@ -6296,7 +6297,7 @@
   }
   document.addEventListener('input', function (ev) { if (ev.target && (/-su-(username|email|pass)$/.test(ev.target.id || '') || ev.target.id === 'creator-signup-sign-name')) suTick(); }, true);
   /* v45 — fenêtre du lien du site pour la modèle */
-  var SITE_LINK = 'https://honeymooncherry.com/premium';
+  var SITE_LINK = 'https://honeymooncherry.com/'; /* v86z11 : page /premium supprimée */
   function linkPop() {
     css();
     var old = document.getElementById('hmcn-pop'); if (old) old.remove();

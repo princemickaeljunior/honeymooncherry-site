@@ -1523,7 +1523,7 @@ function ensureLangLoaded(lang){
   if(LOADED_EXTRA_LANGS[lang] || I18N[lang]) return Promise.resolve();
   return new Promise((resolve) => {
     const script = document.createElement('script');
-    script.src = 'i18n-' + lang + '.js?v=86z13'; // version : force le nouveau fichier après une mise à jour
+    script.src = 'i18n-' + lang + '.js?v=86z14'; // version : force le nouveau fichier après une mise à jour
     script.onload = () => { LOADED_EXTRA_LANGS[lang] = true; resolve(); };
     script.onerror = () => { console.error('language file failed to load:', lang); resolve(); };
     document.head.appendChild(script);
@@ -12122,10 +12122,6 @@ function hmStartMemberBadges(uid){
     hmBadgeCounts.memberTickets = s.docs.filter(d => (d.data().userUnread || 0) > 0).length;
     hmApplyBadges();
   }, e => console.error('member tickets badge error', e)));
-  hmMemberBadgeUnsubs.push(memberDb.collection('amicable').where('memberUid', '==', uid).onSnapshot(s => {
-    hmBadgeCounts.memberAmicable = s.docs.filter(d => (d.data().unreadMember || 0) > 0).length;
-    hmApplyBadges();
-  }, e => console.error('member amicable badge error', e)));
 }
 let hmCreatorBadgeKey = null;
 let hmCreatorBadgeUnsubs = [];
@@ -12149,10 +12145,6 @@ function hmStartCreatorBadges(m){
     hmBadgeCounts.creatorTickets = s.docs.filter(d => (d.data().userUnread || 0) > 0).length;
     hmApplyBadges();
   }, e => console.error('creator tickets badge error', e)));
-  hmCreatorBadgeUnsubs.push(db.collection('amicable').where('creatorId', '==', m.id).onSnapshot(s => {
-    hmBadgeCounts.creatorAmicable = s.docs.filter(d => (d.data().unreadCreator || 0) > 0).length;
-    hmApplyBadges();
-  }, e => console.error('creator amicable badge error', e)));
 }
 async function refreshTopbarMessageBadge(){
   const badgeEl = document.getElementById('topbar-msg-badge');

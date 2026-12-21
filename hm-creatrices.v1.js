@@ -9,6 +9,7 @@
     dash86q: { bloque: true, nom: 'v86q : MOBILE + ORDI (validé par Michael le 20/12, maquettes D4 D6 D7) : menu « Messages et salon » ; LIVE sous « Message all my fans » ; invitations PM à accepter ; liste « My private members » ; listes au design réseau social ; « Mes jours de live » en design Apple premium ; boutons Edit my info / Telegram en violet transparent. Retour arrière : bloque:false' },
     barre86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : barre du haut du tableau de bord créatrice comme celle des membres (boutons ronds Menu, langue, déconnexion). Retour arrière : bloque:false' },
     formCr86: { bloque: true, nom: 'v86z4 : MOBILE + ORDI (validé par Michael le 21/12) : connexion créatrice et formulaire « Devenir modèle » au design Apple des membres, pleine largeur du cadre sur ordi, œil du mot de passe (barré = caché). Textes et conditions inchangés. Retour arrière : bloque:false' },
+    pages86: { bloque: true, nom: 'v86z14 : ORDI (demandé par Michael le 21/12) : pages du menu créatrice au modèle « Mes jours de live » (en-tête de page, contenu sur le fond), changement de page instantané. Retour arrière : bloque:false' },
     qcr86: { bloque: true, nom: 'v86z9 : MOBILE + ORDI (validé par Michael le 21/12) : 5 questions avant le formulaire « Devenir modèle » (date de naissance 18+, statut, découverte du site, sites de live, followers) + écran « Ramène ta communauté ici » ; la page Devenir modèle se ferme quand on change de page dans un menu. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
@@ -584,6 +585,86 @@
     tick();
   }
 
+  /* v86z14 : ORDI — toutes les pages du menu créatrice au modèle « Mes jours de live » (validé par Michael le 21/12) :
+     en-tête de page (retour, ESPACE CRÉATRICE, grand titre, phrase), contenu posé sur le fond, sans cadre autour.
+     Le changement de page se fait au clic, dans la même image : seule la page demandée est affichée (rien n’est redessiné). */
+  function pages86Init() {
+    if (!on('pages86') || window.__hmxPg86) return;
+    var ORDI = (function () { try { return window.top !== window && !!window.top.document.getElementById('hm-right'); } catch (e) { return false; } })();
+    if (!ORDI) return; window.__hmxPg86 = 1;
+    var H = document.documentElement;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var PG = {
+      home: [['Accueil et profil', 'Home & profile'], ['Tes infos, ton tableau de bord et ton niveau.', 'Your info, your dashboard and your level.']],
+      content: [['Médias', 'Media'], ['Ta couverture, ton reel principal, ton catalogue et tes teasers. Tes fans les voient sur ta page.', 'Your cover, main reel, catalogue and teasers. Fans see them on your page.']],
+      messages: [['Messages et salon', 'Messages & lounge'], ['Discute en direct avec les membres qui t’écrivent.', 'Chat live with the members who message you.']],
+      ideas: [['HoneymoonCherry Business & Conseils', 'HoneymoonCherry Business & Advices'], ['Des idées et des conseils pour faire grandir ta communauté.', 'Ideas and tips to grow your community.']],
+      legal: [['Cadre légal', 'Legal framework'], ['Les règles et les lois qui s’appliquent à tes contenus.', 'The rules and laws that apply to your content.']]
+    };
+    var S = '#my-profile-shell#my-profile-shell';
+    var css = [
+      'html.hmx-pg86 ' + S + ' #my-profile-body > #hmx-tb, html.hmx-pg86 ' + S + ' .my-tab-panel.active > h2.display, html.hmx-pg86 ' + S + ' #my-tab-panel-messages > h2.display + p{display:none !important}',
+      'html.hmx-pg86 ' + S + ' .my-tab-panel{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-left:0 !important;padding-right:0 !important}',
+      'html.hmx-pg86 ' + S + ' .my-tab-panel, html.hmx-pg86 ' + S + ' .my-tab-panel *{animation:none !important}',
+      '#hmx-pg86h{display:none;padding:6px 2px 14px;color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      'html.hmx-pg86 ' + S + ' #hmx-pg86h{display:block}',
+      '#hmx-pg86h .bk{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;padding:0;cursor:pointer;margin-bottom:14px}',
+      'html.hmx-pg86 ' + S + ' .my-tab-panel.active{padding-top:0 !important;margin-top:0 !important}',
+      '#hmx-pg86h small{display:block;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#c9b8f2}',
+      '#hmx-pg86h b{display:block;margin:2px 0 6px;font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em}',
+      '#hmx-pg86h p{margin:0;color:#d9ccf7;font-size:15px;line-height:1.45}',
+      'html.hmx-pg86:not([data-hmx-pg="home"]) ' + S + ' .topbar .hmx-cb{display:none !important}',
+      /* pas de grand cadre autour de la page : le contenu est posé sur le fond, comme Mes jours de live */
+      'html.hmx-pg86 ' + S + ' #hm-cr-scroller{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}'
+    ];
+    Object.keys(PG).forEach(function (k) {
+      if (k === 'home') css.push('html.hmx-pg86[data-hmx-pg="home"] ' + S + ' #my-profile-body > .my-tab-panel{display:none !important}');
+      else css.push('html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > :not(#my-tab-panel-' + k + '){display:none !important}',
+        'html.hmx-pg86[data-hmx-pg="' + k + '"] ' + S + ' #my-profile-body > #my-tab-panel-' + k + '{display:block !important}');
+    });
+    var s = document.createElement('style'); s.id = 'hmx-pg86css'; s.textContent = css.join(''); (document.head || H).appendChild(s);
+    var head = function () {
+      var b = document.getElementById('my-profile-body'); if (!b || !b.parentNode) return null;
+      var h = document.getElementById('hmx-pg86h');
+      if (!h || h.nextSibling !== b) { if (h) h.remove(); h = document.createElement('div'); h.id = 'hmx-pg86h'; h.innerHTML = '<button type="button" class="bk" aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><small></small><b></b><p></p>'; h.firstChild.onclick = function () { var hb = document.getElementById('my-tab-btn-home'); if (hb) hb.click(); }; b.parentNode.insertBefore(h, b); h.__k = ''; }
+      return h;
+    };
+    var set = function (k) {
+      if (!PG[k]) { H.classList.remove('hmx-pg86'); H.removeAttribute('data-hmx-pg'); return; }
+      if (H.getAttribute('data-hmx-pg') !== k) H.setAttribute('data-hmx-pg', k);
+      if (!H.classList.contains('hmx-pg86')) H.classList.add('hmx-pg86');
+      /* le haut de la page suit tout de suite la barre du haut (pas de saut) */
+      try { var tb = document.querySelector('#my-profile-shell > .topbar'); if (tb) { var hv = Math.round(tb.getBoundingClientRect().bottom) + 'px'; if (H.style.getPropertyValue('--hm-cr-top') !== hv) H.style.setProperty('--hm-cr-top', hv); } } catch (e) {}
+      var h = head(); if (!h) return;
+      var sig = k + '|' + (FR() ? 'fr' : 'en'); if (h.__k === sig) return; h.__k = sig;
+      h.firstChild.style.display = k === 'home' ? 'none' : ''; h.children[1].textContent = T('ESPACE CRÉATRICE', 'CREATOR SPACE'); h.children[2].textContent = T(PG[k][0][0], PG[k][0][1]); h.children[3].textContent = T(PG[k][1][0], PG[k][1][1]);
+    };
+    /* au clic : la page change tout de suite */
+    var lockT = 0;
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('#my-profile-shell .my-tab-btn, .my-tab-btn');
+      if (!t || !t.id) return;
+      var k = t.id.indexOf('my-tab-btn-') === 0 ? t.id.slice(11) : '';
+      lockT = Date.now();
+      if (PG[k]) set(k);
+      else if (k) { H.classList.remove('hmx-pg86'); H.removeAttribute('data-hmx-pg'); }
+    }, true);
+    /* sinon on suit la page affichée par le site (ouverture de l’espace, retour…) */
+    var tk = 0;
+    var sync = function () {
+      var sh = document.getElementById('my-profile-shell'), vis = sh && sh.style.display !== 'none' && getComputedStyle(sh).display !== 'none';
+      if (!vis) return;
+      var b = document.getElementById('my-profile-body'); if (!b) return;
+      var a = b.querySelector(':scope > .my-tab-panel.active'), k = a ? a.id.replace('my-tab-panel-', '') : '';
+      if (k === 'empty' || b.classList.contains('hm-cview-home')) k = 'home';
+      var cur = H.getAttribute('data-hmx-pg');
+      if (!cur || (cur !== k && Date.now() - lockT > 1000)) set(PG[k] ? k : '');
+      else set(cur);
+    };
+    new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { sync(); } catch (e) {} }); }).observe(H, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+
   function start() {
     try { ord23Init(); } catch (e) {}
     try { dash86Init(); } catch (e) {}
@@ -591,7 +672,8 @@
     try { barre86sInit(); } catch (e) {}
     try { formCr86Init(); } catch (e) {}
     try { qcr86Init(); } catch (e) {}
+    try { pages86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z9' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z14' };
 })();

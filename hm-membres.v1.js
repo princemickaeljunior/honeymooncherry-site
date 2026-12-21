@@ -18,6 +18,7 @@
     lot86v: { bloque: true, nom: 'v86v : (validé par Michael le 20/12) MOBILE : logo des 3 bonshommes déplacé du header vers le hero de l’accueil ; ORDI + MOBILE : flèche du bouton Join agrandie ; page Messages du membre : nouvelle règle « badge membre privé » (même badge) et la liste ne saute plus à l’ouverture. Retour arrière : bloque:false' },
     lot86w: { bloque: true, nom: 'v86w : MOBILE + ORDI (validé par Michael le 20/12) : fenêtre de déconnexion (créatrices et membres) avec le logo des 3 bonshommes ; page d’une photo sans la flèche de partage. Retour arrière : bloque:false' },
     inscription86: { bloque: true, nom: 'v86z : MOBILE + ORDI (validé par Michael le 20/12, maquettes S1 S2 Q1–Q5) : inscription membre en design Apple (pleine largeur sur ordi), « Créer un compte membre » dans le menu, 5 questions avant le formulaire (anniversaire 18+, créatrices aimées, comment il a connu le site, ce qu’il cherche, rappels de live), rappel d’anniversaire dans son compte. Retour arrière : bloque:false' },
+    pagesM86: { bloque: true, nom: 'v86z14 : ORDI (demandé par Michael le 21/12) : pages de l’espace membre au modèle « Mes jours de live » (en-tête de page à la place du petit profil). Retour arrière : bloque:false' },
     nav86: { bloque: true, nom: 'v86z10 : MOBILE + ORDI (demandé par Michael le 21/12) : les boutons retour des pages du menu ramènent au menu principal sans page de chargement (mobile : menu burger ; ordi : menu de gauche) ; changement de page du menu net, sans écran de chargement (v86z11 : fondu retiré). Retour arrière : bloque:false' },
     teasers86: { bloque: true, nom: 'v86z6 : MOBILE (validé par Michael le 21/12) : teasers des créatrices en colonne verticale à droite, alignés sur le haut du hero ; bouton de langue à sa place d’origine dans le header. Sur ordi, les teasers sont dans la colonne de droite. Retour arrière : bloque:false' },
   };
@@ -942,6 +943,75 @@
     }
   }
 
+  /* v86z14 : ORDI — pages de l’espace membre au modèle « Mes jours de live » (demandé par Michael le 21/12) :
+     en-tête de page (retour, MON ESPACE, grand titre, phrase) à la place du petit profil en haut. Public Spot reste la page du profil. */
+  function pagesM86Init() {
+    if (!on('pagesM86') || window.__hmxPm86i) return;
+    var ORDI = (function () { try { return window.top !== window && !!window.top.document.getElementById('hm-right'); } catch (e) { return false; } })();
+    if (!ORDI) return; window.__hmxPm86i = 1;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var SUB = {
+      'hmx-mt-studio': ['Les réglages de ton Spot, ta bio et tes infos.', 'Your Spot settings, your bio and your info.'],
+      'hmx-mt-medias': ['Ta photo de profil, tes photos et tes reels.', 'Your profile photo, your photos and your reels.'],
+      'member-tab-seducer': ['Ce que tu aimes, pour que les créatrices te connaissent.', 'What you like, so creators get to know you.'],
+      'member-tab-messages': ['Tes conversations avec les créatrices.', 'Your conversations with the creators.'],
+      'hmx-mt-rules': ['Les règles du site et tes droits.', 'The site rules and your rights.']
+    };
+    var M = 'html.hmx-o86d body #hmx-mpt#hmx-mpt.hmx-hf';
+    var s = document.createElement('style'); s.id = 'hmx-pm86css';
+    s.textContent = [
+      M + ' > .hd{display:none !important}',
+      M + ' > .fr{top:70px !important}',
+      M + ' .fr .sc > .h1{font-size:0 !important;min-height:0 !important;justify-content:flex-end !important;margin-top:-6px !important}',
+      M + ' .fr .sc > .h1 > .ic{display:none !important}',
+      M + ' .fr .sc > .h1 > :not(.ic){font-size:14px !important}',
+      M + ' .fr .sc > .h1:not(:has(> :not(.ic))){display:none !important}',
+      '.hmx-pgm86{padding:8px 2px 14px;color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      '.hmx-pgm86 .bk{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;padding:0;cursor:pointer;margin-bottom:14px}',
+      '.hmx-pgm86 small{display:block;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#c9b8f2}',
+      '.hmx-pgm86 b{display:block;margin:2px 0 6px;font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em}',
+      '.hmx-pgm86 p{margin:0;color:#d9ccf7;font-size:15px;line-height:1.45}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    /* pages d’information (FAQ, règles, textes légaux) : même modèle — fond violet, rond retour, titre en grand, cartes en verre (plus d’or) */
+    var X = ['html.hmx-o86d body #faq-modal#faq-modal', 'html.hmx-o86d body #legal-modal#legal-modal'];
+    var all = function (suf) { return X.map(function (x) { return x + suf; }).join(','); };
+    var s2 = document.createElement('style'); s2.id = 'hmx-pi86css';
+    s2.textContent = [
+      all('') + '{background:linear-gradient(170deg,#3a1a86 0%,#27115f 48%,#160a38 100%) !important;color:#fff !important}',
+      all(' .hmx-qhd') + '{background:transparent !important;border:0 !important;box-shadow:none !important}',
+      all(' .modal-back-btn') + ',' + all(' .hmx-qbk') + '{font-size:0 !important;color:#fff !important;gap:0 !important}',
+      all(' .modal-back-btn > span:not(.hmx-bk)') + ',' + all(' .hmx-qbk > span:not(.hmx-bk)') + '{display:none !important}',
+      all(' .hmx-bk') + '{width:38px !important;height:38px !important;border-radius:50% !important;border:1px solid rgba(255,255,255,.22) !important;background:rgba(255,255,255,.1) !important;color:#fff !important;box-shadow:none !important}',
+      all(' .hmx-qav') + '{display:none !important}',
+      all(' .hmx-qeb') + '{color:#c9b8f2 !important;font:700 12px Inter,system-ui,sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase !important}',
+      all(' .hmx-qh2') + ',' + all(' #legal-modal-title') + '{color:#fff !important;font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:-.02em !important}',
+      all(' .faq-item') + ',' + all(' .hm-doc-rich li') + '{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14) !important;border-radius:20px !important;box-shadow:none !important}',
+      all(' .faq-question') + ',' + all(' .hm-doc-rich h4') + '{color:#fff !important}',
+      all(' .faq-answer') + ',' + all(' .hm-doc-rich') + ',' + all(' .hm-doc-rich p') + ',' + all(' .hm-doc-rich li') + ',' + all(' .hm-doc-version') + '{color:#d9ccf7 !important}',
+      all(' .hm-doc-rich li::before') + '{background:rgba(255,255,255,.14) !important;color:#fff !important;border-color:rgba(255,255,255,.22) !important;box-shadow:none !important}',
+      all(' .btn.btn-ghost') + '{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;border-radius:99px !important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s2);
+    var tick = function () {
+      var m = document.getElementById('hmx-mpt'); if (!m || !m.classList.contains('hmx-hf')) return;
+      var sc = m.querySelector('.fr .sc'); if (!sc) return;
+      var act = document.querySelector('#hm-mmenu .member-tab.active, #hm-mmenu .member-tab.on'), id = act ? act.id : '';
+      var h1 = sc.querySelector(':scope > .h1'), ttl = h1 ? [].filter.call(h1.childNodes, function (c) { return c.nodeType === 3; }).map(function (c) { return c.textContent; }).join(' ').trim() : (act ? (act.querySelector('.hmx-lbl86') || act).textContent.trim() : '');
+      var sub = SUB[id] ? T(SUB[id][0], SUB[id][1]) : '';
+      var h = sc.querySelector(':scope > .hmx-pgm86');
+      var sig = id + '|' + ttl + '|' + sub + '|' + (FR() ? 'f' : 'e');
+      if (h && h.__s === sig && h === sc.firstElementChild) return;
+      if (!h) { h = document.createElement('div'); h.className = 'hmx-pgm86'; h.innerHTML = '<button type="button" class="bk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><small></small><b></b><p></p>'; h.firstChild.onclick = function () { var sp = document.getElementById('hmx-mt-spot'); if (sp) sp.click(); }; }
+      if (h !== sc.firstElementChild) sc.insertBefore(h, sc.firstChild);
+      h.__s = sig; h.firstChild.setAttribute('aria-label', T('Retour', 'Back'));
+      h.children[1].textContent = T('MON ESPACE', 'MY SPACE'); h.children[2].textContent = ttl; h.children[3].textContent = sub; h.children[3].style.display = sub ? '' : 'none';
+    };
+    /* posé dans la même image que la page (pas d’apparition en deux temps) */
+    new MutationObserver(function () { try { tick(); } catch (e) {} }).observe(document.body, { childList: true, subtree: true });
+    tick();
+  }
+
   function start() {
     try { menu19Init(); } catch (e) {}
     try { actif36Init(); } catch (e) {}
@@ -958,7 +1028,8 @@
     try { inscription86Init(); } catch (e) {}
     try { teasers86Init(); } catch (e) {}
     try { nav86Init(); } catch (e) {}
+    try { pagesM86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z13' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z14' };
 })();

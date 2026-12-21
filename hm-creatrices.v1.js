@@ -8,7 +8,8 @@
     dash86: { bloque: true, nom: 'v86p : MOBILE + ORDI (validé par Michael le 20/12, maquette C5) : menu « Mes jours de live / My live days » (planning affiché sur sa page) ; bouton rond LIVE avec croix dans Messages et le salon du tableau de bord ; cadre blanc « règle » retiré ; chaque page s’ouvre tout en haut. Retour arrière : bloque:false' },
     dash86q: { bloque: true, nom: 'v86q : MOBILE + ORDI (validé par Michael le 20/12, maquettes D4 D6 D7) : menu « Messages et salon » ; LIVE sous « Message all my fans » ; invitations PM à accepter ; liste « My private members » ; listes au design réseau social ; « Mes jours de live » en design Apple premium ; boutons Edit my info / Telegram en violet transparent. Retour arrière : bloque:false' },
     barre86s: { bloque: true, nom: 'v86s : MOBILE + ORDI (validé par Michael le 20/12) : barre du haut du tableau de bord créatrice comme celle des membres (boutons ronds Menu, langue, déconnexion). Retour arrière : bloque:false' },
-    formCr86: { bloque: true, nom: 'v86z4 : MOBILE + ORDI (validé par Michael le 21/12) : connexion créatrice et formulaire « Devenir modèle » au design Apple des membres, pleine largeur du cadre sur ordi, œil du mot de passe (barré = caché). Textes et conditions inchangés. Retour arrière : bloque:false' }
+    formCr86: { bloque: true, nom: 'v86z4 : MOBILE + ORDI (validé par Michael le 21/12) : connexion créatrice et formulaire « Devenir modèle » au design Apple des membres, pleine largeur du cadre sur ordi, œil du mot de passe (barré = caché). Textes et conditions inchangés. Retour arrière : bloque:false' },
+    qcr86: { bloque: true, nom: 'v86z9 : MOBILE + ORDI (validé par Michael le 21/12) : 5 questions avant le formulaire « Devenir modèle » (date de naissance 18+, statut, découverte du site, sites de live, followers) + écran « Ramène ta communauté ici » ; la page Devenir modèle se ferme quand on change de page dans un menu. Retour arrière : bloque:false' },
   };
   function on(k) { return !!(SW[k] && SW[k].bloque === true); }
   /* v85m : ménage ORDI — dashboard créatrice caché le temps d'être habillé (plus de flash de l'ancienne page « Hello ») */
@@ -439,13 +440,158 @@
     var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true });
     tick();
   }
+  /* v86z9 : 5 questions avant le formulaire « Devenir modèle » + écran « Ramène ta communauté ici » ; la page Devenir modèle se ferme quand on change de page dans un menu — validé par Michael le 21/12 */
+  function qcr86Init() {
+    if (!on('qcr86') || document.getElementById('hmx-qc86css')) return;
+    var FR = function () { return !(typeof LANG !== 'undefined' && LANG === 'en'); }, T = function (f, e) { return FR() ? f : e; };
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var SV = function (d, c, w) { return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var BG = 'radial-gradient(120% 60% at 50% 0%,#5b33b5,#22104d 70%)', SUB = '#c9b8f2', GL = 'rgba(255,255,255,.08)', BR = '1px solid rgba(255,255,255,.14)', X = '#hmx-qc86';
+    var s = document.createElement('style'); s.id = 'hmx-qc86css';
+    s.textContent = [
+      X + '{position:fixed;inset:0;z-index:2147482500;overflow:auto;background:' + BG + ';color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}',
+      X + ' .w{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 22px 22px;box-sizing:border-box}',
+      X + ' .tp{display:flex;align-items:center;gap:12px}',
+      X + ' .bk{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}',
+      X + ' .pg{flex:1;display:flex;gap:6px} ' + X + ' .pg i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)} ' + X + ' .pg i.on{background:#fff}',
+      X + ' .nb{color:' + SUB + ';font-size:13px;font-weight:600}',
+      X + ' .ey{color:' + SUB + ';font-size:13px;font-weight:600;margin-top:22px} ' + X + ' h1{margin:2px 0 6px;font:800 28px/1.12 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.02em}',
+      X + ' .sb{color:' + SUB + ';font-size:15px;margin:0 0 18px;line-height:1.45}',
+      X + ' .g{background:' + GL + ';border:' + BR + ';border-radius:22px;overflow:hidden}',
+      X + ' .ln{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}',
+      X + ' .ln:last-child{border:0} ' + X + ' .ln > span{width:70px;color:' + SUB + '}',
+      X + ' select{flex:1;background:transparent;border:0;color:#fff;font:700 16px -apple-system,Inter,system-ui,sans-serif;color-scheme:dark;min-width:0}',
+      X + ' .ag{margin-top:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px} ' + X + ' .ag.no{color:#fca5a5}',
+      X + ' .ch{display:flex;flex-wrap:wrap;gap:10px} ' + X + ' .ch.col{flex-direction:column}',
+      X + ' .ch button{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 16px;font:600 15px -apple-system,Inter,system-ui,sans-serif;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;text-align:left}',
+      X + ' .ch button.on{background:#fff;color:#2a1660;border-color:#fff}',
+      X + ' .ot{margin-top:12px;padding:10px 16px} ' + X + ' .ot small{display:block;color:' + SUB + ';font-size:13px}',
+      X + ' .ot input{width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:0;outline:0;color:#fff;font:500 15px -apple-system,Inter,system-ui,sans-serif}',
+      X + ' .ot input::placeholder{color:#8f7fb8}',
+      X + ' .gp{margin-bottom:10px;padding:12px 14px} ' + X + ' .gp > button{width:100%;display:flex;align-items:center;background:none;border:0;color:#fff;cursor:pointer;padding:0;font:700 16px -apple-system,Inter,system-ui,sans-serif;text-align:left}',
+      X + ' .gp > button span{flex:1} ' + X + ' .gp > button i{font-style:normal;color:' + SUB + '} ' + X + ' .gp .ch{margin-top:12px}',
+      X + ' .ft{margin-top:auto;padding-top:24px}',
+      X + ' .go{width:100%;border:0;border-radius:99px;padding:15px;background:#fff;color:#2a1660;font:700 16px -apple-system,Inter,system-ui,sans-serif;cursor:pointer} ' + X + ' .go:disabled{opacity:.45;cursor:default}',
+      X + ' .sk{display:block;margin:12px auto 0;background:none;border:0;color:' + SUB + ';font:600 15px Inter,system-ui,sans-serif;cursor:pointer}',
+      X + ' .fin{text-align:center;padding-top:26px} ' + X + ' .fin img{height:56px} ' + X + ' .fin p{font-size:15.5px;line-height:1.55;margin:12px 0 0;opacity:.92}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+    var A = {}; try { A = JSON.parse(sessionStorage.getItem('hmx_qc86') || '{}') || {}; } catch (e) { A = {}; }
+    var keep = function () { try { sessionStorage.setItem('hmx_qc86', JSON.stringify(A)); } catch (e) {} };
+    var CAKE = '<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2 1.5 4 1.5 7 0s5-1.5 7 0M12 12V8"/>';
+    var STAT = [['creator', 'Créatrice', 'Creator'], ['influencer', 'Influenceuse', 'Influencer'], ['model', 'Mannequin', 'Model'], ['humorist', 'Humoriste', 'Humorist'], ['artist', 'Artiste', 'Artist'], ['media', 'Média', 'Media'], ['other', 'Autre', 'Other']];
+    var HEARD = [['tiktok', 'TikTok', 'TikTok'], ['instagram', 'Instagram', 'Instagram'], ['snapchat', 'Snapchat', 'Snapchat'], ['x', 'X (Twitter)', 'X (Twitter)'], ['youtube', 'YouTube', 'YouTube'], ['facebook', 'Facebook', 'Facebook'], ['entourage', 'Entourage', 'People around me'], ['friends', 'Ami(e)s', 'Friends'], ['other', 'Autre', 'Other']];
+    var GRP = [['social', 'Réseaux sociaux', 'Social networks', ['TikTok', 'Instagram', 'YouTube', 'Facebook', 'Snapchat', 'X']],
+      ['cam', 'Sites cam', 'Cam sites', ['Stripchat', 'BongaCams', 'Chaturbate', 'CamSoda', 'LiveJasmin', 'MyFreeCams', 'Cam4']],
+      ['stream', 'Plateformes de streaming', 'Streaming platforms', ['Twitch', 'Kick', 'YouTube Live']]];
+    var FOL = [['lt1k', 'Moins de 1 000', 'Under 1,000'], ['1k-10k', '1 000 – 10 000', '1,000 – 10,000'], ['10k-50k', '10 000 – 50 000', '10,000 – 50,000'], ['50k-100k', '50 000 – 100 000', '50,000 – 100,000'], ['100k-500k', '100 000 – 500 000', '100,000 – 500,000'], ['gt500k', 'Plus de 500 000', 'Over 500,000'], ['unknown', 'Je ne sais pas', 'I don’t know']];
+    var MOIS = function (i) { try { return new Date(2000, i, 1).toLocaleDateString(FR() ? 'fr-FR' : 'en-GB', { month: 'long' }); } catch (e) { return String(i + 1); } };
+    var age = function () { if (!A.d || !A.m || !A.y) return null; var n = new Date(), a = n.getFullYear() - A.y; if (n.getMonth() + 1 < A.m || (n.getMonth() + 1 === +A.m && n.getDate() < A.d)) a--; return a; };
+    var tog = function (k, v) { var L = A[k] || [], i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v); A[k] = L; };
+    var chips = function (list, sel, attr) { return list.map(function (x) { var o = sel(x[0]); return '<button type="button" ' + attr + '="' + esc(x[0]) + '" class="' + (o ? 'on' : '') + '">' + esc(T(x[1], x[2])) + '</button>'; }).join(''); };
+    var otherBox = function (k, ph) { return '<div class="g ot"><small>' + T('Autre — précise', 'Other — tell us') + '</small><input type="text" maxlength="80" data-o="' + k + '" value="' + esc(A[k] || '') + '" placeholder="' + esc(ph) + '"></div>'; };
+    var step = 1, Q = null, open = {};
+    var draw = function () {
+      var h = '', ok = true, skip = step > 1 && step < 6;
+      if (step === 1) {
+        var ys = '', cy = new Date().getFullYear(); for (var y = cy - 18; y >= cy - 100; y--) ys += '<option value="' + y + '"' + (+A.y === y ? ' selected' : '') + '>' + y + '</option>';
+        var ds = ''; for (var d = 1; d <= 31; d++) ds += '<option value="' + d + '"' + (+A.d === d ? ' selected' : '') + '>' + d + '</option>';
+        var ms = ''; for (var m = 0; m < 12; m++) ms += '<option value="' + (m + 1) + '"' + (+A.m === m + 1 ? ' selected' : '') + '>' + esc(MOIS(m)) + '</option>';
+        var ag = age(); ok = ag !== null && ag >= 18;
+        h = '<h1>' + T('Quelle est ta date de naissance ?', 'What is your date of birth?') + '</h1><p class="sb">' + T('Tu dois avoir 18 ans ou plus. Le jour de ton anniversaire, une petite surprise t’attend dans ton espace.', 'You must be 18 or older. On your birthday, a little surprise waits in your space.') + '</p>' +
+          '<div class="g"><label class="ln"><span>' + T('Jour', 'Day') + '</span><select data-q="d"><option value="">—</option>' + ds + '</select></label><label class="ln"><span>' + T('Mois', 'Month') + '</span><select data-q="m"><option value="">—</option>' + ms + '</select></label><label class="ln"><span>' + T('Année', 'Year') + '</span><select data-q="y"><option value="">—</option>' + ys + '</select></label></div>' +
+          (ag === null ? '' : '<div class="g ag' + (ok ? '' : ' no') + '">' + SV(CAKE, ok ? '#f472b6' : '#fca5a5', 22) + '<div>' + (ok ? T(ag + ' ans · ✓ 18+', ag + ' years old · ✓ 18+') : T('Tu dois avoir 18 ans ou plus pour postuler.', 'You must be 18 or older to apply.')) + '</div></div>');
+      } else if (step === 2) {
+        h = '<h1>' + T('Quel est ton statut ?', 'What is your status?') + '</h1><p class="sb">' + T('Choisis ce qui te décrit le mieux.', 'Pick what describes you best.') + '</p><div class="ch">' + chips(STAT, function (k) { return (A.status || []).indexOf(k) >= 0; }, 'data-s') + '</div>' +
+          ((A.status || []).indexOf('other') >= 0 ? otherBox('statusOther', T('Ex. : coach, danseuse…', 'E.g. coach, dancer…')) : '');
+      } else if (step === 3) {
+        h = '<h1>' + T('Comment as-tu découvert HoneymoonCherry ?', 'How did you discover HoneymoonCherry?') + '</h1><p class="sb">' + T('Une seule réponse.', 'One answer.') + '</p><div class="ch">' + chips(HEARD, function (k) { return A.heard === k; }, 'data-h') + '</div>' +
+          (A.heard === 'other' ? otherBox('heardOther', T('Dis-nous où', 'Tell us where')) : '');
+      } else if (step === 4) {
+        var L = A.lives || [];
+        h = '<h1>' + T('Sur quels sites fais-tu tes lives ?', 'Where do you do your lives?') + '</h1><p class="sb">' + T('Plusieurs choix possibles. Ouvre une catégorie.', 'Several choices possible. Open a category.') + '</p>' +
+          GRP.map(function (g) {
+            var o = !!open[g[0]], items = g[3].map(function (n) { return [g[0] + ':' + n, n, n]; }).concat([[g[0] + ':other', 'Autre', 'Other']]);
+            var cnt = L.filter(function (v) { return v.indexOf(g[0] + ':') === 0; }).length;
+            return '<div class="g gp"><button type="button" data-g="' + g[0] + '"><span>' + esc(T(g[1], g[2])) + (cnt ? ' · ' + cnt : '') + '</span><i>' + (o ? '⌃' : '⌄') + '</i></button>' + (o ? '<div class="ch">' + chips(items, function (k) { return L.indexOf(k) >= 0; }, 'data-v') + '</div>' + (L.indexOf(g[0] + ':other') >= 0 ? otherBox('livesOther_' + g[0], T('Nom du site', 'Site name')) : '') : '') + '</div>';
+          }).join('') +
+          '<div class="g ot"><small>' + T('Aucun site de la liste ? Écris-le.', 'Not in the lists? Write it.') + '</small><input type="text" maxlength="80" data-o="livesOther" value="' + esc(A.livesOther || '') + '" placeholder="' + T('Autre', 'Other') + '"></div>';
+      } else if (step === 5) {
+        h = '<h1>' + T('Combien de followers as-tu ?', 'How many followers do you have?') + '</h1><p class="sb">' + T('Toutes plateformes confondues, à peu près.', 'All platforms together, roughly.') + '</p><div class="ch col">' + chips(FOL, function (k) { return A.fol === k; }, 'data-f') + '</div>';
+      }
+      var head = '<div class="tp"><button type="button" class="bk" aria-label="' + T('Retour', 'Back') + '">' + SV('<path d="M15 5l-7 7 7 7"/>', '#fff', 18) + '</button><div class="pg">' + [1, 2, 3, 4, 5].map(function (k) { return '<i class="' + (k <= step ? 'on' : '') + '"></i>'; }).join('') + '</div><span class="nb">' + (step > 5 ? '✓' : step + '/5') + '</span></div>';
+      if (step === 6) {
+        Q.innerHTML = '<div class="w">' + head + '<div class="fin"><img src="/hmx-salon-bonshommes.webp" alt="HoneymoonCherry"><h1 style="margin-top:16px">' + T('Ramène ta communauté ici', 'Bring your community here') + '</h1>' +
+          '<p>' + T('HoneymoonCherry est la plateforme pour promouvoir tes lives et ton contenu auprès de ta communauté.', 'HoneymoonCherry is the platform to promote your lives and your content to your community.') + '</p>' +
+          '<p>' + T('Invite tes fans et tes followers, de ta plateforme et de tes réseaux sociaux : ici, ils voient tes horaires de live et ne ratent plus rien.', 'Invite your fans and followers, from your platform and your social networks: here, they see your live times and never miss a thing.') + '</p>' +
+          '<p>' + T('Petite ou grande communauté, plus ils sont nombreux à te suivre ici, plus ta communauté grandit.', 'Small or big community, the more of them follow you here, the more your community grows.') + '</p></div>' +
+          '<div class="ft"><button type="button" class="go">' + T('Remplir ma candidature', 'Fill in my application') + '</button></div></div>';
+      } else {
+        Q.innerHTML = '<div class="w">' + head + '<div class="ey">QUESTION ' + step + '</div>' + h + '<div class="ft"><button type="button" class="go"' + (ok ? '' : ' disabled') + '>' + T('Continuer', 'Continue') + '</button>' + (skip ? '<button type="button" class="sk">' + T('Passer', 'Skip') + '</button>' : '') + '</div></div>';
+      }
+      Q.querySelectorAll('select[data-q]').forEach(function (x) { x.onchange = function () { A[x.getAttribute('data-q')] = x.value ? +x.value : null; keep(); draw(); }; });
+      Q.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { tog('status', b.getAttribute('data-s')); keep(); draw(); }; });
+      Q.querySelectorAll('[data-h]').forEach(function (b) { b.onclick = function () { A.heard = b.getAttribute('data-h'); keep(); draw(); }; });
+      Q.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { tog('lives', b.getAttribute('data-v')); keep(); draw(); }; });
+      Q.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-g'); open[k] = !open[k]; draw(); }; });
+      Q.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { A.fol = b.getAttribute('data-f'); keep(); draw(); }; });
+      Q.querySelectorAll('input[data-o]').forEach(function (x) { x.oninput = function () { A[x.getAttribute('data-o')] = x.value.slice(0, 80); keep(); }; });
+      Q.querySelector('.bk').onclick = function () { if (step > 1) { step--; draw(); } else { closeQ(); try { if (typeof closeApplyModal === 'function') closeApplyModal(); } catch (e) {} } };
+      var nx = function () { if (step === 1 && !(age() >= 18)) return; if (step < 6) { step++; draw(); } else { A.done = 1; keep(); closeQ(); } };
+      Q.querySelector('.go').onclick = nx;
+      var sk = Q.querySelector('.sk'); if (sk) sk.onclick = nx;
+      Q.scrollTop = 0;
+    };
+    var closeQ = function () { if (Q) { Q.remove(); Q = null; } };
+    var openQ = function () { if (Q) return; Q = document.createElement('div'); Q.id = 'hmx-qc86'; Q.setAttribute('role', 'dialog'); document.body.appendChild(Q); step = 1; open = {}; draw(); };
+    var isOpen = function () { var m = document.getElementById('apply-modal'); return !!(m && m.classList.contains('open')); };
+    /* les réponses partent avec la candidature (si la base les refuse, la candidature part sans elles) */
+    var wrapDb = function () {
+      if (typeof db === 'undefined' || !db || db.__hmxQc86) return; db.__hmxQc86 = 1;
+      var oc = db.collection;
+      db.collection = function (name) {
+        var ref = oc.apply(db, arguments);
+        if (name !== 'model_applications' || !A.done) return ref;
+        var oa = ref.add;
+        ref.add = function (data) {
+          var m2 = function (x) { return (x < 10 ? '0' : '') + x; }, ob = {};
+          ['status', 'statusOther', 'heard', 'heardOther', 'lives', 'livesOther', 'fol'].forEach(function (k) { if (A[k] !== undefined) ob[k] = A[k]; });
+          Object.keys(A).forEach(function (k) { if (k.indexOf('livesOther_') === 0) ob[k] = A[k]; });
+          var x = {}; for (var k in data) x[k] = data[k];
+          x.onboarding = ob; if (A.y && A.m && A.d) x.birthDate = A.y + '-' + m2(+A.m) + '-' + m2(+A.d);
+          return oa.call(ref, x).then(function (r) { try { sessionStorage.removeItem('hmx_qc86'); } catch (e) {} A = {}; return r; }, function () { return oa.call(ref, data); });
+        };
+        return ref;
+      };
+    };
+    /* bug ordi : un clic dans un menu ferme la page Devenir modèle (sinon elle reste par-dessus) */
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('.member-tab, .my-tab-btn, #burger-panel .bs-row, #burger-panel .bs-home, #hm-mmenu-open, #hm-cmenu-open, #burger-menu-btn, #hmx-b86 button');
+      if (!t) return;
+      var k = t.getAttribute('data-bs') || t.id || '';
+      if (k === 'hmx-apply86' || k === 'burger-apply-model') return;
+      closeQ(); if (isOpen()) { try { closeApplyModal(); } catch (er) {} }
+    }, true);
+    var was = false;
+    var tick = function () {
+      wrapDb();
+      var o = isOpen(), form = !!document.getElementById('apply-send');
+      if (o && !was) { if (form && !A.done) openQ(); }
+      if (!o && Q) closeQ();
+      was = o && (form || was);
+    };
+    var tk = 0; new MutationObserver(function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; try { tick(); } catch (e) {} }); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    tick();
+  }
+
   function start() {
     try { ord23Init(); } catch (e) {}
     try { dash86Init(); } catch (e) {}
     try { dash86qInit(); } catch (e) {}
     try { barre86sInit(); } catch (e) {}
     try { formCr86Init(); } catch (e) {}
+    try { qcr86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z4' };
+  window.hmCreatrices = { interrupteurs: SW, estBloque: on, version: '86z9' };
 })();

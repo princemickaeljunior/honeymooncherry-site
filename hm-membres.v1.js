@@ -854,6 +854,8 @@
       '.hmx-tzc video, .hmx-tzc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
       '.hmx-tzc b{position:absolute;left:5px;right:5px;bottom:5px;font:700 10px Inter,system-ui,sans-serif;color:#fff;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.hmx-tzc i{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;color:#fff;font-size:9px}',
+      '.hmx-tzc.hmx-tze{cursor:default;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));display:flex;align-items:center;justify-content:center;padding:6px}',
+      '.hmx-tzc.hmx-tze span{font:600 10px/1.3 Inter,system-ui,sans-serif;color:#d8c8ff;text-align:center}',
       '}',
       '@media (min-width:1024px){#hmx-tzc86{display:none !important}}',
       /* v86z7 : MOBILE — CGU et liens dans le pied du menu ; retirés du bas de la page */
@@ -883,14 +885,14 @@
       try { legal(); } catch (e) {}
       var main = document.querySelector('#vitrine-shell main.hmx-ap-g'), hero = main && main.querySelector(':scope > .hero.hmx-ah-h');
       var col = document.getElementById('hmx-tzc86');
-      var L = window.innerWidth < 1024 ? list() : [];
-      if (!main || !hero || !L.length) { if (col) col.remove(); if (document.documentElement.classList.contains('hmx-tzr86')) { document.documentElement.classList.remove('hmx-tzr86'); try { window.dispatchEvent(new Event('resize')); } catch (e) {} } sig = ''; return; }
+      var MOB = window.innerWidth < 1024, L = MOB ? list() : [];
+      if (!main || !hero || !MOB) { if (col) col.remove(); if (document.documentElement.classList.contains('hmx-tzr86')) { document.documentElement.classList.remove('hmx-tzr86'); try { window.dispatchEvent(new Event('resize')); } catch (e) {} } sig = ''; return; }
       if (!document.documentElement.classList.contains('hmx-tzr86')) { document.documentElement.classList.add('hmx-tzr86'); setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 50); }
       if (!col || col.parentNode !== main) { if (col) col.remove(); col = document.createElement('div'); col.id = 'hmx-tzc86'; col.setAttribute('aria-label', T('Teasers des créatrices', 'Creators’ teasers')); main.appendChild(col); sig = ''; }
-      var k = L.map(function (m) { return m.id + ':' + m.teaserUrl; }).join(',');
+      var k = (L.length ? L.map(function (m) { return m.id + ':' + m.teaserUrl; }).join(',') : 'vide') + '|' + (FR() ? 'fr' : 'en');
       if (k !== sig) {
         sig = k;
-        col.innerHTML = L.map(function (m) { var u = esc(m.teaserUrl); return '<button type="button" class="hmx-tzc" data-tz="' + esc(m.id) + '">' + (m.teaserType === 'photo' ? '<img src="' + u + '" alt="" loading="lazy">' : '<video src="' + u + '" muted playsinline loop autoplay preload="metadata"></video>') + '<i>▶</i><b>' + esc(m.name || '') + '</b></button>'; }).join('');
+        col.innerHTML = !L.length ? ('<div class="hmx-tzc hmx-tze"><span>' + esc(T('Les teasers des créatrices arrivent bientôt', 'Creators’ teasers are coming soon')) + '</span></div><div class="hmx-tzc hmx-tze"></div><div class="hmx-tzc hmx-tze"></div>') : L.map(function (m) { var u = esc(m.teaserUrl); return '<button type="button" class="hmx-tzc" data-tz="' + esc(m.id) + '">' + (m.teaserType === 'photo' ? '<img src="' + u + '" alt="" loading="lazy">' : '<video src="' + u + '" muted playsinline loop autoplay preload="metadata"></video>') + '<i>▶</i><b>' + esc(m.name || '') + '</b></button>'; }).join('');
         col.querySelectorAll('.hmx-tzc').forEach(function (c) { c.onclick = function () { try { if (typeof openVitrine === 'function') openVitrine(c.getAttribute('data-tz')); } catch (e) {} }; });
       }
       var top = hero.offsetTop + 'px'; if (col.style.top !== top) col.style.top = top;
@@ -919,5 +921,5 @@
     try { teasers86Init(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z7' };
+  window.hmMembres = { interrupteurs: SW, estBloque: on, version: '86z8' };
 })();

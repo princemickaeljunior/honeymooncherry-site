@@ -194,7 +194,7 @@ a.ph{display:block;color:inherit;text-decoration:none}
 .dd{display:grid;place-items:center;width:43px;height:43px;border:1px solid #342a5c;border-radius:50%;background:#1a1530}
 .st.h{gap:26px;padding:16px 17px 18px 37px}.st.h .x{width:92px;height:auto}.st.h .rd{width:92px;height:92px}.st.h .rd>svg[viewBox^="30"]{width:100%;height:100%}
 .tb.l button,.tb.l .on{flex:1;gap:12px;font-size:15.5px}
-.tb.l .on{border-bottom:3px solid #7a2ae8;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#160c33,#120d26);color:#b07cff}.tb.l .on svg{color:#b07cff}
+.tb.l .on{box-shadow:inset 0 -3px #7a2ae8;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#160c33,#120d26);color:#b07cff}.tb.l .on svg{color:#b07cff}
 .gp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 18px 26px}
 .gp .ph{aspect-ratio:200/235;border-radius:7px;overflow:hidden}
 .kd{position:absolute;right:11px;top:10px}
@@ -290,7 +290,7 @@ a.s1{color:#fff;text-decoration:none}
 .bt .s1{flex:1 1 auto}
 .lgn{gap:14px;padding:24px 0}.lgi{width:60px;height:60px}.lgi svg{width:28px;height:28px}.lgn h1{font-size:23px}.lgn .hi{font-size:14px}.lgn .go{height:50px;font-size:16px}
 .pls span{width:54px;height:54px}.pls svg{width:30px;height:30px}.pls b{font-size:13px}
-.tb.n6{display:grid;grid-template-columns:repeat(3,1fr);height:104px}.tb.n6 .on{border-radius:11px;border-bottom:0;background:linear-gradient(90deg,#3a16a0,#5b1ee6);color:#fff}.tb.n6 .on svg{color:#fff}
+.tb.n6{display:grid;grid-template-columns:repeat(3,1fr);height:104px}.tb.n6 .on{border-radius:11px;box-shadow:none;background:linear-gradient(90deg,#3a16a0,#5b1ee6);color:#fff}.tb.n6 .on svg{color:#fff}
 .ds button{position:relative}.ds .bdg{position:absolute;top:4px;right:calc(50% - 24px);min-width:16px;height:16px;font-size:10.5px}
 .pn{padding:14px 10px 20px}.pn h2{font-size:15.5px;margin-bottom:9px}
 .pn .li .dd{grid-column:2;grid-row:1/3}.pn .li{grid-template-columns:auto 1fr auto}.pn .li b{grid-column:2}.pn .li .pf{grid-column:1/3}.pn .li .dd{grid-column:3}
@@ -321,3 +321,9 @@ nav .nx2 svg{margin:0 1px}
 @media(max-width:700px){.bt:has(#pm):has(a.s1) .s1{flex-basis:40%}}
 @media(max-width:385px){.tp{gap:9px 7px}.lang button{width:28px}}
 @media(prefers-reduced-motion:reduce){.sd{transition:none}}
+
+/* onglets : contenu toujours au même niveau */
+main{scrollbar-gutter:stable}.ct{scrollbar-gutter:auto}
+main>:is(.gd,.gp,.lv,.pn){min-height:100%;align-content:start;padding-top:16px;overflow-anchor:none}
+@media(min-width:701px){.tb:not(.l) button,.tb:not(.l) .on{flex:1}}
+@media(max-width:700px){main>:is(.gd,.gp,.lv,.pn){padding-top:10px}}

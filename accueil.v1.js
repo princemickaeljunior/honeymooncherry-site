@@ -6,7 +6,7 @@
 var LANG = (function () { try { var l = localStorage.getItem('hm_lang'); if (l === 'fr' || l === 'en') return l; } catch (e) {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
 (function () {
   'use strict';
-  var V = '86z23', H = document.documentElement;
+  var V = '86z24', H = document.documentElement;
   var T = function (f, e) { return LANG === 'fr' ? f : e; };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var OLD = 'index.html?v=' + V + '&es=0';
@@ -65,7 +65,7 @@ var LANG = (function () { try { var l = localStorage.getItem('hm_lang'); if (l =
     var mid = document.getElementById('es-mid');
     mid.innerHTML = MENU.filter(function (x) { return !x.href; }).concat([CRPG]).map(pageHtml).join('');
     Array.prototype.forEach.call(mid.querySelectorAll('.pg'), function (pg) { var hd = pg.querySelector('.hd'), sc = pg.querySelector('.sc'); var fit = function () { sc.style.top = hd.offsetHeight + 'px'; }; fit(); try { new ResizeObserver(fit).observe(hd); } catch (e) {} });
-    ['#es-side', '#es-bm'].forEach(function (s) { document.querySelector(s + ' .mn').innerHTML = menuHtml(); document.querySelector(s + ' .ft').innerHTML = '<a href="' + OLD + '">' + T('Mentions légales et CGU', 'Legal notice & terms') + '</a><span class="yr">HONEYMOONCHERRY 2026</span>'; });
+    ['#es-side', '#es-bm'].forEach(function (s) { document.querySelector(s + ' .mn').innerHTML = menuHtml(); document.querySelector(s + ' .ft').innerHTML = '<a href="' + OLD + '#legal">' + T('Mentions légales', 'Legal notice') + '</a> ' + T('et', '&') + ' <a href="' + OLD + '#legal-cgu">' + T('CGU', 'terms') + '</a><span class="yr">HONEYMOONCHERRY 2026</span>'; });
     document.querySelector('#es-side .cap').textContent = 'MENU'; document.querySelector('#es-bm .hd b').textContent = 'MENU';
     document.addEventListener('click', function (e) {
       var it = e.target.closest('.mn .it[data-k]'); if (it) { closeMenu(); go(it.getAttribute('data-k')); return; }

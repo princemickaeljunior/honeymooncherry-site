@@ -205,7 +205,7 @@ try{
     // déjà gérées ailleurs par openMemberModal()/memberLogout()).
     if(!memberAuthAutoResumeDone){
       memberAuthAutoResumeDone = true;
-      const hasPriority = sessionStorage.getItem('hm_creator_slot') || (typeof isAdmin === 'function' && isAdmin()) || /^#vitrine\//.test(window.location.hash);
+      const hasPriority = sessionStorage.getItem('hm_creator_slot') || (typeof isAdmin === 'function' && isAdmin()) || /^#(vitrine|membre)\/|^#legal/.test(window.location.hash);
       if(u && !u.isAnonymous && !hasPriority){
         openMemberModal();
       }
@@ -2012,6 +2012,7 @@ function setMemberLang(lang, user){
 }
 
 /* ---------------- main gate ---------------- */
+let hmGateDone = false;
 function checkGate(){
   closeAllModals();
   const creatorSlot = sessionStorage.getItem('hm_creator_slot');
@@ -2038,7 +2039,23 @@ function checkGate(){
   document.getElementById('gate').style.display = 'none';
   document.getElementById('creator-pass').value = '';
   if(HM_AGENCY_PAGE){ openPrivateAccessGate(); return; }
-  requireAgeGate(() => openVitrine());
+  // v86z24 : au premier chargement, un membre déjà connecté va toujours sur son espace.
+  // (avant : selon la vitesse de connexion, il restait sur l'accueil avec un menu vide, ou la page sautait)
+  const hmFirst = !hmGateDone; hmGateDone = true;
+  requireAgeGate(() => {
+    const mu = memberAuth && memberAuth.currentUser;
+    if(hmFirst && mu && !mu.isAnonymous && !/^#membre\//.test(window.location.hash)){
+      openMemberModal();
+      // l'accueil se prépare en arrière-plan : il s'affiche complet au premier clic
+      (async () => {
+        try{
+          if(auth && !auth.currentUser) await auth.signInAnonymously();
+          await syncProfilesFromFirestore();
+          renderVitrineGrid(); renderVitrineTeaserRow();
+        }catch(e){ console.error('vitrine preload error', e); }
+      })();
+    } else openVitrine();
+  });
   if(typeof updateTopbarHeight === 'function') setTimeout(updateTopbarHeight, 0);
     if(typeof updateBottomNavVisibility === 'function') setTimeout(updateBottomNavVisibility, 0);
 }
@@ -2669,7 +2686,7 @@ async function launchCreatorView(slotId){
     const noEs = /[?&]es=0(&|$)/.test(location.search) || /[?&]es=0(&|$)/.test(W.location.search);
     const vh = /^#vitrine\/([a-zA-Z0-9_-]+)$/.exec(location.hash) || /^#vitrine\/([a-zA-Z0-9_-]+)$/.exec(W.location.hash);
     if(!noEs && !(typeof isAdmin === 'function' && isAdmin())){
-      if(!vh){ W.location.replace('espace.html?v=86z23'); return; }
+      if(!vh){ W.location.replace('espace.html?v=86z24'); return; }
       setTimeout(() => { try{ openVitrine(vh[1]); }catch(e){} }, 600);
     }
   }catch(e){}
@@ -7917,7 +7934,47 @@ function escAttr(s){ return String(s == null ? '' : s).replace(/"/g, '&quot;'); 
 function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function isValidUsername(v){ return /^[a-zA-Z0-9._-]{3,20}$/.test(v); }
 
+/* v86z24 : ouverture de l'espace membre sans clignotement. La page d'avant reste affichée
+   jusqu'à ce que la nouvelle soit prête (avant : ancien design noir et doré, puis page vide). */
+let hmHoldOn = false;
+// Espace déjà construit : on le réaffiche tel quel (utilisé par le menu de gauche sur ordinateur).
+window.hmShowMemberSpace = () => {
+  const u = memberAuth && memberAuth.currentUser, body = document.getElementById('member-modal-body');
+  if(!u || u.isAnonymous || !body || body.dataset.memberHomeBuilt !== u.uid || !document.getElementById('member-tab-body')) return false;
+  hideAllShells();
+  document.getElementById('member-shell').style.display = 'block';
+  return true;
+};
+function hmHoldEnd(){
+  hmHoldOn = false;
+  document.documentElement.classList.remove('hm-hold', 'hm-hold-v', 'hm-hold-b');
+}
+function hmHold(){
+  if(hmHoldOn || document.getElementById('hmx-mpt')) return;
+  if(!document.getElementById('hm-hold-css')){
+    const st = document.createElement('style'); st.id = 'hm-hold-css';
+    st.textContent = 'html.hm-hold #member-shell{visibility:hidden !important;position:fixed !important;inset:0 !important;overflow:hidden !important}'
+      + 'html.hm-hold #hmx-mpt, html.hm-hold #hm-mmenu-bar{visibility:hidden !important}'
+      + 'html.hm-hold-v #vitrine-shell{display:block !important}'
+      + 'html.hm-hold-b #burger-panel{transform:none !important;transition:none !important;visibility:visible !important;opacity:1 !important;pointer-events:none !important}';
+    document.head.appendChild(st);
+  }
+  hmHoldOn = true;
+  const H = document.documentElement, t0 = Date.now();
+  if(document.getElementById('vitrine-shell').style.display !== 'none') H.classList.add('hm-hold-v');
+  if(document.getElementById('burger-panel').classList.contains('open')) H.classList.add('hm-hold-b');
+  H.classList.add('hm-hold');
+  const tick = () => {
+    if(!hmHoldOn) return;
+    const p = document.getElementById('hmx-mpt'), sh = document.getElementById('member-shell');
+    if((p && p.firstChild) || sh.style.display === 'none' || Date.now() - t0 > 4000){ hmHoldEnd(); return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 function openMemberModal(initialTab){
+  const hmMu = memberAuth && memberAuth.currentUser;
+  if(hmMu && !hmMu.isAnonymous) hmHold();
   closeBurgerMenu();
   hideAllShells();
   document.getElementById('member-shell').style.display = 'block';
@@ -7938,7 +7995,7 @@ function openMemberModal(initialTab){
   loadMemberHome(u, initialTab);
   u.reload().then(() => {
     const cu = memberAuth.currentUser;
-    if(!cu || cu.isAnonymous){ renderMemberLogin(); }
+    if(!cu || cu.isAnonymous){ hmHoldEnd(); renderMemberLogin(); }
   }).catch((err) => {
     console.error('member session reload error (ignoré, session locale conservée)', err);
   });
@@ -8313,6 +8370,7 @@ function renderMemberHome(user, data, activeTab){
   const body = document.getElementById('member-modal-body');
   const hmBlock = hmAccountBlockInfo(data);
   if(hmBlock){
+    hmHoldEnd();
     body.innerHTML = hmAccountBlockedHtml(hmBlock);
     body.dataset.memberHomeBuilt = '';
     try{ memberAuth.signOut(); }catch(e){}
@@ -13138,13 +13196,31 @@ window.addEventListener('hashchange', () => {
 });
 // Lien direct possible (#vitrine ou #vitrine/m1) au premier chargement de la page.
 const initialVitrineHash = parseVitrineHash();
+const VITRINE_PAGE_SIZE = 6; // v86z24 : déclaré avant le premier affichage (avant : erreur en anglais, grille non affichée)
+let vitrinePage = 0;
+/* v86z24 : liens « Mentions légales » et « CGU » de l'espace créateur : ouvre le texte demandé,
+   puis Fermer ramène à l'espace créateur. */
+function openLegalFromHash(){
+  hideAllShells();
+  openVitrine();
+  openLegalDoc(window.location.hash === '#legal-cgu' ? 'terms' : 'imprint', false);
+  const x = document.getElementById('legal-modal-close'), old = x.onclick;
+  x.onclick = () => {
+    x.onclick = old;
+    if(sessionStorage.getItem('hm_creator_slot')){ (window.top || window).location.replace('espace.html?v=86z24'); return; }
+    old();
+    history.replaceState(null, '', location.pathname + location.search);
+  };
+}
 (async () => {
   // Si la langue déjà choisie par la personne (mémorisée) n'est pas l'anglais,
   // on attend qu'elle soit récupérée avant le tout premier affichage — le texte
   // reste lisible en anglais entre-temps (jamais de blocage ni de page vide),
   // ça évite juste un "flash" où le texte changerait de langue sous les yeux.
   if(LANG !== 'en'){ await ensureLangLoaded(LANG); }
-  if(initialVitrineHash.open){
+  if(/^#legal(-cgu)?$/.test(window.location.hash)){
+    requireAgeGate(openLegalFromHash);
+  } else if(initialVitrineHash.open){
     hideAllShells();
     requireAgeGate(() => openVitrine(initialVitrineHash.id));
   } else {
@@ -13154,8 +13230,6 @@ const initialVitrineHash = parseVitrineHash();
   }
 })();
 
-const VITRINE_PAGE_SIZE = 6;
-let vitrinePage = 0;
 function renderVitrineGrid(){
   try{
   const row1 = document.getElementById('vitrine-grid-row1');

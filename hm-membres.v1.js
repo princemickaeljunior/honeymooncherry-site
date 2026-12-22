@@ -194,6 +194,8 @@
     s.textContent = [
       /* accueil : publicités, partenaires, encarts Créatrices / Membres */
       'html body #hmx-ach2#hmx-ach2#hmx-ach2#hmx-ach2, html body #hmx-ach#hmx-ach#hmx-ach#hmx-ach .gr > .cd:has(> .th.dr), html body .hmx-ap-ad, html body #hmx-vx-par, html body .hmx-e5s{display:none !important}',
+      /* v86z24 : mobile — « Entrer dans le salon » ne déborde plus de son bouton */
+      '@media (max-width:1023px){html body #hmx-ach .ac > button[data-ach="lc"]{flex:1.55 1 0 !important;padding-left:6px !important;padding-right:6px !important;white-space:nowrap !important}}',
       /* menu : Score, Coach, Legal framework (réuni dans Règles du site) ; catégorie BOOST vide */
       'html body #hmx-mt-score, html body #member-tab-tools, html body #member-tab-legal, html body .hmx-cat:has(> .hmx-cat-g > #member-tab-tools){display:none !important}',
       /* points : chiffre Points, badge de niveau, pastilles +N */
@@ -984,6 +986,8 @@
       all(' .modal-back-btn > span:not(.hmx-bk)') + ',' + all(' .hmx-qbk > span:not(.hmx-bk)') + '{display:none !important}',
       all(' .hmx-bk') + '{width:38px !important;height:38px !important;border-radius:50% !important;border:1px solid rgba(255,255,255,.22) !important;background:rgba(255,255,255,.1) !important;color:#fff !important;box-shadow:none !important}',
       all(' .hmx-qav') + '{display:none !important}',
+      /* v86z24 : « Retour au site » visible sur les textes légaux (avant : bouton invisible sur ordinateur) */
+      'html.hmx-o86d body #legal-modal#legal-modal #hmx-legal-site-btn#hmx-legal-site-btn{font-size:15px !important}',
       all(' .hmx-qeb') + '{color:#c9b8f2 !important;font:700 12px Inter,system-ui,sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase !important}',
       all(' .hmx-qh2') + ',' + all(' #legal-modal-title') + '{color:#fff !important;font:800 32px/1.1 -apple-system,Inter,system-ui,sans-serif !important;letter-spacing:-.02em !important}',
       all(' .faq-item') + ',' + all(' .hm-doc-rich li') + '{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.14) !important;border-radius:20px !important;box-shadow:none !important}',

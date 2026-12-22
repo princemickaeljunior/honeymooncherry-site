@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>/* v86z17 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). *//* RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON — monter version.json, var V, la redirection v, l'iframe v et le ?v= de TOUS les scripts. Aucune livraison sans forçage. */(function(){var V='86z23';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
+<script>/* v86z24 : créateur connecté = son espace tout de suite (avant : tout l’ancien site se chargeait d’abord, puis la page sautait) */(function(){try{if(window.top!==window||!sessionStorage.getItem('hm_creator_slot')||/[?&]es=0(&|$)/.test(location.search)||/(^|[?&])p=agence/.test(location.search)||/^#(vitrine|legal)/.test(location.hash))return;location.replace('espace.html?v=86z24');}catch(e){}})();</script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><script>/* v86z17 : mise à jour forcée (règle obligatoire) — /version.json est relu au chargement, toutes les 60 s, et au retour sur l’onglet ; si la version a changé, toute la page (ordi : la page entière, pas seulement le cadre) se recharge avec ?v= (méthode v). *//* RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON — monter version.json, var V, la redirection v, l'iframe v et le ?v= de TOUS les scripts. Aucune livraison sans forçage. */(function(){var V='86z24';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var w=window;try{if(window.top!==window&&window.top.location.host===location.host)w=window.top;}catch(e){}var u=new URL(w.location.href);u.searchParams.set('v',j.v);w.location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
 <meta charset="utf-8">
 <title>HoneymoonCherry</title>
 <meta name="robots" content="noindex">
@@ -168,9 +169,9 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
 (function () {
   'use strict';
   var PAGE = /[?&]p=agence\b/.test(location.search) ? 'agence.html' : 'index.html';
-  var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '';
+  var fr = document.getElementById('hm-mf'), sc = document.querySelector('#hm-side .sc'), tt = document.querySelector('#hm-side .t'), last = '', pend = '';   /* v86z24 : pend = bouton cliqué, allumé seul pendant l’ouverture de sa page */
   var keep = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^p=/.test(x); });
-  fr.src = PAGE + '?' + ['app=1', 'v=86z23'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
+  fr.src = PAGE + '?' + ['app=1', 'v=86z24'].concat(keep.filter(function (x) { return !/^v=/.test(x); })).join('&') + location.hash;   /* 20/12/2026 : méthode ?v= — force la nouvelle version du site dans le cadre */
 
   /* v85z : maquette 259 — true = le centre est exactement le site mobile (390 px, sans couche ultra réel dedans) ; false = centre d'avant (560 px) */
   var HM_CENTRE_MOBILE = true;
@@ -223,6 +224,7 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
   }
   function draw() {
     var r = items(); if (!r) return;
+    if (pend) r.L.forEach(function (x) { x.on = x.el.id === pend; });
     var sig = r.t + '|' + r.L.map(function (x) { return x.lb + (x.on ? '*' : '') + (x.mb ? '~' : ''); }).join('|'); if (sig === last) return; last = sig;
     tt.textContent = r.t; sc.textContent = '';
     r.L.forEach(function (x) {
@@ -232,11 +234,11 @@ html body #hm-side::before,html body #hm-side::after,html body #hm-right::before
         try {
           if (x.mb && x.el.id !== 'member-tab-discover') {
             /* v86z17 : depuis l'accueil, l'espace membre s'ouvre directement sur la bonne page, sans page de chargement ni autre page avant */
-            var w2 = fr.contentWindow, d2 = fr.contentDocument, H2 = d2.documentElement, id = x.el.id, t0 = Date.now();
+            var w2 = fr.contentWindow, d2 = fr.contentDocument, H2 = d2.documentElement, id = x.el.id, t0 = Date.now(); pend = id;
             w2.hmQuiet = true; H2.classList.add('hmx-nq86', 'hmx-nt86', 'hmx-mbw86');
-            if (!d2.getElementById('hmx-mbw86css')) { var st = d2.createElement('style'); st.id = 'hmx-mbw86css'; st.textContent = 'html.hmx-mbw86 #member-shell, html.hmx-mbw86 #hmx-mpt, html.hmx-mbw86 #hm-mmenu-bar{visibility:hidden !important}'; d2.head.appendChild(st); }
-            if (typeof w2.openMemberModal === 'function') w2.openMemberModal();
-            var go = function () { var tb = d2.getElementById(id); if (tb && !(tb.classList.contains('active') || tb.classList.contains('on'))) tb.click(); var ok = tb && (tb.classList.contains('active') || tb.classList.contains('on')) && !d2.querySelector('#hmx-mpt.hmx-spot') && Date.now() - t0 > 120; if (ok || Date.now() - t0 > 900) { H2.classList.remove('hmx-mbw86'); setTimeout(function () { w2.hmQuiet = false; H2.classList.remove('hmx-nq86', 'hmx-nt86'); }, 600); draw(); return; } w2.requestAnimationFrame(go); };
+            if (!d2.getElementById('hmx-mbw86css')) { var st = d2.createElement('style'); st.id = 'hmx-mbw86css'; st.textContent = 'html.hmx-mbw86 #member-shell, html.hmx-mbw86 #hmx-mpt, html.hmx-mbw86 #hm-mmenu-bar{visibility:hidden !important}html.hmx-mbw86 #vitrine-shell{display:block !important}html.hmx-mbw86 #member-shell{position:fixed !important;inset:0 !important;overflow:hidden !important}'; d2.head.appendChild(st); }
+            if (!(typeof w2.hmShowMemberSpace === 'function' && w2.hmShowMemberSpace()) && typeof w2.openMemberModal === 'function') w2.openMemberModal();
+            var go = function () { var tb = d2.getElementById(id); if (tb && !(tb.classList.contains('active') || tb.classList.contains('on'))) tb.click(); var ok = tb && (tb.classList.contains('active') || tb.classList.contains('on')) && !d2.querySelector('#hmx-mpt.hmx-spot') && Date.now() - t0 > 120; if (ok || Date.now() - t0 > 900) { H2.classList.remove('hmx-mbw86'); pend = ''; setTimeout(function () { w2.hmQuiet = false; H2.classList.remove('hmx-nq86', 'hmx-nt86'); }, 600); draw(); return; } w2.requestAnimationFrame(go); };
             go();
           } else x.el.click();
         } catch (e) {}

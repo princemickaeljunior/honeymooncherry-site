@@ -6,7 +6,7 @@
 var LANG = (function () { try { var l = localStorage.getItem('hm_lang'); if (l === 'fr' || l === 'en') return l; } catch (e) {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
 (function () {
   'use strict';
-  var V = '86z23';
+  var V = '86z24';
   var H = document.documentElement;
   var T = function (f, e) { return LANG === 'fr' ? f : e; };
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -71,7 +71,7 @@ var LANG = (function () { try { var l = localStorage.getItem('hm_lang'); if (l =
     return list.map(function (x, i) { return (i === 1 ? '<div class="sep"></div>' : '') + '<button type="button" class="it" data-k="' + x.k + '"><i>' + SV(IC[x.ic], 16) + '</i><span>' + esc(L2(x.t)) + '</span></button>'; }).join('');
   }
   function footHtml() {
-    return '<a href="' + SITE + '">' + T('Mentions légales et CGU', 'Legal notice & terms') + '</a><span class="yr">HONEYMOONCHERRY 2026</span>';
+    return '<a href="' + SITE + '#legal">' + T('Mentions légales', 'Legal notice') + '</a> ' + T('et', '&') + ' <a href="' + SITE + '#legal-cgu">' + T('CGU', 'terms') + '</a><span class="yr">HONEYMOONCHERRY 2026</span>';
   }
   function build(list, cap) {
     var mid = document.getElementById('es-mid');

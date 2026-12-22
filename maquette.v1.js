@@ -10,6 +10,9 @@ var HC = (function () {
     houston: ['Houston', 'Houston'], travel: ['Travel', 'Voyage'], me_: ['Me', 'Moi'], plan: ['Live planning', 'Planning live'], videos: ['Videos', 'Vidéos'], fans: ['Fans', 'Fans'],
     photos: ['Photos', 'Photos'], reels: ['Reels', 'Reels'], lives: ['Upcoming lives', 'Lives à venir'], remind: ['Remind me', 'Me le rappeler'],
     fri: ['Friday', 'Vendredi'], sun: ['Sunday', 'Dimanche'], tue: ['Tuesday', 'Mardi'],
+    mood: ['Always positive', 'Toujours positive'], mbio: ['Loves travel, music and meeting people', 'Aime le voyage, la musique et les belles rencontres'],
+    bdm: ['Birthday: 14 February', 'Anniversaire\u00a0: 14 février'], bdc: ['Birthday: 8 June', 'Anniversaire\u00a0: 8 juin'], message: ['Message', 'Message'], stories: ['Stories', 'Stories'],
+    trips: ['Travel', 'Voyages'], life: ['My life', 'Ma vie'], sea: ['Beach', 'Plage'], music: ['Music', 'Musique'], friends: ['Friends', 'Amis'],
     story: ['Add<br>a story', 'Ajouter<br>une story']
   };
   var L = 'en', cb = [], small = matchMedia('(max-width:700px)');

@@ -2,7 +2,7 @@
 (function () {
   var t = HC.t, D = document, $ = function (i) { return D.getElementById(i); }, all = function (s, r) { return [].slice.call((r || D).querySelectorAll(s)); };
   function lang(f) { HC.onLang(f); f(); }
-  D.addEventListener('click', function (e) { var b = e.target.closest('[data-close]'); if (b) b.closest('dialog').close(); else if (e.target.nodeName === 'DIALOG') e.target.close(); });
+  if (!HC.dlg) { HC.dlg = 1; D.addEventListener('click', function (e) { var b = e.target.closest('[data-close]'); if (b) b.closest('dialog').close(); else if (e.target.nodeName === 'DIALOG') e.target.close(); }); }
 
   /* connexion */
   if ($('lgn')) {
@@ -12,10 +12,9 @@
       $('lgs').textContent = t(mo ? ['Become a model', 'Devenir modèle'] : ['Become a member', 'Devenir membre']);
       $('lgs').href = 'maquette-inscription.html#' + (mo ? 'creator' : 'member');
       all('[data-m]').forEach(function (x) { x.hidden = (x.dataset.m === 'modele') !== mo; });
-      all('nav .nx2').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === 'maquette-espace.html#' + (mo ? 'modele' : 'membre')); });
     };
-    lang(mode); addEventListener('hashchange', mode);
-    $('lgn').onsubmit = function (e) { e.preventDefault(); location.href = location.hash === '#membre' ? 'maquette-espace-membre.html' : 'maquette-espace-modele.html'; };
+    lang(mode);
+    $('lgn').onsubmit = function (e) { e.preventDefault(); HC.go(location.hash === '#membre' ? 'maquette-espace-membre.html' : 'maquette-espace-modele.html'); };
   }
 
   /* page publique : invitation privée */

@@ -99,7 +99,6 @@
   box.addEventListener('click', function (e) { var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next(); } });
   function start() { kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
-  addEventListener('hashchange', start);
   HC.onLang(function () { draw(0); });
   start();
 })();

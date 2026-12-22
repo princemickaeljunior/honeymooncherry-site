@@ -302,7 +302,7 @@ a.s1{color:#fff;text-decoration:none}
 /* mobile : menu burger */
 .bg,.lm,.hr,.xx{display:none}
 @media(max-width:700px){
-.sd{position:fixed;z-index:20;inset:0 auto 0 0;width:min(290px,84vw);padding-bottom:20px;background:#0b0918;visibility:hidden;transform:translateX(-100%);transition:transform .22s,visibility .22s}
+.sd{position:fixed;z-index:20;inset:0 auto 0 0;width:min(290px,84vw);padding-bottom:20px;background:#0b0918;visibility:hidden;transform:translateX(-100%)}
 .sd.open{visibility:visible;transform:none}
 .sd .co{display:none}.wv{flex:none;width:100%}
 nav{margin:10px 13px 0}nav :is(button,a){width:100%;height:52px;font-size:16px;letter-spacing:-.02em}
@@ -320,7 +320,6 @@ nav{margin:10px 13px 0}nav :is(button,a){width:100%;height:52px;font-size:16px;l
 nav .nx2 svg{margin:0 1px}
 @media(max-width:700px){.bt:has(#pm):has(a.s1) .s1{flex-basis:40%}}
 @media(max-width:385px){.tp{gap:9px 7px}.lang button{width:28px}}
-@media(prefers-reduced-motion:reduce){.sd{transition:none}}
 
 /* onglets : contenu toujours au même niveau */
 main{scrollbar-gutter:stable}.ct{scrollbar-gutter:auto}
@@ -346,3 +345,7 @@ main>:is(.gd,.gp,.lv,.pn){min-height:100%;align-content:start;padding-top:16px;o
 .li.lk{grid-template-columns:1fr}.li.lk .fo{grid-column:1}.li .pf{line-height:18px}
 .lf .f.wd{grid-column:1/-1}.idb{flex-wrap:wrap;gap:10px}.idb .fo{width:100%}
 }
+
+/* menu fixe */
+.tr body{visibility:hidden}
+.av img,.rd img{display:block;width:100%;height:100%;object-fit:cover}img.bn{object-fit:cover}

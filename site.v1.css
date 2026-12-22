@@ -1,0 +1,43 @@
+/* HoneymoonCherry — nouveau site. Une seule construction pour toutes les pages :
+   en-tête fixe, contenu qui défile, pied de page. */
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;color:#fff;font-family:Inter,system-ui,sans-serif;
+  background:#0a0322 linear-gradient(180deg,#5a34b8 0%,#36198a 25%,#24106a 50%,#150845 75%,#0a0322 100%)}
+[hidden]{display:none !important}
+.hd{flex:none;display:flex;align-items:center;gap:12px;min-height:72px;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;font-size:17px;font-weight:700}
+.rb{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:10px 22px 24px}
+.pg{margin:auto 0;width:100%}
+h1{font-size:min(34px,9.3vw);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
+h1:focus{outline:none}
+.p{font-size:16px;line-height:1.5;color:#d9ccf7;margin:0 0 28px}
+form{margin:0}
+label.lb{display:block;font-size:14px;font-weight:600;margin:0 0 7px}
+.fd{position:relative;margin-bottom:18px}
+.fd input{width:100%;height:52px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.28);padding:0 16px;font:inherit;font-size:16px;color:#fff}
+.fd.pw input{padding-right:56px}
+.fd input::placeholder{color:#b9a8e6;opacity:1}
+.eye{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:#d9ccf7;display:grid;place-items:center;cursor:pointer}
+.eye[aria-pressed=true]{color:#fff}
+.hint{font-size:13px;line-height:1.5;color:#d9ccf7;margin:-10px 0 18px}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:#e6dcff;margin:0 0 16px}
+.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:#a855f7}
+.ck a{color:#fff}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:99px;border:1px solid #fff;background:#fff;color:#2a1660;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;margin:0 0 12px}
+.b.g{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.b[disabled]{opacity:.6;cursor:default}
+.lk{display:block;width:fit-content;margin:4px auto 0;padding:10px;color:#e6dcff;font-size:15px}
+.er{min-height:22px;font-size:14px;line-height:1.5;color:#ffc2cf;margin:0 0 10px}
+.er.ok{color:#c9f5d6}
+.ft{flex:none;text-align:center;font-size:12px;color:#c9b8f2;padding:12px 22px calc(16px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:900px){
+  .hd{padding-left:5vw;padding-right:5vw;font-size:18px}
+  main{padding-left:5vw;padding-right:5vw}
+  .pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center}
+  h1{font-size:clamp(36px,4.2vw,80px)}
+  .p{font-size:20px;margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+}

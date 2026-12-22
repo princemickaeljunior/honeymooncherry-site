@@ -1,0 +1,105 @@
+/* HoneymoonCherry — inscription : 5 questions l'une après l'autre, puis le formulaire. Rien n'est connecté. */
+(function () {
+  var t = HC.t, box = document.getElementById('ins');
+  var OT = ['Other', 'Autre'], NO = ['None', 'Aucun'];
+  var ONE = ['Choose one answer.', 'Choisissez une réponse.'], MANY = ['You can choose several answers.', 'Vous pouvez choisir plusieurs réponses.'];
+  /* listes : one = une seule réponse */
+  var BIRTH = { id: 'birth', q: ['When is your birthday?', 'Quelle est votre date d’anniversaire\u00a0?'], h: ['Your profile shows the day and month, never the year. A reminder goes out on the day.', 'Votre profil affiche le jour et le mois, jamais l’année. Un rappel part le jour J.'], birth: 1 };
+  var SRC = { id: 'src', q: ['How did you hear about HoneymoonCherry?', 'Comment avez-vous connu HoneymoonCherry\u00a0?'], h: ONE, l: [{ one: 1, o: [['A creator', 'Un créateur'], ['A friend', 'Un ami'], 'Instagram', 'TikTok', 'Snapchat', 'X', 'Google', OT] }] };
+  var Q = {
+    member: [BIRTH, SRC,
+      { id: 'why', q: ['What brings you here?', 'Que venez-vous faire ici\u00a0?'], h: MANY, l: [{ o: [['Follow my creators', 'Suivre mes créateurs'], ['Discover creators', 'Découvrir des créateurs'], ['See announced lives', 'Voir les lives annoncés'], ['Chat with other fans', 'Discuter avec d’autres fans'], ['Share my photos', 'Partager mes photos'], OT] }] },
+      { id: 'like', q: ['What content do you like?', 'Quels contenus aimez-vous\u00a0?'], h: MANY, l: [{ o: [['Fashion', 'Mode'], ['Beauty', 'Beauté'], 'Fitness', ['Humour', 'Humour'], ['Music', 'Musique'], ['Dance', 'Danse'], ['Travel', 'Voyage'], 'Gaming', 'Lifestyle', OT] }] },
+      { id: 'where', q: ['Where do you already follow your creators?', 'Où suivez-vous déjà vos créateurs\u00a0?'], h: MANY, l: [{ o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Twitch', 'OnlyFans', 'MYM', OT, ['Nowhere yet', 'Nulle part encore']] }] }],
+    creator: [BIRTH, SRC,
+      { id: 'type', q: ['What type of creator are you?', 'Quel type de créateur êtes-vous\u00a0?'], h: MANY, l: [{ o: [['Model', 'Modèle'], ['Influencer', 'Influenceur'], ['Content creator', 'Créateur de contenu'], ['Comedian', 'Humoriste'], ['Media', 'Média'], ['Artist', 'Artiste'], 'Coach', 'Streamer', OT] }] },
+      { id: 'plat', q: ['Which platforms do you use?', 'Quelles plateformes utilisez-vous\u00a0?'], h: MANY, l: [
+        { n: ['Social networks', 'Réseaux sociaux'], o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Facebook', 'Threads', 'Telegram', OT, NO] },
+        { n: ['Cam sites', 'Sites de cam'], o: ['Chaturbate', 'Stripchat', 'BongaCams', 'LiveJasmin', 'CamSoda', 'Cam4', 'Streamate', OT, NO] },
+        { n: ['Fan sites', 'Sites pour fans'], o: ['OnlyFans', 'MYM', 'Fansly', 'Fanvue', 'LoyalFans', 'Patreon', OT, NO] }] },
+      { id: 'size', q: ['How big is your community?', 'Quelle est la taille de votre communauté\u00a0?'], h: ['One answer per list.', 'Une réponse par liste.'], l: [
+        { one: 1, n: ['Followers on your social networks', 'Followers sur vos réseaux'], o: [['Under 1,000', 'Moins de 1 000'], ['1,000 to 5,000', '1 000 à 5 000'], ['5,000 to 10,000', '5 000 à 10 000'], ['10,000 to 50,000', '10 000 à 50 000'], ['50,000 to 100,000', '50 000 à 100 000'], ['Over 100,000', 'Plus de 100 000']] },
+        { one: 1, n: ['Subscribers on your fan sites', 'Abonnés sur vos sites pour fans'], o: [NO, ['Under 100', 'Moins de 100'], ['100 to 500', '100 à 500'], ['500 to 1,000', '500 à 1 000'], ['1,000 to 5,000', '1 000 à 5 000'], ['Over 5,000', 'Plus de 5 000']] }] }]
+  };
+  var MO = [['January', 'Janvier'], ['February', 'Février'], ['March', 'Mars'], ['April', 'Avril'], ['May', 'Mai'], ['June', 'Juin'], ['July', 'Juillet'], ['August', 'Août'], ['September', 'Septembre'], ['October', 'Octobre'], ['November', 'Novembre'], ['December', 'Décembre']];
+  var kind, step, A; /* A = réponses, gardées quand on revient en arrière ou change de langue */
+  var tx = function (x) { return typeof x === 'string' ? x : t(x); };
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function select(id, label, opts) {
+    return '<label class="f"><span>' + label + '</span><select data-a="' + id + '"><option value="">' + label + '</option>' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(A[id]) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+  }
+  function input(id, label, ph, type, auto) {
+    return '<label class="f"><span>' + label + '</span><input data-a="' + id + '" type="' + type + '" placeholder="' + ph + '" autocomplete="' + auto + '" value="' + (type === 'password' ? '' : esc(A[id])) + '"></label>';
+  }
+  function range(a, b) { var r = []; for (var i = a; a < b ? i <= b : i >= b; i += a < b ? 1 : -1) r.push([i, i]); return r; }
+  function question(q) {
+    if (q.birth) {
+      var y = new Date().getFullYear();
+      return '<div class="d3">' + select('bd', t(['Day', 'Jour']), range(1, 31)) + select('bm', t(['Month', 'Mois']), MO.map(function (m, i) { return [i + 1, t(m)]; })) + select('by', t(['Year', 'Année']), range(y, y - 100)) + '</div>';
+    }
+    return q.l.map(function (l, i) {
+      var k = q.id + i, v = A[k] || [];
+      return (l.n ? '<h3 id="h' + k + '">' + t(l.n) + '</h3>' : '') + '<div class="ch" role="group" aria-label="' + t(l.n || q.q) + '">' + l.o.map(function (o, j) {
+        return '<label><input type="' + (l.one ? 'radio' : 'checkbox') + '" name="' + k + '" value="' + j + '"' + (v.indexOf(j) >= 0 ? ' checked' : '') + '><span>' + tx(o) + '</span></label>';
+      }).join('') + '</div><label class="f ot"' + (other(l, v) ? '' : ' hidden') + '><input data-a="' + k + 'x" type="text" value="' + esc(A[k + 'x']) + '" placeholder="' + t(['Tell us more', 'Précisez']) + '" aria-label="' + t(['Tell us more', 'Précisez']) + '"></label>';
+    }).join('');
+  }
+  function other(l, v) { return v.some(function (j) { return l.o[j] === OT; }); }
+  function form() {
+    var cr = kind === 'creator';
+    return '<div class="g2">' + input('name', cr ? t(['Creator name', 'Nom de créateur']) : t(['Username', 'Pseudo']), cr ? t(['Your public name', 'Votre nom public']) : t(['3 to 20 characters', '3 à 20 caractères']), 'text', 'username') + input('mail', t(['Email', 'E-mail']), t(['Your email', 'Votre e-mail']), 'email', 'email') +
+      (cr ? input('land', t(['Country', 'Pays']), t(['Your country', 'Votre pays']), 'text', 'country-name') + input('tel', t(['Phone (optional)', 'Téléphone (facultatif)']), t(['Your number', 'Votre numéro']), 'tel', 'tel') : '') +
+      input('pw', t(['Password', 'Mot de passe']), t(['12 characters minimum', '12 caractères minimum']), 'password', 'new-password') + input('pw2', t(['Confirm password', 'Confirmez le mot de passe']), t(['Same password', 'Le même mot de passe']), 'password', 'new-password') + '</div>' +
+      '<label class="ck2"><input type="checkbox" id="c1"><span>' + t(['I am 18 or older and I accept the terms and the privacy policy.', 'J’ai 18 ans ou plus et j’accepte les CGU et la politique de confidentialité.']) + '</span></label>' +
+      '<label class="ck2"><input type="checkbox" id="c2"><span>' + t(['I agree that my answers are used to create my profile. I can change or delete them at any time.', 'J’accepte que mes réponses servent à créer mon profil. Je peux les modifier ou les supprimer à tout moment.']) + '</span></label>';
+  }
+  function draw(dir) {
+    var cr = kind === 'creator', last = step === 5, q = Q[kind][step];
+    box.innerHTML = '<div class="wz"><div class="k">' + (cr ? t(['Creator sign-up', 'Inscription créateur']) : t(['Member sign-up', 'Inscription membre'])) + ' · ' + (last ? t(['Your account', 'Votre compte']) : t(['Question ', 'Question ']) + (step + 1) + ' / 5') + '</div>' +
+      '<div class="pr" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<i' + (i <= step ? ' class="d"' : '') + '></i>'; }).join('') + '</div>' +
+      '<div class="sl' + (dir < 0 ? ' b' : '') + '"' + (dir ? '' : ' style="animation:none"') + '><h1 tabindex="-1">' + (last ? t(['Last step: create your account', 'Dernière étape\u00a0: créez votre compte']) : t(q.q)) + '</h1><p class="hi">' + (last ? t(['It’s free.', 'C’est gratuit.']) : t(q.h)) + '</p>' + (last ? form() : question(q)) + '<div class="er" role="alert"></div></div>' +
+      '<div class="nx">' + (step ? '<button type="button" class="p">' + t(['Back', 'Retour']) + '</button>' : '') + '<button type="button" class="n">' + (last ? t(['Create my account', 'Créer mon compte']) : t(['Next', 'Suivant'])) + '</button></div>' +
+      (last ? '<p class="lo">' + t(['Already registered?', 'Déjà inscrit\u00a0?']) + ' <button type="button">' + t(['Log in', 'Se connecter']) + '</button></p>' : '') + '</div>';
+    document.querySelectorAll('.co .j').forEach(function (a) { if (a.hash === '#' + kind) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (dir) { box.scrollTop = 0; box.querySelector('h1').focus({ preventScroll: true }); }
+  }
+  function say(p) { box.querySelector('.er').textContent = p ? t(p) : ''; }
+  function check() {
+    if (step === 5) {
+      if (!A.name || !A.mail || !A.pw || !A.pw2 || (kind === 'creator' && !A.land)) return ['Fill in all the fields.', 'Remplissez toutes les cases.'];
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.mail)) return ['This email is not valid.', 'Cet e-mail n’est pas valide.'];
+      if (A.pw.length < 12) return ['The password needs at least 12 characters.', 'Le mot de passe doit faire 12 caractères minimum.'];
+      if (A.pw !== A.pw2) return ['The two passwords do not match.', 'Les deux mots de passe ne sont pas identiques.'];
+      if (!box.querySelector('#c1').checked || !box.querySelector('#c2').checked) return ['Tick both boxes to continue.', 'Cochez les deux cases pour continuer.'];
+      return ['Everything is filled in. Account creation is not connected yet.', 'Tout est bien rempli. La création du compte n’est pas encore connectée.'];
+    }
+    var q = Q[kind][step];
+    if (q.birth) {
+      if (!A.bd || !A.bm || !A.by) return ['Choose the day, month and year.', 'Choisissez le jour, le mois et l’année.'];
+      var d = new Date(+A.by, A.bm - 1, +A.bd), n = new Date();
+      if (d.getMonth() !== A.bm - 1) return ['This date does not exist.', 'Cette date n’existe pas.'];
+      if (new Date(+A.by + 18, A.bm - 1, +A.bd) > n) return ['Sorry, HoneymoonCherry is for adults only (18+).', 'Désolé, HoneymoonCherry est réservé aux adultes (18 ans et plus).'];
+      return null;
+    }
+    return q.l.every(function (l, i) { return (A[q.id + i] || []).length; }) ? null : q.l.length > 1 ? ['Choose at least one answer in each list.', 'Choisissez au moins une réponse dans chaque liste.'] : ['Choose an answer.', 'Choisissez une réponse.'];
+  }
+  box.addEventListener('input', function (e) {
+    var x = e.target; say();
+    if (x.dataset.a) { A[x.dataset.a] = x.value; return; }
+    if (!x.name) return;
+    var q = Q[kind][step], i = +x.name.slice(q.id.length), l = q.l[i], j = +x.value, g = [].slice.call(box.querySelectorAll('[name="' + x.name + '"]'));
+    /* « Aucun » décoche le reste, et l'inverse */
+    var none = function (k) { return l.o[k] === NO || (l.o[k][0] === 'Nowhere yet'); };
+    if (x.type === 'checkbox' && x.checked) g.forEach(function (y) { if (y !== x && (none(j) || none(+y.value))) y.checked = false; });
+    A[x.name] = g.filter(function (y) { return y.checked; }).map(function (y) { return +y.value; });
+    x.closest('.ch').nextElementSibling.hidden = !other(l, A[x.name]);
+  });
+  function next() { var e = check(); if (e) { say(e); return; } step++; draw(1); }
+  box.addEventListener('click', function (e) { var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next(); } });
+  function start() { kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
+  addEventListener('hashchange', start);
+  HC.onLang(function () { draw(0); });
+  start();
+})();

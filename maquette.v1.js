@@ -1,0 +1,29 @@
+/* HoneymoonCherry — langue : anglais d'abord, puis français (le choix est gardé). */
+var HC = (function () {
+  var W = {
+    home: ['Home', 'Accueil'], members: ['Members', 'Membres'], discover: ['Discover', 'Découvrir'], messages: ['Messages', 'Messages'], settings: ['Settings', 'Paramètres'],
+    join: ['Join our community!', 'Rejoignez notre communauté\u00a0!'],
+    slogan: ['Your favourite creators announce their lives here. Come and join them for the next one!', 'Vos créateurs préférés vous annoncent leurs lives. Venez les rejoindre pour le prochain\u00a0!'],
+    bm: ['Become a member', 'Devenir membre'], bc: ['Become a creator', 'Devenir créateur'],
+    creators: ['Creators', 'Créateurs'], creator: ['Creator', 'Créateur'], follow: ['Follow', 'Suivre'], cc: ['Content creator', 'Créatrice de contenu'], bio: ['Travel &amp; Lifestyle · Join my community', 'Voyage et lifestyle · Rejoignez ma communauté'], plat: ['Link to her platform', 'Lien vers sa plateforme'],
+    posts: ['Posts', 'Publications'], followers: ['Followers', 'Abonnés'], following: ['Following', 'Abonnements'], subscribe: ['Subscribe', 'S’abonner'],
+    houston: ['Houston', 'Houston'], travel: ['Travel', 'Voyage'], me_: ['Me', 'Moi'], plan: ['Live planning', 'Planning live'], videos: ['Videos', 'Vidéos'], fans: ['Fans', 'Fans'],
+    photos: ['Photos', 'Photos'], reels: ['Reels', 'Reels'], lives: ['Upcoming lives', 'Lives à venir'], remind: ['Remind me', 'Me le rappeler'],
+    fri: ['Friday', 'Vendredi'], sun: ['Sunday', 'Dimanche'], tue: ['Tuesday', 'Mardi'],
+    story: ['Add<br>a story', 'Ajouter<br>une story']
+  };
+  var L = 'en', cb = [], small = matchMedia('(max-width:700px)');
+  try { if (localStorage.getItem('hc_lang') === 'fr') L = 'fr'; } catch (e) {}
+  function t(p) { return p[L === 'fr' ? 1 : 0]; }
+  function draw() {
+    document.documentElement.lang = L;
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(W[e.dataset.t]); });
+    document.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === L); });
+    document.getElementById('q').placeholder = small.matches ? t(['Search', 'Chercher']) : t(['Search for a creator, a member...', 'Rechercher un créateur, un membre...']);
+    cb.forEach(function (f) { f(); });
+  }
+  document.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { L = b.dataset.l; try { localStorage.setItem('hc_lang', L); } catch (e) {} draw(); }; });
+  small.addEventListener('change', draw);
+  draw();
+  return { t: t, onLang: function (f) { cb.push(f); } };
+})();

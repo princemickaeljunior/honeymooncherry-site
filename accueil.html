@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>/* RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON — monter version.json, var V, et le ?v= de TOUS les fichiers. Aucune livraison sans forçage. */(function(){var V='86z23';var go=function(){try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='hmx_vr2_'+j.v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,String(n+1));var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString());}).catch(function(){});}catch(e){}};go();setInterval(go,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});window.addEventListener('focus',go);})();</script>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HoneymoonCherry</title>
+<link rel="stylesheet" href="fonts.css?v=86z23">
+<link rel="stylesheet" href="espace.v1.css?v=86z23">
+</head>
+<body>
+<!-- Site simple (v86z23), validé par Michael le 22/12/2026 : accueil avec les 3 flux + page créatrice. Même construction que la page saine. -->
+<div id="es-load"><i></i></div>
+<aside id="es-side"><img class="lg" src="logo-honeymooncherry-hc.webp" alt="HoneymoonCherry"><div class="cap"></div><nav class="mn"></nav><div class="ft"></div></aside>
+<main id="es-mid"></main>
+<aside id="es-right"><div class="tz"></div></aside>
+<div id="es-bm" hidden><div class="bx"><div class="hd"><b></b><button type="button" class="x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="mn"></nav><div class="ft"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="accueil.v1.js?v=86z23"></script>
+</body>
+</html>

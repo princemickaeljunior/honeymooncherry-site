@@ -2662,6 +2662,17 @@ async function syncProfilesFromFirestore(){
 
 /* ---------------- creator read-only view ---------------- */
 async function launchCreatorView(slotId){
+  /* v86z22 (validé par Michael le 22/12/2026) : page saine — l’espace créateur s’ouvre sur espace.html.
+     Sauf : admin, lien vers une vitrine (#vitrine/…, ex. bouton LIVE), ou retour volontaire (?es=0). */
+  try{
+    const W = (window.top && window.top !== window) ? window.top : window;
+    const noEs = /[?&]es=0(&|$)/.test(location.search) || /[?&]es=0(&|$)/.test(W.location.search);
+    const vh = /^#vitrine\/([a-zA-Z0-9_-]+)$/.exec(location.hash) || /^#vitrine\/([a-zA-Z0-9_-]+)$/.exec(W.location.hash);
+    if(!noEs && !(typeof isAdmin === 'function' && isAdmin())){
+      if(!vh){ W.location.replace('espace.html?v=86z23'); return; }
+      setTimeout(() => { try{ openVitrine(vh[1]); }catch(e){} }, 600);
+    }
+  }catch(e){}
   closeAllModals();
   document.getElementById('app-shell').style.display = 'none';
   document.getElementById('my-profile-shell').style.display = 'block';

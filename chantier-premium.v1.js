@@ -10278,7 +10278,7 @@
       var t0 = null, dur = 1200;
       (function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); pn.textContent = Math.round(from + (pts - from) * e); if (k < 1 && pn.isConnected) requestAnimationFrame(step); })(performance.now());
     }
-    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal', score: 'hmx-mt-score', fcr: 'hmx-mt-fcr', fmb: 'hmx-mt-fmb' };
+    var BID = { pub: 'hmx-mt-pub', pts: 'hmx-mt-pts', rules: 'hmx-mt-rules', set: 'member-tab-profile', spot: 'hmx-mt-spot', studio: 'hmx-mt-studio', vibe: 'member-tab-seducer', legal: 'member-tab-legal', score: 'hmx-mt-score', fcr: 'hmx-mt-fcr', fmb: 'hmx-mt-fmb', msg: 'member-tab-messages', coach: 'member-tab-tools' };
     function setActive(id) {
       document.querySelectorAll('.member-tab').forEach(function (b) { b.classList.toggle('active', b.id === id); });
     }

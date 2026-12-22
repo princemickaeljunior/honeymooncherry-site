@@ -23,6 +23,11 @@
     $('pm').onclick = function () { $('inv').showModal(); };
     $('ivs').onclick = function () { var s = $('pm').querySelector('span'); s.dataset.t = 'ivd'; s.textContent = t(['Invitation sent', 'Invitation envoyée']); $('pm').disabled = true; $('inv').close(); };
   }
+  /* live 18+ : rien n'est affiché avant la vérification de l'âge */
+  if ($('agb')) {
+    $('agb').onclick = function () { $('age').showModal(); };
+    $('ageg').onclick = function () { $('lk').hidden = true; $('lko').hidden = false; $('age').close(); };
+  }
   if (!D.body.dataset.espace) return;
 
   /* espaces : onglets */
@@ -72,9 +77,23 @@
   /* horaires des lives */
   $('ll').onclick = function (e) { var b = e.target.closest('[data-del]'); if (b) b.closest('.li').remove(); };
   var DEL = $('ll').querySelector('[data-del]').cloneNode(true);
+  /* type de live : un live adulte demande une identité confirmée */
+  var idok = false;
+  function type() {
+    var ad = $('lt').value === 'adult'; $('lpw').hidden = ad; $('lxw').hidden = !ad; $('lx').required = ad; $('idb').hidden = !ad; $('idg').hidden = idok; $('idb').classList.toggle('ok', idok);
+    $('idb').querySelector('b').textContent = t(idok ? ['Identity confirmed', 'Identité confirmée'] : ['Identity to confirm', 'Identité à confirmer']);
+    $('idb').querySelector('small').textContent = t(idok ? ['You can announce adult lives.', 'Vous pouvez annoncer des lives adultes.'] : ['Required before you announce an adult live.', 'Obligatoire avant d’annoncer un live adulte.']);
+    $('idg').textContent = t(['Confirm', 'Confirmer']); $('lgo').disabled = ad && !idok;
+  }
+  $('lt').onchange = type; lang(type);
+  $('idg').onclick = function () { $('idd').showModal(); };
+  $('iddg').onclick = function () { idok = true; $('idd').close(); type(); };
   $('lf').onsubmit = function (e) {
-    e.preventDefault(); var l = D.createElement('div'), d = $('ld'); l.className = 'li';
-    [['span', 'dy', d.options[d.selectedIndex].textContent], ['b', '', $('lh').value], ['span', 'pf', $('lp').value]].forEach(function (x) { var n = D.createElement(x[0]); n.className = x[1]; n.textContent = x[2]; l.appendChild(n); });
+    e.preventDefault(); var ad = $('lt').value === 'adult'; if (ad && !idok) return;
+    var l = D.createElement('div'), d = $('ld'), p, g; l.className = 'li';
+    [['span', 'dy', d.options[d.selectedIndex].textContent], ['b', '', $('lh').value], ['span', 'pf', ad ? '' : $('lp').value]].forEach(function (x) { var n = D.createElement(x[0]); n.className = x[1]; n.textContent = x[2]; l.appendChild(n); });
+    p = l.lastChild; if (ad) { g = D.createElement('span'); g.dataset.t = 'mplat'; g.textContent = t(['Model platform', 'Plateforme modèle']); p.appendChild(g); }
+    g = D.createElement('em'); g.className = 'tg' + (ad ? ' ad' : ''); g.dataset.t = ad ? 'adult' : 'safe'; g.textContent = t(ad ? ['Adult content 18+', 'Contenu adulte 18+'] : ['Non-adult content', 'Contenu non adulte']); p.appendChild(g);
     l.firstChild.dataset.t = d.value; l.appendChild(DEL.cloneNode(true)); $('ll').appendChild(l);
   };
   /* chat live : la modèle se connecte ou se déconnecte */

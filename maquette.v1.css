@@ -327,3 +327,22 @@ main{scrollbar-gutter:stable}.ct{scrollbar-gutter:auto}
 main>:is(.gd,.gp,.lv,.pn){min-height:100%;align-content:start;padding-top:16px;overflow-anchor:none}
 @media(min-width:701px){.tb:not(.l) button,.tb:not(.l) .on{flex:1}}
 @media(max-width:700px){main>:is(.gd,.gp,.lv,.pn){padding-top:10px}}
+
+/* suivre, abonnement live, live 18+ */
+.did{background:#2a1a5c !important;border:1.5px solid #8d45f0}
+.st.h .x small{margin-top:1px;font-size:12px;font-weight:400;color:#c9a6ff}
+.tg{display:inline-block;margin-left:12px;padding:5px 11px;border:1px solid #3c7d5c;border-radius:99px;background:#10291f;color:#a5efc6;font-style:normal;font-size:12.5px;font-weight:600;white-space:nowrap}.tg.ad{border-color:#c33a5b;background:#3a0f1f;color:#ffc0cf}
+.li.lk{grid-template-columns:1fr auto;border-color:#7a2a45;background:#1b0d1a}.lt{display:flex;align-items:center;gap:11px;color:#ffd3dd}
+.sh .lgi{margin:0 auto 14px}.sh .lgi+h2,.sh .lgi~p{text-align:center}.sh .mq{margin:12px 0 0;font-size:13px}
+.idb{grid-column:1/-1;display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #c33a5b;border-radius:12px;background:#2a0f1f;color:#ffc0cf}.idb div{flex:1;min-width:0}.idb b{display:block;font-size:15.5px;font-weight:650;color:#fff}.idb small{display:block;margin-top:4px;font-size:13.5px;line-height:18px;font-weight:400}.idb .fo{width:auto;height:40px;margin:0;padding:0 20px;color:#fff}.idb.ok{border-color:#3c7d5c;background:#10291f;color:#a5efc6}
+.go:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:701px){.lf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1000px){.li:not(.lk){grid-template-columns:90px 56px minmax(0,1fr) auto;gap:10px}.pf{line-height:18px}.tg{display:table;margin:6px 0 0}}
+@media(min-width:1001px){.pi:has(#ab){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"a t" "a n" "a b"}.pi:has(#ab) .bt{justify-self:start;margin-top:14px}.pi:has(#ab) .tx h1{margin-top:4px}.pi:has(#ab) .nb{margin-top:12px}}
+@media(max-width:700px){
+.bt:has(#ab) .s1:nth-child(n+3){flex-basis:auto}
+.st.h .x small{font-size:11px}
+.tg{margin:7px 0 0;padding:4px 9px;font-size:11.5px;display:table}
+.li.lk{grid-template-columns:1fr}.li.lk .fo{grid-column:1}.li .pf{line-height:18px}
+.lf .f.wd{grid-column:1/-1}.idb{flex-wrap:wrap;gap:10px}.idb .fo{width:100%}
+}

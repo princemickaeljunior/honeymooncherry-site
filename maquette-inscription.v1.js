@@ -1,7 +1,7 @@
 /* HoneymoonCherry — inscription : 5 questions l'une après l'autre, puis le formulaire. Rien n'est connecté. */
 (function () {
   var t = HC.t, box = document.getElementById('ins');
-  var OT = ['Other', 'Autre'], NO = ['None', 'Aucun'];
+  var OT = ['Other', 'Autre'], NO = ['None', 'Aucun'], PM = ['Yes, I use one', 'Oui, j’en utilise une'];
   var ONE = ['Choose one answer.', 'Choisissez une réponse.'], MANY = ['You can choose several answers.', 'Vous pouvez choisir plusieurs réponses.'];
   /* listes : one = une seule réponse */
   var BIRTH = { id: 'birth', q: ['When is your birthday?', 'Quelle est votre date d’anniversaire\u00a0?'], h: ['Your profile shows the day and month, never the year. A reminder goes out on the day.', 'Votre profil affiche le jour et le mois, jamais l’année. Un rappel part le jour J.'], birth: 1 };
@@ -12,11 +12,11 @@
       { id: 'like', q: ['What content do you like?', 'Quels contenus aimez-vous\u00a0?'], h: MANY, l: [{ o: [['Fashion', 'Mode'], ['Beauty', 'Beauté'], 'Fitness', ['Humour', 'Humour'], ['Music', 'Musique'], ['Dance', 'Danse'], ['Travel', 'Voyage'], 'Gaming', 'Lifestyle', OT] }] },
       { id: 'where', q: ['Where do you already follow your creators?', 'Où suivez-vous déjà vos créateurs\u00a0?'], h: MANY, l: [{ o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Twitch', 'OnlyFans', 'MYM', OT, ['Nowhere yet', 'Nulle part encore']] }] }],
     creator: [BIRTH, SRC,
-      { id: 'type', q: ['What type of creator are you?', 'Quel type de créateur êtes-vous\u00a0?'], h: MANY, l: [{ o: [['Model', 'Modèle'], ['Influencer', 'Influenceur'], ['Content creator', 'Créateur de contenu'], ['Comedian', 'Humoriste'], ['Media', 'Média'], ['Artist', 'Artiste'], 'Coach', 'Streamer', OT] }] },
+      { id: 'type', q: ['What type of creator are you?', 'Quel type de créateur êtes-vous\u00a0?'], h: ['You can choose several answers. Model with adult content: your identity is confirmed before your first 18+ live.', 'Vous pouvez choisir plusieurs réponses. Modèle avec contenu adulte\u00a0: votre identité est confirmée avant votre premier live 18+.'], l: [{ o: [['Model', 'Modèle'], ['Influencer', 'Influenceur'], ['Content creator', 'Créateur de contenu'], ['Comedian', 'Humoriste'], ['Media', 'Média'], ['Artist', 'Artiste'], 'Coach', 'Streamer', OT] }] },
       { id: 'plat', q: ['Which platforms do you use?', 'Quelles plateformes utilisez-vous\u00a0?'], h: MANY, l: [
         { n: ['Social networks', 'Réseaux sociaux'], o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Facebook', 'Threads', 'Telegram', OT, NO] },
-        { n: ['Cam sites', 'Sites de cam'], o: ['Chaturbate', 'Stripchat', 'BongaCams', 'LiveJasmin', 'CamSoda', 'Cam4', 'Streamate', OT, NO] },
-        { n: ['Fan sites', 'Sites pour fans'], o: ['OnlyFans', 'MYM', 'Fansly', 'Fanvue', 'LoyalFans', 'Patreon', OT, NO] }] },
+                { n: ['Fan sites', 'Sites pour fans'], o: ['OnlyFans', 'MYM', 'Fansly', 'Fanvue', 'LoyalFans', 'Patreon', OT, NO] },
+        { n: ['Model platform', 'Plateforme modèle'], o: [PM, NO], ph: ['Platform name (kept private)', 'Nom de la plateforme (gardé privé)'] }] },
       { id: 'size', q: ['How big is your community?', 'Quelle est la taille de votre communauté\u00a0?'], h: ['One answer per list.', 'Une réponse par liste.'], l: [
         { one: 1, n: ['Followers on your social networks', 'Followers sur vos réseaux'], o: [['Under 1,000', 'Moins de 1 000'], ['1,000 to 5,000', '1 000 à 5 000'], ['5,000 to 10,000', '5 000 à 10 000'], ['10,000 to 50,000', '10 000 à 50 000'], ['50,000 to 100,000', '50 000 à 100 000'], ['Over 100,000', 'Plus de 100 000']] },
         { one: 1, n: ['Subscribers on your fan sites', 'Abonnés sur vos sites pour fans'], o: [NO, ['Under 100', 'Moins de 100'], ['100 to 500', '100 à 500'], ['500 to 1,000', '500 à 1 000'], ['1,000 to 5,000', '1 000 à 5 000'], ['Over 5,000', 'Plus de 5 000']] }] }]
@@ -42,10 +42,10 @@
       var k = q.id + i, v = A[k] || [];
       return (l.n ? '<h3 id="h' + k + '">' + t(l.n) + '</h3>' : '') + '<div class="ch" role="group" aria-label="' + t(l.n || q.q) + '">' + l.o.map(function (o, j) {
         return '<label><input type="' + (l.one ? 'radio' : 'checkbox') + '" name="' + k + '" value="' + j + '"' + (v.indexOf(j) >= 0 ? ' checked' : '') + '><span>' + tx(o) + '</span></label>';
-      }).join('') + '</div><label class="f ot"' + (other(l, v) ? '' : ' hidden') + '><input data-a="' + k + 'x" type="text" value="' + esc(A[k + 'x']) + '" placeholder="' + t(['Tell us more', 'Précisez']) + '" aria-label="' + t(['Tell us more', 'Précisez']) + '"></label>';
+      }).join('') + '</div><label class="f ot"' + (other(l, v) ? '' : ' hidden') + '><input data-a="' + k + 'x" type="text" value="' + esc(A[k + 'x']) + '" placeholder="' + t(l.ph || ['Tell us more', 'Précisez']) + '" aria-label="' + t(l.ph || ['Tell us more', 'Précisez']) + '"></label>';
     }).join('');
   }
-  function other(l, v) { return v.some(function (j) { return l.o[j] === OT; }); }
+  function other(l, v) { return v.some(function (j) { return l.o[j] === OT || l.o[j] === PM; }); }
   function form() {
     var cr = kind === 'creator';
     return '<div class="g2">' + input('name', cr ? t(['Creator name', 'Nom de créateur']) : t(['Username', 'Pseudo']), cr ? t(['Your public name', 'Votre nom public']) : t(['3 to 20 characters', '3 à 20 caractères']), 'text', 'username') + input('mail', t(['Email', 'E-mail']), t(['Your email', 'Votre e-mail']), 'email', 'email') +

@@ -6,13 +6,16 @@ var HC = (function () {
     slogan: ['Your favourite creators announce their lives here. Come and join them for the next one!', 'Vos créateurs préférés vous annoncent leurs lives. Venez les rejoindre pour le prochain\u00a0!'],
     bm: ['Become a member', 'Devenir membre'], bc: ['Become a creator', 'Devenir créateur'],
     creators: ['Creators', 'Créateurs'], creator: ['Creator', 'Créateur'], follow: ['Follow', 'Suivre'], cc: ['Content creator', 'Créatrice de contenu'], bio: ['Travel &amp; Lifestyle · Join my community', 'Voyage et lifestyle · Rejoignez ma communauté'], plat: ['Link to her platform', 'Lien vers sa plateforme'],
-    posts: ['Posts', 'Publications'], followers: ['Followers', 'Abonnés'], following: ['Following', 'Abonnements'],
+    posts: ['Posts', 'Publications'], following: ['Following', 'Suivis'], followed: ['Following', 'Suivi'], lsubs: ['Live subscribers', 'Abonnés live'], lsub: ['Live subscription', 'Abonnement live'], lsubd: ['Live subscriber', 'Abonné live'],
     houston: ['Houston', 'Houston'], travel: ['Travel', 'Voyage'], me_: ['Me', 'Moi'], plan: ['Live planning', 'Planning live'], videos: ['Videos', 'Vidéos'], fans: ['Fans', 'Fans'],
     photos: ['Photos', 'Photos'], reels: ['Reels', 'Reels'], lives: ['Upcoming lives', 'Lives à venir'], remind: ['Remind me', 'Me le rappeler'],
     fri: ['Friday', 'Vendredi'], sun: ['Sunday', 'Dimanche'], tue: ['Tuesday', 'Mardi'],
     mood: ['Always positive', 'Toujours positive'], mbio: ['Loves travel, music and meeting people', 'Aime le voyage, la musique et les belles rencontres'],
     bdm: ['Birthday: 14 February', 'Anniversaire\u00a0: 14 février'], bdc: ['Birthday: 8 June', 'Anniversaire\u00a0: 8 juin'], message: ['Message', 'Message'], stories: ['Stories', 'Stories'],
     trips: ['Travel', 'Voyages'], life: ['My life', 'Ma vie'], sea: ['Beach', 'Plage'], music: ['Music', 'Musique'], friends: ['Friends', 'Amis'],
+    safe: ['Non-adult content', 'Contenu non adulte'], adult: ['Adult content 18+', 'Contenu adulte 18+'], ltype: ['Type of live', 'Type de live'], mplat: ['Model platform', 'Plateforme modèle'], mpn: ['Model platform (name kept private)', 'Plateforme modèle (nom gardé privé)'],
+    lkt: ['18+ live, for verified adults only', 'Live 18+, réservé aux adultes vérifiés'], agb: ['Verify my age', 'Vérifier mon âge'], agt: ['Verify your age', 'Vérifiez votre âge'], agh: ['A specialised service confirms that you are 18 or older. HoneymoonCherry only receives yes or no, never your documents.', 'Un service spécialisé confirme que vous avez 18 ans ou plus. HoneymoonCherry reçoit seulement oui ou non, jamais vos documents.'], agg: ['Continue to the check', 'Continuer vers la vérification'],
+    idn: ['Identity to confirm', 'Identité à confirmer'], ids: ['Required before you announce an adult live.', 'Obligatoire avant d’annoncer un live adulte.'], idg: ['Continue to the check', 'Continuer vers la vérification'], idt: ['Confirm your identity', 'Confirmez votre identité'], idh: ['A specialised service checks your ID and your face. This confirms that you are 18 or older and that the account is really yours.', 'Un service spécialisé vérifie votre pièce d’identité et votre visage. Cela confirme que vous avez 18 ans ou plus et que le compte est bien le vôtre.'], mq: ['Mockup: this check is simulated.', 'Maquette\u00a0: cette vérification est simulée.'],
     bcm: ['Become a model', 'Devenir modèle'], emo: ['Model space', 'Espace modèle'], eme: ['Member space', 'Espace membre'], logoff: ['Log off', 'Déconnexion'], add: ['Add', 'Ajouter'], addc: ['Add content', 'Ajouter un contenu'], cancel: ['Cancel', 'Annuler'],
     photo: ['Photo', 'Photo'], video: ['Video', 'Vidéo'], reel: ['Reel', 'Reel'], sto: ['Story', 'Story'], myls: ['My lives', 'Mes lives'], myl: ['My live schedule', 'Mes horaires de live'], newl: ['Add a live', 'Ajouter un live'], day: ['Day', 'Jour'], hour: ['Time', 'Heure'], where: ['Platform', 'Plateforme'], savel: ['Add this live', 'Ajouter ce live'],
     mon: ['Monday', 'Lundi'], wed: ['Wednesday', 'Mercredi'], thu: ['Thursday', 'Jeudi'], sat: ['Saturday', 'Samedi'],
@@ -36,6 +39,12 @@ var HC = (function () {
     cb.forEach(function (f) { f(); });
   }
   document.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { L = b.dataset.l; try { localStorage.setItem('hc_lang', L); } catch (e) {} draw(); }; });
+  /* suivre : créateurs et membres peuvent suivre des créateurs et des membres ; abonnement live : créateurs seulement */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'), s = b && (b.dataset.t ? b : b.querySelector('[data-t]')); if (!s) return;
+    var n = { follow: 'followed', followed: 'follow', lsub: 'lsubd', lsubd: 'lsub' }[s.dataset.t]; if (!n) return;
+    s.dataset.t = n; s.innerHTML = t(W[n]); b.classList.toggle('did', /d$/.test(n)); b.setAttribute('aria-pressed', /d$/.test(n));
+  });
   /* mobile : menu burger */
   var sd = document.getElementById('sd'), bg = document.getElementById('bg'), ov = document.getElementById('ov');
   function menu(o) { sd.classList.toggle('open', o); ov.hidden = !o; bg.setAttribute('aria-expanded', o); if (o) document.getElementById('xx').focus(); else if (sd.contains(document.activeElement)) bg.focus(); }

@@ -1,0 +1,88 @@
+/* HoneymoonCherry — connexion, espace modèle, espace membre, invitation privée. Maquette : rien n'est envoyé ni enregistré. */
+(function () {
+  var t = HC.t, D = document, $ = function (i) { return D.getElementById(i); }, all = function (s, r) { return [].slice.call((r || D).querySelectorAll(s)); };
+  function lang(f) { HC.onLang(f); f(); }
+  D.addEventListener('click', function (e) { var b = e.target.closest('[data-close]'); if (b) b.closest('dialog').close(); else if (e.target.nodeName === 'DIALOG') e.target.close(); });
+
+  /* connexion */
+  if ($('lgn')) {
+    var mode = function () {
+      var mo = location.hash !== '#membre';
+      $('lgt').textContent = t(mo ? ['Model space', 'Espace modèle'] : ['Member space', 'Espace membre']);
+      $('lgs').textContent = t(mo ? ['Become a model', 'Devenir modèle'] : ['Become a member', 'Devenir membre']);
+      $('lgs').href = 'maquette-inscription.html#' + (mo ? 'creator' : 'member');
+      all('[data-m]').forEach(function (x) { x.hidden = (x.dataset.m === 'modele') !== mo; });
+      all('nav .nx2').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === 'maquette-espace.html#' + (mo ? 'modele' : 'membre')); });
+    };
+    lang(mode); addEventListener('hashchange', mode);
+    $('lgn').onsubmit = function (e) { e.preventDefault(); location.href = location.hash === '#membre' ? 'maquette-espace-membre.html' : 'maquette-espace-modele.html'; };
+  }
+
+  /* page publique : invitation privée */
+  if ($('inv')) {
+    $('pm').onclick = function () { $('inv').showModal(); };
+    $('ivs').onclick = function () { var s = $('pm').querySelector('span'); s.dataset.t = 'ivd'; s.textContent = t(['Invitation sent', 'Invitation envoyée']); $('pm').disabled = true; $('inv').close(); };
+  }
+  if (!D.body.dataset.espace) return;
+
+  /* espaces : onglets */
+  var T = all('#tabs button'), G = $('grid');
+  function go(k) {
+    T.forEach(function (x) { var o = x.dataset.tab === k; x.className = o ? 'on' : ''; x.setAttribute('aria-pressed', o); });
+    all('[data-pn]').forEach(function (p) { p.hidden = p.dataset.pn !== k; });
+    G.hidden = !!D.querySelector('[data-pn="' + k + '"]');
+    all('.ph[data-k]', G).forEach(function (p) { p.hidden = !(k === 'p' || p.dataset.k === k); });
+  }
+  T.forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; });
+
+  /* bouton + : le fichier choisi s'affiche dans la grille, sur ce téléphone seulement */
+  all('#plus,[data-plus]').forEach(function (b) { b.onclick = function () { $('add').showModal(); }; });
+  all('[data-add]').forEach(function (n) {
+    n.onchange = function () {
+      var f = n.files[0]; if (!f) return;
+      var b = D.createElement('div'), m = D.createElement(/^video/.test(f.type) ? 'video' : 'img');
+      b.className = 'ph'; b.dataset.k = n.dataset.add; m.src = URL.createObjectURL(f); if (m.nodeName === 'VIDEO') { m.controls = true; m.playsInline = true; } else m.alt = '';
+      b.appendChild(m); $('plus').after(b); n.value = ''; $('add').close(); go(n.dataset.add); b.scrollIntoView({ block: 'nearest' });
+    };
+  });
+
+  /* écrire un message */
+  lang(function () { all('[data-ph]').forEach(function (i) { i.placeholder = t(['Write a message...', 'Écrire un message...']); }); });
+  all('[data-w]').forEach(function (w) {
+    w.onsubmit = function (e) {
+      e.preventDefault(); var i = w.querySelector('input'), s = i.value.trim(), g = w.previousElementSibling; if (!s) return;
+      var m = D.createElement('article'), p = D.createElement('p'); m.className = 'ms mi'; p.className = 'bb tt'; p.textContent = s; m.appendChild(p); g.appendChild(m); i.value = ''; g.scrollTop = g.scrollHeight;
+    };
+  });
+
+  /* messages privés : accepter, refuser, ouvrir */
+  function count() { var n = $('iv').children.length, b = D.querySelector('[data-tab=m] .bdg'); $('noiv').hidden = n > 0; b.textContent = n; b.hidden = !n; }
+  $('ml').onclick = function (e) {
+    var r = e.target.closest('.rw'), b = e.target.closest('button'); if (!r || !b) return;
+    if ('no' in b.dataset) { r.remove(); count(); }
+    if ('ok' in b.dataset) {
+      var s = r.querySelector('small'); s.dataset.t = 'accd'; s.textContent = t(['Invitation accepted', 'Invitation acceptée']);
+      r.querySelector('.ar').remove(); var o = D.createElement('button'); o.type = 'button'; o.className = 'fo cl'; o.dataset.open = ''; o.dataset.t = 'open'; o.textContent = t(['Open', 'Ouvrir']); r.appendChild(o); $('cv2').prepend(r); count();
+    }
+    if ('open' in b.dataset) { if ($('thn').textContent !== r.dataset.n) $('th').querySelector('.lo1').textContent = ''; $('thn').textContent = r.dataset.n; $('ml').hidden = true; $('th').hidden = false; }
+  };
+  $('thb').onclick = function () { $('th').hidden = true; $('ml').hidden = false; };
+
+  if (!$('lf')) return;
+  /* horaires des lives */
+  $('ll').onclick = function (e) { var b = e.target.closest('[data-del]'); if (b) b.closest('.li').remove(); };
+  var DEL = $('ll').querySelector('[data-del]').cloneNode(true);
+  $('lf').onsubmit = function (e) {
+    e.preventDefault(); var l = D.createElement('div'), d = $('ld'); l.className = 'li';
+    [['span', 'dy', d.options[d.selectedIndex].textContent], ['b', '', $('lh').value], ['span', 'pf', $('lp').value]].forEach(function (x) { var n = D.createElement(x[0]); n.className = x[1]; n.textContent = x[2]; l.appendChild(n); });
+    l.firstChild.dataset.t = d.value; l.appendChild(DEL.cloneNode(true)); $('ll').appendChild(l);
+  };
+  /* chat live : la modèle se connecte ou se déconnecte */
+  var on = false;
+  function chat() {
+    $('cst').textContent = t(on ? ['You are online', 'Vous êtes en ligne'] : ['You are offline', 'Vous êtes hors ligne']);
+    $('csh').textContent = t(on ? ['Your members can talk to you.', 'Vos membres peuvent vous parler.'] : ['Connect to talk to your members.', 'Connectez-vous pour parler à vos membres.']);
+    $('csb').textContent = t(on ? ['Leave the chat', 'Quitter le chat'] : ['Connect', 'Se connecter']); $('csb').classList.toggle('cl', on); $('cbox').hidden = !on; D.querySelector('.cs').classList.toggle('ok', on);
+  }
+  $('csb').onclick = function () { on = !on; chat(); }; lang(chat);
+})();

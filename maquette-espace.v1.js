@@ -35,18 +35,37 @@
     T.forEach(function (x) { var o = x.dataset.tab === k; x.className = o ? 'on' : ''; x.setAttribute('aria-pressed', o); });
     all('[data-pn]').forEach(function (p) { p.hidden = p.dataset.pn !== k; });
     G.hidden = !!D.querySelector('[data-pn="' + k + '"]');
-    all('.ph[data-k]', G).forEach(function (p) { p.hidden = !(k === 'p' || p.dataset.k === k); });
+    all('.pc', G).forEach(function (p) { p.hidden = !(k === 'p' || p.dataset.k === k); });
   }
   T.forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; });
 
   /* bouton + : le fichier choisi s'affiche dans la grille, sur ce téléphone seulement */
   all('#plus,[data-plus]').forEach(function (b) { b.onclick = function () { $('add').showModal(); }; });
+  /* décrire, modifier, supprimer un contenu */
+  var cur = null, neu = false, BAR = D.querySelector('.pc .ac').cloneNode(true);
+  function desc(c, s) { var p = c.querySelector('.ds1'); p.className = s ? 'ds1' : 'ds1 no'; if (s) { delete p.dataset.t; p.textContent = s; } else { p.dataset.t = 'nods'; p.textContent = t(['No description', 'Pas de description']); } }
+  function view(c, z) { var m = c.querySelector('.ph').cloneNode(true); m.disabled = true; z.replaceChildren(m); }
+  function edit(c, n) {
+    cur = c; neu = n; var p = c.querySelector('.ds1'); view(c, $('edp')); $('edx').value = p.classList.contains('no') ? '' : p.textContent;
+    $('edh').textContent = t(n ? ['Describe your content', 'Décrivez votre contenu'] : ['Edit the description', 'Modifier la description']); $('edg').textContent = t(n ? ['Publish', 'Publier'] : ['Save', 'Enregistrer']);
+    $('edx').placeholder = t(['Say a few words about this content...', 'Dites quelques mots sur ce contenu...']); $('edt').showModal();
+  }
+  G.addEventListener('click', function (e) {
+    var c = e.target.closest('.pc'); if (!c) return;
+    if (e.target.closest('[data-ed]')) edit(c, false);
+    if (e.target.closest('[data-rm]')) { cur = c; view(c, $('rmp')); $('rmd').showModal(); }
+  });
+  $('edf').onsubmit = function (e) {
+    e.preventDefault(); desc(cur, $('edx').value.trim()); $('edt').close();
+    if (neu) { $('plus').after(cur); go(cur.dataset.k); cur.scrollIntoView({ block: 'nearest' }); }
+  };
+  $('rmg').onclick = function () { cur.remove(); $('rmd').close(); };
   all('[data-add]').forEach(function (n) {
     n.onchange = function () {
       var f = n.files[0]; if (!f) return;
-      var b = D.createElement('div'), m = D.createElement(/^video/.test(f.type) ? 'video' : 'img');
-      b.className = 'ph'; b.dataset.k = n.dataset.add; m.src = URL.createObjectURL(f); if (m.nodeName === 'VIDEO') { m.controls = true; m.playsInline = true; } else m.alt = '';
-      b.appendChild(m); $('plus').after(b); n.value = ''; $('add').close(); go(n.dataset.add); b.scrollIntoView({ block: 'nearest' });
+      var c = D.createElement('div'), b = D.createElement('div'), m = D.createElement(/^video/.test(f.type) ? 'video' : 'img');
+      c.className = 'pc'; c.dataset.k = n.dataset.add; b.className = 'ph'; m.src = URL.createObjectURL(f); if (m.nodeName === 'VIDEO') { m.controls = true; m.playsInline = true; } else m.alt = '';
+      b.appendChild(m); c.append(b, BAR.cloneNode(true)); desc(c, ''); n.value = ''; $('add').close(); edit(c, true);
     };
   });
 

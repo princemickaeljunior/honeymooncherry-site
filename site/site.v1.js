@@ -1,0 +1,108 @@
+/* HoneymoonCherry — base du site : langue (anglais d'abord, puis français), menu, navigation.
+   RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste.
+   RÈGLE OBLIGATOIRE : forcer la mise à jour à chaque livraison (?v= de tous les fichiers modifiés). */
+var HC = (function () {
+  var W = {
+    bcm: ['Become a model', 'Devenir modèle'],
+    bm: ['Become a member', 'Devenir membre'],
+    creator: ['Creator', 'Créateur'],
+    creators: ['Creators', 'Créateurs'],
+    discover: ['Discover', 'Découvrir'],
+    eme: ['Member space', 'Espace membre'],
+    emo: ['Model space', 'Espace modèle'],
+    fgt: ['Forgot password?', 'Mot de passe oublié\u00a0?'],
+    following: ['Following', 'Suivis'],
+    home: ['Home', 'Accueil'],
+    join: ['Join our community!', 'Rejoignez notre communauté\u00a0!'],
+    lgh: ['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.'],
+    lgp: ['Password', 'Mot de passe'],
+    lgu: ['Email or username', 'E-mail ou pseudo'],
+    login: ['Log in', 'Se connecter'],
+    logoff: ['Log off', 'Déconnexion'],
+    lsubs: ['Live subscribers', 'Abonnés live'],
+    member: ['Member', 'Membre'],
+    members: ['Members', 'Membres'],
+    noacc: ['No account yet?', 'Pas encore de compte\u00a0?'],
+    posts: ['Posts', 'Publications'],
+    reels: ['Reels', 'Reels'],
+    slogan: ['Your favourite creators announce their lives here. Come and join them for the next one!', 'Vos créateurs préférés vous annoncent leurs lives. Venez les rejoindre pour le prochain\u00a0!'],
+    v_createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'],
+    v_membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'],
+    v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.']
+  };
+  var L = 'en', cb = [], small = matchMedia('(max-width:700px)');
+  try { if (localStorage.getItem('hc_lang') === 'fr') L = 'fr'; } catch (e) {}
+  function t(p) { return p[L === 'fr' ? 1 : 0]; }
+  function draw() {
+    document.documentElement.lang = L;
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(W[e.dataset.t]); });
+    document.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === L); });
+    document.getElementById('q').placeholder = t(['Search for a creator, a member...', 'Rechercher un créateur, un membre...']);
+    cb.forEach(function (f) { f(); });
+    document.documentElement.className = '';
+  }
+  document.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { L = b.dataset.l; try { localStorage.setItem('hc_lang', L); } catch (e) {} draw(); }; });
+  /* mobile : menu burger */
+  var sd = document.getElementById('sd'), bg = document.getElementById('bg'), ov = document.getElementById('ov');
+  function menu(o) { sd.classList.toggle('open', o); ov.hidden = !o; bg.setAttribute('aria-expanded', o); if (o) document.getElementById('xx').focus(); else if (sd.contains(document.activeElement)) bg.focus(); }
+  bg.onclick = function () { menu(true); };
+  ov.onclick = document.getElementById('xx').onclick = function () { menu(false); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) menu(false); });
+  addEventListener('pageshow', function () { menu(false); });
+
+  /* navigation : le menu et le haut de page restent en place, seul le contenu change */
+  var pages = {}, file = function (u) { return u.pathname.split('/').pop() || 'index.html'; };
+  function load(n) { return pages[n] = pages[n] || fetch(n).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () { delete pages[n]; throw 0; }); }
+  function mark() {
+    var f = file(location), h = location.hash, k = /espace\./.test(f) ? (me && me.type === 'member' ? 'eme' : 'emo') : /connexion/.test(f) ? (h === '#membre' ? 'eme' : 'emo') : /inscription/.test(f) ? (h === '#creator' ? 'bcm' : 'bm') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
+    document.querySelectorAll('nav a').forEach(function (a) { var o = a.querySelector('[data-t]').dataset.t === k; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  var turn = 0;
+  function go(href, back) {
+    var u = new URL(href, location.href), me = ++turn;
+    return load(file(u)).then(function (x) {
+      var d = new DOMParser().parseFromString(x, 'text/html'), js = [].slice.call(d.querySelectorAll('body script[src]')).filter(function (s) { return !/site\.v1\.js|comptes\.v1\.js|firebase-/.test(s.getAttribute('src') || ''); });
+      return Promise.all(js.map(function (s) { return s.src ? load(s.getAttribute('src')) : s.textContent; })).then(function (code) {
+        if (me !== turn) return;
+        if (!back) { history.replaceState({ y: document.querySelector('main').scrollTop }, ''); history.pushState(null, '', u.href); }
+        cb = [];
+        document.querySelectorAll('dialog').forEach(function (e) { e.remove(); });
+        var defs = 'body>svg[width="0"]', o = document.querySelector(defs), n = d.querySelector(defs), was = document.body.dataset.espace || '', now = d.body.dataset.espace || '';
+        if (o) o.remove(); if (n) document.body.prepend(n);
+        document.querySelector('main').replaceWith(d.querySelector('main'));
+        d.querySelectorAll('dialog').forEach(function (e) { document.body.appendChild(e); });
+        if (now) document.body.dataset.espace = now; else delete document.body.dataset.espace;
+        mark(); menu(false); draw();
+        code.forEach(function (c) { var s = document.createElement('script'); s.textContent = c; document.body.appendChild(s); s.remove(); });
+        document.querySelector('main').scrollTop = back && back.y || 0;
+      });
+    }).catch(function () { location.href = u.href; });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var u = new URL(a.href); if (u.origin !== location.origin || (u.pathname.replace(/[^\/]*$/, '') !== location.pathname.replace(/[^\/]*$/, '') || !/^(index|inscription|connexion|espace)?(\.html)?$/.test(u.pathname.split('/').pop()))) return;
+    e.preventDefault(); go(a.href);
+  });
+  addEventListener('popstate', function (e) { go(location.href, e.state || {}); });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  /* toutes les pages sont préparées en avance : ouverture immédiate */
+  addEventListener('load', function () { setTimeout(function () {
+    ['index', 'inscription', 'connexion', 'espace'].forEach(function (n) { load(n + '.html').then(function (x) { (x.match(/[a-z]+\.v1\.js\?v=\d+/g) || []).forEach(function (s) { load(s).catch(function () {}); }); }).catch(function () {}); });
+  }, 150); });
+  /* compte connecté : le menu et la bulle en haut ouvrent directement l'espace */
+  var me = null;
+  try { me = JSON.parse(sessionStorage.getItem('hc_me')); } catch (e) {}
+  function acc() {
+    var mo = me && me.type === 'creator', m = document.querySelector('.me'), n = function (i, h) { document.getElementById(i).closest('a').href = h; };
+    n('n-mo', mo ? 'espace.html' : 'connexion.html#modele'); n('n-me', me && !mo ? 'espace.html' : 'connexion.html#membre');
+    if (!m.dataset.o) m.dataset.o = m.querySelector('.av').innerHTML;
+    if (me) { var i = document.createElement('i'); i.textContent = (me.name || '?').charAt(0).toUpperCase(); m.querySelector('.av').replaceChildren(i); } else m.querySelector('.av').innerHTML = m.dataset.o;
+    m.onclick = function () { go(me ? 'espace.html' : 'connexion.html#membre'); };
+  }
+  function setMe(x) { me = x; try { if (x) sessionStorage.setItem('hc_me', JSON.stringify(x)); else sessionStorage.removeItem('hc_me'); } catch (e) {} acc(); mark(); }
+  acc(); mark();
+  small.addEventListener('change', function () { menu(false); });
+  small.addEventListener('change', draw);
+  draw();
+  return { t: t, onLang: function (f) { cb.push(f); }, go: go, redir: function (h) { history.replaceState({}, '', h); return go(h, {}); }, lang: function () { return L; }, me: function () { return me; }, setMe: setMe }; /* HC.go : ouvrir une page */
+})();

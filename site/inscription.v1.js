@@ -136,7 +136,7 @@
     redraw = HC.identite(box.querySelector('.sl'), function () { HC.go('espace.html'); }); box.scrollTop = 0;
   }
   function bar() { return (kind === 'creator' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5]).map(function (i) { return '<i' + (i <= step ? ' class="d"' : '') + '></i>'; }).join(''); }
-  function say(p) { var z = box.querySelector('.er'); if (z) z.textContent = p ? t(p) : ''; }
+  function say(p) { var z = box.querySelector('.er'); if (z && p) setTimeout(function () { z.scrollIntoView({ block: 'nearest' }); }, 0); if (z) z.textContent = p ? t(p) : ''; }
   function check() {
     if (step === 5) {
       if (!A.name || !A.mail || !A.pw || !A.pw2 || (kind === 'creator' && !A.land)) return ['Fill in all the fields.', 'Remplissez toutes les cases.'];
@@ -215,7 +215,7 @@
       L.addEventListener('mousedown', function (e) { e.preventDefault(); });
       L.addEventListener('click', function (e) { var d = e.target.closest('[data-v]'); e.preventDefault(); if (!d) return; s.value = d.dataset.v; s.dispatchEvent(new Event('input', { bubbles: true })); close(); });
       s.parentNode.appendChild(L); /* s'ouvre là où il y a de la place, jamais plus grande que l'écran */
-      var r = s.getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect(), bas = m.bottom - r.bottom - 16, haut = r.top - m.top - 16;
+      var r = s.getBoundingClientRect(), m = (s.closest('.sl') || document.querySelector('main')).getBoundingClientRect(), bas = m.bottom - r.bottom - 16, haut = r.top - m.top - 16;
       if (bas < 252 && haut > bas) { L.style.top = 'auto'; L.style.bottom = (r.height + 8) + 'px'; bas = haut; }
       L.style.maxHeight = Math.max(130, Math.min(252, bas)) + 'px'; mark();
     }

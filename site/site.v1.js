@@ -66,7 +66,7 @@ var HC = (function () {
       var d = new DOMParser().parseFromString(x, 'text/html'), js = [].slice.call(d.querySelectorAll('body script[src]')).filter(function (s) { return !/site\.v1\.js|comptes\.v1\.js|firebase-/.test(s.getAttribute('src') || ''); });
       return Promise.all(js.map(function (s) { return s.src ? load(s.getAttribute('src')) : s.textContent; })).then(function (code) {
         if (me !== turn) return;
-        if (!back) { history.replaceState({ y: document.querySelector('main').scrollTop }, ''); history.pushState(null, '', u.href); }
+        if (!back) { history.replaceState({ y: (document.querySelector('main .co7') || document.querySelector('main')).scrollTop }, ''); history.pushState(null, '', u.href); }
         cb = []; keep = null; cur = file(u);
         document.querySelectorAll('dialog').forEach(function (e) { e.remove(); });
         var defs = 'body>svg[width="0"]', o = document.querySelector(defs), n = d.querySelector(defs), was = document.body.dataset.espace || '', now = d.body.dataset.espace || '';
@@ -76,7 +76,7 @@ var HC = (function () {
         if (now) document.body.dataset.espace = now; else delete document.body.dataset.espace;
         mark(); menu(false); draw();
         code.forEach(function (c) { var s = document.createElement('script'); s.textContent = c; document.body.appendChild(s); s.remove(); });
-        document.querySelector('main').scrollTop = back && back.y || 0; seen();
+        (document.querySelector('main .co7') || document.querySelector('main')).scrollTop = back && back.y || 0; seen();
       });
     }).catch(function () { location.href = u.href; });
   }

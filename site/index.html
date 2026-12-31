@@ -8,7 +8,7 @@
 <title>HoneymoonCherry</title>
 <link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* français : la page s'affiche directement traduite */try{if(localStorage.getItem('hc_lang')==='fr'){document.documentElement.className='tr';setTimeout(function(){document.documentElement.className=''},1200)}}catch(e){}</script>
-<link rel="stylesheet" href="style.v1.css?v=12">
+<link rel="stylesheet" href="style.v1.css?v=14">
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js" defer></script>
@@ -39,14 +39,14 @@
     <button type="button" class="me" aria-label="My account"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#d9ccff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/></svg></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.500l7 7 7-7"/></svg></button>
   </header>
   <main>
-    <section class="hr"><svg width="48" height="37" viewBox="0 0 48 37"><defs><linearGradient id="cr2" x2="0" y2="1"><stop stop-color="#e83bbb"/><stop offset="1" stop-color="#b62be0"/></linearGradient></defs><path d="M3 10l11 9 10-15 10 15 11-9-5 20H8z" fill="url(#cr2)"/><circle cx="3.5" cy="8.5" r="3" fill="#e83bbb"/><circle cx="24" cy="3.5" r="3.2" fill="#e83bbb"/><circle cx="44.5" cy="8.5" r="3" fill="#e83bbb"/><rect x="8" y="32" width="32" height="4" rx="1.5" fill="#c02fe0"/></svg><div><strong data-t="join">Join our community!</strong><p data-t="slogan">Your favourite creators announce their lives here. Come and join them for the next one!</p></div><a class="j" href="inscription.html#creator" data-t="bcm">Become a model</a><a class="j j2" href="inscription.html#member" data-t="bm">Become a member</a></section>
-    <div class="tb" id="tabs"><button type="button" class="on" aria-pressed="true" data-tab="createurs"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 1.500l3.2 6.9 7.5.9-5.5 5.2 1.4 7.500L12 18.3 5.4 22l1.4-7.500L1.3 9.300l7.5-.9z"/></svg><span data-t="creators">Creators</span></button><button type="button" class="" aria-pressed="false" data-tab="membres"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.5-6.5 6-6.500s6 2.5 6 6.500z"/><circle cx="4.8" cy="9.5" r="2.2"/><circle cx="19.2" cy="9.5" r="2.2"/><path d="M1 18c0-2.8 1.3-4.5 3.8-4.500M23 18c0-2.8-1.3-4.5-3.8-4.5"/></svg><span data-t="members">Members</span></button><button type="button" class="" aria-pressed="false" data-tab="reels"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l15 9-15 9z"/></svg><span data-t="reels">Reels</span></button></div>
-    <div class="vd" data-p="createurs" data-t="v_createurs"></div><div class="vd" data-p="membres" hidden data-t="v_membres"></div><div class="vd" data-p="reels" hidden data-t="v_reels"></div>
+    <div class="fx"><section class="hr"><svg width="48" height="37" viewBox="0 0 48 37"><defs><linearGradient id="cr2" x2="0" y2="1"><stop stop-color="#e83bbb"/><stop offset="1" stop-color="#b62be0"/></linearGradient></defs><path d="M3 10l11 9 10-15 10 15 11-9-5 20H8z" fill="url(#cr2)"/><circle cx="3.5" cy="8.5" r="3" fill="#e83bbb"/><circle cx="24" cy="3.5" r="3.2" fill="#e83bbb"/><circle cx="44.5" cy="8.5" r="3" fill="#e83bbb"/><rect x="8" y="32" width="32" height="4" rx="1.5" fill="#c02fe0"/></svg><div><strong data-t="join">Join our community!</strong><p data-t="slogan">Your favourite creators announce their lives here. Come and join them for the next one!</p></div><a class="j" href="inscription.html#creator" data-t="bcm">Become a model</a><a class="j j2" href="inscription.html#member" data-t="bm">Become a member</a></section>
+    <div class="tb" id="tabs"><button type="button" class="on" aria-pressed="true" data-tab="createurs"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 1.500l3.2 6.9 7.5.9-5.5 5.2 1.4 7.500L12 18.3 5.4 22l1.4-7.500L1.3 9.300l7.5-.9z"/></svg><span data-t="creators">Creators</span></button><button type="button" class="" aria-pressed="false" data-tab="membres"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.5-6.5 6-6.500s6 2.5 6 6.500z"/><circle cx="4.8" cy="9.5" r="2.2"/><circle cx="19.2" cy="9.5" r="2.2"/><path d="M1 18c0-2.8 1.3-4.5 3.8-4.500M23 18c0-2.8-1.3-4.5-3.8-4.5"/></svg><span data-t="members">Members</span></button><button type="button" class="" aria-pressed="false" data-tab="reels"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l15 9-15 9z"/></svg><span data-t="reels">Reels</span></button></div></div>
+    <div class="co7" tabindex="-1"><div class="vd" data-p="createurs" data-t="v_createurs"></div><div class="vd" data-p="membres" hidden data-t="v_membres"></div><div class="vd" data-p="reels" hidden data-t="v_reels"></div></div>
   </main>
 </div>
-<script src="site.v1.js?v=12" defer></script>
-<script src="comptes.v1.js?v=12" defer></script>
-<script src="contenu.v1.js?v=12" defer></script>
-<script src="accueil.v1.js?v=12" defer></script>
+<script src="site.v1.js?v=14" defer></script>
+<script src="comptes.v1.js?v=14" defer></script>
+<script src="contenu.v1.js?v=14" defer></script>
+<script src="accueil.v1.js?v=14" defer></script>
 </body>
 </html>

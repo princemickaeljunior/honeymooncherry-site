@@ -246,10 +246,10 @@ function lit_prives($f, $uid, $apres) {
 /* ---------- accueil : vrais créateurs, membres et reels ---------- */
 function coupes($uid) { /* personnes bloquées, dans les deux sens */ if ($uid === '') return []; return array_flip(array_column(sql('SELECT qui x FROM bloques WHERE uid=? UNION SELECT uid FROM bloques WHERE qui=?', $uid, $uid)->fetchAll(), 'x')); }
 function mes_suivis($uid) { return $uid === '' ? [] : array_column(sql('SELECT qui,etat FROM suivis WHERE uid=?', $uid)->fetchAll(), 'etat', 'qui'); }
-function accueil($tab, $q, $de, $moi) {
+function accueil($tab, $q, $de, $moi, $type = 'creator') { /* $type : reels des créateurs ou des membres, jamais mélangés */
   $non = coupes($moi); $su = mes_suivis($moi); $o = []; $i = 0; $par = 24; $cle = $q === '' ? '%' : '%' . addcslashes(strtolower($q), '%_\\') . '%';
   $etat = fn($u) => isset($su[$u]) ? ($su[$u] ? 1 : 2) : 0;
-  if ($tab === 'reels') $l = sql("SELECT c.uid cu,c.id cid,g.* FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k='r' AND c.cache=0 AND g.etat='ok' AND g.parti=0 AND g.cle LIKE ? ESCAPE '\\' ORDER BY c.le DESC LIMIT 3000", $cle);
+  if ($tab === 'reels') $l = sql("SELECT c.uid cu,c.id cid,g.* FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k='r' AND c.cache=0 AND g.type=? AND g.etat='ok' AND g.parti=0 AND g.cle LIKE ? ESCAPE '\\' ORDER BY c.le DESC LIMIT 3000", $type, $cle);
   else $l = sql("SELECT g.*,(SELECT MAX(le) FROM contenus c WHERE c.uid=g.uid AND c.cache=0 AND c.k IN ('p','v','r')) der FROM gens g WHERE g.type=? AND g.etat='ok' AND g.parti=0 AND g.cle LIKE ? ESCAPE '\\' ORDER BY der IS NULL,der DESC,g.rowid DESC LIMIT 3000", $tab === 'membres' ? 'member' : 'creator', $cle);
   while ($g = $l->fetch()) {
     if (isset($non[$g['uid']]) || !reg($g)['cherche']) continue; $z = ferme($g, $moi); if ($tab === 'reels' && $z) continue;
@@ -262,7 +262,7 @@ function accueil($tab, $q, $de, $moi) {
 function contenus_action($a, $d) {
   if ($a === 'accueil') {
     $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
-    $tab = in_array($d['tab'] ?? '', ['createurs', 'membres', 'reels'], true) ? $d['tab'] : 'createurs'; $q = txt($d['q'] ?? '', 20); $r = accueil($tab, $q, max(0, (int)($d['de'] ?? 0)), $moi);
+    $tab = in_array($d['tab'] ?? '', ['createurs', 'membres', 'reels'], true) ? $d['tab'] : 'createurs'; $q = txt($d['q'] ?? '', 20); $r = accueil($tab, $q, max(0, (int)($d['de'] ?? 0)), $moi, ($d['r'] ?? '') === 'member' ? 'member' : 'creator');
     if ($q !== '' && !$r['l']) foreach (['createurs', 'membres'] as $x) if ($x !== $tab && ($y = accueil($x, $q, 0, $moi)) && $y['l']) return $y + ['tab' => $x];
     if (empty($d['de'])) $r['ronds'] = $tab === 'createurs' && $q === '' ? array_column($r['l'], 'qui') : array_column(accueil('createurs', '', 0, $moi)['l'], 'qui'); return $r + ['tab' => $tab];
   }

@@ -4,7 +4,7 @@
    RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste. */
 define('HC', 1);
 ini_set('display_errors', '0');
-require __DIR__ . '/mails.php'; require __DIR__ . '/socle.php';
+require __DIR__ . '/mails.php'; require __DIR__ . '/socle.php'; require __DIR__ . '/contenus.php';
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); header('X-Content-Type-Options: nosniff');
 
 const DELAI = 7; // jours avant la suppression d'un compte créateur
@@ -49,6 +49,7 @@ function action($d) {
     $l = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en'; $x = lien('PASSWORD_RESET', $to, $l);
     return $x ? mail_info(poste($to, 'oubli', $l, ['lien' => $x])) : ['mail' => true];
   }
+  $c = contenus_action($a, $d); if ($c !== null) return $c;
   $u = qui($d['t'] ?? ''); $uid = $u['uid']; $lang = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en'; $nom = txt($d['nom'] ?? '', 20);
 
   /* ---------- la personne connectée ---------- */
@@ -103,7 +104,7 @@ function action($d) {
       }
       $p = $j['nextPageToken'] ?? '';
     } while ($p && !empty($j['users']));
-    return ['cle' => true, 'comptes' => $o, 'visites' => (object)(lire_json('visites.json')['jours'] ?? []), 'ventes' => lire_json('ventes.json')]; /* ventes : vide tant que la vente n'existe pas sur le site */
+    return ['cle' => true, 'comptes' => $o, 'visites' => (object)(lire_json('visites.json')['jours'] ?? []), 'ventes' => lire_json('ventes.json'), 'signalements' => signalements()]; /* ventes : vide tant que la vente n'existe pas sur le site */
   }
   if ($a === 'modeles') { $o = []; foreach (modeles() as $k => $m) $o[] = ['k' => $k, 'nom' => $m[0], 'quand' => $m[1], 'fr' => $m['fr'], 'en' => $m['en']]; return ['modeles' => $o]; }
   if ($a === 'apercu' || $a === 'modele') {
@@ -115,7 +116,10 @@ function action($d) {
     [$ob, $html] = mail_fait($m, $l, $ex, $b[$k][2]); return ['objet' => $ob, 'html' => $html];
   }
 
-  $id = $d['uid'] ?? ''; if (!uid_ok($id)) stop('demande');
+  /* signalements : « rien à signaler », ou retirer le contenu (la personne reçoit le motif) */
+  $sig = !empty($d['sig']) ? sig_un($d['sig']) : null;
+  if ($a === 'sig_rien') { if (!$sig) stop('demande'); sig_rien($sig); journal('signalement rien', ['sig' => $sig['id']]); return []; }
+  $id = $sig ? $sig['contre'] : ($d['uid'] ?? ''); if (!uid_ok($id)) stop('demande');
   if ($a === 'image') { $s = photo_lit($id, ($d['q'] ?? '') === 'selfie' ? 'selfie' : 'piece'); if (!$s) stop('photos', 404); journal('identite vue', ['uid' => $id]); return ['img' => base64_encode($s)]; }
 
   $r = google(U_AUTH . ':lookup', 'POST', ['localId' => [$id]]); $to = strtolower($r['users'][0]['email'] ?? ''); if ($to === '') stop('compte', 404);
@@ -124,6 +128,7 @@ function action($d) {
   $v = ['nom' => ($f['name'] ?? '') ?: ($r['users'][0]['displayName'] ?? ''), 'motif' => txt($d['motif'] ?? '', 200), 'mot' => txt($d['mot'] ?? '', 4000)];
 
   if ($a === 'ecrire') { if ($v['motif'] === '' || $v['mot'] === '') stop('vide'); $m = poste($to, 'message', $l, $v); if ($m !== true) stop('mail_' . $m, 502); journal('message', ['uid' => $id, 'motif' => $v['motif']]); return ['mail' => true]; }
+  if ($a === 'sig_retire') { if (!$sig) stop('demande'); if ($v['motif'] === '') stop('motif'); sig_retire($sig); journal('contenu retire', ['uid' => $id, 'motif' => $v['motif']]); return mail_info(poste($to, 'retire', $l, $v + ['type' => $f['type'] ?? 'member'])); }
   if ($a === 'supprimer') {
     if ($v['motif'] === '') stop('motif');
     efface($id, $f ?: ['name' => $v['nom']], $to); journal('supprime', ['uid' => $id, 'motif' => $v['motif']]);
@@ -143,7 +148,7 @@ function action($d) {
   if ($a === 'suspendre') {
     $n = (int)($d['jours'] ?? 0); if ($n < 1 || $n > 365 || $v['motif'] === '') stop('motif');
     $end = time() + $n * 86400; $avant = ($f['status'] ?? 'ok') === 'pause' ? ($f['before'] ?? 'ok') : ($f['status'] ?? 'ok');
-    change($id, ['status' => 'pause', 'before' => $avant, 'until' => utc($end), 'why' => $v['motif']]); journal('suspendu', ['uid' => $id, 'motif' => $v['motif'], 'jours' => $n]);
+    change($id, ['status' => 'pause', 'before' => $avant, 'until' => utc($end), 'why' => $v['motif']]); journal('suspendu', ['uid' => $id, 'motif' => $v['motif'], 'jours' => $n]); if ($sig) sig_fini($sig, 'suspendu');
     return mail_info(poste($to, 'suspendu', $l, $v + ['date' => jour($end, $l)]));
   }
   if ($a === 'reactiver') { change($id, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]); journal('reactive', ['uid' => $id]); return mail_info(poste($to, 'reactive', $l, $v + ['type' => $f['type'] ?? ''])); }
@@ -152,6 +157,7 @@ function action($d) {
 
 try {
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') stop('methode', 405);
+  if (($_GET['a'] ?? '') === 'morceau') { echo json_encode(['ok' => true] + morceau($_SERVER['HTTP_X_HC'] ?? '', $_GET['id'] ?? '', (int)($_GET['de'] ?? -1), file_get_contents('php://input', false, null, 0, MORCEAU + 1))); exit; }
   $raw = file_get_contents('php://input', false, null, 0, 7000001); if (strlen($raw) > 7000000) stop('image', 413);
   $d = json_decode($raw, true); if (!is_array($d)) stop('demande');
   echo json_encode(['ok' => true] + action($d), JSON_UNESCAPED_UNICODE);

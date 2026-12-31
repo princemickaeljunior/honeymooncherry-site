@@ -1,13 +1,10 @@
 /* HoneymoonCherry — espace modèle et espace membre : profil, vérification d'identité, déconnexion, suppression du compte.
-   Les contenus arrivent à l'étape 2.
+   Les contenus (photos, vidéos, reels, stories, commentaires) viennent de contenu.v1.js.
    RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste.
    RÈGLE OBLIGATOIRE : forcer la mise à jour à chaque livraison (?v= de tous les fichiers modifiés). */
 (function () {
-  var t = HC.t, box = document.getElementById('esp'), ph = null, cod = null;
-  var MO = [['January', 'janvier'], ['February', 'février'], ['March', 'mars'], ['April', 'avril'], ['May', 'mai'], ['June', 'juin'], ['July', 'juillet'], ['August', 'août'], ['September', 'septembre'], ['October', 'octobre'], ['November', 'novembre'], ['December', 'décembre']];
-  var IC = function (d, w) { return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var t = HC.t, C = HC.contenu, box = document.getElementById('esp'), ph = null, cod = null, X = null, bad = '', tab = 'p', vue = null;
   var TXT = {
-    ok: [['Your account is ready', 'Votre compte est prêt'], ['Adding your photos, videos, reels and stories is coming soon.', 'L’ajout de vos photos, vidéos, reels et stories arrive bientôt.']],
     wait: [['Your account is being checked', 'Votre compte est en cours de vérification'], ['Our team checks your identity and answers you by email.', 'Notre équipe vérifie votre identité et vous répond par e-mail.']],
     no: [['Your request was not accepted', 'Votre demande n’a pas été acceptée'], ['We have sent you the reason by email.', 'Nous vous avons envoyé la raison par e-mail.']]
   };
@@ -16,25 +13,46 @@
 
   function draw() {
     var m = HC.me(); if (!m || !box.isConnected) return;
-    var cr = m.type === 'creator', x = TXT[m.status] || TXT.wait, n = function (v, l) { return '<span><b>' + v + '</b><i>' + t(l) + '</i></span>'; };
-    box.innerHTML = '<section class="cv"><div class="pi"><div class="big"><span class="av"><i></i></span></div><div class="tx"><h1></h1><p class="bi">' + (cr ? t(['Creator', 'Créateur']) : t(['Member', 'Membre'])) +
-      (m.birth ? '<br><span class="bd">' + IC('<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C9 8 7 6.5 7 5s3-2.5 5 3c2-5.5 5-4.5 5-3s-2 3-5 3z"/>', 15) + '<span>' + t(['Birthday: ' + m.birth.d + ' ' + MO[m.birth.m - 1][0], 'Anniversaire\u00a0: ' + m.birth.d + ' ' + MO[m.birth.m - 1][1]]) + '</span></span>' : '') + '</p></div>' +
-      '<div class="nb o1">' + n(0, ['Posts', 'Publications']) + (cr ? n(0, ['Live subscribers', 'Abonnés live']) : '') + n(0, ['Following', 'Suivis']) + '</div>' +
-      '<div class="bt"><button type="button" class="s1 s2" id="out">' + IC('<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', 19) + '<span>' + t(['Log off', 'Déconnexion']) + '</span></button></div></div></section><div id="mid"></div>' +
+    var cr = m.type === 'creator', x = TXT[m.status] || TXT.wait, on = m.status === 'ok' && !m.bye && m.mail !== false, c = on && new URLSearchParams(location.search).get('c');
+    if (c) { if (vue && box.dataset.v === c) vue(); else vue = C.view(box, c, function () { HC.go('espace.html'); }); return; }
+    vue = null; delete box.dataset.v; box.onclick = null;
+    box.innerHTML = HC.tete(X ? X.qui : { nom: m.name, type: m.type, jour: m.birth && m.birth.d, mois: m.birth && m.birth.m, photo: m.photo }, X ? X.liste.length : 0,
+      (on ? '<button type="button" class="s1" id="plu">' + C.S(C.P.plus, 19) + '<span>' + t(['Add', 'Ajouter']) + '</span></button><button type="button" class="s1 s2" id="edi">' + C.S(C.P.ed, 18) + '<span>' + t(['Edit my profile', 'Modifier mon profil']) + '</span></button>' : '') + '<button type="button" class="s1 s2" id="out">' + C.S('<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', 19) + '<span>' + t(['Log off', 'Déconnexion']) + '</span></button>') + '<div id="mid"></div>' +
       (m.bye ? '' : '<button type="button" class="qc" id="bye">' + t(['Delete my account', 'Supprimer mon compte']) + '</button>');
-    box.querySelector('h1').textContent = m.name; box.querySelector('.av i').textContent = (m.name || '?').charAt(0).toUpperCase();
+    if (on) { document.getElementById('plu').onclick = plus; document.getElementById('edi').onclick = edit; }
     document.getElementById('out').onclick = function () { this.disabled = true; HC.compte.logout().then(function () { HC.go('index.html'); }); };
     if (!m.bye) document.getElementById('bye').onclick = leave;
     var mid = document.getElementById('mid');
     if (m.mail === false) {
       if (!cod) cod = {}; if (cod.el && cod.el.isConnected) return;
       var w = cod.el = document.createElement('div'); mid.appendChild(w);
-      cod.draw = HC.code(w, { mail: m.email, nom: m.name, deja: 1, auto: !cod.sent }, function (p) { return HC.compte.prove(m.type, p).then(function () { draw(); }); }); cod.sent = 1;
+      cod.draw = HC.code(w, { mail: m.email, nom: m.name, deja: 1, auto: !cod.sent }, function (p) { return HC.compte.prove(m.type, p).then(function () { draw(); mine(); }); }); cod.sent = 1;
     } else if (m.bye) {
       mid.innerHTML = '<div class="wt"><h2>' + t(['Your account will be deleted on ' + date(m.bye), 'Votre compte sera supprimé le ' + date(m.bye)]) + '</h2><p>' + t(['Your profile is hidden until then. Changed your mind? You can cancel.', 'Votre profil est caché jusque-là. Vous avez changé d’avis\u00a0? Vous pouvez annuler.']) + '</p><button type="button" class="s1" id="stay">' + t(['Keep my account', 'Garder mon compte']) + '</button><div class="er" role="alert"></div></div>';
-      document.getElementById('stay').onclick = function () { var b = this; b.disabled = true; HC.compte.api('rester').then(function () { m.bye = 0; HC.setMe(m); draw(); }, function (e) { b.disabled = false; mid.querySelector('.er').textContent = t(HC.compte.err(e)); }); };
+      document.getElementById('stay').onclick = function () { var b = this; b.disabled = true; HC.compte.api('rester').then(function () { m.bye = 0; HC.setMe(m); draw(); mine(); }, function (e) { b.disabled = false; mid.querySelector('.er').textContent = t(HC.compte.err(e)); }); };
     } else if (cr && m.status === 'wait' && ph && !(ph.piece && ph.selfie)) HC.identite(mid, function () { ph = { piece: true, selfie: true }; draw(); }, ph);
+    else if (on) { if (X) C.grid(mid, G()); else mid.innerHTML = '<p class="vd">' + (bad || t(['Loading...', 'Chargement...'])) + '</p>'; }
     else if (!(cr && m.status === 'wait' && !ph)) mid.innerHTML = '<div class="wt"><h2>' + t(x[0]) + '</h2><p>' + t(x[1]) + '</p></div>';
+  }
+
+  /* mes contenus */
+  function G() { var o = { qui: X.qui, liste: X.liste, mine: true, tab: tab, page: function (id) { tab = o.tab; HC.go('espace.html?c=' + id); }, add: plus, redo: function () { tab = o.tab; draw(); } }; return o; }
+  function plus() { if (!X) return; C.add(function (c) { X.liste.unshift(c); tab = c.k; draw(); }); }
+  function mine() { var m = HC.me(); if (!m || m.status !== 'ok' || m.bye || m.mail === false) return; return HC.compte.api('moi').then(function (r) { X = r; bad = ''; m = HC.me(); if (m) { m.photo = r.qui.photo; HC.setMe(m); } draw(); }, function (e) { if (X) return; bad = C.esc(C.err(e)); draw(); }); }
+  /* modifier mon profil : photo, bannière, description, lien (créateur), personnes bloquées */
+  function edit() {
+    if (!X) return; var q = X.qui, cr = q.type === 'creator', N = {}, g = C.dlg('<h2>' + t(['Edit my profile', 'Modifier mon profil']) + '</h2><div class="pf9"><label class="cv9"><span></span><b>' + C.S(C.P.p, 18) + t(['Banner', 'Bannière']) + '</b><input type="file" accept="image/*" data-n="c"></label><label class="av9"><span class="av"></span><b>' + C.S(C.P.p, 17) + '</b><input type="file" accept="image/*" data-n="a" aria-label="' + t(['Profile photo', 'Photo de profil']) + '"></label></div><form novalidate><label class="f"><span>' + t(['About me', 'À propos de moi']) + '</span><textarea rows="3" maxlength="200"></textarea></label>' +
+      (cr ? '<label class="f"><span>' + t(['Link to your platform (optional)', 'Lien vers votre plateforme (facultatif)']) + '</span><input type="url" inputmode="url" maxlength="200" autocapitalize="none" placeholder="https://" data-url></label>' : '') + (X.bloques.length ? '<div class="bq9"><h3>' + t(['Blocked people', 'Personnes bloquées']) + '</h3>' + X.bloques.map(function (b) { return '<p><span>' + C.esc(b.nom) + '</span><button type="button" data-ub="' + C.esc(b.uid) + '">' + t(['Unblock', 'Débloquer']) + '</button></p>'; }).join('') + '</div>' : '') + '<div class="er" role="alert"></div><button type="submit" class="go">' + t(['Save', 'Enregistrer']) + '</button></form>' + C.QT());
+    var $ = function (z) { return g.querySelector(z); }, er = $('.er'), l = $('[data-url]');
+    var pic = function () { $('.av9 .av').innerHTML = N.a ? '<img alt="" src="data:image/jpeg;base64,' + N.a.vig + '">' : C.av(q); $('.cv9 span').innerHTML = N.c ? '<img alt="" src="data:image/jpeg;base64,' + N.c.vig + '">' : q.cover ? '<img alt="" src="' + C.esc(q.cover) + '">' : ''; };
+    pic(); $('textarea').value = q.bio || ''; if (l) l.value = q.lien || '';
+    g.addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], k = e.target.dataset.n; if (!f || g.busy) return; e.target.value = ''; er.textContent = ''; C.photo(f, k === 'a' ? 640 : 1800, k === 'a' ? 1 : 0).then(function (x) { N[k] = x; pic(); }, function (x) { er.textContent = C.err(x); }); });
+    g.addEventListener('click', function (e) { var b = e.target.closest('[data-ub]'); if (!b) return; b.disabled = true; HC.compte.api('debloque', { uid: b.dataset.ub }).then(function () { X.bloques = X.bloques.filter(function (y) { return y.uid !== b.dataset.ub; }); b.closest('p').remove(); if (!X.bloques.length) $('.bq9').remove(); }, function (x) { b.disabled = false; er.textContent = C.err(x); }); });
+    $('form').onsubmit = async function (e) {
+      e.preventDefault(); if (g.busy) return; var b = $('.go'); g.busy = true; b.disabled = true; b.textContent = t(['Saving...', 'Enregistrement...']); er.textContent = '';
+      try { X.qui = (await HC.compte.api('presente', { bio: $('textarea').value.trim(), lien: l ? l.value.trim() : '' })).qui; for (var k of ['c', 'a']) if (N[k]) { X.qui = (await C.send(k, N[k])).qui; delete N[k]; } g.busy = false; g.close(); var m = HC.me(); m.photo = X.qui.photo; HC.setMe(m); draw(); C.toast(['Your profile is saved.', 'Votre profil est enregistré.']); }
+      catch (x) { g.busy = false; b.disabled = false; b.textContent = t(['Save', 'Enregistrer']); er.textContent = C.err(x); }
+    };
   }
 
   /* supprimer son compte : membre tout de suite, créateur après 7 jours */
@@ -58,15 +76,16 @@
     };
   }
 
-  HC.onLang(draw); draw();
+  HC.keep(function () { draw(); if (!vue) mine(); }); HC.onLang(draw); draw();
   var k = (HC.me() ? HC.me().type === 'member' : location.hash === '#membre') ? '#membre' : '#modele'; /* le lien des e-mails dit quel espace ouvrir */
   HC.compte.check().then(function (m) {
     if (!box.isConnected) return; if (!m) { HC.redir('connexion.html' + k); return; }
-    if (m.type !== 'creator' || m.status !== 'wait') { draw(); return; }
+    if (m.type !== 'creator' || m.status !== 'wait') { draw(); return mine(); }
     return HC.compte.api('etat').then(function (r) { ph = r; }, function () { ph = { piece: true, selfie: true }; }).then(draw);
   }, function (e) {
     if (!box.isConnected) return;
     if (e && e.hc && window.firebase) { HC.compte.logout().then(function () { HC.redir('connexion.html' + k); }); return; }
+    if (HC.me() && !X) { bad = C.esc(C.err(e)); draw(); }
     if (!HC.me()) { var p = document.createElement('p'); p.className = 'vd'; p.textContent = t(HC.compte.err(e)); box.replaceChildren(p); }
   });
 })();

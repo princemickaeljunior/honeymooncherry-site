@@ -25,7 +25,7 @@ function prive($f = '') {
     $me = realpath($d);
     if (!$me || !is_writable($me) || ($root !== '' && strpos($me . '/', rtrim($root, '/') . '/') === 0)) stop('dossier', 500);
     $d = $me;
-    foreach (['identite', 'limites', 'codes'] as $s) if (!is_dir("$d/$s")) @mkdir("$d/$s", 0700);
+    foreach (['identite', 'limites', 'codes', 'medias', 'depots'] as $s) if (!is_dir("$d/$s")) @mkdir("$d/$s", 0700);
   }
   return $f === '' ? $d : "$d/$f";
 }
@@ -64,7 +64,7 @@ function qui($t) {
   if (!isset($k['c'][$h['kid']]) || openssl_verify($p[0] . '.' . $p[1], unb64($p[2]), $k['c'][$h['kid']], OPENSSL_ALGO_SHA256) !== 1) stop('session', 401);
   if (($c['aud'] ?? '') !== PROJET || ($c['iss'] ?? '') !== 'https://securetoken.google.com/' . PROJET || ($c['exp'] ?? 0) < $now || ($c['iat'] ?? PHP_INT_MAX) > $now + 300) stop('session', 401);
   $uid = (string)($c['sub'] ?? ''); if (!uid_ok($uid) || empty($c['email'])) stop('session', 401);
-  return ['uid' => $uid, 'email' => strtolower($c['email']), 'auth' => (int)($c['auth_time'] ?? 0)];
+  return ['uid' => $uid, 'email' => strtolower($c['email']), 'auth' => (int)($c['auth_time'] ?? 0), 'sur' => !empty($c['email_verified'])];
 }
 function uid_ok($u) { return is_string($u) && preg_match('/^[A-Za-z0-9_-]{1,128}$/', $u); }
 
@@ -105,6 +105,7 @@ function fiche($uid) { $j = google(U_BASE . '/hc_comptes/' . $uid, 'GET', null, 
 function change($uid, $x) {
   $q = implode('&', array_map(fn($k) => 'updateMask.fieldPaths=' . $k, array_keys($x)));
   google(U_BASE . '/hc_comptes/' . $uid . '?' . $q . '&currentDocument.exists=true', 'PATCH', ['fields' => array_map('enc', $x)]);
+  gens_suit($uid, $x);
 }
 function tous($col) { $o = []; $p = ''; do { $j = google(U_BASE . "/$col?pageSize=300" . ($p ? '&pageToken=' . urlencode($p) : '')); foreach ($j['documents'] ?? [] as $d) $o[basename($d['name'])] = array_map('dec', $d['fields'] ?? []); $p = $j['nextPageToken'] ?? ''; } while ($p); return $o; }
 
@@ -145,7 +146,7 @@ function jour($t, $lang) {
 /* supprime vraiment un compte : photos, fiche, pseudo, puis la connexion */
 function efface($uid, $f, $email) {
   if (in_array(strtolower($email), EQUIPE, true)) stop('equipe', 403);
-  photos_efface($uid);
+  photos_efface($uid); contenus_efface($uid);
   $n = strtolower((string)($f['name'] ?? ''));
   if ($n !== '' && preg_match('/^[a-z0-9._-]{3,20}$/', $n)) {
     $p = google(U_BASE . "/usernames/$n", 'GET', null, [200, 404]);
@@ -185,6 +186,7 @@ function menage() {
   foreach (array_merge(glob(prive('limites/*')) ?: [], glob(prive('codes/*')) ?: []) as $f) if (filemtime($f) < time() - 7200) @unlink($f);
   $l = (string)lire('journal.jsonl'); $k = array_filter(explode("\n", $l), fn($x) => $x !== '' && strtotime(json_decode($x, true)['le'] ?? 'now') > time() - 365 * 86400);
   if ($l !== '' && count($k) !== substr_count($l, "\n")) ecrire('journal.jsonl', implode("\n", $k) . "\n");
+  contenus_menage();
   if (!cle()) return;
   foreach (tous('hc_comptes') as $uid => $f) {
     if (($f['status'] ?? '') === 'pause' && !empty($f['until']) && strtotime($f['until']) < time()) change($uid, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]);

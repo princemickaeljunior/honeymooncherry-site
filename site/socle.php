@@ -121,8 +121,8 @@ function photos_efface($uid) { foreach (['piece', 'selfie'] as $q) { $f = prive(
 function modeles() { $b = modeles_base(); foreach (lire_json('modeles.json') as $k => $x) foreach (['fr', 'en'] as $l) if (isset($b[$k], $x[$l])) $b[$k][$l] = $x[$l]; return $b; }
 /* lien personnel de Firebase (confirmer l'e-mail, changer le mot de passe) */
 function lien($type, $mail, $l) { $j = google(U_AUTH . ':sendOobCode', 'POST', ['requestType' => $type, 'email' => $mail, 'returnOobLink' => true], [200, 400]); $x = (string)($j['oobLink'] ?? ''); return $x === '' ? '' : preg_replace('/([?&])lang=[^&]*/', '$1lang=' . $l, $x . (strpos($x, 'lang=') ? '' : '&lang=' . $l)); }
-function poste($to, $cle, $lang, $v) {
-  $l = $lang === 'fr' ? 'fr' : 'en'; $m = modeles()[$cle];
+function poste($to, $cle, $lang, $v, $direct = null) {
+  $l = $lang === 'fr' ? 'fr' : 'en'; $m = $direct ? ['', '', $direct[3] === '' ? '' : 'espace.html', $l => $direct] : modeles()[$cle];
   /* le bouton ouvre le bon espace : membre ou modèle */
   $u = $m[2] === 'espace.html' ? 'espace.html#' . (($v['type'] ?? '') === 'member' ? 'membre' : 'modele') : $m[2];
   [$objet, $html, $txt] = mail_fait($m[$l], $l, $v, $u);

@@ -435,3 +435,17 @@ nav :is(a,button){border-radius:14px!important}
 .eye[aria-pressed=false] .sl9{opacity:0}.eye[aria-pressed=true]{color:#c9a6ff}.eye:active{transform:scale(.9)}
 .f .in9{margin:0}.f>.in9{display:block;margin:0}.hp9{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* règle du site : rien ne clignote, rien ne bouge quand on touche un bouton ou un onglet */
+*,*:before,*:after{-webkit-tap-highlight-color:transparent}
+:is(button,a,label,summary,input,select,.go,.j,.fo,.s1,.bl,.me,.bg,.eye,.ch span,.tb button,.lang button,.cd,.zr,.bt2){transition:none!important}
+:is(button,a,label,.go,.j,.fo,.s1,.bl,.me,.bg,.ch span,.tb button,.lang button):active,.ch input:active+span{transform:none!important}
+:is(button,a,label,main,h1):focus:not(:focus-visible){outline:0}
+.sl,.sl.b{animation:none!important}
+/* barres d'onglets : cases égales, trait bien droit, chiffre rouge posé à part */
+.tb{overflow:visible}.tb button,.tb .on,.tb.l button,.tb.l .on{position:relative;flex:1 1 0!important;min-width:0;margin:0;border-radius:12px;box-shadow:none;font-weight:550}
+.tb.l .on{border-radius:12px;background:#ffffff0f;color:#c9a6ff}.tb.l .on svg{color:#c9a6ff}.tb.l .on:after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:#8a3df5}
+.tb .bdg{position:absolute!important;top:6px;right:auto!important;left:calc(50% + 46px);margin:0}
+@media(max-width:700px){.tb.l .on:after{left:12px;right:12px}.tb .bdg{top:3px;left:calc(50% + 7px)}}
+/* tout est aligné sur les mêmes bords */
+.st,.st.h{padding-left:18px;padding-right:18px}.tb{margin-left:18px;margin-right:18px}.gd,.gp,.pn,.lv{padding-left:18px;padding-right:18px}
+@media(max-width:700px){.st,.st.h{margin-left:0;margin-right:0;padding-left:10px;padding-right:10px}.tb{margin-left:10px;margin-right:10px}.gd,.gp,.pn,.lv{padding-left:10px;padding-right:10px}}

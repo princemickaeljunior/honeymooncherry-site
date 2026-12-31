@@ -189,6 +189,7 @@ function menage() {
   contenus_menage();
   if (!cle()) return;
   foreach (tous('hc_comptes') as $uid => $f) {
+    gens_ajoute($uid, $f);
     if (($f['status'] ?? '') === 'pause' && !empty($f['until']) && strtotime($f['until']) < time()) change($uid, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]);
     if (!empty($f['bye']['due']) && strtotime($f['bye']['due']) < time()) { $m = $f['mail'] ?? ''; efface($uid, $f, $m); if ($m) poste($m, 'aurevoir', $f['lang'] ?? 'en', ['nom' => $f['name'] ?? '']); journal('depart', ['uid' => $uid, 'motif' => $f['bye']['why'] ?? '']); }
   }

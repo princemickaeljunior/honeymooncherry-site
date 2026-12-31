@@ -126,6 +126,7 @@
     if (!j.ok) { console.warn('serveur', a, j.err); throw { err: j.err, code: j.err }; }
     return j;
   }
+  function jeton() { var m = HC.me(), u = m && side(m.type).auth.currentUser; if (!u) throw { hc: ['Log in again.', 'Reconnectez-vous.'], fin: 1 }; return u.getIdToken(); }
   /* le code reçu par e-mail était bon : l'e-mail du compte est confirmé */
   async function prove(k, p) {
     await api('prouve', { preuve: p }); var u = side(k).auth.currentUser, m = HC.me(); m.mail = true; HC.setMe(m);
@@ -165,7 +166,7 @@
   }
 
   HC.compte = {
-    api: api, leave: leave, prove: prove,
+    api: api, jeton: jeton, leave: leave, prove: prove,
     err: err, login: login, create: create,
     forgot: function (k, m) { return fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'oubli', mail: m, lang: HC.lang() }) }).then(function (r) { return r.json(); }).then(function (r) { if (r.ok && r.mail) return; if (r.err === 'trop') throw { code: 'auth/too-many-requests' }; throw {}; }).catch(function (e) { if (e && e.code === 'auth/too-many-requests') throw e; return side(k).auth.sendPasswordResetEmail(m); }).catch(function (e) { if (e.code !== 'auth/user-not-found') throw e; }); },
     logout: function () { HC.setMe(null); return Promise.resolve().then(function () { var c = init(); return Promise.all([c.creator.auth.signOut(), c.member.auth.signOut()]); }).catch(function (e) { console.error(e); }); },

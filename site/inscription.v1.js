@@ -14,7 +14,7 @@
       { id: 'like', q: ['What content do you like?', 'Quels contenus aimez-vous\u00a0?'], h: MANY, l: [{ o: [['Fashion', 'Mode'], ['Beauty', 'Beauté'], 'Fitness', ['Humour', 'Humour'], ['Music', 'Musique'], ['Dance', 'Danse'], ['Travel', 'Voyage'], 'Gaming', 'Lifestyle', OT] }] },
       { id: 'where', q: ['Where do you already follow your creators?', 'Où suivez-vous déjà vos créateurs\u00a0?'], h: MANY, l: [{ o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Twitch', 'OnlyFans', 'MYM', OT, ['Nowhere yet', 'Nulle part encore']] }] }],
     creator: [BIRTH, SRC,
-      { id: 'type', q: ['What type of creator are you?', 'Quel type de créateur êtes-vous\u00a0?'], h: ['You can choose several answers. Model with adult content: your identity is confirmed before your first 18+ live.', 'Vous pouvez choisir plusieurs réponses. Modèle avec contenu adulte\u00a0: votre identité est confirmée avant votre premier live 18+.'], l: [{ o: [['Model', 'Modèle'], ['Influencer', 'Influenceur'], ['Content creator', 'Créateur de contenu'], ['Comedian', 'Humoriste'], ['Media', 'Média'], ['Artist', 'Artiste'], 'Coach', 'Streamer', OT] }] },
+      { id: 'type', q: ['What type of creator are you?', 'Quel type de créateur êtes-vous\u00a0?'], h: MANY, l: [{ o: [['Model', 'Modèle'], ['Influencer', 'Influenceur'], ['Content creator', 'Créateur de contenu'], ['Comedian', 'Humoriste'], ['Media', 'Média'], ['Artist', 'Artiste'], 'Coach', 'Streamer', OT] }] },
       { id: 'plat', q: ['Which platforms do you use?', 'Quelles plateformes utilisez-vous\u00a0?'], h: MANY, l: [
         { n: ['Social networks', 'Réseaux sociaux'], o: ['Instagram', 'TikTok', 'Snapchat', 'X', 'YouTube', 'Facebook', 'Threads', 'Telegram', OT, NO] },
                 { n: ['Fan sites', 'Sites pour fans'], o: ['OnlyFans', 'MYM', 'Fansly', 'Fanvue', 'LoyalFans', 'Patreon', OT, NO] },
@@ -61,13 +61,21 @@
   function draw(dir) {
     var cr = kind === 'creator', last = step === 5, q = Q[kind][step];
     box.innerHTML = '<div class="wz"><div class="k">' + (cr ? t(['Creator sign-up', 'Inscription créateur']) : t(['Member sign-up', 'Inscription membre'])) + ' · ' + (last ? t(['Your account', 'Votre compte']) : t(['Question ', 'Question ']) + (step + 1) + ' / 5') + '</div>' +
-      '<div class="pr" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<i' + (i <= step ? ' class="d"' : '') + '></i>'; }).join('') + '</div>' +
-      '<div class="sl' + (dir < 0 ? ' b' : '') + '"' + (dir ? '' : ' style="animation:none"') + '><h1 tabindex="-1">' + (last ? t(['Last step: create your account', 'Dernière étape\u00a0: créez votre compte']) : t(q.q)) + '</h1><p class="hi">' + (last ? t(['It’s free.', 'C’est gratuit.']) : t(q.h)) + '</p>' + (last ? form() : question(q)) + '<div class="er" role="alert"></div></div>' +
+      '<div class="pr" aria-hidden="true">' + bar() + '</div>' +
+      '<div class="sl' + (dir < 0 ? ' b' : '') + '"' + (dir ? '' : ' style="animation:none"') + '><h1 tabindex="-1">' + (last ? (kind === 'creator' ? t(['Create your account', 'Créez votre compte']) : t(['Last step: create your account', 'Dernière étape\u00a0: créez votre compte'])) : t(q.q)) + '</h1><p class="hi">' + (last ? t(['It’s free.', 'C’est gratuit.']) : t(q.h)) + '</p>' + (last ? form() : question(q)) + '<div class="er" role="alert"></div></div>' +
       '<div class="nx">' + (step ? '<button type="button" class="p">' + t(['Back', 'Retour']) + '</button>' : '') + '<button type="button" class="n">' + (last ? t(['Create my account', 'Créer mon compte']) : t(['Next', 'Suivant'])) + '</button></div>' +
       (last ? '<p class="lo">' + t(['Already registered?', 'Déjà inscrit\u00a0?']) + ' <button type="button">' + t(['Log in', 'Se connecter']) + '</button></p>' : '') + '</div>';
     document.querySelectorAll('.co .j').forEach(function (a) { if (a.hash === '#' + kind) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (dir) { box.scrollTop = 0; box.querySelector('h1').focus({ preventScroll: true }); }
   }
+  /* créateur : dernière étape, la pièce d'identité et le selfie */
+  var redraw = null;
+  function ident() {
+    step = 6;
+    box.innerHTML = '<div class="wz"><div class="k">' + t(['Creator sign-up · Your identity', 'Inscription créateur · Votre identité']) + '</div><div class="pr" aria-hidden="true">' + bar() + '</div><div class="sl"></div></div>';
+    redraw = HC.identite(box.querySelector('.sl'), function () { HC.go('espace.html'); }); box.scrollTop = 0;
+  }
+  function bar() { return (kind === 'creator' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5]).map(function (i) { return '<i' + (i <= step ? ' class="d"' : '') + '></i>'; }).join(''); }
   function say(p) { var z = box.querySelector('.er'); if (z) z.textContent = p ? t(p) : ''; }
   function check() {
     if (step === 5) {
@@ -90,7 +98,7 @@
     return q.l.every(function (l, i) { return (A[q.id + i] || []).length; }) ? null : q.l.length > 1 ? ['Choose at least one answer in each list.', 'Choisissez au moins une réponse dans chaque liste.'] : ['Choose an answer.', 'Choisissez une réponse.'];
   }
   box.addEventListener('input', function (e) {
-    var x = e.target; say();
+    var x = e.target; if (step === 6) return; say();
     if (x.dataset.a) { A[x.dataset.a] = x.value; return; }
     if (!x.name) return;
     var q = Q[kind][step], i = +x.name.slice(q.id.length), l = q.l[i], j = +x.value, g = [].slice.call(box.querySelectorAll('[name="' + x.name + '"]'));
@@ -112,12 +120,12 @@
   function create() {
     var b = box.querySelector('.nx .n'), p = box.querySelector('.nx .p'); busy = true; b.disabled = p.disabled = true; b.textContent = t(['Creating your account...', 'Création du compte...']); say();
     HC.compte.create(kind, { name: A.name.trim(), mail: A.mail.trim(), pw: A.pw, land: (A.land || '').trim().slice(0, 60), tel: (A.tel || '').trim().slice(0, 30), birth: { d: +A.bd, m: +A.bm, y: +A.by }, answers: answers(), texts: [t(C1).replace(/\{[^}]*\}/g, ''), t(C2)] })
-      .then(function () { A = {}; busy = false; HC.go('espace.html'); }, function (e) { busy = false; b.disabled = p.disabled = false; b.textContent = t(['Create my account', 'Créer mon compte']); say(HC.compte.err(e)); });
+      .then(function () { A = {}; busy = false; if (kind === 'creator') ident(); else HC.go('espace.html'); }, function (e) { busy = false; b.disabled = p.disabled = false; b.textContent = t(['Create my account', 'Créer mon compte']); say(HC.compte.err(e)); });
   }
   function next() { if (busy) return; var e = check(); if (e) { say(e); return; } if (step === 5) { create(); return; } step++; draw(1); }
-  box.addEventListener('click', function (e) { if (busy) return; if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
-  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
+  box.addEventListener('click', function (e) { if (busy || step === 6) return; if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
+  box.addEventListener('keydown', function (e) { if (step !== 6 && e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
   function start() { kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
-  HC.onLang(function () { if (!busy) draw(0); });
+  HC.onLang(function () { if (step === 6) { if (redraw) redraw(); } else if (!busy) draw(0); });
   start();
 })();

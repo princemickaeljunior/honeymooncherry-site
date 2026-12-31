@@ -54,7 +54,7 @@ var HC = (function () {
   var pages = {}, file = function (u) { return u.pathname.split('/').pop() || 'index.html'; };
   function load(n) { return pages[n] = pages[n] || fetch(n).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () { delete pages[n]; throw 0; }); }
   function mark() {
-    var f = file(location), h = location.hash, k = /espace\./.test(f) ? (me && me.type === 'member' ? 'eme' : 'emo') : /connexion/.test(f) ? (h === '#membre' ? 'eme' : 'emo') : /inscription/.test(f) ? (h === '#creator' ? 'bcm' : 'bm') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
+    var f = file(location), h = location.hash, k = /profil/.test(f) ? '' : /espace\./.test(f) ? (me && me.type === 'member' ? 'eme' : 'emo') : /connexion/.test(f) ? (h === '#membre' ? 'eme' : 'emo') : /inscription/.test(f) ? (h === '#creator' ? 'bcm' : 'bm') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
     document.querySelectorAll('nav a').forEach(function (a) { var o = a.querySelector('[data-t]').dataset.t === k; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
   var turn = 0;
@@ -82,7 +82,7 @@ var HC = (function () {
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var u = new URL(a.href); if (u.origin !== location.origin || (u.pathname.replace(/[^\/]*$/, '') !== location.pathname.replace(/[^\/]*$/, '') || !/^(index|inscription|connexion|espace)?(\.html)?$/.test(u.pathname.split('/').pop()))) return;
+    var u = new URL(a.href); if (u.origin !== location.origin || (u.pathname.replace(/[^\/]*$/, '') !== location.pathname.replace(/[^\/]*$/, '') || !/^(index|inscription|connexion|espace|profil)?(\.html)?$/.test(u.pathname.split('/').pop()))) return;
     e.preventDefault(); go(a.href);
   });
   /* œil : voir ou cacher le mot de passe */
@@ -93,7 +93,7 @@ var HC = (function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   /* toutes les pages sont préparées en avance : ouverture immédiate */
   addEventListener('load', function () { setTimeout(function () {
-    ['index', 'inscription', 'connexion', 'espace'].forEach(function (n) { load(n + '.html').then(function (x) { (x.match(/[a-z]+\.v1\.js\?v=\d+/g) || []).forEach(function (s) { load(s).catch(function () {}); }); }).catch(function () {}); });
+    ['index', 'inscription', 'connexion', 'espace', 'profil'].forEach(function (n) { load(n + '.html').then(function (x) { (x.match(/[a-z]+\.v1\.js\?v=\d+/g) || []).forEach(function (s) { load(s).catch(function () {}); }); }).catch(function () {}); });
   }, 150); });
   /* compte connecté : le menu et la bulle en haut ouvrent directement l'espace */
   var me = null;
@@ -102,13 +102,13 @@ var HC = (function () {
     var mo = me && me.type === 'creator', m = document.querySelector('.me'), n = function (i, h) { document.getElementById(i).closest('a').href = h; };
     n('n-mo', mo ? 'espace.html' : 'connexion.html#modele'); n('n-me', me && !mo ? 'espace.html' : 'connexion.html#membre');
     if (!m.dataset.o) m.dataset.o = m.querySelector('.av').innerHTML;
-    if (me) { var i = document.createElement('i'); i.textContent = (me.name || '?').charAt(0).toUpperCase(); m.querySelector('.av').replaceChildren(i); } else m.querySelector('.av').innerHTML = m.dataset.o;
+    if (me) { var i = document.createElement(me.photo ? 'img' : 'i'); if (me.photo) { i.alt = ''; i.src = me.photo; } else i.textContent = (me.name || '?').charAt(0).toUpperCase(); m.querySelector('.av').replaceChildren(i); } else m.querySelector('.av').innerHTML = m.dataset.o;
     m.onclick = function () { go(me ? 'espace.html' : 'connexion.html#membre'); };
   }
-  function setMe(x) { me = x; try { if (x) sessionStorage.setItem('hc_me', JSON.stringify(x)); else sessionStorage.removeItem('hc_me'); } catch (e) {} acc(); mark(); }
+  function setMe(x) { if (x && me && x.uid === me.uid && x.photo === undefined) x.photo = me.photo; me = x; try { if (x) sessionStorage.setItem('hc_me', JSON.stringify(x)); else sessionStorage.removeItem('hc_me'); } catch (e) {} acc(); mark(); }
   /* visiteurs : une page ouverte = un simple comptage anonyme (sauf l'appareil du directeur) */
   function seen() {
-    var f = file(location), h = location.hash, p = /espace\./.test(f) ? 'space' : /connexion/.test(f) ? 'login' : /inscription/.test(f) ? (h === '#creator' ? 'creator-signup' : 'member-signup') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
+    var f = file(location), h = location.hash, p = /profil/.test(f) ? 'profile' : /espace\./.test(f) ? 'space' : /connexion/.test(f) ? 'login' : /inscription/.test(f) ? (h === '#creator' ? 'creator-signup' : 'member-signup') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
     try { if (localStorage.getItem('hc_dir')) return; } catch (e) {}
     fetch('serveur.php', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'visite', p: p }) }).catch(function () {});
   }

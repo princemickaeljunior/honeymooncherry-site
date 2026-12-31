@@ -1,314 +1,108 @@
-/* Page saine HoneymoonCherry — espace.v1.js (v86z20), validée par Michael le 21/12/2026.
-   RÈGLE D'OR : changer uniquement ce que Prince demande, exactement comme il le demande.
-   RÈGLE : toutes les pages se ressemblent — en-tête fixe, contenu qui défile, mêmes boutons, même navigation (solidité de « Mes jours de live »).
-   RÈGLE OBLIGATOIRE : FORÇAGE DES MISES À JOUR AVANT CHAQUE LIVRAISON (version.json, V, ?v= de tous les fichiers).
-   Espace créateur : Accueil et profil, Médias, Messages et salon (+ conversation), Mes jours de live, Business & Conseils, Cadre légal. Espace membre : étape suivante. */
-var LANG = (function () { try { var l = localStorage.getItem('hm_lang'); if (l === 'fr' || l === 'en') return l; } catch (e) {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
+/* HoneymoonCherry — espace modèle et espace membre : profil, vérification d'identité, déconnexion, suppression du compte.
+   Les contenus (photos, vidéos, reels, stories, commentaires) viennent de contenu.v1.js.
+   RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste.
+   RÈGLE OBLIGATOIRE : forcer la mise à jour à chaque livraison (?v= de tous les fichiers modifiés). */
 (function () {
-  'use strict';
-  var V = '86z24';
-  var H = document.documentElement;
-  var T = function (f, e) { return LANG === 'fr' ? f : e; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var SITE = 'index.html?v=' + V;
-  var OUT = function () { try { sessionStorage.removeItem('hm_creator_slot'); } catch (e) {} location.replace(SITE + '&es=0'); };
-
-  /* ---------- Firebase : mêmes réglages que le site (sessions partagées dans l’onglet) ---------- */
-  var CFG = {
-    apiKey: 'AIzaSyDjeKf3_JL4FxxZQq_d6gdXdmc2Z5RxbaY',
-    authDomain: 'honeymoonproject2026.firebaseapp.com',
-    projectId: 'honeymoonproject2026',
-    storageBucket: 'honeymoonproject2026.firebasestorage.app',
-    messagingSenderId: '529825855432',
-    appId: '1:529825855432:web:20f97cb88e0ce2d35cf2fd'
+  var t = HC.t, C = HC.contenu, box = document.getElementById('esp'), ph = null, cod = null, X = C.memo.moi && HC.me() && C.memo.moi.qui.uid === HC.me().uid ? C.memo.moi : null, bad = '', tab = C.memo.tab || 'p', vue = null, O = null;
+  var TXT = {
+    wait: [['Your account is being checked', 'Votre compte est en cours de vérification'], ['Our team checks your identity and answers you by email.', 'Notre équipe vérifie votre identité et vous répond par e-mail.']],
+    no: [['Your request was not accepted', 'Votre demande n’a pas été acceptée'], ['We have sent you the reason by email.', 'Nous vous avons envoyé la raison par e-mail.']]
   };
-  var auth, db, memberAuth;
-  try {
-    firebase.initializeApp(CFG);
-    var mApp = firebase.initializeApp(CFG, 'memberApp');
-    auth = firebase.auth(); db = firebase.firestore(); memberAuth = mApp.auth();
-    auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function () {});
-    memberAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function () {});
-  } catch (e) { location.replace(SITE + '&es=0'); return; }
+  var WHY = [['I no longer use it', 'Je ne m’en sers plus'], ['I use another site', 'J’utilise un autre site'], ['I had a problem with someone', 'J’ai eu un problème avec quelqu’un'], ['For my private life', 'Pour ma vie privée'], ['The site does not suit me', 'Le site ne me convient pas'], ['Other', 'Autre']];
+  function date(ms) { return new Date(ms).toLocaleDateString(HC.lang() === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
-  /* ---------- icônes ---------- */
-  var SV = function (d, s) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
-  var IC = {
-    back: '<path d="M15 5l-7 7 7 7"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-    media: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 15l5 3-5 3z"/>',
-    msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-    live: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    ideas: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
-    legal: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
-    out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
-  };
-
-  /* ---------- pages de l’espace créateur (accueil + 5 pages) ---------- */
-  var CR = [
-    { k: 'home', ic: 'home', t: ['Accueil et profil', 'Home & profile'], p: ['Tes infos et tes pages.', 'Your info and your pages.'] },
-    { k: 'content', ic: 'media', t: ['Médias', 'Media'], p: ['Ta couverture, ton reel principal, ton catalogue et tes teasers. Tes fans les voient sur ta page.', 'Your cover, main reel, catalogue and teasers. Fans see them on your page.'] },
-    { k: 'messages', ic: 'msg', t: ['Messages et salon', 'Messages & lounge'], p: ['Discute en direct avec les membres qui t’écrivent.', 'Chat live with the members who message you.'] },
-    { k: 'live', ic: 'live', t: ['Mes jours de live', 'My live days'], p: ['Tes fans voient ce planning sur ta page. En cas d’imprévu, préviens-les dans le chat du salon.', 'Your fans see this schedule on your page. If anything unexpected comes up, let them know in the lounge chat.'] },
-    { k: 'ideas', ic: 'ideas', t: ['HoneymoonCherry Business & Conseils', 'HoneymoonCherry Business & Advices'], p: ['Des idées et des conseils pour faire grandir ta communauté.', 'Ideas and tips to grow your community.'] },
-    { k: 'legal', ic: 'legal', t: ['Cadre légal', 'Legal framework'], p: ['Les règles et les lois qui s’appliquent à tes contenus.', 'The rules and laws that apply to your content.'] }
-  ];
-  var CHATPG = { k: 'chat', ic: 'msg', t: ['Conversation', 'Conversation'], p: ['Réponds d’abord à tes fans, puis aux autres membres.', 'Reply to your fans first, then to other members.'] };
-  var L2 = function (a) { return LANG === 'fr' ? a[0] : a[1]; };
-  var ME = null; /* { id, data } du profil créateur */
-  var CUR = '';
-
-  /* ---------- construction : toutes les pages sont prêtes dès le départ (pas de chargement au clic) ---------- */
-  function pageHtml(x, cap) {
-    var home = x.k === 'home';
-    return '<section class="pg" id="pg-' + x.k + '" data-k="' + x.k + '"><div class="hd"><div class="tb">' +
-      '<button type="button" class="rb bk" aria-label="' + T('Retour', 'Back') + '"' + (home ? ' hidden' : '') + '>' + SV(IC.back) + '</button>' + (home ? '<span></span>' : '') +
-      '<button type="button" class="rb bg" aria-label="Menu">' + SV(IC.menu) + '</button></div>' +
-      '<div class="ey">' + esc(cap) + '</div><h1>' + esc(L2(x.t)) + '</h1><p class="in">' + esc(L2(x.p)) + '</p></div><div class="sc"></div></section>';
-  }
-  function menuHtml(list) {
-    return list.map(function (x, i) { return (i === 1 ? '<div class="sep"></div>' : '') + '<button type="button" class="it" data-k="' + x.k + '"><i>' + SV(IC[x.ic], 16) + '</i><span>' + esc(L2(x.t)) + '</span></button>'; }).join('');
-  }
-  function footHtml() {
-    return '<a href="' + SITE + '#legal">' + T('Mentions légales', 'Legal notice') + '</a> ' + T('et', '&') + ' <a href="' + SITE + '#legal-cgu">' + T('CGU', 'terms') + '</a><span class="yr">HONEYMOONCHERRY 2026</span>';
-  }
-  function build(list, cap) {
-    var mid = document.getElementById('es-mid');
-    mid.innerHTML = list.concat(list === CR ? [CHATPG] : []).map(function (x) { return pageHtml(x, cap); }).join('');
-    /* chaque contenu qui défile commence juste sous son en-tête fixe */
-    Array.prototype.forEach.call(mid.querySelectorAll('.pg'), function (pg) { var hd = pg.querySelector('.hd'), sc = pg.querySelector('.sc'); var fit = function () { sc.style.top = hd.offsetHeight + 'px'; }; fit(); try { new ResizeObserver(fit).observe(hd); } catch (e) {} });
-    document.querySelector('#es-side .cap').textContent = cap;
-    document.querySelector('#es-bm .hd b').textContent = cap;
-    document.querySelector('#es-side .mn').innerHTML = menuHtml(list);
-    document.querySelector('#es-bm .mn').innerHTML = menuHtml(list);
-    document.querySelector('#es-side .ft').innerHTML = footHtml();
-    document.querySelector('#es-bm .ft').innerHTML = footHtml();
-    /* navigation : la même partout */
-    document.addEventListener('click', function (e) {
-      var it = e.target.closest('.mn .it'); if (it) { closeMenu(); go(it.getAttribute('data-k')); return; }
-      var bk = e.target.closest('.pg .bk'); if (bk) { go(bk.getAttribute('data-to') || 'home'); return; }
-      if (e.target.closest('.pg .bg')) { openMenu(); return; }
-      if (e.target.closest('#es-bm .x') || e.target.id === 'es-bm') closeMenu();
-    });
-    window.addEventListener('hashchange', function () { show(fromHash()); });
-  }
-  function openMenu() { document.getElementById('es-bm').hidden = false; }
-  function closeMenu() { document.getElementById('es-bm').hidden = true; }
-  function fromHash() { var m = /^#p=([a-z]+)/.exec(location.hash || ''); return m ? m[1] : 'home'; }
-  function go(k) { if (('#p=' + k) === location.hash || (k === 'home' && !location.hash)) { show(k); return; } location.hash = 'p=' + k; }
-  function show(k) {
-    var pg = document.getElementById('pg-' + k); if (!pg) { k = 'home'; pg = document.getElementById('pg-home'); }
-    if (k === 'chat' && !CHAT) { k = 'messages'; pg = document.getElementById('pg-messages'); }
-    if (CUR === k) return; CUR = k;
-    Array.prototype.forEach.call(document.querySelectorAll('.pg'), function (p) { p.classList.toggle('on', p === pg); });
-    Array.prototype.forEach.call(document.querySelectorAll('.mn .it'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === (k === 'chat' ? 'messages' : k)); });
-    var sc = pg.querySelector('.sc'); if (sc) sc.scrollTop = 0;
-  }
-  var sc = function (k) { return document.querySelector('#pg-' + k + ' .sc'); };
-
-  /* ---------- Accueil et profil ---------- */
-  function fillHome() {
-    var d = ME.data || {}, nm = d.name || '', ph = d.photo && d.photoType !== 'video' ? d.photo : '';
-    var fol = d.followersCount || 0;
-    sc('home').innerHTML = '<div class="g"><div class="pf"><span class="av"><span>' + (ph ? '<img src="' + esc(ph) + '" alt="">' : esc(String(nm).charAt(0).toUpperCase() || '·')) + '</span></span><div><b>' + esc(nm) + '</b><small>' + fol + ' ' + T(fol > 1 ? 'abonnés' : 'abonné', fol === 1 ? 'follower' : 'followers') + '</small></div></div></div>' +
-      '<div class="g">' + CR.slice(1).map(function (x) { return '<button type="button" class="go" data-to="' + x.k + '">' + esc(L2(x.t)) + '<span>›</span></button>'; }).join('') + '</div>' +
-      '<div class="g"><div class="ln"><span>' + T('Langue', 'Language') + '</span><div class="lgsw"><button type="button" data-l="fr"' + (LANG === 'fr' ? ' class="on"' : '') + '>FR</button><button type="button" data-l="en"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</button></div></div></div>' +
-      '<button type="button" class="btn" data-out="1">' + T('Se déconnecter', 'Log out') + '</button>';
-    var box = sc('home');
-    box.querySelectorAll('.go').forEach(function (b) { b.onclick = function () { go(b.getAttribute('data-to')); }; });
-    box.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { var l = b.getAttribute('data-l'); if (l === LANG) return; try { localStorage.setItem('hm_lang', l); } catch (e) {} location.reload(); }; });
-    box.querySelector('[data-out]').onclick = function () { try { sessionStorage.removeItem('hm_creator_slot'); } catch (e) {} auth.signOut().catch(function () {}).then(function () { location.replace(SITE); }); };
+  function draw() {
+    var m = HC.me(); if (!m || !box.isConnected) return;
+    var cr = m.type === 'creator', x = TXT[m.status] || TXT.wait, on = m.status === 'ok' && !m.bye && m.mail !== false, c = on && new URLSearchParams(location.search).get('c'), f = on && new URLSearchParams(location.search).get('m');
+    var pg = on && new URLSearchParams(location.search).get('p'), t9 = on && new URLSearchParams(location.search).get('t');
+    if (pg === 'saved') { if (vue && box.dataset.v === 'saved') vue(); else { vue = C.saved(box); } return; }
+    if (pg) { if (vue && box.dataset.v === 'reglages') vue(); else { vue = HC.reglages(box, pg, leave); } return; }
+    if (t9) { tab = C.memo.tab = t9; C.memo.y = 0; history.replaceState(history.state, '', 'espace.html'); }
+    if (f) { if (vue && box.dataset.v === 'f' + f) vue(); else vue = C.thread(box, +f, function () { tab = C.memo.tab = 'm'; HC.go('espace.html'); }); return; }
+    if (c) { if (vue && box.dataset.v === c) vue(); else vue = C.view(box, c, function () { HC.go('espace.html'); }); return; }
+    vue = null; delete box.dataset.v; box.onclick = box.onchange = null;
+    box.innerHTML = HC.tete(X ? Object.assign({ vide: 1 }, X.qui) : { nom: m.name, type: m.type, jour: m.birth && m.birth.d, mois: m.birth && m.birth.m, photo: m.photo }, X ? X.liste.length : 0,
+      on ? '<button type="button" class="s1 s2" id="edi">' + C.S(C.P.ed, 18) + '<span>' + t(['Edit my profile', 'Modifier mon profil']) + '</span></button>' : '<button type="button" class="s1 s2" id="out">' + C.S('<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', 19) + '<span>' + t(['Log off', 'Déconnexion']) + '</span></button>', X ? X.suivis : []) + (on ? '<div id="mid" class="mi7"></div>' : '<div class="mi7"><div id="mid"></div>') +
+      (m.bye || on ? '' : '<button type="button" class="qc" id="bye">' + t(['Delete my account', 'Supprimer mon compte']) + '</button>') + (on ? '' : '</div>');
+    var s7 = box.querySelector('[data-su7]'); if (s7) s7.onclick = function () { C.faces(X ? X.suivis : []); };
+    if (on) { document.getElementById('edi').onclick = edit; var v9 = box.querySelector('[data-bio]'); if (v9) v9.onclick = edit; }
+    if (!on) document.getElementById('out').onclick = function () { this.disabled = true; HC.compte.logout().then(function () { HC.go('index.html'); }); };
+    if (!m.bye && !on) document.getElementById('bye').onclick = leave;
+    var mid = document.getElementById('mid');
+    if (m.mail === false) {
+      if (!cod) cod = {}; if (cod.el && cod.el.isConnected) return;
+      var w = cod.el = document.createElement('div'); mid.appendChild(w);
+      cod.draw = HC.code(w, { mail: m.email, nom: m.name, deja: 1, auto: !cod.sent }, function (p) { return HC.compte.prove(m.type, p).then(function () { draw(); mine(); }); }); cod.sent = 1;
+    } else if (m.bye) {
+      mid.innerHTML = '<div class="wt"><h2>' + t(['Your account will be deleted on ' + date(m.bye), 'Votre compte sera supprimé le ' + date(m.bye)]) + '</h2><p>' + t(['Your profile is hidden until then. Changed your mind? You can cancel.', 'Votre profil est caché jusque-là. Vous avez changé d’avis\u00a0? Vous pouvez annuler.']) + '</p><button type="button" class="s1" id="stay">' + t(['Keep my account', 'Garder mon compte']) + '</button><div class="er" role="alert"></div></div>';
+      document.getElementById('stay').onclick = function () { var b = this; b.disabled = true; HC.compte.api('rester').then(function () { m.bye = 0; HC.setMe(m); draw(); mine(); }, function (e) { b.disabled = false; mid.querySelector('.er').textContent = t(HC.compte.err(e)); }); };
+    } else if (cr && m.status === 'wait' && ph && !(ph.piece && ph.selfie)) HC.identite(mid, function () { ph = { piece: true, selfie: true }; draw(); }, ph);
+    else if (on) { if (X) { O = C.grid(mid, G()); if (C.memo.y) { C.sc().scrollTop = C.memo.y; C.memo.y = 0; } } else mid.innerHTML = '<p class="vd">' + (bad || t(['Loading...', 'Chargement...'])) + '</p>'; }
+    else if (!(cr && m.status === 'wait' && !ph)) mid.innerHTML = '<div class="wt"><h2>' + t(x[0]) + '</h2><p>' + t(x[1]) + '</p></div>';
   }
 
-  /* ---------- envoi de fichier (même service que le site) ---------- */
-  var R2 = 'https://honeymoon-uploads.honeymoon-official.workers.dev';
-  function up(file, folder) {
-    return auth.currentUser.getIdToken().then(function (tk) {
-      var fd = new FormData(); fd.append('file', file); fd.append('folder', folder); fd.append('private', '1');
-      return fetch(R2, { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk }, body: fd });
-    }).then(function (r) { if (!r.ok) throw new Error('upload_failed'); return r.json(); }).then(function (j) { return j.url; });
+  /* mes contenus */
+  function G() {
+    var keep = function (h) { C.memo.y = C.sc().scrollTop; HC.go(h); };
+    return { on: function (k) { tab = C.memo.tab = k; }, boite: X.boite, lu: function (b) { X.boite = b; }, fil: function (id) { keep('espace.html?m=' + id); }, qui: X.qui, liste: X.liste, mine: true, tab: tab, page: function (id) { keep('espace.html?c=' + id); }, add: function (c) { X.liste.unshift(c); tab = C.memo.tab = c.k; C.memo.y = C.sc().scrollTop; draw(); } };
   }
-  var FVA = function () { return firebase.firestore.FieldValue; };
-  var isVid = function (f) { return /^video\//.test(f.type || ''); };
-  var pick = function (accept, cb, multi) { var i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (multi) i.multiple = true; i.onchange = function () { if (i.files && i.files.length) cb(Array.prototype.slice.call(i.files)); }; i.click(); };
-  var media = function (u, vid) { return vid ? '<video src="' + esc(u) + '" muted playsinline loop autoplay preload="metadata"></video>' : '<img src="' + esc(u) + '" alt="">'; };
-
-  /* ---------- Médias : couverture, teaser, catalogue ---------- */
-  function fillMedia() {
-    var o = sc('content'), d = ME.data, id = ME.id, tzVis = !!d.teaserVisible, tzFile = null;
-    o.innerHTML =
-      '<div class="cp">' + T('PHOTO OU VIDÉO DE COUVERTURE', 'COVER PHOTO OR VIDEO') + '</div><div class="g"><div class="mv" data-m="cv"></div><div class="ln"><span>' + T('Visible en haut de ta page.', 'Shown at the top of your page.') + '</span></div></div>' +
-      '<button type="button" class="btn" data-a="cv">' + T('Changer la couverture', 'Change the cover') + '</button><div class="st" data-s="cv"></div>' +
-      '<div class="cp">' + T('MON TEASER', 'MY TEASER') + '</div><div class="g"><div class="mv" data-m="tz"></div>' +
-      '<div class="ln bl"><div>' + T('Texte du teaser', 'Teaser caption') + '</div><input type="text" class="lk" data-f="tc" maxlength="220" placeholder="' + T('Ex. : Live ce soir à 21h', 'E.g. Live tonight at 9 pm') + '"></div>' +
-      '<div class="ln"><span>' + T('Montrer mon teaser', 'Show my teaser') + '</span><button type="button" class="sw" data-a="tv" aria-label="' + T('Montrer mon teaser', 'Show my teaser') + '"><i></i></button></div></div>' +
-      '<button type="button" class="btn gh" data-a="tf">' + T('Choisir une vidéo ou une photo', 'Choose a video or photo') + '</button><button type="button" class="btn" data-a="ts">' + T('Enregistrer mon teaser', 'Save my teaser') + '</button><div class="st" data-s="tz"></div>' +
-      '<div class="cp">' + T('MON CATALOGUE', 'MY CATALOGUE') + '</div><div class="gr2" data-m="ct"><div class="em">…</div></div>' +
-      '<button type="button" class="btn" data-a="ca">' + T('Ajouter des photos ou vidéos', 'Add photos or videos') + '</button><div class="st" data-s="ct"></div>';
-    var q = function (x) { return o.querySelector(x); }, st = function (k, ok, t) { var e = q('[data-s="' + k + '"]'); e.style.color = ok ? '#34d399' : '#fca5a5'; e.textContent = t; };
-    var cv = function () { q('[data-m="cv"]').innerHTML = d.photo ? media(d.photo, d.photoType === 'video') : '<div class="em">' + T('Pas encore de couverture.', 'No cover yet.') + '</div>'; };
-    var tz = function () { q('[data-m="tz"]').innerHTML = tzFile ? '<div class="em">' + esc(tzFile.name) + '</div>' : (d.teaserUrl ? media(d.teaserUrl, d.teaserType !== 'image' && d.teaserType !== 'photo') : '<div class="em">' + T('Pas encore de teaser.', 'No teaser yet.') + '</div>'); q('[data-a="tv"]').classList.toggle('on', tzVis); };
-    q('[data-f="tc"]').value = d.teaserCaption || '';
-    cv(); tz();
-    q('[data-a="cv"]').onclick = function () { pick('image/*,video/*', function (F) { var f = F[0]; st('cv', true, T('Envoi…', 'Uploading…'));
-      up(f, 'covers/' + id).then(function (u) { var p = { photo: u, photoType: isVid(f) ? 'video' : 'image' }; return db.collection('profiles').doc(id).set(p, { merge: true }).then(function () { d.photo = p.photo; d.photoType = p.photoType; cv(); fillHome(); st('cv', true, T('Enregistré ✓', 'Saved ✓')); }); })
-        .catch(function () { st('cv', false, T('Échec de l’envoi.', 'Upload failed.')); }); }); };
-    q('[data-a="tv"]').onclick = function () { tzVis = !tzVis; tz(); };
-    q('[data-a="tf"]').onclick = function () { pick('video/*,image/*', function (F) { tzFile = F[0]; tz(); }); };
-    q('[data-a="ts"]').onclick = function () { var b = this; b.disabled = true; st('tz', true, T('Enregistrement…', 'Saving…'));
-      var p = { teaserVisible: tzVis, teaserCaption: q('[data-f="tc"]').value.trim().slice(0, 220) };
-      (tzFile ? up(tzFile, 'teasers/' + id).then(function (u) { p.teaserUrl = u; p.teaserType = isVid(tzFile) ? 'video' : 'image'; }) : Promise.resolve())
-        .then(function () { return db.collection('profiles').doc(id).set(p, { merge: true }); })
-        .then(function () { Object.keys(p).forEach(function (k) { d[k] = p[k]; }); tzFile = null; tz(); st('tz', true, T('Enregistré ✓', 'Saved ✓')); })
-        .catch(function () { st('tz', false, T('Échec de l’enregistrement.', 'Could not save.')); }).then(function () { b.disabled = false; }); };
-    var col = db.collection('profiles').doc(id).collection('media');
-    var CT = [];
-    var ct = function () { var box = q('[data-m="ct"]'); box.innerHTML = CT.length ? CT.map(function (x, i) { return '<div class="ti">' + media(x.url, x.kind === 'video') + '<button type="button" class="del" data-i="' + i + '" aria-label="' + T('Supprimer', 'Delete') + '">✕</button></div>'; }).join('') : '<div class="em">' + T('Ton catalogue est vide.', 'Your catalogue is empty.') + '</div>';
-      box.querySelectorAll('.del').forEach(function (b) { b.onclick = function () { var x = CT[+b.getAttribute('data-i')]; if (!x || !confirm(T('Supprimer ce média ?', 'Delete this media?'))) return; col.doc(x.id).delete().then(function () { CT = CT.filter(function (y) { return y !== x; }); ct(); }).catch(function () { st('ct', false, T('Suppression impossible.', 'Could not delete.')); }); }; }); };
-    col.orderBy('createdAt').get().then(function (sn) { CT = sn.docs.map(function (x) { var v = x.data() || {}; return { id: x.id, url: v.url, kind: v.kind }; }).filter(function (x) { return x.url; }); ct(); }).catch(function () { CT = []; ct(); });
-    q('[data-a="ca"]').onclick = function () { pick('image/*,video/*', function (F) { var n = 0; st('ct', true, T('Envoi…', 'Uploading…'));
-      F.reduce(function (pr, f) { return pr.then(function () { var k = isVid(f) ? 'video' : 'photo'; return up(f, k + 's/' + id).then(function (u) { return col.add({ kind: k, url: u, createdAt: FVA().serverTimestamp() }).then(function (r) { CT.push({ id: r.id, url: u, kind: k }); n++; ct(); }); }); }); }, Promise.resolve())
-        .then(function () { st('ct', true, T('Ajouté ✓', 'Added ✓')); }).catch(function () { st('ct', false, n ? T('Une partie n’a pas pu être envoyée.', 'Some files could not be uploaded.') : T('Échec de l’envoi.', 'Upload failed.')); }); }, true); };
+  /* affiché tout de suite avec ce qui est déjà connu, puis mis à jour seulement si quelque chose a changé */
+  function mine() {
+    var m = HC.me(); if (!m || m.status !== 'ok' || m.bye || m.mail === false) return;
+    return HC.compte.api('moi').then(function (r) {
+      var same = X && JSON.stringify([X.qui, X.liste, X.suivis, X.boite]) === JSON.stringify([r.qui, r.liste, r.suivis, r.boite]); bad = ''; m = HC.me(); if (m && m.photo !== r.qui.photo) { m.photo = r.qui.photo; HC.setMe(m); } if (same) return;
+      X = C.memo.moi = r; if (box.isConnected && !vue) { C.memo.y = C.memo.y || C.sc().scrollTop; draw(); }
+    }, function (e) { if (X) return; bad = C.esc(C.err(e)); draw(); });
   }
-
-  /* ---------- Messages et salon : liste + discussion (page à part, même construction) ---------- */
-  var CHAT = null, unChat = null;
-  function fillMessages() {
-    var o = sc('messages'), id = ME.id;
-    o.innerHTML = '<a class="btn" href="index.html?v=' + V + '#vitrine/' + esc(id) + '">' + T('Ouvrir mon salon (LIVE)', 'Open my lounge (LIVE)') + '</a><div class="cp">' + T('MES CONVERSATIONS', 'MY CONVERSATIONS') + '</div><div class="g" data-m="cl"><div class="em">…</div></div>';
-    var box = o.querySelector('[data-m="cl"]');
-    db.collection('profiles').doc(id).collection('conversations').orderBy('lastMessageAt', 'desc').limit(100).onSnapshot(function (sn) {
-      if (sn.empty) { box.innerHTML = '<div class="em">' + T('Pas encore de conversation.', 'No conversation yet.') + '</div>'; return; }
-      box.innerHTML = sn.docs.map(function (x) { var c = x.data() || {}, un = c.creatorUnreadCount || 0, nm = c.memberUsername || T('Membre', 'Member');
-        return '<button type="button" class="cv" data-u="' + esc(x.id) + '" data-n="' + esc(nm) + '"><span class="ia">' + esc(String(nm).charAt(0).toUpperCase()) + '</span><span class="tx"><b>' + esc(nm) + '</b><small>' + esc(String(c.lastMessageText || '').slice(0, 80)) + '</small></span>' + (un ? '<span class="un">' + (un > 99 ? '99+' : un) + '</span>' : '') + '</button>'; }).join('');
-      box.querySelectorAll('.cv').forEach(function (b) { b.onclick = function () { openChat(b.getAttribute('data-u'), b.getAttribute('data-n')); }; });
-    }, function () { box.innerHTML = '<div class="em">' + T('Les conversations ne peuvent pas être lues pour le moment.', 'Conversations cannot be read right now.') + '</div>'; });
-  }
-  function openChat(uid, nm) {
-    CHAT = { uid: uid, nm: nm };
-    var pg = document.getElementById('pg-chat');
-    pg.querySelector('h1').textContent = nm; 
-    var o = pg.querySelector('.sc'); o.innerHTML = '<div class="em">…</div>';
-    if (unChat) { try { unChat(); } catch (e) {} }
-    var cref = db.collection('profiles').doc(ME.id).collection('conversations').doc(uid);
-    cref.set({ creatorUnreadCount: 0 }, { merge: true }).catch(function () {});
-    unChat = cref.collection('messages').orderBy('createdAt').limitToLast(200).onSnapshot(function (sn) {
-      if (!CHAT || CHAT.uid !== uid) return;
-      o.innerHTML = sn.docs.length ? sn.docs.map(function (x) { var m = x.data() || {}, me = m.senderType === 'creator'; return '<div class="bu' + (me ? ' me' : '') + '">' + esc(m.text || (m.url ? T('[média]', '[media]') : '')) + '</div>'; }).join('') : '<div class="em">' + T('Écris le premier message.', 'Write the first message.') + '</div>';
-      o.scrollTop = o.scrollHeight;
-    }, function () { o.innerHTML = '<div class="em">' + T('Cette conversation ne peut pas être lue pour le moment.', 'This conversation cannot be read right now.') + '</div>'; });
-    go('chat');
-  }
-  function chatPage() {
-    var pg = document.getElementById('pg-chat'); if (!pg) return;
-    pg.querySelector('.bk').setAttribute('data-to', 'messages');
-    var bar = document.createElement('div'); bar.className = 'cb';
-    bar.innerHTML = '<input type="text" maxlength="1000" placeholder="' + T('Écris ton message…', 'Write your message…') + '"><button type="button" class="rb" aria-label="' + T('Envoyer', 'Send') + '">' + SV('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>') + '</button>';
-    pg.appendChild(bar);
-    pg.querySelector('.sc').style.bottom = '72px';
-    var inp = bar.querySelector('input');
-    var send = function () {
-      var tx = inp.value.trim(); if (!tx || !CHAT) return;
-      if (typeof hmGuardAllow === 'function' && !hmGuardAllow(tx)) return;
-      inp.value = '';
-      var cref = db.collection('profiles').doc(ME.id).collection('conversations').doc(CHAT.uid), FV = FVA();
-      cref.collection('messages').add({ senderType: 'creator', text: tx.slice(0, 1000), createdAt: FV.serverTimestamp() }).then(function () {
-        return cref.set({ memberUid: CHAT.uid, memberUsername: CHAT.nm || '', creatorName: ME.data.name || '', lastMessageText: tx.slice(0, 120), lastMessageAt: FV.serverTimestamp(), lastSenderType: 'creator', creatorTyping: false, memberUnreadCount: FV.increment(1) }, { merge: true });
-      }).catch(function () { inp.value = tx; window.toast(T('Erreur d’envoi.', 'Sending error.')); });
+  /* nouveaux messages et invitations : regardés toutes les 20 secondes, sans refaire la page */
+  function watch() { setTimeout(function () { if (!box.isConnected) return; if (!X || vue || document.hidden) { watch(); return; } HC.compte.api('boite').then(function (r) { if (!X || JSON.stringify(r.boite) === JSON.stringify(X.boite)) return; X.boite = r.boite; if (O && !vue && document.getElementById('tabs')) O.refresh(r.boite); }, function () {}).then(watch); }, 20000); }
+  watch();
+  /* modifier mon profil : photo, bannière, description, lien (créateur) */
+  function edit() {
+    if (!X) return; var q = X.qui, cr = q.type === 'creator', N = {}, g = C.dlg('<h2>' + t(['Edit my profile', 'Modifier mon profil']) + '</h2><div class="pf9"><label class="cv9"><span></span><b>' + C.S(C.P.p, 18) + t(['Banner', 'Bannière']) + '</b><input type="file" accept="image/*" data-n="c"></label><label class="av9"><span class="av"></span><b>' + C.S(C.P.p, 17) + '</b><input type="file" accept="image/*" data-n="a" aria-label="' + t(['Profile photo', 'Photo de profil']) + '"></label></div><form novalidate><label class="f"><span>' + t(['About me', 'À propos de moi']) + '</span><textarea rows="3" maxlength="200"></textarea></label>' +
+      (cr ? '<label class="f"><span>' + t(['Link to your platform (optional)', 'Lien vers votre plateforme (facultatif)']) + '</span><input type="url" inputmode="url" maxlength="200" autocapitalize="none" placeholder="https://" data-url></label>' : '') + '<div class="er" role="alert"></div><button type="submit" class="go">' + t(['Save', 'Enregistrer']) + '</button></form>' + C.QT());
+    var $ = function (z) { return g.querySelector(z); }, er = $('.er'), l = $('[data-url]');
+    var pic = function () { $('.av9 .av').innerHTML = N.a ? '<img alt="" src="data:image/jpeg;base64,' + N.a.vig + '">' : C.av(q); $('.cv9 span').innerHTML = N.c ? '<img alt="" src="data:image/jpeg;base64,' + N.c.vig + '">' : q.cover ? '<img alt="" src="' + C.esc(q.cover) + '">' : ''; };
+    pic(); $('textarea').value = q.bio || ''; if (l) l.value = q.lien || '';
+    g.addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], k = e.target.dataset.n; if (!f || g.busy) return; e.target.value = ''; er.textContent = ''; C.photo(f, k === 'a' ? 640 : 1800, k === 'a' ? 1 : 0).then(function (x) { N[k] = x; pic(); }, function (x) { er.textContent = C.err(x); }); });
+    $('form').onsubmit = async function (e) {
+      e.preventDefault(); if (g.busy) return; var b = $('.go'); g.busy = true; b.disabled = true; b.textContent = t(['Saving...', 'Enregistrement...']); er.textContent = '';
+      try { X.qui = (await HC.compte.api('presente', { bio: $('textarea').value.trim(), lien: l ? l.value.trim() : '' })).qui; for (var k of ['c', 'a']) if (N[k]) { X.qui = (await C.send(k, N[k])).qui; delete N[k]; } g.busy = false; g.close(); var m = HC.me(); m.photo = X.qui.photo; HC.setMe(m); C.memo.y = C.sc().scrollTop; draw(); C.toast(['Your profile is saved.', 'Votre profil est enregistré.']); }
+      catch (x) { g.busy = false; b.disabled = false; b.textContent = t(['Save', 'Enregistrer']); er.textContent = C.err(x); }
     };
-    bar.querySelector('button').onclick = send;
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
   }
-  window.toast = function (m) { var t = document.getElementById('es-toast'); if (!t) { t = document.createElement('div'); t.id = 'es-toast'; document.body.appendChild(t); } t.textContent = m; t.className = 'on'; clearTimeout(t.__t); t.__t = setTimeout(function () { t.className = ''; }, 2600); };
 
-  /* ---------- Mes jours de live (même code que la page validée) ---------- */
-  function fillLive() {
-    var o = sc('live'), L = null, okv = false, id = ME.id;
-    var fmtD = function (d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
-    o.innerHTML = '<div class="g"><label class="ln"><span>' + T('Date', 'Date') + '</span><input type="date" data-f="d"></label><label class="ln"><span>' + T('De', 'From') + '</span><input type="time" data-f="a" value="21:00"></label><label class="ln"><span>' + T('À', 'To') + '</span><input type="time" data-f="b" value="23:00"></label>' +
-      '<div class="ln bl"><div>' + T('Lien de mon live', 'Link to my live') + '</div><input type="url" inputmode="url" data-f="u" maxlength="300" placeholder="https://…" class="lk"><small style="margin-top:6px">' + T('TikTok, Instagram, YouTube, Stripchat, BongaCams ou autre.', 'TikTok, Instagram, YouTube, Stripchat, BongaCams or other.') + '</small></div>' +
-      '<div class="ln"><span>' + T('Confirmé', 'Confirmed') + '</span><button type="button" class="sw" aria-label="' + T('Confirmé', 'Confirmed') + '"><i></i></button></div></div>' +
-      '<button type="button" class="btn ad">' + T('Ajouter ce live', 'Add this live') + '</button><div class="st"></div><div class="cp">' + T('À VENIR', 'UPCOMING') + '</div><div class="g ls"><div class="em">…</div></div>';
-    var q = function (f) { return o.querySelector('[data-f="' + f + '"]'); };
-    q('d').value = new Date().toISOString().slice(0, 10);
-    var sw = o.querySelector('.sw'); sw.onclick = function () { okv = !okv; sw.classList.toggle('on', okv); };
-    var st = o.querySelector('.st');
-    var save = function () {
-      db.collection('profiles').doc(id).set({ liveSchedule: L }, { merge: true }).then(function () { st.style.color = '#34d399'; st.textContent = T('Enregistré ✓', 'Saved ✓'); }).catch(function () { st.style.color = '#fca5a5'; st.textContent = T('Échec de l’enregistrement.', 'Could not save.'); });
+  /* supprimer son compte : membre tout de suite, créateur après 7 jours */
+  function leave() {
+    var m = HC.me(), cr = m.type === 'creator', g = document.createElement('dialog'), busy = false; g.className = 'sh';
+    g.innerHTML = '<h2>' + t(['Delete my account?', 'Supprimer mon compte\u00a0?']) + '</h2><p>' + (cr ? t(['Your profile is hidden right away. Your account is deleted after 7 days. You can cancel until then.', 'Votre profil est caché tout de suite. Votre compte est supprimé après 7 jours. Vous pouvez annuler jusque-là.']) : t(['Your account and your information are deleted right away. This can’t be undone.', 'Votre compte et vos informations sont supprimés tout de suite. C’est définitif.'])) + '</p><form novalidate>' +
+      '<label class="f"><span>' + (cr ? t(['Reason', 'Motif']) : t(['Reason (optional)', 'Motif (facultatif)'])) + '</span><select><option value="">' + t(['Choose', 'Choisir']) + '</option>' + WHY.map(function (w) { return '<option value="' + w[1] + '">' + t(w) + '</option>'; }).join('') + '</select></label>' +
+      (cr ? '<label class="f"><span>' + t(['Tell us more (optional)', 'Dites-nous en plus (facultatif)']) + '</span><textarea rows="2" maxlength="600"></textarea></label>' : '') +
+      '<label class="f"><span>' + t(['Your password', 'Votre mot de passe']) + '</span><input type="password" autocomplete="current-password"></label><div class="er" role="alert"></div><button type="submit" class="go rg">' + t(['Delete my account', 'Supprimer mon compte']) + '</button></form><button type="button" class="qt">' + t(['Cancel', 'Annuler']) + '</button>';
+    document.body.appendChild(g); g.showModal(); g.addEventListener('close', function () { g.remove(); }); g.addEventListener('cancel', function (e) { if (busy) e.preventDefault(); });
+    g.querySelector('.qt').onclick = function () { if (!busy) g.close(); };
+    g.querySelector('form').onsubmit = function (e) {
+      e.preventDefault(); if (busy) return;
+      var y = g.querySelector('.er'), w = g.querySelector('select').value, a = g.querySelector('textarea'), p = g.querySelector('input').value, b = g.querySelector('.go');
+      if (cr && !w) { y.textContent = t(['Choose a reason.', 'Choisissez un motif.']); return; }
+      if (!p) { y.textContent = t(['Enter your password.', 'Écrivez votre mot de passe.']); return; }
+      busy = true; b.disabled = true; y.textContent = '';
+      HC.compte.leave(p, w, a ? a.value.trim() : '').then(function (j) { busy = false; g.close(); if (j.fini) HC.go('index.html'); else draw(); }, function (x) {
+        busy = false; b.disabled = false; y.textContent = t(x && x.err === 'cle' ? ['Deletion is not available yet. Write to contact@honeymooncherry.com.', 'La suppression n’est pas encore ouverte. Écrivez à contact@honeymooncherry.com.'] : x && /wrong-password|invalid-credential|invalid-login/.test(x.code) ? ['Wrong password.', 'Mot de passe incorrect.'] : HC.compte.err(x));
+      });
     };
-    var list = function () {
-      var now = new Date().toISOString().slice(0, 10), F = (L || []).filter(function (x) { return x && x.d >= now; }).sort(function (a, b) { return (a.d + a.a).localeCompare(b.d + b.a); });
-      var box = o.querySelector('.ls');
-      box.innerHTML = F.length ? F.map(function (x) { return '<div class="ln"><div style="flex:1;min-width:0"><b>' + esc(fmtD(x.d)) + ' · ' + esc(x.a) + (x.b ? '–' + esc(x.b) : '') + '</b><small>' + esc(x.p || '') + (x.u ? ' · ' + esc(String(x.u).replace(/^https:\/\//i, '').slice(0, 40)) : '') + '</small></div>' + (x.ok ? '<span class="ok">✓ ' + T('Confirmé', 'Confirmed') + '</span>' : '<span class="pn">' + T('Prévu', 'Planned') + '</span>') + '<button type="button" class="del" data-i="' + L.indexOf(x) + '" aria-label="' + T('Supprimer', 'Delete') + '">✕</button></div>'; }).join('') : '<div class="em">' + T('Aucun live prévu pour le moment.', 'No live scheduled yet.') + '</div>';
-      box.querySelectorAll('.del').forEach(function (b) { b.onclick = function () { L.splice(+b.getAttribute('data-i'), 1); list(); save(); }; });
-    };
-    o.querySelector('.ad').onclick = function () {
-      var d = q('d').value, a = q('a').value; if (!d || !a || L === null) return;
-      var u = String(q('u').value || '').trim(); if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u; u = u.replace(/^http:\/\//i, 'https://');
-      if (!/^https:\/\/[^\s<>"'`]{4,300}$/i.test(u)) { st.style.color = '#fca5a5'; st.textContent = T('Mets le lien de ton live (https://…).', 'Add the link to your live (https://…).'); q('u').focus(); return; }
-      var hn = ''; try { hn = new URL(u).hostname.replace(/^www\./i, '').toLowerCase(); } catch (e) { hn = ''; }
-      var NM = [['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['youtu.be', 'YouTube'], ['stripchat', 'Stripchat'], ['bongacams', 'BongaCams']];
-      var pn = ''; NM.forEach(function (n) { if (!pn && hn.indexOf(n[0]) >= 0) pn = n[1]; }); if (!pn) pn = hn || T('Autre', 'Other');
-      L.push({ d: d, a: a, b: q('b').value || '', u: u, p: pn, ok: okv }); q('u').value = '';
-      list(); save();
-    };
-    L = ((ME.data || {}).liveSchedule || []).slice(); list();
   }
 
-  /* ---------- HoneymoonCherry Business & Conseils (mêmes textes que le site) ---------- */
-  function fillIdeas() {
-    sc('ideas').innerHTML =
-      '<div class="g"><div class="ln bl"><b>' + T('Bienvenue dans ton espace pro', 'Welcome to your pro space') + '</b><p>' + esc(T('En rejoignant HoneymoonCherry, tu lances ta propre activité : tu es une créatrice de contenu adulte indépendante. C’est ton business : à toi de le mener avec sérieux et professionnalisme auprès de tes abonnés, pour qu’ils reviennent et continuent de te soutenir. Ces idées viennent de la direction et de l’équipe HoneymoonCherry, pour t’aider à en tirer le meilleur.', "By joining HoneymoonCherry, you're launching your own business: you're an independent, self-employed adult content creator. This is your business — it's up to you to run it seriously and professionally with your followers, so they keep coming back and supporting you. These ideas come from HoneymoonCherry's leadership and team, to help you get the most out of it.")) + '</p></div></div>' +
-      '<div class="g"><div class="ln bl"><b>' + T('Paliers de popularité', 'Popularity milestones') + '</b><p>' + esc(T('À chaque nouveau palier (bronze, argent, or…), tu recevras un petit rappel dans ton onglet Popularité te suggérant de publier un contenu exclusif pour remercier tes abonnés de t’y avoir menée.', "Every time you reach a new tier (bronze, silver, gold…), you'll get a small reminder in your Popularity tab suggesting you post exclusive content to thank your followers for helping you get there.")) + '</p></div></div>' +
-      '<div class="g"><div class="ln bl"><b>' + T('Astuces pour garder ta communauté active', 'Tips to keep your community engaged') + '</b><small style="margin-top:4px">' + T('Ce sont des suggestions, pas des obligations : prends ce qui te correspond.', 'These are suggestions, not obligations — take what fits you.') + '</small><ul>' +
-      [T('Réponds régulièrement à tes messages : la réactivité fidélise plus que la quantité de contenus.', 'Reply to your messages regularly: responsiveness builds loyalty more than content volume.'),
-       T('Garde un rythme de publication régulier plutôt que de longs silences suivis de rafales.', 'Keep a steady posting rhythm rather than long silences followed by bursts.'),
-       T('Garde quelque chose de spécial (une photo, une vidéo ou un message vocal) pour tes abonnés les plus fidèles.', 'Save something special (a photo, video, or voice note) for your most loyal followers.'),
-       T('Reste toi-même : une personnalité reconnaissable fidélise mieux qu’un contenu générique.', 'Stay yourself: a recognizable personality builds loyalty better than generic content.'),
-       T('Pose tes limites clairement dès le départ : ça évite les malentendus et inspire le respect.', 'Set your boundaries clearly from the start — it avoids misunderstandings and builds respect.')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
-  }
-
-  /* ---------- Cadre légal (texte inchangé, legal.v5.js) ---------- */
-  function fillLegal() {
-    var box = sc('legal');
-    try { if (typeof hmRenderLegalFramework === 'function') hmRenderLegalFramework(box, 'creator'); } catch (e) {}
-    /* le sommaire fait défiler la zone de la page (pas toute la fenêtre) */
-    box.querySelectorAll('.lg-toc button').forEach(function (b) { b.onclick = function () { var d = document.getElementById(b.getAttribute('data-target')); if (!d) return; d.open = true; box.scrollTop = d.offsetTop - 8; }; });
-  }
-
-  /* ---------- colonne de droite (ordinateur) : phrase + teasers ---------- */
-  function right() {
-    document.querySelector('#es-right h2').innerHTML = T('Venez suivre le live de vos <em>créateurs et créatrices préférés</em>.', 'Come and follow the live shows of your <em>favourite creators</em>.');
-    var box = document.querySelector('#es-right .tz');
-    box.innerHTML = '<div class="k">' + T('TEASERS DES CRÉATEURS', 'CREATORS’ TEASERS') + '</div><div class="no">' + T('Les teasers des créateurs arrivent bientôt.', 'Creators’ teasers are coming soon.') + '</div>';
-    db.collection('profiles').where('teaserVisible', '==', true).limit(24).get().then(function (sn) {
-      var R = sn.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; return x; }).filter(function (m) { return m.teaserUrl; });
-      if (!R.length) return;
-      box.innerHTML = '<div class="k">' + T('TEASERS DES CRÉATEURS', 'CREATORS’ TEASERS') + '</div><div class="gr">' + R.map(function (m) { var u = esc(m.teaserUrl); return '<a class="c" href="index.html?v=' + V + '#vitrine/' + esc(m.id) + '">' + (m.teaserType === 'photo' ? '<img src="' + u + '" alt="">' : '<video src="' + u + '" muted playsinline loop autoplay preload="metadata"></video>') + '<b>' + esc(m.name || '') + '</b></a>'; }).join('') + '</div>';
-    }).catch(function () {});
-  }
-
-  /* ---------- démarrage : qui est connecté ? ---------- */
-  var seenA = false, seenM = false, uA = null, uM = null, done = false;
-  function decide() {
-    if (done || !seenA || !seenM) return;
-    if (uA && !uA.isAnonymous && uA.email) {
-      done = true;
-      db.collection('profiles').where('ownerEmail', '==', uA.email).limit(1).get().then(function (snap) {
-        if (snap.empty) { OUT(); return; }
-        ME = { id: snap.docs[0].id, data: snap.docs[0].data() || {} };
-        H.lang = LANG;
-        build(CR, T('ESPACE CRÉATEUR', 'CREATOR SPACE'));
-        fillHome(); fillMedia(); fillMessages(); chatPage(); fillLive(); fillIdeas(); fillLegal(); right();
-        show(fromHash());
-        H.classList.add('es-ok');
-      }).catch(function () { OUT(); });
-      return;
-    }
-    /* espace membre : étape suivante — en attendant, le site actuel */
-    done = true; OUT();
-  }
-  auth.onAuthStateChanged(function (u) { uA = u; seenA = true; decide(); });
-  memberAuth.onAuthStateChanged(function (u) { uM = u; seenM = true; decide(); });
+  HC.keep(function () { if (!C.memo.y) C.sc().scrollTop = 0; draw(); if (!vue) mine(); }); HC.onLang(draw); draw();
+  var k = (HC.me() ? HC.me().type === 'member' : location.hash === '#membre') ? '#membre' : '#modele'; /* le lien des e-mails dit quel espace ouvrir */
+  HC.compte.check().then(function (m) {
+    if (!box.isConnected) return; if (!m) { HC.redir('connexion.html' + k); return; }
+    if (m.type !== 'creator' || m.status !== 'wait') { draw(); return mine(); }
+    return HC.compte.api('etat').then(function (r) { ph = r; }, function () { ph = { piece: true, selfie: true }; }).then(draw);
+  }, function (e) {
+    if (!box.isConnected) return;
+    if (e && e.hc && window.firebase) { HC.compte.logout().then(function () { HC.redir('connexion.html' + k); }); return; }
+    if (HC.me() && !X) { bad = C.esc(C.err(e)); draw(); }
+    if (!HC.me()) { var p = document.createElement('p'); p.className = 'vd'; p.textContent = t(HC.compte.err(e)); box.replaceChildren(p); }
+  });
 })();

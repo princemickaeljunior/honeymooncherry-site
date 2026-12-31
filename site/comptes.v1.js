@@ -49,7 +49,7 @@
       var end = m && m.suspendedUntil && m.suspendedUntil.toDate ? m.suspendedUntil.toDate() : null;
       if (m && m.banned) throw { hc: ['Your account was closed.', 'Votre compte a été fermé.'] };
       if (end && end > new Date()) throw { hc: ['Your account is suspended until ' + end.toLocaleDateString('en-GB') + '.', 'Votre compte est suspendu jusqu’au ' + end.toLocaleDateString('fr-FR') + '.'] };
-      o = { name: m && m.username || f && f.name || u.displayName || '', status: 'ok' };
+      o = { name: m && m.username || f && f.name || u.displayName || '', status: f && f.status || 'ok' };
     } else if (f) o = { name: f.name, status: f.status };
     else {
       /* créateurs de l'ancien site */
@@ -58,7 +58,10 @@
       o = { name: p.docs[0].data().name || '', status: 'ok' };
     }
     if (o.status === 'closed') throw { hc: ['Your account was closed.', 'Votre compte a été fermé.'] };
-    return { type: k, uid: u.uid, name: o.name, status: o.status, birth: f && f.birth ? { d: f.birth.d, m: f.birth.m } : null };
+    var due = o.status === 'pause' && f.until && f.until.toDate ? f.until.toDate() : null;
+    if (due && due > new Date()) throw { hc: ['Your account is suspended until ' + due.toLocaleDateString('en-GB') + '. Reason: ' + (f.why || '-') + '.', 'Votre compte est suspendu jusqu’au ' + due.toLocaleDateString('fr-FR') + '. Motif\u00a0: ' + (f.why || '-') + '.'] };
+    if (o.status === 'pause') o.status = f.before || 'ok';
+    return { bye: f && f.bye && f.bye.due && f.bye.due.toDate ? f.bye.due.toDate().getTime() : 0, type: k, uid: u.uid, name: o.name, status: o.status, birth: f && f.birth ? { d: f.birth.d, m: f.birth.m } : null };
   }
   /* journal de connexion : même enregistrement que l'ancien site, une fois par session */
   function journal(k, u) {
@@ -106,13 +109,35 @@
       await b.commit();
     } catch (e) { await u.delete().catch(function (x) { console.error('annulation', x); }); throw e; }
     u.updateProfile({ displayName: a.name }).catch(function () {});
-    u.sendEmailVerification().catch(function (e) { console.error('e-mail', e); });
-    return enter(k, u);
+    var x = await enter(k, u);
+    /* e-mail de confirmation au style du site ; si le serveur ne répond pas, celui de Firebase part à la place */
+    api('confirmer').then(function (r) { if (!r.mail) throw { code: r.mailErr }; }).catch(function (e) { console.warn('e-mail', e); u.sendEmailVerification().catch(function (z) { console.error('e-mail', z); }); });
+    if (k === 'member') api('bienvenue').catch(function (e) { console.warn('e-mail', e); });
+    return x;
+  }
+
+  /* appel au serveur du site, avec la connexion de la personne */
+  async function api(a, d) {
+    var m = HC.me(), u = m && side(m.type).auth.currentUser, r, j;
+    if (!u) throw { hc: ['Log in again.', 'Reconnectez-vous.'] };
+    var b = Object.assign({ a: a, t: await u.getIdToken(a === 'partir'), lang: HC.lang(), nom: m.name }, d);
+    try { r = await fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); j = await r.json(); } catch (e) { throw { hc: NET }; }
+    if (!j.ok) { console.warn('serveur', a, j.err); throw { err: j.err, code: j.err }; }
+    return j;
+  }
+  /* supprimer son compte : le mot de passe est redemandé */
+  async function leave(pw, why, text) {
+    var m = HC.me(), u = side(m.type).auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw));
+    var j = await api('partir', { motif: why, mot: text });
+    if (j.fini) await HC.compte.logout(); else { m.bye = j.due * 1000; HC.setMe(m); }
+    return j;
   }
 
   HC.compte = {
+    api: api, leave: leave,
     err: err, login: login, create: create,
-    forgot: function (k, m) { return Promise.resolve().then(function () { return side(k).auth.sendPasswordResetEmail(m); }).catch(function (e) { if (e.code !== 'auth/user-not-found') throw e; }); },
+    forgot: function (k, m) { return fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'oubli', mail: m, lang: HC.lang() }) }).then(function (r) { return r.json(); }).then(function (r) { if (r.ok && r.mail) return; if (r.err === 'trop') throw { code: 'auth/too-many-requests' }; throw {}; }).catch(function (e) { if (e && e.code === 'auth/too-many-requests') throw e; return side(k).auth.sendPasswordResetEmail(m); }).catch(function (e) { if (e.code !== 'auth/user-not-found') throw e; }); },
     logout: function () { HC.setMe(null); return Promise.resolve().then(function () { var c = init(); return Promise.all([c.creator.auth.signOut(), c.member.auth.signOut()]); }).catch(function (e) { console.error(e); }); },
     /* au chargement : vérifie la session gardée */
     check: async function () {

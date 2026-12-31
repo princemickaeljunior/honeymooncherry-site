@@ -1,0 +1,126 @@
+<?php
+/* HoneymoonCherry — serveur du site : pièces d'identité, e-mails, suppression de comptes, tableau de bord du directeur.
+   À placer dans site. Le dossier privé hc_prive se crée tout seul à côté de public_html.
+   RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste. */
+define('HC', 1);
+ini_set('display_errors', '0');
+require __DIR__ . '/mails.php'; require __DIR__ . '/socle.php';
+header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow'); header('X-Content-Type-Options: nosniff');
+
+const DELAI = 7; // jours avant la suppression d'un compte créateur
+function txt($x, $n) { $x = is_string($x) ? preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $x) : ''; return mb_substr(trim((string)$x), 0, $n); }
+function mail_info($r) { return $r === true ? ['mail' => true] : ['mail' => false, 'mailErr' => $r]; }
+
+function action($d) {
+  $a = (string)($d['a'] ?? '');
+  if ($a === 'menage') { menage(); return []; }
+  if ($a === 'oubli') { /* sans connexion : la réponse ne dit jamais si l'e-mail existe */
+    $to = strtolower(txt($d['mail'] ?? '', 200)); if (!filter_var($to, FILTER_VALIDATE_EMAIL)) stop('demande');
+    limite('oi-' . ($_SERVER['REMOTE_ADDR'] ?? ''), 10); limite('om-' . $to, 3);
+    $l = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en'; $x = lien('PASSWORD_RESET', $to, $l);
+    return $x ? mail_info(poste($to, 'oubli', $l, ['lien' => $x])) : ['mail' => true];
+  }
+  $u = qui($d['t'] ?? ''); $uid = $u['uid']; $lang = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en'; $nom = txt($d['nom'] ?? '', 20);
+
+  /* ---------- la personne connectée ---------- */
+  if ($a === 'bienvenue') { limite("bv-$uid", 1); return mail_info(poste($u['email'], 'bienvenue', $lang, ['nom' => $nom])); }
+  if ($a === 'confirmer') { limite("cf-$uid", 3); $x = lien('VERIFY_EMAIL', $u['email'], $lang); if (!$x) stop('compte'); return mail_info(poste($u['email'], 'confirme', $lang, ['nom' => $nom, 'lien' => $x])); }
+  if ($a === 'etat') return photos($uid);
+  if ($a === 'photo') {
+    limite("ph-$uid", 20);
+    $q = $d['q'] ?? ''; if (!in_array($q, ['piece', 'selfie'], true)) stop('demande');
+    $img = base64_decode((string)($d['img'] ?? ''), true); $i = $img ? @getimagesizefromstring($img) : false;
+    if (!$i || $i[2] !== IMAGETYPE_JPEG || strlen($img) > 4000000 || $i[0] < 300 || $i[1] < 200) stop('image');
+    photo_garde($uid, $q, $img); return photos($uid);
+  }
+  if ($a === 'envoi') { $p = photos($uid); if (!$p['piece'] || !$p['selfie']) stop('photos'); limite("en-$uid", 3); return $p + mail_info(poste($u['email'], 'recue', $lang, ['nom' => $nom])); }
+  if ($a === 'partir' || $a === 'rester') {
+    if (in_array($u['email'], EQUIPE, true)) stop('equipe', 403);
+    $f = fiche($uid);
+    if ($a === 'rester') { if ($f) change($uid, ['bye' => null]); return []; }
+    if ($u['auth'] < time() - 600) stop('motdepasse', 401);
+    $why = txt($d['motif'] ?? '', 120); $mot = txt($d['mot'] ?? '', 600);
+    if ($f && ($f['type'] ?? '') === 'creator') {
+      if ($why === '') stop('motif');
+      $due = time() + DELAI * 86400; change($uid, ['bye' => ['why' => $why, 'text' => $mot, 'at' => utc(time()), 'due' => utc($due)]]);
+      return ['due' => $due] + mail_info(poste($u['email'], 'depart', $lang, ['nom' => $f['name'] ?? '', 'date' => jour($due, $lang)]));
+    }
+    efface($uid, $f ?: [], $u['email']); journal('depart', ['uid' => $uid, 'motif' => $why]);
+    return ['fini' => true] + mail_info(poste($u['email'], 'aurevoir', $lang, ['nom' => $f['name'] ?? $nom]));
+  }
+
+  /* ---------- le directeur seulement ---------- */
+  if ($u['email'] !== DIRECTEUR) stop('interdit', 403);
+  if ($a === 'cle') {
+    $k = json_decode((string)($d['cle'] ?? ''), true);
+    if (!is_array($k) || ($k['type'] ?? '') !== 'service_account' || ($k['project_id'] ?? '') !== PROJET || empty($k['private_key']) || empty($k['client_email'])) stop('cle_mauvaise');
+    acces($k); ecrire('cle-firebase.json', json_encode($k)); @unlink(prive('acces.json')); journal('cle installee'); return [];
+  }
+  if ($a === 'liste') {
+    if (!cle()) return ['cle' => false];
+    menage(); $f = tous('hc_comptes'); $mem = tous('members'); $o = []; $p = '';
+    do {
+      $j = google(U_AUTH . ':batchGet?maxResults=500' . ($p ? '&nextPageToken=' . urlencode($p) : ''));
+      foreach ($j['users'] ?? [] as $x) {
+        if (empty($x['email']) || in_array(strtolower($x['email']), EQUIPE, true)) continue;
+        $i = $x['localId']; $y = $f[$i] ?? null; $m = $mem[$i] ?? null;
+        $o[] = ['uid' => $i, 'email' => $x['email'], 'mailOk' => !empty($x['emailVerified']), 'le' => (int)(((int)($x['createdAt'] ?? 0)) / 1000), 'vu' => (int)(((int)($x['lastLoginAt'] ?? 0)) / 1000),
+          'name' => $y['name'] ?? $m['username'] ?? $x['displayName'] ?? '', 'type' => $y['type'] ?? ($m ? 'member' : 'ancien'), 'status' => $y['status'] ?? 'ok', 'fiche' => $y !== null,
+          'birth' => $y['birth'] ?? null, 'land' => $y['land'] ?? '', 'tel' => $y['tel'] ?? '', 'lang' => $y['lang'] ?? 'en', 'answers' => (object)($y['answers'] ?? []), 'until' => $y['until'] ?? null, 'why' => $y['why'] ?? null, 'bye' => $y['bye'] ?? null, 'verif' => $y['verif'] ?? null, 'photos' => photos($i)];
+      }
+      $p = $j['nextPageToken'] ?? '';
+    } while ($p && !empty($j['users']));
+    return ['cle' => true, 'comptes' => $o];
+  }
+  if ($a === 'modeles') { $o = []; foreach (modeles() as $k => $m) $o[] = ['k' => $k, 'nom' => $m[0], 'quand' => $m[1], 'fr' => $m['fr'], 'en' => $m['en']]; return ['modeles' => $o]; }
+  if ($a === 'apercu' || $a === 'modele') {
+    $k = (string)($d['k'] ?? ''); $l = $lang; $b = modeles(); if (!isset($b[$k])) stop('demande');
+    $m = $b[$k][$l]; if (isset($d['m']) && is_array($d['m'])) { $m = [txt($d['m'][0] ?? '', 150), txt($d['m'][1] ?? '', 150), txt($d['m'][2] ?? '', 4000), txt($d['m'][3] ?? '', 60)]; if ($m[0] === '' || $m[1] === '' || $m[2] === '') stop('vide'); }
+    if ($a === 'modele') { $s = lire_json('modeles.json'); $s[$k][$l] = $m; ecrire('modeles.json', json_encode($s, JSON_UNESCAPED_UNICODE)); return []; }
+    $ex = ['nom' => 'Prénom', 'motif' => $l === 'fr' ? 'le motif choisi' : 'the chosen reason', 'mot' => $l === 'fr' ? 'Ton mot personnel, si tu en ajoutes un.' : 'Your personal note, if you add one.', 'date' => jour(time() + 7 * 86400, $l)];
+    foreach (['nom', 'motif', 'mot'] as $z) if (isset($d[$z])) $ex[$z] = txt($d[$z], 4000);
+    [$ob, $html] = mail_fait($m, $l, $ex, $b[$k][2]); return ['objet' => $ob, 'html' => $html];
+  }
+
+  $id = $d['uid'] ?? ''; if (!uid_ok($id)) stop('demande');
+  if ($a === 'image') { $s = photo_lit($id, ($d['q'] ?? '') === 'selfie' ? 'selfie' : 'piece'); if (!$s) stop('photos', 404); journal('identite vue', ['uid' => $id]); return ['img' => base64_encode($s)]; }
+
+  $r = google(U_AUTH . ':lookup', 'POST', ['localId' => [$id]]); $to = strtolower($r['users'][0]['email'] ?? ''); if ($to === '') stop('compte', 404);
+  if (in_array($to, EQUIPE, true)) stop('equipe', 403);
+  $f = fiche($id); $l = ($f['lang'] ?? 'en') === 'fr' ? 'fr' : 'en'; if (isset($d['lang'])) $l = $lang;
+  $v = ['nom' => ($f['name'] ?? '') ?: ($r['users'][0]['displayName'] ?? ''), 'motif' => txt($d['motif'] ?? '', 200), 'mot' => txt($d['mot'] ?? '', 4000)];
+
+  if ($a === 'ecrire') { if ($v['motif'] === '' || $v['mot'] === '') stop('vide'); $m = poste($to, 'message', $l, $v); if ($m !== true) stop('mail_' . $m, 502); journal('message', ['uid' => $id, 'motif' => $v['motif']]); return ['mail' => true]; }
+  if ($a === 'supprimer') {
+    if ($v['motif'] === '') stop('motif');
+    efface($id, $f ?: ['name' => $v['nom']], $to); journal('supprime', ['uid' => $id, 'motif' => $v['motif']]);
+    return mail_info(poste($to, 'supprime', $l, $v));
+  }
+  if (!$f) stop('fiche', 409);
+  if ($a === 'decision') {
+    if (($f['type'] ?? '') !== 'creator') stop('demande');
+    $q = $d['q'] ?? ''; $now = utc(time());
+    if ($q === 'accepte') { $p = photos($id); if (!$p['piece'] || !$p['selfie']) stop('photos'); if (($d['points'] ?? 0) !== 4) stop('points'); change($id, ['status' => 'ok', 'decidedAt' => $now, 'verif' => ['at' => $now, 'how' => 'piece+selfie']]); }
+    elseif ($q === 'refus') { if ($v['motif'] === '') stop('motif'); change($id, ['status' => 'no', 'decidedAt' => $now, 'why' => $v['motif']]); }
+    elseif ($q === 'renvoi') { if ($v['motif'] === '') stop('motif'); }
+    else stop('demande');
+    photos_efface($id); journal('decision ' . $q, ['uid' => $id, 'motif' => $v['motif']]);
+    return mail_info(poste($to, $q, $l, $v));
+  }
+  if ($a === 'suspendre') {
+    $n = (int)($d['jours'] ?? 0); if ($n < 1 || $n > 365 || $v['motif'] === '') stop('motif');
+    $end = time() + $n * 86400; $avant = ($f['status'] ?? 'ok') === 'pause' ? ($f['before'] ?? 'ok') : ($f['status'] ?? 'ok');
+    change($id, ['status' => 'pause', 'before' => $avant, 'until' => utc($end), 'why' => $v['motif']]); journal('suspendu', ['uid' => $id, 'motif' => $v['motif'], 'jours' => $n]);
+    return mail_info(poste($to, 'suspendu', $l, $v + ['date' => jour($end, $l)]));
+  }
+  if ($a === 'reactiver') { change($id, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]); journal('reactive', ['uid' => $id]); return mail_info(poste($to, 'reactive', $l, $v)); }
+  stop('demande');
+}
+
+try {
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') stop('methode', 405);
+  $raw = file_get_contents('php://input', false, null, 0, 7000001); if (strlen($raw) > 7000000) stop('image', 413);
+  $d = json_decode($raw, true); if (!is_array($d)) stop('demande');
+  echo json_encode(['ok' => true] + action($d), JSON_UNESCAPED_UNICODE);
+} catch (Stop $e) { http_response_code($e->http); echo json_encode(['ok' => false, 'err' => $e->getMessage()]); }
+catch (Throwable $e) { error_log('hc ' . $e->getMessage() . ' ' . basename($e->getFile()) . ':' . $e->getLine()); http_response_code(500); echo json_encode(['ok' => false, 'err' => 'serveur']); }

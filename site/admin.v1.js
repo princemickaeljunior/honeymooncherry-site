@@ -2,7 +2,7 @@
    RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste. */
 (function () {
   'use strict';
-  var $ = function (i) { return document.getElementById(i); }, main = $('main'), DIR = 'jellyjolly@outlook.com', auth, L = [], M = [], ready = false, F = { cr: 'wait', me: 'all' };
+  var $ = function (i) { return document.getElementById(i); }, main = $('main'), DIR = 'moudilouprincerungis@outlook.com', auth, L = [], M = [], ready = false, F = { cr: 'wait', me: 'all' };
   var P = { tb: '<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/>', cr: '<path d="M4 18h16M4.500 14.500L3 6l5.500 4L12 4l3.500 6L21 6l-1.500 8.500z"/>', me: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 21c.7-4.300 3.500-6.500 7.500-6.500s6.800 2.200 7.500 6.500"/>', ma: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7l8 6 8-6"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>', go: '<path d="M9 5l7 7-7 7"/>', bk: '<path d="M15 5l-7 7 7 7"/>', bi: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', ou: '<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', ke: '<circle cx="8" cy="14" r="4.500"/><path d="M11.500 11L20 3M16 7l3 3"/>' };
   var I = function (k, w) { return '<svg width="' + (w || 22) + '" height="' + (w || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + '</svg>'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };

@@ -3,8 +3,8 @@
 if (!defined('HC')) { http_response_code(404); exit; }
 
 const PROJET = 'honeymoonproject2026';
-const DIRECTEUR = 'jellyjolly@outlook.com';
-const EQUIPE = ['jellyjolly@outlook.com', 'princeprojet@outlook.com']; // jamais supprimables
+const DIRECTEUR = 'moudilouprincerungis@outlook.com';
+const EQUIPE = ['moudilouprincerungis@outlook.com', 'princeprojet@outlook.com']; // jamais supprimables
 const BOITE = 'contact@honeymooncherry.com';
 const U_CERT = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 const U_OAUTH = 'https://oauth2.googleapis.com/token';

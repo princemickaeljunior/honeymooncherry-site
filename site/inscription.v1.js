@@ -34,7 +34,66 @@
     return '<label class="f"><span>' + label + '</span><select data-a="' + id + '"><option value="">' + label + '</option>' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(A[id]) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
   }
   function input(id, label, ph, type, auto) {
-    return '<label class="f"><span>' + label + '</span><input data-a="' + id + '" type="' + type + '" placeholder="' + ph + '" autocomplete="' + auto + '" value="' + esc(A[id]) + '"></label>';
+    return (H[id] ? '<div class="fw">' : '') + '<label class="f"><span>' + label + '</span>' + (type === 'password' ? '<span class="in9">' : '') + '<input data-a="' + id + '" type="' + type + '" placeholder="' + ph + '" autocomplete="' + auto + '" value="' + esc(A[id]) + '"' + (H[id] ? ' aria-describedby="h-' + id + '" autocapitalize="none" spellcheck="false"' : '') + '>' + (type === 'password' ? EYE + '</span>' : '') + '</label>' + (H[id] ? '<div class="hl" id="h-' + id + '" aria-live="polite"></div></div>' : '');
+  }
+  /* vérifications en direct : pseudo, e-mail, mot de passe */
+  var H = { name: 1, mail: 1, pw: 1, pw2: 1 }, T = {}, S = {}, tm = {}, EYE = '<button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl9" d="M4 4l16 16"/></svg></button>', NAME = /^[a-zA-Z0-9._-]{3,20}$/, MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var BADN = ['3 to 20 characters: letters without accents, numbers, dot, dash. No spaces.', '3 à 20 caractères\u00a0: lettres sans accent, chiffres, point, tiret. Sans espace.'];
+  var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var OKI = ic('<path d="M5 12.500l4.500 4.500L19 7.500"/>'), NOI = ic('<path d="M6 6l12 12M18 6L6 18"/>'), DOT = ic('<circle cx="12" cy="12" r="8" stroke-width="2.200"/>');
+  var msg = function (c, i, s) { return '<div class="ms9 ' + c + '">' + i + '<span>' + s + '</span></div>'; };
+  var val = function (k) { return (A[k] || '').trim().toLowerCase(); };
+  /* réponse du serveur pour la valeur écrite : true libre, false déjà pris, null pas encore su */
+  function is(k) { return S[k] && S[k].v === val(k) ? S[k].libre : null; }
+  async function ask(k) {
+    var v = val(k); if (!v || is(k) !== null || !(k === 'name' ? NAME : MAIL).test(v)) return;
+    try { var r = await fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'libre', q: k, v: k === 'name' ? A.name.trim() : v }) }), j = await r.json(); if (j.ok) S[k] = { v: v, libre: j.libre, idees: j.idees || [] }; } catch (e) {}
+    if (step === 5) live(k);
+  }
+  /* mot de passe : [nom, vrai ou faux] pour chaque règle */
+  function rules() { var p = A.pw || ''; return [[['12 characters', '12 caractères'], p.length >= 12], [['Letters A and a', 'Lettres A et a'], /[a-z]/.test(p) && /[A-Z]/.test(p)], [['Number', 'Chiffre'], /[0-9]/.test(p)], [['Symbol (! ? # @)', 'Symbole (! ? # @)'], /[\^$*.\[\]{}()?"!@#%&\/\\,><':;|_~]/.test(p)]]; }
+  function easy() {
+    var p = (A.pw || '').toLowerCase(), n = val('name'), m = val('mail').split('@')[0];
+    if ((n.length > 2 && p.indexOf(n) >= 0) || (m.length > 3 && p.indexOf(m) >= 0)) return ['The password must not contain your username or email.', 'Le mot de passe ne doit pas contenir votre pseudo ou votre e-mail.'];
+    if (/(.)\1{3}|1234|abcd|azerty|qwerty|password|motdepasse|honeymoon|iloveyou|letmein|bonjour|welcome/.test(p.replace(/[\s._-]/g, ''))) return ['This password is too easy to guess.', 'Ce mot de passe est trop facile à deviner.'];
+    if (S.vole === A.pw && A.pw) return ['This password has already leaked on the internet. Choose another one.', 'Ce mot de passe a déjà été volé sur internet. Choisissez-en un autre.'];
+    return null;
+  }
+  function weak() { return rules().every(function (r) { return r[1]; }) ? easy() : ['The password is too weak: 12 characters, capital and small letters, a number and a symbol.', 'Le mot de passe est trop faible\u00a0: 12 caractères, majuscule, minuscule, chiffre et symbole.']; }
+  /* mots de passe volés : seuls les 5 premiers signes de l'empreinte partent, jamais le mot de passe */
+  async function stolen() {
+    var p = A.pw || ''; if (p.length < 12 || S.vu === p || !window.crypto || !crypto.subtle) return;
+    try {
+      var h = [].map.call(new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(p))), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').toUpperCase(), c = new AbortController(), z = setTimeout(function () { c.abort(); }, 3000);
+      var r = await fetch('https://api.pwnedpasswords.com/range/' + h.slice(0, 5), { headers: { 'Add-Padding': 'true' }, signal: c.signal, referrerPolicy: 'no-referrer' }), x = await r.text(); clearTimeout(z); if (!r.ok) return;
+      S.vu = p; if (x.split('\n').some(function (l) { var y = l.trim().split(':'); return y[0] === h.slice(5) && +y[1] > 0; })) S.vole = p;
+    } catch (e) {}
+  }
+  function live(k) {
+    var z = document.getElementById('h-' + k), f = z && z.previousElementSibling, v = A[k] || '', s = is(k), o = '', c = ''; if (!z) return;
+    if (k === 'name') {
+      if (!v) o = msg('', '', t(['Tip: letters and numbers, for example Lucas75', 'Conseil\u00a0: des lettres et des chiffres, par exemple Lucas75']));
+      else if (!NAME.test(v.trim())) { if (T.name || /[^a-zA-Z0-9._-]/.test(v.trim())) { c = 'bad'; o = msg('n9', NOI, t(BADN)); } }
+      else if (s === false) { c = 'bad'; o = msg('n9', NOI, t(S.name.idees.length ? ['This username is already taken. Try:', 'Ce pseudo est déjà pris. Essayez\u00a0:'] : ['This username is already taken.', 'Ce pseudo est déjà pris.'])) + '<div class="sg9">' + S.name.idees.map(function (x) { return '<button type="button" data-idee>' + esc(x) + '</button>'; }).join('') + '</div>'; }
+      else if (s) { c = 'good'; o = msg('k', OKI, esc(v.trim()) + t([' is free', ' est libre'])); }
+    } else if (k === 'mail') {
+      if (v && !MAIL.test(v.trim())) { if (T.mail) { c = 'bad'; o = msg('n9', NOI, t(['This email is not valid.', 'Cet e-mail n’est pas valide.'])); } }
+      else if (s === false) { c = 'bad'; o = '<div class="lo l9">' + msg('n9', NOI, t(['An account already exists with this email.', 'Un compte existe déjà avec cet e-mail.']) + ' <button type="button">' + t(['Log in', 'Se connecter']) + '</button>') + '</div>'; }
+      else if (s) { c = 'good'; o = msg('k', OKI, t(['This email is available', 'Cet e-mail est disponible'])); }
+    } else if (k === 'pw') {
+      if (v) {
+        var R = rules(), n = R.filter(function (r) { return r[1]; }).length, e = easy(), l = n < 3 ? 1 : n < 4 ? 2 : e ? 1 : v.length < 16 ? 3 : 4, L = [0, ['Too weak', 'Trop faible'], ['Weak', 'Faible'], ['Good', 'Bon'], ['Strong', 'Très bon']][l], q = [0, '#ff6b8a', '#ffb45c', '#8fdc7a', '#5fe0a5'][l];
+        c = l > 2 ? 'good' : T.pw ? 'bad' : ''; o = '<div class="ga9">' + [1, 2, 3, 4].map(function (i) { return '<i' + (i <= l ? ' style="background:' + q + '"' : '') + '></i>'; }).join('') + '<b style="color:' + q + '">' + t(L) + '</b></div><div class="ru9">' + R.map(function (r) { return msg(r[1] ? 'k' : '', r[1] ? OKI : DOT, t(r[0])); }).join('') + '</div>' + (n === 4 && e ? msg('n9', NOI, t(e)) : '');
+      } else o = msg('', '', t(['12 characters, capital, number and symbol', '12 caractères, majuscule, chiffre et symbole']));
+    } else if (v) {
+      if (v === A.pw) { c = 'good'; o = msg('k', OKI, t(['The passwords match', 'Les mots de passe sont identiques'])); }
+      else if (T.pw2 || v.length >= (A.pw || '').length) { c = 'bad'; o = msg('n9', NOI, t(['The two passwords do not match.', 'Les deux mots de passe ne sont pas identiques.'])); }
+    }
+    f.classList.remove('bad', 'good'); if (c) f.classList.add(c); if (z.innerHTML !== o) z.innerHTML = o;
+  }
+  function typed(k) {
+    live(k); if (k === 'pw') live('pw2'); if ((k === 'name' || k === 'mail') && A.pw) live('pw');
+    if (k === 'name' || k === 'mail') { clearTimeout(tm[k]); tm[k] = setTimeout(function () { ask(k); }, k === 'name' ? 450 : 900); }
   }
   function range(a, b) { var r = []; for (var i = a; a < b ? i <= b : i >= b; i += a < b ? 1 : -1) r.push([i, i]); return r; }
   function question(q) {
@@ -52,10 +111,10 @@
   function other(l, v) { return v.some(function (j) { return l.o[j] === OT || l.o[j] === PM; }); }
   function form() {
     var cr = kind === 'creator';
-    return '<div class="g2">' + input('name', cr ? t(['Creator name', 'Nom de créateur']) : t(['Username', 'Pseudo']), cr ? t(['Your public name', 'Votre nom public']) : t(['3 to 20 characters', '3 à 20 caractères']), 'text', 'username') + input('mail', t(['Email', 'E-mail']), t(['Your email', 'Votre e-mail']), 'email', 'email') +
+    return '<div class="g2">' + input('name', cr ? t(['Creator name', 'Nom de créateur']) : t(['Username', 'Pseudo']), cr ? t(['Your public name', 'Votre nom public']) : t(['Lucas75', 'Lucas75']), 'text', 'username') + input('mail', t(['Email', 'E-mail']), t(['Your email', 'Votre e-mail']), 'email', 'email') +
       (cr ? input('land', t(['Country', 'Pays']), t(['Your country', 'Votre pays']), 'text', 'country-name') + input('tel', t(['Phone (optional)', 'Téléphone (facultatif)']), t(['Your number', 'Votre numéro']), 'tel', 'tel') : '') +
       input('pw', t(['Password', 'Mot de passe']), t(['12 characters minimum', '12 caractères minimum']), 'password', 'new-password') + input('pw2', t(['Confirm password', 'Confirmez le mot de passe']), t(['Same password', 'Le même mot de passe']), 'password', 'new-password') + '</div>' +
-      '<label class="ck2"><input type="checkbox" id="c1"><span>' + t(C1).replace('{a}', '<a href="../index.html?es=0#legal-cgu" target="_blank" rel="noopener">').replace('{b}', '<a href="../index.html?es=0#legal-privacy" target="_blank" rel="noopener">').replace(/\{\/\}/g, '</a>') + '</span></label>' +
+      '<div class="hp9" aria-hidden="true"><label>Website<input type="text" id="site9" tabindex="-1" autocomplete="off"></label></div><label class="ck2"><input type="checkbox" id="c1"><span>' + t(C1).replace('{a}', '<a href="../index.html?es=0#legal-cgu" target="_blank" rel="noopener">').replace('{b}', '<a href="../index.html?es=0#legal-privacy" target="_blank" rel="noopener">').replace(/\{\/\}/g, '</a>') + '</span></label>' +
       '<label class="ck2"><input type="checkbox" id="c2"><span>' + t(C2) + '</span></label>';
   }
   function draw(dir) {
@@ -66,6 +125,7 @@
       '<div class="nx">' + (step ? '<button type="button" class="p">' + t(['Back', 'Retour']) + '</button>' : '') + '<button type="button" class="n">' + (last ? t(['Create my account', 'Créer mon compte']) : t(['Next', 'Suivant'])) + '</button></div>' +
       (last ? '<p class="lo">' + t(['Already registered?', 'Déjà inscrit\u00a0?']) + ' <button type="button">' + t(['Log in', 'Se connecter']) + '</button></p>' : '') + '</div>';
     document.querySelectorAll('.co .j').forEach(function (a) { if (a.hash === '#' + kind) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (last) ['name', 'mail', 'pw', 'pw2'].forEach(live);
     if (dir) { box.scrollTop = 0; box.querySelector('h1').focus({ preventScroll: true }); }
   }
   /* créateur : dernière étape, la pièce d'identité et le selfie */
@@ -81,10 +141,12 @@
     if (step === 5) {
       if (!A.name || !A.mail || !A.pw || !A.pw2 || (kind === 'creator' && !A.land)) return ['Fill in all the fields.', 'Remplissez toutes les cases.'];
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.mail)) return ['This email is not valid.', 'Cet e-mail n’est pas valide.'];
-      if (A.pw.length < 12) return ['The password needs at least 12 characters.', 'Le mot de passe doit faire 12 caractères minimum.'];
+      if (!NAME.test(A.name.trim())) { T.name = 1; live('name'); return BADN; }
+      if (is('name') === false) return ['This username is already taken. Choose another one.', 'Ce pseudo est déjà pris. Choisissez-en un autre.'];
+      if (is('mail') === false) return ['An account already exists with this email.', 'Un compte existe déjà avec cet e-mail.'];
+      var w = weak(); if (w) return w;
       if (A.pw !== A.pw2) return ['The two passwords do not match.', 'Les deux mots de passe ne sont pas identiques.'];
       if (!box.querySelector('#c1').checked || !box.querySelector('#c2').checked) return ['Tick both boxes to continue.', 'Cochez les deux cases pour continuer.'];
-      if (!/^[a-zA-Z0-9._-]{3,20}$/.test(A.name.trim())) return ['The name must be 3 to 20 characters: letters without accents, numbers, dot, dash. No spaces.', 'Le nom doit faire 3 à 20 caractères\u00a0: lettres sans accent, chiffres, point, tiret. Sans espace.'];
       return null;
     }
     var q = Q[kind][step];
@@ -99,7 +161,7 @@
   }
   box.addEventListener('input', function (e) {
     var x = e.target; if (step === 6) return; say();
-    if (x.dataset.a) { A[x.dataset.a] = x.value; return; }
+    if (x.dataset.a) { A[x.dataset.a] = x.value; if (H[x.dataset.a]) typed(x.dataset.a); return; }
     if (!x.name) return;
     var q = Q[kind][step], i = +x.name.slice(q.id.length), l = q.l[i], j = +x.value, g = [].slice.call(box.querySelectorAll('[name="' + x.name + '"]'));
     /* « Aucun » décoche le reste, et l'inverse */
@@ -122,10 +184,36 @@
     HC.compte.create(kind, { name: A.name.trim(), mail: A.mail.trim(), pw: A.pw, land: (A.land || '').trim().slice(0, 60), tel: (A.tel || '').trim().slice(0, 30), birth: { d: +A.bd, m: +A.bm, y: +A.by }, answers: answers(), texts: [t(C1).replace(/\{[^}]*\}/g, ''), t(C2)] })
       .then(function () { A = {}; busy = false; if (kind === 'creator') ident(); else HC.go('espace.html'); }, function (e) { busy = false; b.disabled = p.disabled = false; b.textContent = t(['Create my account', 'Créer mon compte']); say(HC.compte.err(e)); });
   }
-  function next() { if (busy) return; var e = check(); if (e) { say(e); return; } if (step === 5) { create(); return; } step++; draw(1); }
-  box.addEventListener('click', function (e) { if (busy || step === 6) return; if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
+  function next() { if (busy) return; var e = check(); if (e) { say(e); return; } if (step === 5) { last(); return; } step++; draw(1); }
+  /* dernière vérification avant de créer le compte */
+  async function last() {
+    if (document.getElementById('site9').value) { say(['Something went wrong. Try again.', 'Une erreur est survenue. Réessayez.']); return; }
+    var b = box.querySelector('.nx .n'), w = b.textContent; busy = true; b.disabled = true; b.textContent = t(['Checking...', 'Vérification...']);
+    await Promise.all([ask('name'), ask('mail'), stolen()]); busy = false; b.disabled = false; b.textContent = w;
+    var e = check(); if (e) { say(e); ['name', 'mail', 'pw'].forEach(live); return; } create();
+  }
+  box.addEventListener('focusout', function (e) { var k = e.target.dataset && e.target.dataset.a; if (step === 5 && H[k] && A[k]) { T[k] = 1; live(k); if (k === 'pw') stolen().then(function () { live('pw'); }); } });
+  box.addEventListener('click', function (e) { if (busy || step === 6) return; var d = e.target.closest('[data-idee]'); if (d) { e.preventDefault(); A.name = d.textContent; box.querySelector('[data-a=name]').value = A.name; typed('name'); return; } if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
   box.addEventListener('keydown', function (e) { if (step !== 6 && e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
-  function start() { kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
+  function start() { if (busy) return; T = {}; S = {}; kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
   HC.onLang(function () { if (step === 6) { if (redraw) redraw(); } else if (!busy) draw(0); });
-  start();
+  HC.keep(start); start();
+  /* dates sur ordinateur : même liste, mais fluide ; sur téléphone, la roulette du téléphone reste */
+  (function () {
+    var L = null, C = null;
+    function close() { if (L) { L.remove(); L = C = null; } }
+    function mark() { if (!L) return; [].forEach.call(L.children, function (d) { var o = d.dataset.v === C.value; d.classList.toggle('on', o); d.setAttribute('aria-selected', o); }); var on = L.querySelector('.on'); if (on) L.scrollTop = on.offsetTop - L.clientHeight / 2 + on.offsetHeight / 2; }
+    function open(s) {
+      close(); C = s; L = document.createElement('div'); L.className = 'ls9'; L.setAttribute('role', 'listbox');
+      [].forEach.call(s.options, function (o) { if (!o.value) return; var d = document.createElement('div'); d.setAttribute('role', 'option'); d.dataset.v = o.value; d.textContent = o.textContent; L.appendChild(d); });
+      L.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      L.addEventListener('click', function (e) { var d = e.target.closest('[data-v]'); e.preventDefault(); if (!d) return; s.value = d.dataset.v; s.dispatchEvent(new Event('input', { bubbles: true })); close(); });
+      s.parentNode.appendChild(L); if (innerHeight - s.getBoundingClientRect().bottom < 270) L.classList.add('up'); mark();
+    }
+    var fine = function (e) { return e.target.matches && e.target.matches('.d3 select') && matchMedia('(hover:hover) and (pointer:fine)').matches; };
+    box.addEventListener('mousedown', function (e) { if (!fine(e)) return; e.preventDefault(); e.target.focus(); if (C === e.target) close(); else open(e.target); });
+    box.addEventListener('keydown', function (e) { if (!fine(e)) return; if (e.key === 'Escape' || (e.key === 'Enter' && L)) { if (L) e.preventDefault(); close(); } else if (e.key === ' ' || e.key === 'Enter' || (e.altKey && e.key === 'ArrowDown')) { e.preventDefault(); open(e.target); } });
+    box.addEventListener('input', function (e) { if (e.target === C) mark(); });
+    box.addEventListener('focusout', function (e) { if (e.target === C) close(); });
+  })();
 })();

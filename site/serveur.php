@@ -15,6 +15,17 @@ function action($d) {
   $a = (string)($d['a'] ?? '');
   if ($a === 'menage') { menage(); return []; }
   if ($a === 'visite') { visite((string)($d['p'] ?? '')); return []; }
+  if ($a === 'libre') { /* inscription : pseudo ou e-mail déjà pris ? Le nombre d'essais est limité pour que personne ne puisse lister les inscrits */
+    $q = $d['q'] ?? ''; $v = trim((string)($d['v'] ?? '')); $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if ($q === 'mail') { $v = strtolower($v); if (strlen($v) > 200 || !filter_var($v, FILTER_VALIDATE_EMAIL)) stop('demande'); limite('lm-' . $ip, 15); return ['libre' => empty(google(U_AUTH . ':lookup', 'POST', ['email' => [$v]])['users'])]; }
+    if ($q !== 'name' || !preg_match('/^[a-zA-Z0-9._-]{3,20}$/D', $v)) stop('demande');
+    limite('ln-' . $ip, 80);
+    $pris = fn($n) => preg_match('/admin|moderat|honeymoon|support|officiel|official|directeur|director/i', $n) || preg_match('/^\.+$|^__.*__$/', $n) || google(U_BASE . '/usernames/' . strtolower($n), 'GET', null, [200, 404]) !== null;
+    if (!$pris($v)) return ['libre' => true];
+    $b = substr(preg_replace('/[^a-zA-Z]+$/', '', preg_replace('/admin|moderat\w*|honeymoon|support|officiel|official|directeur|director/i', '', $v)), 0, 15); if (strlen($b) < 2) $b = 'Star'; $o = [];
+    foreach ([$b . random_int(20, 98), $b . '_' . random_int(20, 98), $b . date('Y'), $b . random_int(100, 999), $b . '.' . random_int(100, 999)] as $n) if (count($o) < 3 && !in_array($n, $o, true) && !$pris($n)) $o[] = $n;
+    return ['libre' => false, 'idees' => $o];
+  }
   if ($a === 'oubli') { /* sans connexion : la réponse ne dit jamais si l'e-mail existe */
     $to = strtolower(txt($d['mail'] ?? '', 200)); if (!filter_var($to, FILTER_VALIDATE_EMAIL)) stop('demande');
     limite('oi-' . ($_SERVER['REMOTE_ADDR'] ?? ''), 10); limite('om-' . $to, 3);

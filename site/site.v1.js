@@ -58,14 +58,16 @@ var HC = (function () {
     document.querySelectorAll('nav a').forEach(function (a) { var o = a.querySelector('[data-t]').dataset.t === k; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
   var turn = 0;
+  var keep = null, cur = file(location); /* keep : la page déjà ouverte change toute seule (espace modèle / espace membre), sans être refaite */
   function go(href, back) {
     var u = new URL(href, location.href), me = ++turn;
+    if (keep && file(u) === cur) { if (!back) history.pushState(null, '', u.href); mark(); menu(false); keep(); seen(); return Promise.resolve(); }
     return load(file(u)).then(function (x) {
       var d = new DOMParser().parseFromString(x, 'text/html'), js = [].slice.call(d.querySelectorAll('body script[src]')).filter(function (s) { return !/site\.v1\.js|comptes\.v1\.js|firebase-/.test(s.getAttribute('src') || ''); });
       return Promise.all(js.map(function (s) { return s.src ? load(s.getAttribute('src')) : s.textContent; })).then(function (code) {
         if (me !== turn) return;
         if (!back) { history.replaceState({ y: document.querySelector('main').scrollTop }, ''); history.pushState(null, '', u.href); }
-        cb = [];
+        cb = []; keep = null; cur = file(u);
         document.querySelectorAll('dialog').forEach(function (e) { e.remove(); });
         var defs = 'body>svg[width="0"]', o = document.querySelector(defs), n = d.querySelector(defs), was = document.body.dataset.espace || '', now = d.body.dataset.espace || '';
         if (o) o.remove(); if (n) document.body.prepend(n);
@@ -82,6 +84,10 @@ var HC = (function () {
     var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var u = new URL(a.href); if (u.origin !== location.origin || (u.pathname.replace(/[^\/]*$/, '') !== location.pathname.replace(/[^\/]*$/, '') || !/^(index|inscription|connexion|espace)?(\.html)?$/.test(u.pathname.split('/').pop()))) return;
     e.preventDefault(); go(a.href);
+  });
+  /* œil : voir ou cacher le mot de passe */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.eye'); if (!b) return; var i = b.parentNode.querySelector('input'), o = i.type === 'password'; i.type = o ? 'text' : 'password'; b.setAttribute('aria-pressed', o); b.setAttribute('aria-label', t(o ? ['Hide password', 'Cacher le mot de passe'] : ['Show password', 'Voir le mot de passe']));
   });
   addEventListener('popstate', function (e) { go(location.href, e.state || {}); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -110,5 +116,5 @@ var HC = (function () {
   small.addEventListener('change', function () { menu(false); });
   small.addEventListener('change', draw);
   draw();
-  return { t: t, onLang: function (f) { cb.push(f); }, go: go, redir: function (h) { history.replaceState({}, '', h); return go(h, {}); }, lang: function () { return L; }, me: function () { return me; }, setMe: setMe }; /* HC.go : ouvrir une page */
+  return { keep: function (f) { keep = f; }, t: t, onLang: function (f) { cb.push(f); }, go: go, redir: function (h) { history.replaceState({}, '', h); return go(h, {}); }, lang: function () { return L; }, me: function () { return me; }, setMe: setMe }; /* HC.go : ouvrir une page */
 })();

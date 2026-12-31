@@ -28,6 +28,7 @@
       : HC.compte.login(k, id, pw).then(function () { HC.go('espace.html'); }))
       .catch(function (x) { say(HC.compte.err(x)); }).then(function () { busy = false; var b = $('lgo'); if (b) b.disabled = false; });
   };
+  HC.keep(function () { if (busy) return; lost = false; say(); show(); });
   HC.onLang(show); show();
   if (HC.me()) HC.redir('espace.html');
 })();

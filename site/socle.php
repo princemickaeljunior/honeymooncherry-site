@@ -25,7 +25,7 @@ function prive($f = '') {
     $me = realpath($d);
     if (!$me || !is_writable($me) || ($root !== '' && strpos($me . '/', rtrim($root, '/') . '/') === 0)) stop('dossier', 500);
     $d = $me;
-    foreach (['identite', 'limites'] as $s) if (!is_dir("$d/$s")) @mkdir("$d/$s", 0700);
+    foreach (['identite', 'limites', 'codes'] as $s) if (!is_dir("$d/$s")) @mkdir("$d/$s", 0700);
   }
   return $f === '' ? $d : "$d/$f";
 }
@@ -122,7 +122,9 @@ function modeles() { $b = modeles_base(); foreach (lire_json('modeles.json') as 
 function lien($type, $mail, $l) { $j = google(U_AUTH . ':sendOobCode', 'POST', ['requestType' => $type, 'email' => $mail, 'returnOobLink' => true], [200, 400]); $x = (string)($j['oobLink'] ?? ''); return $x === '' ? '' : preg_replace('/([?&])lang=[^&]*/', '$1lang=' . $l, $x . (strpos($x, 'lang=') ? '' : '&lang=' . $l)); }
 function poste($to, $cle, $lang, $v) {
   $l = $lang === 'fr' ? 'fr' : 'en'; $m = modeles()[$cle];
-  [$objet, $html, $txt] = mail_fait($m[$l], $l, $v, $m[2]);
+  /* le bouton ouvre le bon espace : membre ou modèle */
+  $u = $m[2] === 'espace.html' ? 'espace.html#' . (($v['type'] ?? '') === 'member' ? 'membre' : 'modele') : $m[2];
+  [$objet, $html, $txt] = mail_fait($m[$l], $l, $v, $u);
   if (!filter_var($to, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n<>]/', $to)) return 'adresse';
   $cfg = @include dirname(__DIR__, 2) . '/hm-mail-config.php'; $pass = is_array($cfg) ? (string)($cfg['password'] ?? '') : '';
   if ($pass === '' || $pass === 'TON_MOT_DE_PASSE') return 'boite';
@@ -180,7 +182,7 @@ function menage() {
   $j = lire_json('menage.json'); if (($j['le'] ?? 0) > time() - 1800) return;
   ecrire('menage.json', json_encode(['le' => time()]));
   foreach (glob(prive('identite/*.bin')) ?: [] as $f) if (filemtime($f) < time() - 30 * 86400) @unlink($f);
-  foreach (glob(prive('limites/*')) ?: [] as $f) if (filemtime($f) < time() - 7200) @unlink($f);
+  foreach (array_merge(glob(prive('limites/*')) ?: [], glob(prive('codes/*')) ?: []) as $f) if (filemtime($f) < time() - 7200) @unlink($f);
   $l = (string)lire('journal.jsonl'); $k = array_filter(explode("\n", $l), fn($x) => $x !== '' && strtotime(json_decode($x, true)['le'] ?? 'now') > time() - 365 * 86400);
   if ($l !== '' && count($k) !== substr_count($l, "\n")) ecrire('journal.jsonl', implode("\n", $k) . "\n");
   if (!cle()) return;

@@ -114,8 +114,8 @@
     return '<div class="g2">' + input('name', cr ? t(['Creator name', 'Nom de créateur']) : t(['Username', 'Pseudo']), cr ? t(['Your public name', 'Votre nom public']) : t(['Lucas75', 'Lucas75']), 'text', 'username') + input('mail', t(['Email', 'E-mail']), t(['Your email', 'Votre e-mail']), 'email', 'email') +
       (cr ? input('land', t(['Country', 'Pays']), t(['Your country', 'Votre pays']), 'text', 'country-name') + input('tel', t(['Phone (optional)', 'Téléphone (facultatif)']), t(['Your number', 'Votre numéro']), 'tel', 'tel') : '') +
       input('pw', t(['Password', 'Mot de passe']), t(['12 characters minimum', '12 caractères minimum']), 'password', 'new-password') + input('pw2', t(['Confirm password', 'Confirmez le mot de passe']), t(['Same password', 'Le même mot de passe']), 'password', 'new-password') + '</div>' +
-      '<div class="hp9" aria-hidden="true"><label>Website<input type="text" id="site9" tabindex="-1" autocomplete="off"></label></div><label class="ck2"><input type="checkbox" id="c1"><span>' + t(C1).replace('{a}', '<a href="../index.html?es=0#legal-cgu" target="_blank" rel="noopener">').replace('{b}', '<a href="../index.html?es=0#legal-privacy" target="_blank" rel="noopener">').replace(/\{\/\}/g, '</a>') + '</span></label>' +
-      '<label class="ck2"><input type="checkbox" id="c2"><span>' + t(C2) + '</span></label>';
+      '<div class="hp9" aria-hidden="true"><label>Website<input type="text" id="site9" tabindex="-1" autocomplete="off"></label></div><label class="ck2"><input type="checkbox" id="c1"' + (A.c1 ? ' checked' : '') + '><span>' + t(C1).replace('{a}', '<a href="../index.html?es=0#legal-cgu" target="_blank" rel="noopener">').replace('{b}', '<a href="../index.html?es=0#legal-privacy" target="_blank" rel="noopener">').replace(/\{\/\}/g, '</a>') + '</span></label>' +
+      '<label class="ck2"><input type="checkbox" id="c2"' + (A.c2 ? ' checked' : '') + '><span>' + t(C2) + '</span></label>';
   }
   function draw(dir) {
     var cr = kind === 'creator', last = step === 5, q = Q[kind][step];
@@ -160,7 +160,7 @@
     return q.l.every(function (l, i) { return (A[q.id + i] || []).length; }) ? null : q.l.length > 1 ? ['Choose at least one answer in each list.', 'Choisissez au moins une réponse dans chaque liste.'] : ['Choose an answer.', 'Choisissez une réponse.'];
   }
   box.addEventListener('input', function (e) {
-    var x = e.target; if (step === 6) return; say();
+    var x = e.target; if (step > 5) return; if (x.id === 'c1' || x.id === 'c2') A[x.id] = x.checked; say();
     if (x.dataset.a) { A[x.dataset.a] = x.value; if (H[x.dataset.a]) typed(x.dataset.a); return; }
     if (!x.name) return;
     var q = Q[kind][step], i = +x.name.slice(q.id.length), l = q.l[i], j = +x.value, g = [].slice.call(box.querySelectorAll('[name="' + x.name + '"]'));
@@ -181,7 +181,7 @@
   }
   function create() {
     var b = box.querySelector('.nx .n'), p = box.querySelector('.nx .p'); busy = true; b.disabled = p.disabled = true; b.textContent = t(['Creating your account...', 'Création du compte...']); say();
-    HC.compte.create(kind, { name: A.name.trim(), mail: A.mail.trim(), pw: A.pw, land: (A.land || '').trim().slice(0, 60), tel: (A.tel || '').trim().slice(0, 30), birth: { d: +A.bd, m: +A.bm, y: +A.by }, answers: answers(), texts: [t(C1).replace(/\{[^}]*\}/g, ''), t(C2)] })
+    return HC.compte.create(kind, { preuve: A.preuve, name: A.name.trim(), mail: A.mail.trim(), pw: A.pw, land: (A.land || '').trim().slice(0, 60), tel: (A.tel || '').trim().slice(0, 30), birth: { d: +A.bd, m: +A.bm, y: +A.by }, answers: answers(), texts: [t(C1).replace(/\{[^}]*\}/g, ''), t(C2)] })
       .then(function () { A = {}; busy = false; if (kind === 'creator') ident(); else HC.go('espace.html'); }, function (e) { busy = false; b.disabled = p.disabled = false; b.textContent = t(['Create my account', 'Créer mon compte']); say(HC.compte.err(e)); });
   }
   function next() { if (busy) return; var e = check(); if (e) { say(e); return; } if (step === 5) { last(); return; } step++; draw(1); }
@@ -190,13 +190,19 @@
     if (document.getElementById('site9').value) { say(['Something went wrong. Try again.', 'Une erreur est survenue. Réessayez.']); return; }
     var b = box.querySelector('.nx .n'), w = b.textContent; busy = true; b.disabled = true; b.textContent = t(['Checking...', 'Vérification...']);
     await Promise.all([ask('name'), ask('mail'), stolen()]); busy = false; b.disabled = false; b.textContent = w;
-    var e = check(); if (e) { say(e); ['name', 'mail', 'pw'].forEach(live); return; } create();
+    var e = check(); if (e) { say(e); ['name', 'mail', 'pw'].forEach(live); return; }
+    if (A.preuve && A.pour === val('mail')) { create(); return; } verify();
+  }
+  /* l'e-mail est vérifié d'abord ; le compte est créé seulement si le code est bon */
+  function verify() {
+    step = 5.5; box.innerHTML = '<div class="wz"><div class="k">' + (kind === 'creator' ? t(['Creator sign-up', 'Inscription créateur']) : t(['Member sign-up', 'Inscription membre'])) + '</div><div class="pr" aria-hidden="true">' + bar() + '</div><div class="sl"></div></div>'; box.scrollTop = 0;
+    redraw = HC.code(box.querySelector('.sl'), { mail: A.mail.trim(), nom: A.name.trim() }, function (p) { A.preuve = p; A.pour = val('mail'); step = 5; draw(0); return create(); }, function () { step = 5; draw(-1); });
   }
   box.addEventListener('focusout', function (e) { var k = e.target.dataset && e.target.dataset.a; if (step === 5 && H[k] && A[k]) { T[k] = 1; live(k); if (k === 'pw') stolen().then(function () { live('pw'); }); } });
-  box.addEventListener('click', function (e) { if (busy || step === 6) return; var d = e.target.closest('[data-idee]'); if (d) { e.preventDefault(); A.name = d.textContent; box.querySelector('[data-a=name]').value = A.name; typed('name'); return; } if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
-  box.addEventListener('keydown', function (e) { if (step !== 6 && e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
-  function start() { if (busy) return; T = {}; S = {}; kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
-  HC.onLang(function () { if (step === 6) { if (redraw) redraw(); } else if (!busy) draw(0); });
+  box.addEventListener('click', function (e) { if (busy || step > 5) return; var d = e.target.closest('[data-idee]'); if (d) { e.preventDefault(); A.name = d.textContent; box.querySelector('[data-a=name]').value = A.name; typed('name'); return; } if (e.target.closest('.lo button')) { HC.go('connexion.html#' + (kind === 'creator' ? 'modele' : 'membre')); return; } var b = e.target.closest('.nx button'); if (!b) return; if (b.className === 'p') { step--; draw(-1); } else next(); });
+  box.addEventListener('keydown', function (e) { if (step < 6 && step !== 5.5 && e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) { e.preventDefault(); next(); } });
+  function start() { if (busy) return; redraw = null; T = {}; S = {}; kind = location.hash === '#creator' ? 'creator' : 'member'; step = 0; A = {}; draw(0); }
+  HC.onLang(function () { if (step > 5) { if (redraw) redraw(); } else if (!busy) draw(0); });
   HC.keep(start); start();
   /* dates sur ordinateur : même liste, mais fluide ; sur téléphone, la roulette du téléphone reste */
   (function () {

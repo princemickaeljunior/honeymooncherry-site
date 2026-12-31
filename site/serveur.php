@@ -26,6 +26,23 @@ function action($d) {
     foreach ([$b . random_int(20, 98), $b . '_' . random_int(20, 98), $b . date('Y'), $b . random_int(100, 999), $b . '.' . random_int(100, 999)] as $n) if (count($o) < 3 && !in_array($n, $o, true) && !$pris($n)) $o[] = $n;
     return ['libre' => false, 'idees' => $o];
   }
+  /* e-mail vérifié AVANT de créer le compte : un code à 6 chiffres, 15 minutes, 5 essais */
+  if ($a === 'code' || $a === 'codeok') {
+    $to = strtolower(txt($d['mail'] ?? '', 200)); if (!filter_var($to, FILTER_VALIDATE_EMAIL)) stop('demande');
+    $f = 'codes/' . hash('sha256', $to); $ip = $_SERVER['REMOTE_ADDR'] ?? ''; $l = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en';
+    if ($a === 'code') {
+      limite('ci-' . $ip, 12); limite('cm-' . $to, 5); limite('ctous', 400);
+      if (empty($d['deja']) && !empty(google(U_AUTH . ':lookup', 'POST', ['email' => [$to]])['users'])) stop('pris', 409);
+      $c = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+      ecrire($f, json_encode(['h' => password_hash($c, PASSWORD_DEFAULT), 'fin' => time() + 900, 'n' => 0]));
+      $m = poste($to, 'code', $l, ['nom' => txt($d['nom'] ?? '', 20), 'code' => $c]); if ($m !== true) stop('mail_' . $m, 502); return ['mail' => true];
+    }
+    limite('co-' . $ip, 60); $j = lire_json($f);
+    if (empty($j['h']) || $j['fin'] < time()) stop('code_fini'); if ($j['n'] >= 5) stop('code_trop', 429);
+    $j['n']++; ecrire($f, json_encode($j));
+    if (!password_verify(preg_replace('/\D/', '', (string)($d['code'] ?? '')), $j['h'])) stop('code_faux');
+    $k = bin2hex(random_bytes(24)); ecrire($f, json_encode(['ok' => hash('sha256', $k), 'fin' => time() + 3600])); return ['preuve' => $k];
+  }
   if ($a === 'oubli') { /* sans connexion : la réponse ne dit jamais si l'e-mail existe */
     $to = strtolower(txt($d['mail'] ?? '', 200)); if (!filter_var($to, FILTER_VALIDATE_EMAIL)) stop('demande');
     limite('oi-' . ($_SERVER['REMOTE_ADDR'] ?? ''), 10); limite('om-' . $to, 3);
@@ -35,8 +52,12 @@ function action($d) {
   $u = qui($d['t'] ?? ''); $uid = $u['uid']; $lang = ($d['lang'] ?? '') === 'fr' ? 'fr' : 'en'; $nom = txt($d['nom'] ?? '', 20);
 
   /* ---------- la personne connectée ---------- */
-  if ($a === 'bienvenue') { limite("bv-$uid", 1); return mail_info(poste($u['email'], 'bienvenue', $lang, ['nom' => $nom])); }
-  if ($a === 'confirmer') { limite("cf-$uid", 3); $x = lien('VERIFY_EMAIL', $u['email'], $lang); if (!$x) stop('compte'); return mail_info(poste($u['email'], 'confirme', $lang, ['nom' => $nom, 'lien' => $x])); }
+  if ($a === 'bienvenue') { limite("bv-$uid", 1); return mail_info(poste($u['email'], 'bienvenue', $lang, ['nom' => $nom, 'type' => 'member'])); }
+  if ($a === 'prouve') { /* le code était bon : l'e-mail du compte est marqué comme confirmé */
+    $f = 'codes/' . hash('sha256', strtolower($u['email'])); $j = lire_json($f);
+    if (empty($j['ok']) || $j['fin'] < time() || !hash_equals($j['ok'], hash('sha256', (string)($d['preuve'] ?? '')))) stop('code_fini');
+    google(U_AUTH . ':update', 'POST', ['localId' => $uid, 'emailVerified' => true]); @unlink(prive($f)); return [];
+  }
   if ($a === 'etat') return photos($uid);
   if ($a === 'photo') {
     limite("ph-$uid", 20);
@@ -89,7 +110,7 @@ function action($d) {
     $k = (string)($d['k'] ?? ''); $l = $lang; $b = modeles(); if (!isset($b[$k])) stop('demande');
     $m = $b[$k][$l]; if (isset($d['m']) && is_array($d['m'])) { $m = [txt($d['m'][0] ?? '', 150), txt($d['m'][1] ?? '', 150), txt($d['m'][2] ?? '', 4000), txt($d['m'][3] ?? '', 60)]; if ($m[0] === '' || $m[1] === '' || $m[2] === '') stop('vide'); }
     if ($a === 'modele') { $s = lire_json('modeles.json'); $s[$k][$l] = $m; ecrire('modeles.json', json_encode($s, JSON_UNESCAPED_UNICODE)); return []; }
-    $ex = ['nom' => 'Prénom', 'motif' => $l === 'fr' ? 'le motif choisi' : 'the chosen reason', 'mot' => $l === 'fr' ? 'Ton mot personnel, si tu en ajoutes un.' : 'Your personal note, if you add one.', 'date' => jour(time() + 7 * 86400, $l)];
+    $ex = ['nom' => 'Prénom', 'motif' => $l === 'fr' ? 'le motif choisi' : 'the chosen reason', 'mot' => $l === 'fr' ? 'Ton mot personnel, si tu en ajoutes un.' : 'Your personal note, if you add one.', 'date' => jour(time() + 7 * 86400, $l), 'code' => $k === 'code' ? '482913' : ''];
     foreach (['nom', 'motif', 'mot'] as $z) if (isset($d[$z])) $ex[$z] = txt($d[$z], 4000);
     [$ob, $html] = mail_fait($m, $l, $ex, $b[$k][2]); return ['objet' => $ob, 'html' => $html];
   }
@@ -125,7 +146,7 @@ function action($d) {
     change($id, ['status' => 'pause', 'before' => $avant, 'until' => utc($end), 'why' => $v['motif']]); journal('suspendu', ['uid' => $id, 'motif' => $v['motif'], 'jours' => $n]);
     return mail_info(poste($to, 'suspendu', $l, $v + ['date' => jour($end, $l)]));
   }
-  if ($a === 'reactiver') { change($id, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]); journal('reactive', ['uid' => $id]); return mail_info(poste($to, 'reactive', $l, $v)); }
+  if ($a === 'reactiver') { change($id, ['status' => $f['before'] ?? 'ok', 'until' => null, 'why' => null]); journal('reactive', ['uid' => $id]); return mail_info(poste($to, 'reactive', $l, $v + ['type' => $f['type'] ?? ''])); }
   stop('demande');
 }
 

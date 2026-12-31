@@ -1,6 +1,6 @@
 <?php
 /* HoneymoonCherry — modèles d'e-mails (français et anglais), au style du site.
-   Mots remplacés tout seuls : {nom} {motif} {mot} {date}. Le directeur peut changer les textes depuis son tableau de bord. */
+   Mots remplacés tout seuls : {nom} {motif} {mot} {date} {code}. Le directeur peut changer les textes depuis son tableau de bord. */
 if (!defined('HC')) { http_response_code(404); exit; }
 
 const SLOGAN = ['fr' => 'Soyez plus qu’un follower.', 'en' => 'Be more than a follower.'];
@@ -12,9 +12,9 @@ function modeles_base() {
     'bienvenue' => ['Bienvenue', 'Membre · juste après l’inscription', 'espace.html',
       'fr' => ['Bienvenue sur HoneymoonCherry', 'Bienvenue, {nom} !', "Votre compte membre est prêt.\n\nVos créateurs préférés annoncent leurs lives ici. Suivez-les pour ne jamais rater le prochain.", 'Ouvrir mon espace'],
       'en' => ['Welcome to HoneymoonCherry', 'Welcome, {nom}!', "Your member account is ready.\n\nYour favourite creators announce their lives here. Follow them and never miss the next one.", 'Open my space']],
-    'confirme' => ['Confirmer l’e-mail', 'Tous · juste après l’inscription', 'lien',
-      'fr' => ['Confirmez votre e-mail', 'Confirmez votre e-mail, {nom}', "Plus qu’un clic. Appuyez sur le bouton pour confirmer que cette adresse est bien la vôtre.\n\nVous n’avez pas créé de compte ? Ignorez cet e-mail.", 'Confirmer mon e-mail'],
-      'en' => ['Confirm your email', 'Confirm your email, {nom}', "Just one tap left. Use the button to confirm that this address is yours.\n\nYou did not create an account? Ignore this email.", 'Confirm my email']],
+    'code' => ['Code de confirmation', 'Tous · avant de créer le compte', '',
+      'fr' => ['{code} est votre code HoneymoonCherry', 'Confirmez votre e-mail', "Bonjour {nom},\n\nVoici votre code. Écrivez-le sur la page d’inscription\u{00A0}:\n\n{code}\n\nIl est valable 15 minutes. Ne le donnez à personne. Vous n’avez rien demandé\u{00A0}? Ignorez cet e-mail.", ''],
+      'en' => ['{code} is your HoneymoonCherry code', 'Confirm your email', "Hello {nom},\n\nHere is your code. Enter it on the sign-up page:\n\n{code}\n\nIt is valid for 15 minutes. Never share it. You did not ask for this? Ignore this email.", '']],
     'oubli' => ['Mot de passe oublié', 'Tous · quand la personne le demande', 'lien',
       'fr' => ['Changez votre mot de passe', 'Un nouveau mot de passe', "Bonjour,\n\nVous avez demandé à changer votre mot de passe. Appuyez sur le bouton pour en choisir un nouveau.\n\nCe n’était pas vous ? Ignorez cet e-mail, votre mot de passe ne change pas.", 'Choisir un mot de passe'],
       'en' => ['Change your password', 'A new password', "Hello,\n\nYou asked to change your password. Use the button to choose a new one.\n\nThis wasn’t you? Ignore this email, your password stays the same.", 'Choose a password']],
@@ -54,11 +54,12 @@ function modeles_base() {
 /* construit [objet, html, texte] */
 function mail_fait($m, $lang, $v, $lien) {
   $rep = function ($s) use ($v) {
-    foreach (['nom', 'motif', 'mot', 'date'] as $k) $s = str_replace('{' . $k . '}', (string)($v[$k] ?? ''), $s);
+    foreach (['nom', 'motif', 'mot', 'date', 'code'] as $k) $s = str_replace('{' . $k . '}', (string)($v[$k] ?? ''), $s);
     return $s;
   };
   $h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
   [$objet, $titre, $texte, $bouton] = $m;
+  if (!empty($v['code']) && strpos($texte, '{code}') === false) $texte .= "\n\n{code}"; /* le code ne peut pas être oublié */
   $url = $lien === 'lien' ? (string)($v['lien'] ?? SITE) : SITE . $lien; /* confirmation et mot de passe : lien personnel */
   $objet = trim(str_replace(["\r", "\n"], ' ', $rep($objet))); $titre = $rep($titre);
   $para = array_values(array_filter(array_map('trim', preg_split('/\n\s*\n/', str_replace("\r", '', $rep($texte)))), 'strlen'));
@@ -69,7 +70,8 @@ function mail_fait($m, $lang, $v, $lien) {
   $F = "font-family:Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
   $p = '';
   foreach ($para as $x) {
-    if (preg_match('/^(Motif|Reason)\s*:/u', $x)) $p .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td bgcolor="#1d1440" style="' . $F . 'padding:14px 18px;border-left:4px solid #a43bf0;border-radius:10px;background:#1d1440;color:#ffffff;font-size:16px;line-height:24px;font-weight:600">' . nl2br($h($x)) . '</td></tr></table>';
+    if (preg_match('/^\d{6}$/', $x)) $p .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td align="center" bgcolor="#1d1440" style="' . $F . 'padding:20px 10px;border:1px solid #6a35d8;border-radius:16px;background:#1d1440;color:#ffffff;font-size:38px;line-height:44px;font-weight:700;letter-spacing:9px">' . $x . '</td></tr></table>';
+    elseif (preg_match('/^(Motif|Reason)\s*:/u', $x)) $p .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td bgcolor="#1d1440" style="' . $F . 'padding:14px 18px;border-left:4px solid #a43bf0;border-radius:10px;background:#1d1440;color:#ffffff;font-size:16px;line-height:24px;font-weight:600">' . nl2br($h($x)) . '</td></tr></table>';
     else $p .= '<p style="' . $F . 'margin:0 0 18px;color:#d9d2ec;font-size:16px;line-height:26px">' . nl2br($h($x)) . '</p>';
   }
   if ($bouton !== '' && $lien !== '') $p .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 26px"><tr><td align="center" bgcolor="#5b1fe8" style="border-radius:99px;background:linear-gradient(90deg,#4a17e0,#8a2af2)"><a href="' . $h($url) . '" style="' . $F . 'display:block;padding:16px 24px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">' . $h($bouton) . '</a></td></tr></table>';

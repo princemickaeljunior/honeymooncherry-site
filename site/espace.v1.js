@@ -3,7 +3,7 @@
    RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste.
    RÈGLE OBLIGATOIRE : forcer la mise à jour à chaque livraison (?v= de tous les fichiers modifiés). */
 (function () {
-  var t = HC.t, box = document.getElementById('esp'), ph = null;
+  var t = HC.t, box = document.getElementById('esp'), ph = null, cod = null;
   var MO = [['January', 'janvier'], ['February', 'février'], ['March', 'mars'], ['April', 'avril'], ['May', 'mai'], ['June', 'juin'], ['July', 'juillet'], ['August', 'août'], ['September', 'septembre'], ['October', 'octobre'], ['November', 'novembre'], ['December', 'décembre']];
   var IC = function (d, w) { return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var TXT = {
@@ -26,7 +26,11 @@
     document.getElementById('out').onclick = function () { this.disabled = true; HC.compte.logout().then(function () { HC.go('index.html'); }); };
     if (!m.bye) document.getElementById('bye').onclick = leave;
     var mid = document.getElementById('mid');
-    if (m.bye) {
+    if (m.mail === false) {
+      if (!cod) cod = {}; if (cod.el && cod.el.isConnected) return;
+      var w = cod.el = document.createElement('div'); mid.appendChild(w);
+      cod.draw = HC.code(w, { mail: m.email, nom: m.name, deja: 1, auto: !cod.sent }, function (p) { return HC.compte.prove(m.type, p).then(function () { draw(); }); }); cod.sent = 1;
+    } else if (m.bye) {
       mid.innerHTML = '<div class="wt"><h2>' + t(['Your account will be deleted on ' + date(m.bye), 'Votre compte sera supprimé le ' + date(m.bye)]) + '</h2><p>' + t(['Your profile is hidden until then. Changed your mind? You can cancel.', 'Votre profil est caché jusque-là. Vous avez changé d’avis\u00a0? Vous pouvez annuler.']) + '</p><button type="button" class="s1" id="stay">' + t(['Keep my account', 'Garder mon compte']) + '</button><div class="er" role="alert"></div></div>';
       document.getElementById('stay').onclick = function () { var b = this; b.disabled = true; HC.compte.api('rester').then(function () { m.bye = 0; HC.setMe(m); draw(); }, function (e) { b.disabled = false; mid.querySelector('.er').textContent = t(HC.compte.err(e)); }); };
     } else if (cr && m.status === 'wait' && ph && !(ph.piece && ph.selfie)) HC.identite(mid, function () { ph = { piece: true, selfie: true }; draw(); }, ph);
@@ -55,7 +59,7 @@
   }
 
   HC.onLang(draw); draw();
-  var k = HC.me() && HC.me().type === 'member' ? '#membre' : '#modele';
+  var k = (HC.me() ? HC.me().type === 'member' : location.hash === '#membre') ? '#membre' : '#modele'; /* le lien des e-mails dit quel espace ouvrir */
   HC.compte.check().then(function (m) {
     if (!box.isConnected) return; if (!m) { HC.redir('connexion.html' + k); return; }
     if (m.type !== 'creator' || m.status !== 'wait') { draw(); return; }

@@ -5,7 +5,7 @@
 (function () {
   if (HC.compte) return;
   var LOG = 'https://hm-connexions.honeymoon-official.workers.dev';
-  var EQUIPE = ['jellyjolly@outlook.com', 'princeprojet@outlook.com']; /* comptes de l'équipe : jamais utilisés comme membre ou créateur */
+  var EQUIPE = ['moudilouprincerungis@outlook.com', 'princeprojet@outlook.com']; /* comptes de l'équipe : jamais utilisés comme membre ou créateur */
   var NET = ['Can’t connect. Check your internet connection and try again.', 'Connexion impossible. Vérifiez votre connexion internet et réessayez.'];
   var BAD = ['Wrong email, username or password.', 'E-mail, pseudo ou mot de passe incorrect.'];
   var ctx = null;
@@ -61,7 +61,7 @@
     var due = o.status === 'pause' && f.until && f.until.toDate ? f.until.toDate() : null;
     if (due && due > new Date()) throw { hc: ['Your account is suspended until ' + due.toLocaleDateString('en-GB') + '. Reason: ' + (f.why || '-') + '.', 'Votre compte est suspendu jusqu’au ' + due.toLocaleDateString('fr-FR') + '. Motif\u00a0: ' + (f.why || '-') + '.'] };
     if (o.status === 'pause') o.status = f.before || 'ok';
-    return { bye: f && f.bye && f.bye.due && f.bye.due.toDate ? f.bye.due.toDate().getTime() : 0, type: k, uid: u.uid, name: o.name, status: o.status, birth: f && f.birth ? { d: f.birth.d, m: f.birth.m } : null };
+    return { mail: !f || !!u.emailVerified, email: u.email, bye: f && f.bye && f.bye.due && f.bye.due.toDate ? f.bye.due.toDate().getTime() : 0, type: k, uid: u.uid, name: o.name, status: o.status, birth: f && f.birth ? { d: f.birth.d, m: f.birth.m } : null };
   }
   /* journal de connexion : même enregistrement que l'ancien site, une fois par session */
   function journal(k, u) {
@@ -86,8 +86,10 @@
       if (!r.ok || !j.customToken) throw { hc: ['Username login is not responding. Use your email.', 'La connexion par pseudo ne répond pas. Utilisez votre e-mail.'] };
       cred = await s.auth.signInWithCustomToken(j.customToken);
     } else {
-      if (EQUIPE.indexOf(id.toLowerCase()) >= 0) throw { hc: BAD };
       cred = await s.auth.signInWithEmailAndPassword(id, pw);
+    }
+    if (EQUIPE.indexOf(String(cred.user.email).toLowerCase()) >= 0) { /* bon mot de passe, mais compte de l'équipe */
+      await s.auth.signOut().catch(function () {}); throw { hc: ['This is a team account. Open the dashboard, or sign up with another email.', 'C’est un compte de l’équipe. Ouvrez le tableau de bord, ou inscrivez-vous avec un autre e-mail.'] };
     }
     return enter(k, cred.user);
   }
@@ -110,8 +112,7 @@
     } catch (e) { await u.delete().catch(function (x) { console.error('annulation', x); }); throw e; }
     u.updateProfile({ displayName: a.name }).catch(function () {});
     var x = await enter(k, u);
-    /* e-mail de confirmation au style du site ; si le serveur ne répond pas, celui de Firebase part à la place */
-    api('confirmer').then(function (r) { if (!r.mail) throw { code: r.mailErr }; }).catch(function (e) { console.warn('e-mail', e); u.sendEmailVerification().catch(function (z) { console.error('e-mail', z); }); });
+    await prove(k, a.preuve).catch(function (e) { console.error('e-mail', e); });
     if (k === 'member') api('bienvenue').catch(function (e) { console.warn('e-mail', e); });
     return x;
   }
@@ -125,6 +126,35 @@
     if (!j.ok) { console.warn('serveur', a, j.err); throw { err: j.err, code: j.err }; }
     return j;
   }
+  /* le code reçu par e-mail était bon : l'e-mail du compte est confirmé */
+  async function prove(k, p) {
+    await api('prouve', { preuve: p }); var u = side(k).auth.currentUser, m = HC.me(); m.mail = true; HC.setMe(m);
+    await u.reload(); await u.getIdToken(true);
+  }
+  /* page « Vérifiez votre e-mail » : o = { mail, nom, deja } ; done(preuve) quand le code est bon */
+  HC.code = function (el, o, done, back) {
+    var t = HC.t, v = '', busy = false, left = 0, tm = null, msg = null, $ = function (q) { return el.querySelector(q); };
+    var E = { code_faux: ['Wrong code. Check the email and try again.', 'Code incorrect. Regardez l’e-mail et réessayez.'], code_fini: ['This code has expired. Ask for a new one.', 'Ce code n’est plus valable. Demandez-en un nouveau.'], code_trop: ['Too many attempts. Ask for a new code.', 'Trop d’essais. Demandez un nouveau code.'], trop: ['Too many requests. Try again in one hour.', 'Trop de demandes. Réessayez dans une heure.'], pris: ['An account already exists with this email.', 'Un compte existe déjà avec cet e-mail.'] };
+    var say = function (p, ok) { msg = p ? [p, ok] : null; var z = $('.er'); if (z) { z.textContent = p ? t(p) : ''; z.className = 'er' + (ok ? ' ok' : ''); } };
+    var call = function (d) { return fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ mail: o.mail, nom: o.nom, deja: o.deja ? 1 : 0, lang: HC.lang() }, d)) }).then(function (r) { return r.json(); }, function () { throw { m: NET }; }).then(function (j) { if (!j.ok) throw { m: E[j.err] || ['The email could not be sent. Try again in a few minutes.', 'L’e-mail n’a pas pu partir. Réessayez dans quelques minutes.'] }; return j; }); };
+    function tick() { var b = $('[data-re]'); if (!b) { clearInterval(tm); return; } b.disabled = left > 0; b.textContent = t(['Send a new code', 'Renvoyer un code']) + (left > 0 ? ' (' + left + ')' : ''); if (left <= 0) clearInterval(tm); left--; }
+    function send(first) { if (busy) return; busy = true; say(first ? ['Sending the code...', 'Envoi du code...'] : null, true); left = 45; clearInterval(tm); tm = setInterval(tick, 1000); tick(); call({ a: 'code' }).then(function () { busy = false; say(first ? null : ['A new code has been sent.', 'Un nouveau code est parti.'], true); }, function (e) { busy = false; left = 0; tick(); say(e.m); }); }
+    function ok() {
+      if (busy) return; v = $('input').value.replace(/\D/g, ''); if (v.length !== 6) { say(['Enter the 6 digits.', 'Écrivez les 6 chiffres.']); return; }
+      busy = true; $('.go').disabled = true; say(['Checking...', 'Vérification...'], true);
+      call({ a: 'codeok', code: v }).then(function (j) { return Promise.resolve(done(j.preuve)).catch(function (x) { throw { m: HC.compte.err(x) }; }); }).then(function () { busy = false; clearInterval(tm); }, function (e) { busy = false; if ($('.go')) { $('.go').disabled = false; $('input').value = v = ''; $('input').focus(); } say(e.m); });
+    }
+    function draw() {
+      el.innerHTML = '<div class="vf" style="width:100%"><h1 tabindex="-1">' + t(['Check your email', 'Vérifiez votre e-mail']) + '</h1><p>' + t(['We sent a 6-digit code to', 'Nous avons envoyé un code à 6 chiffres à']) + ' <b style="color:#fff;overflow-wrap:anywhere"></b>. ' + t(['Look in your spam folder too.', 'Regardez aussi dans vos spams.']) + '</p><form novalidate><label class="f"><span>' + t(['Your code', 'Votre code']) + '</span><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="height:64px;text-align:center;font-size:30px;font-weight:650;letter-spacing:.32em"></label><div class="er" role="alert" style="text-align:center"></div><button type="submit" class="go">' + t(['Confirm', 'Confirmer']) + '</button></form><p class="lo" style="margin:18px 0 0"><button type="button" data-re></button>' + (back ? ' · <button type="button" data-bk>' + t(['Change my email', 'Changer mon e-mail']) + '</button>' : '') + '</p></div>';
+      $('p b').textContent = o.mail; $('input').value = v; if (msg) say(msg[0], msg[1]); tick();
+      $('input').oninput = function () { v = this.value = this.value.replace(/\D/g, '').slice(0, 6); if (msg && !msg[1]) say(); if (v.length === 6) ok(); };
+      $('form').onsubmit = function (e) { e.preventDefault(); ok(); };
+      $('[data-re]').onclick = function () { send(); }; if (back) $('[data-bk]').onclick = function (e) { e.stopPropagation(); if (!busy) { clearInterval(tm); back(); } };
+    }
+    draw(); if (o.auto !== false) send(true); $('input').focus({ preventScroll: true });
+    return draw;
+  };
+
   /* supprimer son compte : le mot de passe est redemandé */
   async function leave(pw, why, text) {
     var m = HC.me(), u = side(m.type).auth.currentUser;
@@ -135,7 +165,7 @@
   }
 
   HC.compte = {
-    api: api, leave: leave,
+    api: api, leave: leave, prove: prove,
     err: err, login: login, create: create,
     forgot: function (k, m) { return fetch('serveur.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'oubli', mail: m, lang: HC.lang() }) }).then(function (r) { return r.json(); }).then(function (r) { if (r.ok && r.mail) return; if (r.err === 'trop') throw { code: 'auth/too-many-requests' }; throw {}; }).catch(function (e) { if (e && e.code === 'auth/too-many-requests') throw e; return side(k).auth.sendPasswordResetEmail(m); }).catch(function (e) { if (e.code !== 'auth/user-not-found') throw e; }); },
     logout: function () { HC.setMe(null); return Promise.resolve().then(function () { var c = init(); return Promise.all([c.creator.auth.signOut(), c.member.auth.signOut()]); }).catch(function (e) { console.error(e); }); },

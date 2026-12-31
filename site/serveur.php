@@ -14,6 +14,7 @@ function mail_info($r) { return $r === true ? ['mail' => true] : ['mail' => fals
 function action($d) {
   $a = (string)($d['a'] ?? '');
   if ($a === 'menage') { menage(); return []; }
+  if ($a === 'visite') { visite((string)($d['p'] ?? '')); return []; }
   if ($a === 'oubli') { /* sans connexion : la réponse ne dit jamais si l'e-mail existe */
     $to = strtolower(txt($d['mail'] ?? '', 200)); if (!filter_var($to, FILTER_VALIDATE_EMAIL)) stop('demande');
     limite('oi-' . ($_SERVER['REMOTE_ADDR'] ?? ''), 10); limite('om-' . $to, 3);
@@ -70,7 +71,7 @@ function action($d) {
       }
       $p = $j['nextPageToken'] ?? '';
     } while ($p && !empty($j['users']));
-    return ['cle' => true, 'comptes' => $o];
+    return ['cle' => true, 'comptes' => $o, 'visites' => (object)(lire_json('visites.json')['jours'] ?? []), 'ventes' => lire_json('ventes.json')]; /* ventes : vide tant que la vente n'existe pas sur le site */
   }
   if ($a === 'modeles') { $o = []; foreach (modeles() as $k => $m) $o[] = ['k' => $k, 'nom' => $m[0], 'quand' => $m[1], 'fr' => $m['fr'], 'en' => $m['en']]; return ['modeles' => $o]; }
   if ($a === 'apercu' || $a === 'modele') {

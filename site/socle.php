@@ -155,6 +155,27 @@ function efface($uid, $f, $email) {
   google(U_BASE . "/hc_comptes/$uid", 'DELETE');
 }
 /* ménage automatique : départs arrivés à la date, suspensions finies, photos de plus de 30 jours, journal de plus d'un an */
+/* visiteurs : comptage anonyme. Pas de cookie, pas d'adresse gardée : une empreinte du jour, effacée le lendemain avec son code. */
+const PAGES = ['home', 'discover', 'creator-signup', 'member-signup', 'login', 'space', 'profile', 'chat'];
+function visite($page) {
+  $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+  if (!in_array($page, PAGES, true) || $ua === '' || preg_match('/bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse/i', $ua)) return;
+  $fp = @fopen(prive('visites.json'), 'c+'); if (!$fp) return; @chmod(prive('visites.json'), 0600);
+  if (flock($fp, LOCK_EX)) {
+    $j = json_decode((string)stream_get_contents($fp), true) ?: []; $jour = (new DateTime('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
+    if (($j['jour'] ?? '') !== $jour) { $j['jour'] = $jour; $j['sel'] = bin2hex(random_bytes(16)); $j['vus'] = []; }
+    $id = substr(hash_hmac('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '') . '|' . $ua, $j['sel']), 0, 16);
+    $n = $j['vus'][$id] ?? 0; $x = $j['jours'][$jour] ?? ['v' => 0, 'p' => [], 'a' => []];
+    if ($n < 200 && ($n || count($j['vus']) < 100000)) {
+      if (!$n) { $x['v']++; $k = preg_match('/ipad|tablet|android(?!.*mobile)/i', $ua) ? 'tablet' : (preg_match('/mobi|iphone|android/i', $ua) ? 'phone' : 'computer'); $x['a'][$k] = ($x['a'][$k] ?? 0) + 1; }
+      $x['p'][$page] = ($x['p'][$page] ?? 0) + 1; $j['vus'][$id] = $n + 1; $j['jours'][$jour] = $x;
+      if (count($j['jours']) > 400) { ksort($j['jours']); $j['jours'] = array_slice($j['jours'], -400, null, true); }
+      ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($j));
+    }
+    flock($fp, LOCK_UN);
+  }
+  fclose($fp);
+}
 function menage() {
   $j = lire_json('menage.json'); if (($j['le'] ?? 0) > time() - 1800) return;
   ecrire('menage.json', json_encode(['le' => time()]));

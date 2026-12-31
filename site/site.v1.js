@@ -74,7 +74,7 @@ var HC = (function () {
         if (now) document.body.dataset.espace = now; else delete document.body.dataset.espace;
         mark(); menu(false); draw();
         code.forEach(function (c) { var s = document.createElement('script'); s.textContent = c; document.body.appendChild(s); s.remove(); });
-        document.querySelector('main').scrollTop = back && back.y || 0;
+        document.querySelector('main').scrollTop = back && back.y || 0; seen();
       });
     }).catch(function () { location.href = u.href; });
   }
@@ -100,7 +100,13 @@ var HC = (function () {
     m.onclick = function () { go(me ? 'espace.html' : 'connexion.html#membre'); };
   }
   function setMe(x) { me = x; try { if (x) sessionStorage.setItem('hc_me', JSON.stringify(x)); else sessionStorage.removeItem('hc_me'); } catch (e) {} acc(); mark(); }
-  acc(); mark();
+  /* visiteurs : une page ouverte = un simple comptage anonyme (sauf l'appareil du directeur) */
+  function seen() {
+    var f = file(location), h = location.hash, p = /espace\./.test(f) ? 'space' : /connexion/.test(f) ? 'login' : /inscription/.test(f) ? (h === '#creator' ? 'creator-signup' : 'member-signup') : /[?&]d=1/.test(location.search) ? 'discover' : 'home';
+    try { if (localStorage.getItem('hc_dir')) return; } catch (e) {}
+    fetch('serveur.php', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'visite', p: p }) }).catch(function () {});
+  }
+  acc(); mark(); seen();
   small.addEventListener('change', function () { menu(false); });
   small.addEventListener('change', draw);
   draw();

@@ -12,6 +12,9 @@ var HC = (function () {
     emo: ['Model space', 'Espace modèle'],
     fgt: ['Forgot password?', 'Mot de passe oublié\u00a0?'],
     following: ['Following', 'Suivis'],
+    h1a: ['Bring your followers.', 'Amenez vos followers.'],
+    h1b: ['Meet them live.', 'Retrouvez-les en live.'],
+    h1c: ['Announce your lives here and bring back your followers from your other networks and platforms.', 'Annoncez vos lives ici et ramenez vos followers de vos autres réseaux et plateformes.'],
     home: ['Home', 'Accueil'],
     join: ['Join our community!', 'Rejoignez notre communauté\u00a0!'],
     lgh: ['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.'],
@@ -31,9 +34,11 @@ var HC = (function () {
     reels: ['Reels', 'Reels'],
     slg: ['Be more than a follower', 'Soyez plus qu’un follower'],
     slogan: ['Bring your followers. Meet them live.', 'Amenez vos followers. Retrouvez-les en live.'],
+    stc: ['Creators’ stories', 'Stories des créateurs'],
     v_createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'],
     v_membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'],
-    v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.']
+    v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.'],
+    vpl: ['See more', 'Voir plus']
   };
   var L = 'en', cb = [], small = matchMedia('(max-width:700px)');
   try { if (localStorage.getItem('hc_lang') === 'fr') L = 'fr'; } catch (e) {}
@@ -124,8 +129,19 @@ var HC = (function () {
     fetch('serveur.php', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: 'visite', p: p }) }).catch(function () {});
   }
   acc(); mark(); seen();
+  /* Publier : choisir photo, vidéo, reel ou story, puis la même fenêtre que dans Mon espace */
+  function publier(k) {
+    var C = HC.contenu; if (!C || C.needs(0, ['You need an account to publish.', 'Il faut un compte pour publier.'])) return; if (me.status !== 'ok' || me.bye || me.mail === false) { go('espace.html'); return; }
+    var A = [['p', 'p', ['Photo', 'Photo']], ['v', 'tv', ['Video', 'Vidéo']], ['r', 'r', ['Reel', 'Reel']], ['s', 's', ['Story (24 hours)', 'Story (24 heures)']]].filter(function (x) { return !k || x[0] === k; });
+    var g = C.dlg('<h2 style="margin-bottom:14px">' + t(['Publish', 'Publier']) + '</h2>' + A.map(function (x) { return '<label class="vrw" style="position:relative">' + C.S(C.P[x[1]], 22) + '<span>' + t(x[2]) + '</span><input type="file" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer" accept="' + (x[0] === 'p' ? 'image/*' : x[0] === 's' ? 'image/*,video/*' : 'video/*') + '" data-k="' + x[0] + '"></label>'; }).join('') + (k ? '' : '<button type="button" class="vrw" data-tx>' + C.S(C.P.ed, 22) + '<span>' + t(['Text', 'Texte']) + '</span></button>') + C.QT()), fini = function () { delete C.memo.moi; C.memo.home = C.memo.une = null; if (HC.publie) HC.publie(); C.toast(['Published.', 'Publié.']); if (cur === 'espace.html' && keep) keep(); };
+    var b = g.querySelector('[data-tx]'); if (b) b.onclick = function () {
+      g.close(); var d = C.dlg('<h2>' + t(['New post', 'Nouvelle publication']) + '</h2><form><label class="f" style="margin-top:16px"><textarea rows="5" maxlength="500" placeholder="' + t(['What do you want to say?', 'Que voulez-vous dire ?']) + '" aria-label="' + t(['Your text', 'Votre texte']) + '"></textarea></label><div class="er" role="alert"></div><button type="submit" class="go" style="margin-top:14px">' + t(['Publish', 'Publier']) + '</button></form>' + C.QT()), a = d.querySelector('textarea'); a.focus();
+      d.querySelector('form').onsubmit = function (e) { e.preventDefault(); var o = d.querySelector('.go'), x = a.value.trim(); if (!x) { d.querySelector('.er').textContent = t(['Write something first.', 'Écrivez d’abord quelque chose.']); return; } o.disabled = true; HC.compte.api('texte', { txt: x }).then(function () { d.close(); fini(); }, function (z) { o.disabled = false; d.querySelector('.er').textContent = C.err(z); }); };
+    };
+    g.addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], z = e.target.dataset.k; if (!f) return; g.close(); C.compose(z, f, fini); });
+  }
   small.addEventListener('change', function () { menu(false); });
   small.addEventListener('change', draw);
   draw();
-  return { keep: function (f) { keep = f; }, t: t, onLang: function (f) { cb.push(f); }, go: go, redir: function (h) { history.replaceState({}, '', h); return go(h, {}); }, lang: function () { return L; }, me: function () { return me; }, setMe: setMe }; /* HC.go : ouvrir une page */
+  return { mark: function () { mark(); }, publier: function (k) { publier(k); }, keep: function (f) { keep = f; }, t: t, onLang: function (f) { cb.push(f); }, go: go, redir: function (h) { history.replaceState({}, '', h); return go(h, {}); }, lang: function () { return L; }, me: function () { return me; }, setMe: setMe }; /* HC.go : ouvrir une page */
 })();

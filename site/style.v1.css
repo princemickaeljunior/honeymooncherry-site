@@ -594,3 +594,28 @@ main .zqma>.ac-fi{container-type:size}
 .zqma .ac-sw.ac-sw button:after,.zqma .ac-sw.ac-sw .on:after{display:none}
 /* hero : plus de bouton Discover */
 .zqma .ac-he>.ac-bt.oui{display:none!important}
+/* ordinateur : « Go creator » et « Join the fans » toujours dans le hero */
+@media(min-width:701px){.zqma[data-me="1"] .ac-he .ac-vi.non{display:flex}}
+/* cartes des profils : toutes au même modèle */
+.zqma .ac-c0 .ac-ph{height:calc(100% - 132px)}.zqma .ac-c0 .ac-ph em{padding:0 8px;text-align:center}
+.zqma .ac-c0 .ac-a{justify-content:space-around}
+@media(min-width:701px){.zqma .ac-c0 .ac-ph{height:calc(100% - 142px)}}
+/* chat live : les lives annoncés à l'entrée */
+#cht .hcl8{flex:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 10px;border-bottom:1px solid #28204e}#cht .hcl8::-webkit-scrollbar{display:none}#cht .hcl8[hidden]{display:none}
+#cht .hcl8 .hcl9{flex:none;display:flex;align-items:center;gap:8px;height:auto;padding:5px 12px 5px 5px;border:1px solid #ffffff55;border-radius:99px;background:transparent!important;box-shadow:none;color:#fff;text-decoration:none}
+#cht .hcl9 .av{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none}#cht .hcl9 .av>*{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font-style:normal}
+#cht .hcl9 b{display:block;font-size:12.5px;line-height:15px;font-weight:600;color:#fff}#cht .hcl9 small{display:block;font-size:11px;line-height:14px;color:#cdb8ff}#cht .hcl9.on{border-color:#ff4f86}#cht .hcl9.on small{color:#ff8fae}
+/* hero : logos des plateformes plus grands sur ordinateur */
+@media(min-width:701px){.zqma .ac-fl .ac-bx{height:46px}.zqma .ac-rs{width:132px;height:46px;background-size:116px auto;border-radius:16px}.zqma .ac-fl{max-width:420px}}
+/* chat live : photos, reels et vidéos des créateurs */
+#cht .hcg8[hidden]{display:none}
+#cht .hcgt{margin:0 0 6px;font-size:12.5px;font-weight:600;color:#cdb8ff}
+#cht .hcg9{position:relative;flex:none;display:block;padding:0;border:1px solid #ffffff33;border-radius:12px;overflow:hidden;background:#1a0d3a;cursor:pointer}
+#cht .hcg9 img{display:block;width:100%;height:100%;object-fit:cover}
+#cht .hcg9 b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;background:linear-gradient(transparent,#000c);font-size:10.5px;font-weight:600;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cht .hcg9 .pl9{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);fill:#fff}#cht .hcg9 .du9{position:absolute;right:5px;top:5px;padding:0 5px;border-radius:5px;background:#000a;font-size:10px;color:#fff}
+#cht .hcg9 .lk9{display:grid;place-items:center;height:100%;color:#cdb8ff}
+@media(max-width:700px){#cht .hcg8{flex:none;padding:8px 12px 10px;border-bottom:1px solid #28204e}#cht .hcgl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#cht .hcgl::-webkit-scrollbar{display:none}#cht .hcg9{width:74px;height:100px}}
+@media(min-width:701px){#cht{position:relative}#cht .hcg8{position:absolute;right:0;bottom:0;width:224px;padding:12px 14px;border-left:1px solid #28204e;overflow-y:auto;scrollbar-width:thin}
+#cht .hcgl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cht .hcg9{height:128px}
+#cht.hcgon .co7,#cht.hcgon .zft9{margin-right:224px}}

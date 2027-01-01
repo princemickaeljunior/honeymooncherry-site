@@ -16,7 +16,7 @@ var HC = (function () {
     gfa: ['Join the fans', 'Rejoindre les fans'],
     following: ['Following', 'Suivis'],
     h1a: ['Bring your <em>followers</em>', 'Amenez vos <em>followers</em>'],
-    h1b: ['Meet them live or on stream.', 'Retrouvez-les en live ou en stream.'],
+    h1b: ['Meet them live and chat in the live chat.', 'Retrouvez-les en live et sur le chat live.'],
     home: ['Home', 'Accueil'],
     join: ['Join our community!', 'Rejoignez notre communauté\u00a0!'],
     lgh: ['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.'],
@@ -43,7 +43,7 @@ var HC = (function () {
     v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.'],
     vls: ['Live or stream', 'Live ou stream'],
     vpl: ['See more', 'Voir plus'],
-    vre: ['Your networks', 'Vos réseaux']
+    vre: ['Your platforms', 'Vos plateformes']
   };
   var L = 'en', cb = [], small = matchMedia('(max-width:700px)');
   try { if (localStorage.getItem('hc_lang') === 'fr') L = 'fr'; } catch (e) {}

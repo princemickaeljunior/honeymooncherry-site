@@ -451,7 +451,7 @@ nav :is(a,button){border-radius:14px!important}
 @media(max-width:700px){.st,.st.h{margin-left:0;margin-right:0;padding-left:10px;padding-right:10px}.tb{margin-left:10px;margin-right:10px}.gd,.gp,.pn,.lv{padding-left:10px;padding-right:10px}}
 /* le haut de chaque page reste immobile, seul le contenu défile */
 main:has(>.co7),main:has(.co7),main:has(.mi7){display:flex;flex-direction:column;overflow:hidden;scrollbar-gutter:auto}
-main:has(.co7)>:is(#esp,#pro,#cht),main:has(.mi7)>:is(#esp,#pro,#cht){flex:1;min-height:0;display:flex;flex-direction:column}
+main:has(.co7)>:is(#esp,#pro,#cht,#leg),main:has(.mi7)>:is(#esp,#pro,#cht,#leg){flex:1;min-height:0;display:flex;flex-direction:column}
 .fx{flex:none;position:relative;padding:0 18px 12px}.fx .tb{margin:0}
 .co7{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 @media(hover:hover) and (pointer:fine){.co7{scrollbar-gutter:stable;margin-right:3px}.co7::-webkit-scrollbar{width:10px}.co7::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid #080814;background:#5b2fc0}.co7::-webkit-scrollbar-track{border-radius:9px;background:#ffffff0a}.co7 :is(.gd,.gp,.pn,.g6){padding-right:5px!important}}
@@ -475,3 +475,8 @@ main.in:has(.co8){overflow:hidden;padding:0}.in .lgn:has(.co8){display:flex;flex
 /* slogan sous le logo */
 .sl0{display:block;white-space:nowrap;font-weight:500;letter-spacing:0;color:#d8b8ff;-webkit-text-fill-color:#d8b8ff;font-size:12.5px;line-height:16px;margin-top:3px}
 @media(max-width:700px){.tp .lm{position:relative;transform:translateY(-6px)}.tp .lm .sl0{position:absolute;left:1px;top:calc(100% - 1px);margin:0;font-size:10.5px;line-height:12px}}
+
+/* pages légales */
+.lg9{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin:14px 10px 10px;position:relative;z-index:1}.lg9 a{padding:5px 0;color:#a79fc4;font-size:12.5px;text-decoration:none}.lg9 a:hover{color:#fff;text-decoration:underline}
+.lt7{max-width:780px;padding:4px 0 40px;font-size:16px;line-height:1.6;color:#d3cce6}.lt7 .mj7{margin:0 0 6px;font-size:13.5px;color:#a79fc4}.lt7 h2{margin:26px 0 8px;font-size:18.5px;font-weight:650;color:#fff}.lt7 section p{margin:0 0 9px}.lt7 ul{margin:0 0 10px;padding-left:20px;list-style:disc}.lt7 li{margin:0 0 5px}.lt7 a{color:#cda6ff;overflow-wrap:anywhere}
+@media(max-width:700px){.lg9{justify-content:flex-start;margin:18px 20px 10px;gap:4px 16px}.lg9 a{font-size:14px;padding:8px 0}}

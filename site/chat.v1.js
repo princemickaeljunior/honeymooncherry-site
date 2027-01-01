@@ -10,15 +10,19 @@
     if (m.muet) { var d = m.muet >= 60 ? m.muet / 60 + ' h' : m.muet + ' min'; return '<p class="zsy9">' + t(['{n} can’t write for ' + d, '{n} ne peut plus écrire pendant ' + d]).replace('{n}', esc(m.nom)) + '</p>'; }
     var l = /^#live:(.{1,20})$/.exec(m.txt), s = l ? esc(t(['I am live now on ' + l[1] + '!', 'Je suis en live sur ' + l[1] + '\u00a0!'])) : esc(m.txt), a = C.link(m.nom), x = m.m;
     return '<article class="zm9 ' + (m.type === 'creator' ? 'zcr' : '') + '"><a class="av" href="' + a + '" aria-label="' + esc(m.nom) + '">' + C.av(m) + '</a><div class="zbu9"><div class="ztp9"><b>' + esc(m.nom) + '</b><em>' + C.role(m) + '</em><small>' + time(m) + '</small>' + C.dots('data-d9="' + m.n + '"') + '</div>' + (s ? '<p>' + s + '</p>' : '') + (l ? '<a class="zgo9" href="' + a + '&t=l">' + t(['Open the live', 'Ouvrir le live']) + '</a>' : '') +
-      (x ? '<button type="button" class="zph9' + (x.src ? '' : ' flou') + '" data-see="' + m.n + '">' + (x.src ? '<img alt="' + (x.film ? t(['Video', 'Vidéo']) : 'Photo') + '" src="' + esc(x.vig) + '" loading="lazy">' : '<span class="lk9">' + S(P.lo, 24) + t(['Log in to see', 'Connectez-vous pour voir']) + '</span>') + (x.film && x.src ? '<span class="pl9">' + S(P.tv, 34) + '</span><span class="du9">' + C.min(x.sec) + '</span>' : '') + '</button>' : '') + '</div></article>';
+      (x ? '<button type="button" class="hcp9" data-see="' + m.n + '">' + S(x.film ? VC : P.p, 14) + (x.film ? t(['posted a video ↑', 'a publié une vidéo ↑']) : t(['posted a photo ↑', 'a publié une photo ↑'])) + '</button>' : '') + '</div></article>';
   }
-  function list(low) { var z = box.querySelector('.co7'); if (!z) return; var b = low || z.scrollHeight - z.scrollTop - z.clientHeight < 120, y = z.scrollTop; z.innerHTML = '<div class="zms9">' + (ms.length ? ms.map(one).join('') : '<p class="zsy9">' + t(['No message yet. Say hello!', 'Pas encore de message. Dites bonjour\u00a0!']) + '</p>') + '</div>'; z.scrollTop = b ? z.scrollHeight : y; gal(); }
+  function list(low) { var z = box.querySelector('.co7'); if (!z) return; var b = low || z.scrollHeight - z.scrollTop - z.clientHeight < 120, y = z.scrollTop; z.innerHTML = '<div class="zms9">' + (ms.length ? ms.map(one).join('') : '<p class="zsy9">' + t(['No message yet. Say hello!', 'Pas encore de message. Dites bonjour\u00a0!']) + '</p>') + '</div>'; gal(); z.scrollTop = b ? z.scrollHeight : y; }
+  /* la bande du haut défile toute seule (pause quand on la touche ou la survole) */
+  var AUTO = null, hold = 0;
+  function roll() { clearInterval(AUTO); AUTO = setInterval(function () { var r = box.querySelector('.hcgl'); if (!box.isConnected) { clearInterval(AUTO); return; } if (!r || hold || D.hidden || r.scrollWidth <= r.clientWidth + 2) return; if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 1) r.scrollLeft = 0; else r.scrollLeft += 1; }, 35); }
   /* photos, reels et vidéos des créateurs : colonne à droite sur ordinateur, bande en haut sur mobile */
   function gal() {
     var c = box.querySelector('.co7'); if (!c || !ms) return; var z = box.querySelector('.hcg8'); if (!z) { z = D.createElement('div'); z.className = 'hcg8'; c.before(z); }
     var l = ms.filter(function (m) { return m.m; }).reverse(); box.classList.toggle('hcgon', !!l.length); z.hidden = !l.length; if (!l.length) return;
     z.innerHTML = '<p class="hcgt">' + t(['Photos, reels & videos', 'Photos, reels et vidéos']) + '</p><div class="hcgl">' + l.map(function (m) { var x = m.m; return '<button type="button" class="hcg9' + (x.src ? '' : ' flou') + '" data-see="' + m.n + '">' + (x.src ? '<img alt="" src="' + esc(x.vig) + '" loading="lazy">' : '<span class="lk9">' + S(P.lo, 20) + '</span>') + (x.film ? '<span class="pl9">' + S(P.tv, 22) + '</span><span class="du9">' + C.min(x.sec) + '</span>' : '') + '<b>' + esc(m.nom) + '</b></button>'; }).join('') + '</div>';
-    if (matchMedia('(min-width:701px)').matches) z.style.top = c.offsetTop + 'px'; else z.style.top = '';
+    var rl = z.querySelector('.hcgl'), stop = function () { hold = 1; clearTimeout(rl.tm); }, go = function () { clearTimeout(rl.tm); rl.tm = setTimeout(function () { hold = 0; }, 2500); };
+    rl.addEventListener('pointerenter', stop); rl.addEventListener('pointerdown', stop); rl.addEventListener('pointerleave', go); rl.addEventListener('pointerup', go); rl.addEventListener('touchend', go, { passive: true }); if (!AUTO) roll();
   }
   function foot() {
     var f = box.querySelector('.zft9'), i = f.querySelector('input'), val = i ? i.value : '', foc = i && D.activeElement === i; if (!me()) { f.innerHTML = '<button type="button" class="go" data-in>' + t(['Log in to write', 'Connectez-vous pour écrire']) + '</button>'; return; }
@@ -28,7 +32,7 @@
   }
   function frame() {
     box.innerHTML = '<div class="fx zch9"><button type="button" class="zbk9" data-back aria-label="' + t(['Back', 'Retour']) + '">' + S(P.bk, 22) + '</button><div><h1>' + t(['Live chat', 'Chat live']) + '</h1><p>' + t(['Creators announce their lives here. Chat with your community here.', 'Les créateurs annoncent leurs lives ici. Discutez avec votre communauté ici.']) + '</p></div></div><div class="co7" role="log" tabindex="-1"><p class="vd">' + t(['Loading...', 'Chargement...']) + '</p></div><div class="zft9"></div>';
-    foot(); if (ms) list(1); lives();
+    foot(); lives(); if (ms) list(1);
   }
   /* à l'entrée du chat : les lives annoncés par les créateurs (en live maintenant, ou prochain live) */
   var LV = null;
@@ -36,7 +40,7 @@
     var d = box.querySelector('.zch9'); if (!d) return; var z = box.querySelector('.hcl8'); if (!z) { z = D.createElement('div'); z.className = 'hcl8'; d.after(z); }
     var quand = function (at) { var c = C.court(at); return HC.lang() === 'fr' ? c.slice(0, 3).toLowerCase() + '.' + c.slice(3) : c; };
     var paint = function () { var l = (LV || []).filter(function (y) { return y.live && (y.live.on || y.live.at); }).sort(function (a, b) { return (b.live.on - a.live.on) || (a.live.at - b.live.at); });
-      z.hidden = !l.length; z.innerHTML = l.map(function (y) { var on = y.live.on, h = C.link(y.nom); return '<a class="hcl9' + (on ? ' on' : '') + '" href="' + (on ? h + '&t=l' : h) + '"><span class="av">' + C.av(y) + '</span><span><b>' + esc(y.nom) + '</b><small>' + (on ? t(['Live now · Join', 'En live · Rejoindre']) : 'Live ' + quand(y.live.at)) + '</small></span></a>'; }).join(''); };
+      var c7 = box.querySelector('.co7'), low = c7 && c7.scrollHeight - c7.scrollTop - c7.clientHeight < 40; z.hidden = !l.length; z.innerHTML = l.map(function (y) { var on = y.live.on, h = C.link(y.nom); return '<a class="hcl9' + (on ? ' on' : '') + '" href="' + (on ? h + '&t=l' : h) + '"><span class="av">' + C.av(y) + '</span><span><b>' + esc(y.nom) + '</b><small>' + (on ? t(['Live now · Join', 'En live · Rejoindre']) : 'Live ' + quand(y.live.at)) + '</small></span></a>'; }).join(''); if (low && c7) c7.scrollTop = c7.scrollHeight; };
     paint(); C.read('accueil', { tab: 'une' }).then(function (r) { LV = r.ronds || []; if (box.isConnected) paint(); }, function () {});
   }
   function take(r, low) { if (r.pareil) return; var old = mut, f = !ms; ms = r.ms; v = r.v; mut = r.muet; M.chat = { ms: ms, v: v, mut: mut, qui: me() && me().uid }; if (!box.isConnected || !box.querySelector('.co7')) return; list(low || f); if (old !== mut) foot(); }

@@ -77,11 +77,21 @@
     if (q.value) q.value = ''; M.une = M.une && M.une.pour === (moi().uid || '') ? M.une : null; if (M.une) R = M.une.r; if (!M.cote) M.cote = 'creator';
     function heure(s) { var m = Math.max(1, Math.floor((Date.now() / 1000 - s) / 60)), j = Math.floor(m / 1440); return m < 60 ? m + ' min' : j ? t([j + ' d', j + ' j']) : Math.floor(m / 60) + ' h'; }
     var vides = function (n, f) { return new Array(n + 1).join(f); }; /* pendant le chargement */
-    /* ronds : tous pareils, chacun ouvre la page de la personne */
-    function rond(y) { return '<a class="ac-o" href="' + C.link(y.nom) + '"><span>' + C.av(y) + '</span><b><span>' + esc(y.nom) + '</span>' + CK() + '</b></a>'; }
+    /* ronds = les reels du côté choisi (Creators ou Members), à l'horizontale.
+       créatrice : en live → LIVE + « Join the live » (clic = son live) ; sinon son prochain live ; clic = son dernier reel ; pas de reel → sa page.
+       membre : clic = son reel en plein écran. */
+    var RO = [], FI = function () { return $('.ac-fi'); };
+    function rond(x, i) {
+      var y = x.qui, c = x.c, l = y.live, on = !!(l && l.on), h = C.link(y.nom), cr = y.type === 'creator';
+      var sub = cr ? (on ? t(['Join the live', 'Rejoindre le live']) : l && l.at ? 'Live ' + quand(l.at) : '') : c ? '▶ ' + C.min(c.sec).replace(/^0/, '') : '';
+      return '<a class="ac-o' + (on ? ' ac-ol' : c ? '' : ' ac-og') + '" href="' + (on ? h + '&t=l' : c ? h + '&c=' + c.id : h) + '"' + (c && !on ? ' data-o="' + i + '"' : '') + '><span>' + C.av(y) + (on ? '<em class="ac-lb">LIVE</em>' : '') + '</span><b><span>' + esc(y.nom) + '</span>' + (cr ? CK() : '') + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>';
+    }
     function ronds() {
-      var l = R ? R.ronds : [];
-      $('.ac-rd').innerHTML = l.map(rond).join(''); $('.ac-ro').hidden = !l.length; $('.ac-nx').hidden = $('.ac-rd').scrollWidth <= $('.ac-rd').clientWidth + 2;
+      var k = M.cote, vu = {}, rd = $('.ac-rd');
+      if (!R) RO = []; else if (k === 'creator') RO = R.ronds.map(function (y) { var r = null; R.reels.creator.some(function (x) { if (x.qui.uid === y.uid) { r = x.c; return true; } }); return { qui: y, c: r }; });
+      else RO = R.reels.member.filter(function (x) { if (vu[x.qui.uid]) return false; vu[x.qui.uid] = 1; return true; }).map(function (x) { return { qui: x.qui, c: x.c }; });
+      rd.innerHTML = RO.length ? RO.map(rond).join('') : '<p class="ac-rv">' + (k === 'creator' ? t(['The first creators are coming soon.', 'Les premières créatrices arrivent bientôt.']) : t(['The first members’ reels are coming soon.', 'Les premiers reels des membres arrivent bientôt.'])) + '</p>';
+      $('.ac-ro').hidden = !R; rd.scrollLeft = 0; $('.ac-nx').hidden = rd.scrollWidth <= rd.clientWidth + 2;
     }
     function reels(k) {
       var l = R && R.reels[k], x0 = $('[data-rl=' + k + ']'); x0.parentNode.classList.toggle('vi', !!R && !l.length); /* rien encore : seulement la barre, avec « À venir » */
@@ -91,7 +101,15 @@
     var POUCE = '<path fill="#fff" stroke="none" d="M1 10h5v12H1zM8 21V10l5-9c2 0 3 1.500 2.600 3.500L15 8h6c1.500 0 2.300 1.300 2 2.700l-2 8.300c-.3 1.200-1.300 2-2.500 2z"/>';
     var MONDE = '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 3 3.500 6 3.500 9.500s-.5 6.500-3.500 9.500c-3-3-3.500-6-3.500-9.500s.5-6.500 3.500-9.500z"/>';
     var quand = function (at) { var c = C.court(at); return HC.lang() === 'fr' ? c.slice(0, 3).toLowerCase() + '.' + c.slice(3) : c; };
+    function pub0(x, i) { /* personne sans publication (ou compte fermé) : sa carte quand même */
+      var h = C.link(x.qui.nom), n = esc(x.qui.nom), l = x.qui.live, z = x.ferme;
+      return '<article class="ac-c ac-c0" data-i="' + i + '"><a class="ac-ph" href="' + h + '" aria-label="' + n + '"><span class="ac-pa">' + C.av(x.qui) + '</span><em>' + (z === 'prive' ? t(['Private account', 'Compte privé']) : z === 'compte' ? t(['Log in to see', 'Connectez-vous pour voir']) : z === 'age' ? t(['Adults only', 'Réservé aux adultes']) : z ? t(['Nothing to see', 'Rien à voir']) : t(['No post yet', 'Pas encore de publication'])) + '</em></a>' +
+        '<div class="ac-b"><div class="ac-q"><a href="' + h + '" aria-hidden="true" tabindex="-1">' + C.av(x.qui) + '</a><div><b><span>@' + n + '</span>' + (x.qui.type === 'creator' ? CK() : '') + '</b><small>' + C.role(x.qui) + '</small></div></div>' +
+        (l ? '<a class="ac-l' + (l.on ? ' on' : l.at ? '' : ' no') + '" href="' + h + '&t=l">' + S(LI, 15) + (l.on ? t(['Live now', 'En live']) : l.at ? 'Live ' + quand(l.at) : t(['No live yet', 'Pas de live'])) + '</a>' : '<span class="ac-l"></span>') +
+        (C.isMe(x.qui) ? '<a class="ac-s did" href="espace.html">' + t(['My space', 'Mon espace']) + '</a>' : '<button type="button" class="ac-s' + (x.suivi ? ' did' : '') + '" data-fo>' + C.folt(x) + '</button>') + '</div><i></i></article>';
+    }
     function pub(x, i) {
+      if (!x.c) return pub0(x, i);
       var c = x.c, l = x.qui.live, h = C.link(x.qui.nom), v = h + '&c=' + c.id, n = esc(x.qui.nom);
       return '<article class="ac-c" data-i="' + i + '"><a class="ac-ph" href="' + h + '" aria-label="' + n + '">' + (c.k === 't' ? '<p><span>' + esc(c.txt) + '</span></p>' : '<img alt="" loading="lazy" decoding="async" src="' + esc(c.film ? c.vig : c.src) + '">') + '</a><button type="button" class="ac-op" data-op aria-haspopup="menu" aria-label="' + t(['Options', 'Options']) + '">' + S('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4.500"/>', 20) + '</button>' +
         '<div class="ac-b"><div class="ac-q"><a href="' + h + '" aria-hidden="true" tabindex="-1">' + C.av(x.qui) + '</a><div><b><span>@' + n + '</span>' + (x.qui.type === 'creator' ? CK() : '') + '</b><small>' + heure(c.le) + ' · ' + S(x.qui.prive ? C.P.lo : MONDE, 12) + '</small></div></div>' +
@@ -103,8 +121,8 @@
       var k = M.cote, f = R && R.fil[k]; Z.querySelectorAll('[data-w]').forEach(function (b) { var o = b.dataset.w === k; b.className = o ? 'on' : ''; b.setAttribute('aria-pressed', o); });
       $('.ac-fi').innerHTML = !f ? (M.uneb ? '<p class="ac-vd">' + esc(M.uneb) + '</p>' : '<div class="ac-gr">' + vides(4, '<span class="ac-c"></span>') + '</div>') : f.l.length ? '<div class="ac-gr">' + f.l.map(pub).join('') + '</div>' + (f.suite ? '<button type="button" class="ac-mr" data-mr>' + t(['See more', 'Voir plus']) + '</button>' : '') : '<p class="ac-vn">' + (k === 'creator' || moi().uid ? t(['Coming soon', 'À venir']) : t(['Log in to see the members’ posts.', 'Connectez-vous pour voir les publications des membres.'])) + '</p>';
     }
-    function draw() { if (!main.isConnected) return; Z.dataset.me = moi().uid ? 1 : 0; ronds(); reels('creator'); reels('member'); fil(); }
-    function load() { if (!ready) return; return C.read('accueil', { tab: 'une' }).then(function (r) { M.uneb = ''; var n = JSON.stringify([r.ronds, r.fil, r.reels]), same = n === old; old = n; M.une = { pour: moi().uid || '', r: r }; if (same && R) { M.une.r = R; return; } R = r; var y = Z.scrollTop; draw(); if (Z.isConnected) Z.scrollTop = y; }, function (e) { if (R) return; M.uneb = C.err(e); draw(); }); }
+    function draw() { if (!main.isConnected) return; Z.dataset.me = moi().uid ? 1 : 0; ronds(); fil(); }
+    function load() { if (!ready) return; return C.read('accueil', { tab: 'une' }).then(function (r) { M.uneb = ''; var n = JSON.stringify([r.ronds, r.fil, r.reels]), same = n === old; old = n; M.une = { pour: moi().uid || '', r: r }; if (same && R) { M.une.r = R; return; } R = r; var y = FI().scrollTop, x = $('.ac-rd').scrollLeft; draw(); if (Z.isConnected) { FI().scrollTop = y; $('.ac-rd').scrollLeft = x; } }, function (e) { if (R) return; M.uneb = C.err(e); draw(); }); }
     function publi(po, b) {
       var x = R.fil[M.cote].l[+po.dataset.i], c = x.c, h = po.querySelector('[data-hc]'), v = po.querySelector('[data-fv]'), txt = c.txt;
       var paint = function () { h.classList.toggle('on', !!c.moi); h.setAttribute('aria-pressed', !!c.moi); h.querySelector('span').textContent = C.num(c.aime); v.classList.toggle('sv', !!c.fav); v.setAttribute('aria-pressed', !!c.fav); var p = po.querySelector('.ac-ph p span'); if (p && c.txt !== txt) p.textContent = txt = c.txt; };
@@ -113,15 +131,20 @@
       else if ('op' in b.dataset) C.options(b, x, { paint: paint, load: load, back: function () { old = ''; load(); } });
     }
     Z.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-w],[data-mr],[data-vr],.ac-nx,a.ac-r,.ac-c button'); if (!b) return; var stop = function () { e.preventDefault(); e.stopPropagation(); history.replaceState({ y: Z.scrollTop }, ''); };
-      if (b.dataset.w) { if (b.dataset.w === M.cote) return; M.cote = b.dataset.w; var y0 = Z.scrollTop; fil(); Z.scrollTop = y0; return; }
+      var b = e.target.closest('[data-w],[data-mr],[data-vr],.ac-nx,a.ac-r,a.ac-o[data-o],.ac-c button'); if (!b) return; var stop = function () { e.preventDefault(); e.stopPropagation(); history.replaceState({ y: Z.scrollTop }, ''); };
+      if (b.dataset.w) { if (b.dataset.w === M.cote) return; M.cote = b.dataset.w; ronds(); fil(); FI().scrollTop = 0; return; }
+      if (b.dataset.o) { stop(); lecteur(RO[+b.dataset.o].c); return; }
       if (b.dataset.vr) { var p0 = moi().uid || ''; if (!M.home || M.home.pour !== p0) M.home = { pour: p0 }; M.home.who = b.dataset.vr; return; }
-      if ('mr' in b.dataset) { var kk = M.cote, f = R.fil[kk]; b.disabled = true; C.read('accueil', { tab: 'fil', r: kk, de: f.suite }).then(function (r) { f.l = f.l.concat(r.l); f.suite = r.suite; old = ''; if (kk !== M.cote || !main.isConnected) return; var y = Z.scrollTop; fil(); Z.scrollTop = y; }, function (x) { b.disabled = false; C.toast(C.err(x)); }); return; }
+      if ('mr' in b.dataset) { var kk = M.cote, f = R.fil[kk]; b.disabled = true; C.read('accueil', { tab: 'fil', r: kk, de: f.suite }).then(function (r) { f.l = f.l.concat(r.l); f.suite = r.suite; old = ''; if (kk !== M.cote || !main.isConnected) return; var y = FI().scrollTop; fil(); FI().scrollTop = y; }, function (x) { b.disabled = false; C.toast(C.err(x)); }); return; }
       var po = b.closest('.ac-c'); if (po) { publi(po, b); return; }
       if (b.classList.contains('ac-nx')) { $('.ac-rd').scrollBy({ left: 240, behavior: 'smooth' }); return; }
       if (b.dataset.r) { stop(); lecteur(R.reels[b.dataset.r][+b.dataset.i].c); }
     });
     HC.publie = function () { if (main.isConnected) load(); };
+    /* molette sur les ronds : ils défilent à l'horizontale */
+    $('.ac-rd').addEventListener('wheel', function (e) { var r = this, d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0; if (!d || r.scrollWidth <= r.clientWidth + 2) return; e.preventDefault(); r.scrollLeft += d; }, { passive: false });
+    $('.ac-rd').addEventListener('scroll', function () { var r = this; $('.ac-nx').hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2; }, { passive: true });
+    window.addEventListener('resize', function () { if (!main.isConnected) return; var r = $('.ac-rd'); $('.ac-nx').hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2; });
     q.oninput = function () { if (!main.isConnected) { q.oninput = null; return; } clearTimeout(tm); tm = setTimeout(function () { var w = q.value.trim(); if (w) HC.go('index.html?d=1&q=' + encodeURIComponent(w)); }, 300); };
     HC.onLang(draw); draw(); load(); if (!ready) HC.compte.check().then(function () { HC.compte.prete = 1; }, function () {}).then(function () { ready = 1; draw(); load(); });
   }

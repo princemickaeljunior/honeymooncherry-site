@@ -119,7 +119,7 @@
   }
   function draw(dir) {
     var cr = kind === 'creator', last = step === 5, q = Q[kind][step];
-    box.innerHTML = '<div class="wz"><div class="k">' + (cr ? t(['Creator sign-up', 'Inscription créateur']) : t(['Member sign-up', 'Inscription membre'])) + ' · ' + (last ? t(['Your account', 'Votre compte']) : t(['Question ', 'Question ']) + (step + 1) + ' / 5') + '</div>' +
+    box.innerHTML = '<div class="wz"><div class="k">' + (cr ? t(['Creator sign-up', 'Inscription créateur']) : t(['Cherry Community sign-up', 'Inscription Communauté Cherry'])) + ' · ' + (last ? t(['Your account', 'Votre compte']) : t(['Question ', 'Question ']) + (step + 1) + ' / 5') + '</div>' +
       '<div class="pr" aria-hidden="true">' + bar() + '</div>' +
       '<div class="sl' + (dir < 0 ? ' b' : '') + '"' + (dir ? '' : ' style="animation:none"') + '><h1 tabindex="-1">' + (last ? (kind === 'creator' ? t(['Create your account', 'Créez votre compte']) : t(['Last step: create your account', 'Dernière étape\u00a0: créez votre compte'])) : t(q.q)) + '</h1><p class="hi">' + (last ? t(['It’s free.', 'C’est gratuit.']) : t(q.h)) + '</p>' + (last ? form() : question(q)) + '<div class="er" role="alert"></div></div>' +
       '<div class="nx">' + (step ? '<button type="button" class="p">' + t(['Back', 'Retour']) + '</button>' : '') + '<button type="button" class="n">' + (last ? t(['Create my account', 'Créer mon compte']) : t(['Next', 'Suivant'])) + '</button></div>' +
@@ -195,7 +195,7 @@
   }
   /* l'e-mail est vérifié d'abord ; le compte est créé seulement si le code est bon */
   function verify() {
-    step = 5.5; box.innerHTML = '<div class="wz"><div class="k">' + (kind === 'creator' ? t(['Creator sign-up', 'Inscription créateur']) : t(['Member sign-up', 'Inscription membre'])) + '</div><div class="pr" aria-hidden="true">' + bar() + '</div><div class="sl"></div></div>'; box.scrollTop = 0;
+    step = 5.5; box.innerHTML = '<div class="wz"><div class="k">' + (kind === 'creator' ? t(['Creator sign-up', 'Inscription créateur']) : t(['Cherry Community sign-up', 'Inscription Communauté Cherry'])) + '</div><div class="pr" aria-hidden="true">' + bar() + '</div><div class="sl"></div></div>'; box.scrollTop = 0;
     redraw = HC.code(box.querySelector('.sl'), { mail: A.mail.trim(), nom: A.name.trim() }, function (p) { A.preuve = p; A.pour = val('mail'); step = 5; draw(0); return create(); }, function () { step = 5; draw(-1); });
   }
   box.addEventListener('focusout', function (e) { var k = e.target.dataset && e.target.dataset.a; if (step === 5 && H[k] && A[k]) { T[k] = 1; live(k); if (k === 'pw') stolen().then(function () { live('pw'); }); } });

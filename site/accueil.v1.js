@@ -30,8 +30,8 @@
   B.forEach(function (b) { b.removeAttribute('data-t'); b.className = 'ho6'; b.innerHTML = ''; });
   var st = document.createElement('div'); st.className = 'st'; st.hidden = true; Z.prepend(st);
   /* reels : ceux des créateurs et ceux des membres, chacun à part */
-  if (!M.home.who) M.home.who = 'creator'; var su = document.createElement('div'), SU = [['creator', ['Creators’ reels', 'Reels des créateurs']], ['member', ['Members’ reels', 'Reels des membres']]]; su.className = 'su7'; su.hidden = true; main.querySelector('#tabs').after(su);
-  var NONE = { createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'], membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'], creator: ['The first creators’ reels are coming soon.', 'Les premiers reels des créateurs arrivent bientôt.'], member: ['The first members’ reels are coming soon.', 'Les premiers reels des membres arrivent bientôt.'] };
+  if (!M.home.who) M.home.who = 'creator'; var su = document.createElement('div'), SU = [['creator', ['Creators’ reels', 'Reels des créateurs']], ['member', ['Community reels', 'Reels de la communauté']]]; su.className = 'su7'; su.hidden = true; main.querySelector('#tabs').after(su);
+  var NONE = { createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'], membres: ['The first Cherry members are coming soon.', 'Les premiers membres Cherry arrivent bientôt.'], creator: ['The first creators’ reels are coming soon.', 'Les premiers reels des créateurs arrivent bientôt.'], member: ['The first Cherry Community reels are coming soon.', 'Les premiers reels de la Communauté Cherry arrivent bientôt.'] };
   var CK = '<svg class="ck" viewBox="0 0 24 24" role="img" aria-label="' + t(['Verified', 'Vérifié']) + '"><path fill="#3d8bf5" d="M12 1l2.700 2.200 3.500-.3 1 3.300 3 1.800-1.100 3.300 1.100 3.400-3 1.800-1 3.300-3.500-.3L12 23l-2.700-3.500-3.500.3-1-3.300-3-1.800 1.100-3.400L1.800 8l3-1.800 1-3.300 3.500.3z"/><path d="M7.500 12l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.200"/></svg>';
   var key = function (k) { return (k === 'reels' ? 'reels:' + M.home.who : k) + '|' + word.toLowerCase(); }, href = function (x) { return C.link(x.qui.nom); };
   function card(x, i) {
@@ -90,7 +90,7 @@
       var k = M.cote, vu = {}, rd = $('.ac-rd');
       if (!R) RO = []; else if (k === 'creator') RO = R.ronds.map(function (y) { var r = null; R.reels.creator.some(function (x) { if (x.qui.uid === y.uid) { r = x.c; return true; } }); return { qui: y, c: r }; });
       else RO = R.reels.member.filter(function (x) { if (vu[x.qui.uid]) return false; vu[x.qui.uid] = 1; return true; }).map(function (x) { return { qui: x.qui, c: x.c }; });
-      rd.innerHTML = RO.length ? RO.map(rond).join('') : '<p class="ac-rv">' + (k === 'creator' ? t(['The first creators are coming soon.', 'Les premières créatrices arrivent bientôt.']) : t(['The first members’ reels are coming soon.', 'Les premiers reels des membres arrivent bientôt.'])) + '</p>';
+      rd.innerHTML = RO.length ? RO.map(rond).join('') : '<p class="ac-rv">' + (k === 'creator' ? t(['The first creators are coming soon.', 'Les premières créatrices arrivent bientôt.']) : t(['The first Cherry Community reels are coming soon.', 'Les premiers reels de la Communauté Cherry arrivent bientôt.'])) + '</p>';
       $('.ac-ro').hidden = !R; rd.scrollLeft = 0; $('.ac-nx').hidden = rd.scrollWidth <= rd.clientWidth + 2;
     }
     function reels(k) {
@@ -119,7 +119,7 @@
     }
     function fil() {
       var k = M.cote, f = R && R.fil[k]; Z.querySelectorAll('[data-w]').forEach(function (b) { var o = b.dataset.w === k; b.className = o ? 'on' : ''; b.setAttribute('aria-pressed', o); });
-      $('.ac-fi').innerHTML = !f ? (M.uneb ? '<p class="ac-vd">' + esc(M.uneb) + '</p>' : '<div class="ac-gr">' + vides(4, '<span class="ac-c"></span>') + '</div>') : f.l.length ? '<div class="ac-gr">' + f.l.map(pub).join('') + '</div>' + (f.suite ? '<button type="button" class="ac-mr" data-mr>' + t(['See more', 'Voir plus']) + '</button>' : '') : '<p class="ac-vn">' + (k === 'creator' || moi().uid ? t(['Coming soon', 'À venir']) : t(['Log in to see the members’ posts.', 'Connectez-vous pour voir les publications des membres.'])) + '</p>';
+      $('.ac-fi').innerHTML = !f ? (M.uneb ? '<p class="ac-vd">' + esc(M.uneb) + '</p>' : '<div class="ac-gr">' + vides(4, '<span class="ac-c"></span>') + '</div>') : f.l.length ? '<div class="ac-gr">' + f.l.map(pub).join('') + '</div>' + (f.suite ? '<button type="button" class="ac-mr" data-mr>' + t(['See more', 'Voir plus']) + '</button>' : '') : '<p class="ac-vn">' + (k === 'creator' || moi().uid ? t(['Coming soon', 'À venir']) : t(['Log in to see the Cherry Community posts.', 'Connectez-vous pour voir les publications de la Communauté Cherry.'])) + '</p>';
     }
     function draw() { if (!main.isConnected) return; Z.dataset.me = moi().uid ? 1 : 0; ronds(); fil(); }
     function load() { if (!ready) return; return C.read('accueil', { tab: 'une' }).then(function (r) { M.uneb = ''; var n = JSON.stringify([r.ronds, r.fil, r.reels]), same = n === old; old = n; M.une = { pour: moi().uid || '', r: r }; if (same && R) { M.une.r = R; return; } R = r; var y = FI().scrollTop, x = $('.ac-rd').scrollLeft; draw(); if (Z.isConnected) { FI().scrollTop = y; $('.ac-rd').scrollLeft = x; } }, function (e) { if (R) return; M.uneb = C.err(e); draw(); }); }

@@ -4,11 +4,11 @@
 var HC = (function () {
   var W = {
     bcm: ['Become a model', 'Devenir modèle'],
-    bm: ['Become a member', 'Devenir membre'],
+    bm: ['Cherry Community', 'Communauté Cherry'],
     creator: ['Creator', 'Créateur'],
     creators: ['Creators', 'Créateurs'],
     discover: ['Discover', 'Découvrir'],
-    eme: ['Member space', 'Espace membre'],
+    eme: ['Community space', 'Espace communauté'],
     emo: ['Model space', 'Espace modèle'],
     fgt: ['Forgot password?', 'Mot de passe oublié\u00a0?'],
     avb: ['Soon', 'À venir'],
@@ -28,18 +28,18 @@ var HC = (function () {
     lt1: ['Terms', 'Conditions'],
     lt2: ['Privacy', 'Confidentialité'],
     lt3: ['Legal notice', 'Mentions légales'],
-    member: ['Member', 'Membre'],
-    members: ['Members', 'Membres'],
+    member: ['Cherry member', 'Membre Cherry'],
+    members: ['Cherry Community', 'Communauté Cherry'],
     mysp: ['My space', 'Mon espace'],
     noacc: ['No account yet?', 'Pas encore de compte\u00a0?'],
     posts: ['Posts', 'Publications'],
     rcr: ['Creators’ reels', 'Reels créateurs'],
     reels: ['Reels', 'Reels'],
-    rme: ['Members’ reels', 'Reels membres'],
+    rme: ['Community reels', 'Reels de la communauté'],
     slg: ['Be more than a follower', 'Soyez plus qu’un follower'],
     slogan: ['Bring your followers. Meet them live.', 'Amenez vos followers. Retrouvez-les en live.'],
     v_createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'],
-    v_membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'],
+    v_membres: ['The first Cherry members are coming soon.', 'Les premiers membres Cherry arrivent bientôt.'],
     v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.'],
     vls: ['Live or stream', 'Live ou stream'],
     vpl: ['See more', 'Voir plus'],
@@ -52,7 +52,7 @@ var HC = (function () {
     document.documentElement.lang = L;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(W[e.dataset.t]); });
     document.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === L); });
-    document.getElementById('q').placeholder = t(['Search for a creator, a member...', 'Rechercher un créateur, un membre...']);
+    document.getElementById('q').placeholder = t(['Search for a creator, a Cherry member...', 'Rechercher un créateur, un membre Cherry...']);
     cb.forEach(function (f) { f(); });
     document.documentElement.className = '';
   }

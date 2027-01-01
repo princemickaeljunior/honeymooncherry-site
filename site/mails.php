@@ -10,8 +10,8 @@ const SITE = 'https://honeymooncherry.com/site/';
 function modeles_base() {
   return [
     'bienvenue' => ['Bienvenue', 'Membre · juste après l’inscription', 'espace.html',
-      'fr' => ['Bienvenue sur HoneymoonCherry', 'Bienvenue, {nom} !', "Votre compte membre est prêt.\n\nVos créateurs préférés annoncent leurs lives ici. Suivez-les pour ne jamais rater le prochain.", 'Ouvrir mon espace'],
-      'en' => ['Welcome to HoneymoonCherry', 'Welcome, {nom}!', "Your member account is ready.\n\nYour favourite creators announce their lives here. Follow them and never miss the next one.", 'Open my space']],
+      'fr' => ['Bienvenue sur HoneymoonCherry', 'Bienvenue, {nom} !', "Votre compte Communauté Cherry est prêt.\n\nVos créateurs préférés annoncent leurs lives ici. Suivez-les pour ne jamais rater le prochain.", 'Ouvrir mon espace'],
+      'en' => ['Welcome to HoneymoonCherry', 'Welcome, {nom}!', "Your Cherry Community account is ready.\n\nYour favourite creators announce their lives here. Follow them and never miss the next one.", 'Open my space']],
     'code' => ['Code de confirmation', 'Tous · avant de créer le compte', '',
       'fr' => ['{code} est votre code HoneymoonCherry', 'Confirmez votre e-mail', "Bonjour {nom},\n\nVoici votre code. Écrivez-le sur la page d’inscription\u{00A0}:\n\n{code}\n\nIl est valable 15 minutes. Ne le donnez à personne. Vous n’avez rien demandé\u{00A0}? Ignorez cet e-mail.", ''],
       'en' => ['{code} is your HoneymoonCherry code', 'Confirm your email', "Hello {nom},\n\nHere is your code. Enter it on the sign-up page:\n\n{code}\n\nIt is valid for 15 minutes. Never share it. You did not ask for this? Ignore this email.", '']],

@@ -42,10 +42,10 @@
   function ficheOf(k, u) { return side(k).db.collection('hc_comptes').doc(u.uid).get().then(function (d) { return d.exists ? d.data() : null; }, function (e) { if (e.code === 'permission-denied') return null; throw e; }); }
   async function who(k, u) {
     var db = side(k).db, f = await ficheOf(k, u), o = null;
-    if (f && f.type !== k) throw { hc: k === 'member' ? ['This is a creator account. Use the model space.', 'Ce compte est un compte créateur. Passez par l’espace modèle.'] : ['This is a member account. Use the member space.', 'Ce compte est un compte membre. Passez par l’espace membre.'] };
+    if (f && f.type !== k) throw { hc: k === 'member' ? ['This is a creator account. Use the model space.', 'Ce compte est un compte créateur. Passez par l’espace modèle.'] : ['This is a Cherry Community account. Use the community space.', 'Ce compte est un compte Communauté Cherry. Passez par l’espace communauté.'] };
     if (k === 'member') {
       var m = await db.collection('members').doc(u.uid).get(); m = m.exists ? m.data() : null;
-      if (!m && !f) throw { hc: ['No member account with this login.', 'Aucun compte membre avec cet identifiant.'] };
+      if (!m && !f) throw { hc: ['No Cherry Community account with this login.', 'Aucun compte Communauté Cherry avec cet identifiant.'] };
       var end = m && m.suspendedUntil && m.suspendedUntil.toDate ? m.suspendedUntil.toDate() : null;
       if (m && m.banned) throw { hc: ['Your account was closed.', 'Votre compte a été fermé.'] };
       if (end && end > new Date()) throw { hc: ['Your account is suspended until ' + end.toLocaleDateString('en-GB') + '.', 'Votre compte est suspendu jusqu’au ' + end.toLocaleDateString('fr-FR') + '.'] };

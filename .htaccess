@@ -1,4 +1,22 @@
-# HoneymoonCherry — v86z16 : mise à jour forcée (règle obligatoire)
+# HoneymoonCherry : le nouveau site (dossier site) s'ouvre sur honeymooncherry.com
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # anciennes adresses /site/... : vers la même page sans /site
+  RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/site/([^?\s]*\.html)?[?\s]
+  RewriteRule ^site/(.*)$ /$1 [R=302,L]
+  # accueil
+  RewriteRule ^$ /site/index.html [L]
+  # page de l'ancien site qui n'existe plus : accueil
+  RewriteCond %{REQUEST_URI} !^/(site|\.well-known)/
+  RewriteCond %{REQUEST_URI} \.html?$
+  RewriteCond %{DOCUMENT_ROOT}/site%{REQUEST_URI} !-f
+  RewriteRule ^ / [R=302,L]
+  # tout le reste vient du nouveau site
+  RewriteCond %{REQUEST_URI} !^/(site|\.well-known)/
+  RewriteRule ^(.*)$ /site/$1 [L]
+</IfModule>
+# mise à jour forcée
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|htm)$|^version\.json$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"

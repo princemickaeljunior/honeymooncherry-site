@@ -649,15 +649,5 @@ main .zqma>.ac-fi{container-type:size}
 .zqma .ac-c2 .ac-a{justify-content:space-between;margin-top:6px}.zqma .ac-c2 .ac-a span{font-size:11px}
 .zqma .ac-c2 .ac-s.ac-s{margin-top:7px}
 @media(min-width:701px){.zqma .ac-c2 .ac-in{padding:10px 11px 11px}}
-/* accueil ordinateur (m194) : Creators à gauche, Cherry Community à droite, chaque côté défile seul */
-.zqma .ac-dx{display:none}
-@media(min-width:1024px){
-main .zqma .ac-ro,main .zqma .ac-sw,main .zqma>.ac-fi{display:none!important}
-.zqma .ac-dx{flex:1 1 auto;min-height:0;display:flex;gap:0;margin:8px -18px 0}
-.zqma .ac-dc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:0 18px}.zqma .ac-dc+.ac-dc{border-left:1px solid #ffffff1a}
-.zqma .ac-dt{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:34px;font-size:16px;font-weight:600;color:#fff;text-shadow:0 0 8px #fff,0 0 20px #ffffffaa}.zqma .ac-dt svg.ac-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff)}
-.zqma .ac-ro2{flex:none;position:relative;display:flex;padding:6px 0 8px}.zqma .ac-ro2 .ac-rd{padding:0 6px}.zqma .ac-ro2 .ac-o{width:64px}.zqma .ac-ro2 .ac-o>span{width:52px;height:52px}.zqma .ac-ro2 .ac-o>span>:is(img,i){width:44px;height:44px}.zqma .ac-ro2 .ac-o b{font-size:11px;line-height:14px}.zqma .ac-ro2 .ac-o small{font-size:9.5px}
-.zqma .ac-dg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px 0 22px;container-type:size}.zqma .ac-dg::-webkit-scrollbar{display:none}
-.zqma .ac-dg .ac-gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.zqma .ac-dg .ac-vn,.zqma .ac-dg .ac-vd{margin-top:20px}
-}
+/* accueil ordinateur (m195 A) : 2 profils par ligne sous la barre Creators / Cherry Community */
+@media(min-width:1024px){.zqma .ac-gr.ac-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -118,7 +118,14 @@ function action($d) {
 
   /* signalements : « rien à signaler », ou retirer le contenu (la personne reçoit le motif) */
   $sig = !empty($d['sig']) ? sig_un($d['sig']) : null;
-  if ($a === 'sig_rien') { if (!$sig) stop('demande'); sig_rien($sig); journal('signalement rien', ['sig' => $sig['id']]); return []; }
+  if ($a === 'sig_rien') { /* m198 : la personne qui a signalé reçoit un e-mail « rien n'enfreint les règles » */
+    if (!$sig) stop('demande'); sig_rien($sig); journal('signalement rien', ['sig' => $sig['id']]);
+    $de = (string)($sig['de'] ?? ''); if (!uid_ok($de)) return [];
+    try { $r = google(U_AUTH . ':lookup', 'POST', ['localId' => [$de]]); } catch (Throwable $e) { return ['mail' => false, 'mailErr' => 'envoi']; }
+    $to = strtolower($r['users'][0]['email'] ?? ''); if ($to === '') return [];
+    try { $f = fiche($de); } catch (Throwable $e) { $f = null; } $l = ($f['lang'] ?? 'fr') === 'en' ? 'en' : 'fr';
+    return mail_info(poste($to, 'rien', $l, ['nom' => ($f['name'] ?? '') ?: ($r['users'][0]['displayName'] ?? ''), 'motif' => '', 'mot' => '']));
+  }
   $id = $sig ? $sig['contre'] : ($d['uid'] ?? ''); if (!uid_ok($id)) stop('demande');
   if ($a === 'image') { $s = photo_lit($id, ($d['q'] ?? '') === 'selfie' ? 'selfie' : 'piece'); if (!$s) stop('photos', 404); journal('identite vue', ['uid' => $id]); return ['img' => base64_encode($s)]; }
 

@@ -651,3 +651,10 @@ main .zqma>.ac-fi{container-type:size}
 @media(min-width:701px){.zqma .ac-c2 .ac-in{padding:10px 11px 11px}}
 /* accueil ordinateur (m195 A) : 2 profils par ligne sous la barre Creators / Cherry Community */
 @media(min-width:1024px){.zqma .ac-gr.ac-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* paramètres › règles (m197) */
+.ru9{display:block;margin:0 0 8px;padding:10px 14px;border:1px solid #ffffff26;border-radius:12px;font-size:14px;line-height:20px}
+.ru9 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}.ru9 summary::-webkit-details-marker{display:none}.ru9 summary:after{content:"+";font-weight:400}.ru9[open] summary:after{content:"−"}
+.ru9 ol{margin:8px 0 2px;padding-left:20px;color:#e6dcff}.ru9 li{margin:3px 0}
+.ru9.k{border-color:#ff8fae88;background:#ff4f8610;padding:12px 14px}.ru9.k>b{color:#ff9fd0;font-size:15px}.ru9.k.m{border-color:#9fe8a888;background:#9fe8a810}.ru9.k.m>b{color:#9fe8a8}
+.ru9.k .bn9,.ru9l{display:inline-flex;align-items:center;margin-top:8px;padding:0 16px;height:34px;border:1px solid #fff;border-radius:99px;background:transparent;color:#fff;font-size:13.5px;text-decoration:none}
+.ru9l{margin:6px 0 20px}

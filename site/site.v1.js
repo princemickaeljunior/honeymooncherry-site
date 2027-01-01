@@ -11,10 +11,12 @@ var HC = (function () {
     eme: ['Member space', 'Espace membre'],
     emo: ['Model space', 'Espace modèle'],
     fgt: ['Forgot password?', 'Mot de passe oublié\u00a0?'],
+    avb: ['Soon', 'À venir'],
+    gcr: ['Go creator', 'Passez créateur'],
+    gfa: ['Join the fans', 'Rejoindre les fans'],
     following: ['Following', 'Suivis'],
-    h1a: ['Bring your followers.', 'Amenez vos followers.'],
-    h1b: ['Meet them live.', 'Retrouvez-les en live.'],
-    h1c: ['Announce your lives here and bring back your followers from your other networks and platforms.', 'Annoncez vos lives ici et ramenez vos followers de vos autres réseaux et plateformes.'],
+    h1a: ['Bring your <em>followers</em>', 'Amenez vos <em>followers</em>'],
+    h1b: ['Meet them live or on stream.', 'Retrouvez-les en live ou en stream.'],
     home: ['Home', 'Accueil'],
     join: ['Join our community!', 'Rejoignez notre communauté\u00a0!'],
     lgh: ['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.'],
@@ -31,14 +33,17 @@ var HC = (function () {
     mysp: ['My space', 'Mon espace'],
     noacc: ['No account yet?', 'Pas encore de compte\u00a0?'],
     posts: ['Posts', 'Publications'],
+    rcr: ['Creators’ reels', 'Reels créateurs'],
     reels: ['Reels', 'Reels'],
+    rme: ['Members’ reels', 'Reels membres'],
     slg: ['Be more than a follower', 'Soyez plus qu’un follower'],
     slogan: ['Bring your followers. Meet them live.', 'Amenez vos followers. Retrouvez-les en live.'],
-    stc: ['Creators’ stories', 'Stories des créateurs'],
     v_createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'],
     v_membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'],
     v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.'],
-    vpl: ['See more', 'Voir plus']
+    vls: ['Live or stream', 'Live ou stream'],
+    vpl: ['See more', 'Voir plus'],
+    vre: ['Your networks', 'Vos réseaux']
   };
   var L = 'en', cb = [], small = matchMedia('(max-width:700px)');
   try { if (localStorage.getItem('hc_lang') === 'fr') L = 'fr'; } catch (e) {}

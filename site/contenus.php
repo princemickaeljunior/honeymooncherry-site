@@ -343,13 +343,13 @@ function une_page($moi) {
   $st = fn($u) => sql('SELECT c.*,' . PLUS . " FROM contenus c WHERE c.uid=? AND c.cache=0 AND c.k='s' AND c.fin>? ORDER BY c.le LIMIT 30", $moi, $moi, $u, time())->fetchAll(); $l = [];
   foreach (accueil('createurs', '', 0, $moi)['l'] as $x) { $g = $x['ferme'] ? null : une('SELECT * FROM gens WHERE uid=?', $x['qui']['uid']); $x['s'] = $g ? array_map(fn($c) => tuile($c, false, !ouvert($g)), $st($g['uid'])) : []; $l[] = $x; }
   $r = ['ronds' => array_column($l, 'qui')]; $o = array_keys($l); usort($o, fn($a, $b) => [$l[$b]['s'] ? end($l[$b]['s'])['le'] : 0, $a] <=> [$l[$a]['s'] ? end($l[$a]['s'])['le'] : 0, $b]); $r['stories'] = array_map(fn($i) => $l[$i], $o);
-  foreach (['creator', 'member'] as $t) { $r['reels'][$t] = array_slice(accueil('reels', '', 0, $moi, $t)['l'], 0, 12); $r['fil'][$t] = fil_pub($t, 0, $moi, 3); }
+  foreach (['creator', 'member'] as $t) { $r['reels'][$t] = array_slice(accueil('reels', '', 0, $moi, $t)['l'], 0, 12); $r['fil'][$t] = fil_pub($t, 0, $moi, 8); }
   $p = $moi !== '' ? une('SELECT * FROM gens WHERE uid=?', $moi) : null; $r['moi'] = $p ? array_map(fn($c) => tuile($c, true), $st($moi)) : []; return $r;
 }
 function contenus_action($a, $d) {
   if ($a === 'accueil') {
     $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
-    if (($d['tab'] ?? '') === 'une') return une_page($moi); if (($d['tab'] ?? '') === 'fil') return fil_pub(($d['r'] ?? '') === 'member' ? 'member' : 'creator', max(0, (int)($d['de'] ?? 0)), $moi, 6);
+    if (($d['tab'] ?? '') === 'une') return une_page($moi); if (($d['tab'] ?? '') === 'fil') return fil_pub(($d['r'] ?? '') === 'member' ? 'member' : 'creator', max(0, (int)($d['de'] ?? 0)), $moi, 8);
     $tab = in_array($d['tab'] ?? '', ['createurs', 'membres', 'reels'], true) ? $d['tab'] : 'createurs'; $q = txt($d['q'] ?? '', 20); $r = accueil($tab, $q, max(0, (int)($d['de'] ?? 0)), $moi, ($d['r'] ?? '') === 'member' ? 'member' : 'creator');
     if ($q !== '' && !$r['l']) foreach (['createurs', 'membres'] as $x) if ($x !== $tab && ($y = accueil($x, $q, 0, $moi)) && $y['l']) return $y + ['tab' => $x];
     if (empty($d['de'])) $r['ronds'] = $tab === 'createurs' && $q === '' ? array_column($r['l'], 'qui') : array_column(accueil('createurs', '', 0, $moi)['l'], 'qui'); return $r + ['tab' => $tab];

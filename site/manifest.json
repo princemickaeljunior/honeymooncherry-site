@@ -1,0 +1,23 @@
+{
+ "name": "HoneymoonCherry",
+ "short_name": "HoneymoonCherry",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#080814",
+ "theme_color": "#080814",
+ "icons": [
+  {
+   "src": "icone.png?v=21",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone.png?v=21",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

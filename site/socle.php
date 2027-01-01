@@ -179,6 +179,24 @@ function visite($page) {
   }
   fclose($fp);
 }
+/* copie de sécurité : une par jour dans hc_prive/sauvegardes, les 7 dernières sont gardées (sans photos ni vidéos) */
+function sauvegarde() {
+  try {
+    $d = prive('sauvegardes'); if (!is_dir($d) && !@mkdir($d, 0700)) return;
+    $j = "$d/" . (new DateTime('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d'); if (!is_dir($j) && !@mkdir($j, 0700)) return;
+    $garde = function ($f, $s) { $t = "$f." . bin2hex(random_bytes(4)) . '.part'; if (@file_put_contents($t, $s) !== strlen($s) || !rename($t, $f)) { @unlink($t); throw new Exception('ecriture'); } @chmod($f, 0600); };
+    if (!is_file("$j/site.sqlite") && is_file(prive('site.sqlite'))) {
+      $t = "$j/site." . bin2hex(random_bytes(4)) . '.part'; base()->exec('VACUUM INTO ' . base()->quote($t)); @chmod($t, 0600);
+      $v = new PDO('sqlite:' . $t); $ok = $v->query('PRAGMA integrity_check')->fetchColumn() === 'ok'; $v = null;
+      if (!$ok || !rename($t, "$j/site.sqlite")) { @unlink($t); throw new Exception('base'); }
+    }
+    foreach (['modeles.json', 'visites.json'] as $f) if (!is_file("$j/$f") && ($s = lire($f)) !== null) $garde("$j/$f", $s);
+    if (!is_file("$j/comptes.json.gz") && cle()) { $o = []; foreach (['hc_comptes', 'usernames', 'username_emails', 'members', 'spots'] as $c) $o[$c] = tous($c); $garde("$j/comptes.json.gz", gzencode(json_encode($o, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))); }
+  } catch (Throwable $e) { error_log('hc sauvegarde ' . $e->getMessage()); }
+  $l = array_values(array_filter(glob(prive('sauvegardes/*'), GLOB_ONLYDIR) ?: [], fn($x) => preg_match('/^\d{4}-\d\d-\d\d$/', basename($x)))); sort($l);
+  foreach (array_slice($l, 0, -7) as $x) { foreach (glob("$x/*") ?: [] as $f) @unlink($f); @rmdir($x); }
+  foreach (glob(prive('sauvegardes/*/*.part*')) ?: [] as $f) if (filemtime($f) < time() - 3600) @unlink($f);
+}
 function menage() {
   $j = lire_json('menage.json'); if (($j['le'] ?? 0) > time() - 1800) return;
   ecrire('menage.json', json_encode(['le' => time()]));
@@ -186,7 +204,7 @@ function menage() {
   foreach (array_merge(glob(prive('limites/*')) ?: [], glob(prive('codes/*')) ?: []) as $f) if (filemtime($f) < time() - 7200) @unlink($f);
   $l = (string)lire('journal.jsonl'); $k = array_filter(explode("\n", $l), fn($x) => $x !== '' && strtotime(json_decode($x, true)['le'] ?? 'now') > time() - 365 * 86400);
   if ($l !== '' && count($k) !== substr_count($l, "\n")) ecrire('journal.jsonl', implode("\n", $k) . "\n");
-  contenus_menage();
+  contenus_menage(); sauvegarde();
   if (!cle()) return;
   foreach (tous('hc_comptes') as $uid => $f) {
     gens_ajoute($uid, $f);

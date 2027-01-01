@@ -331,10 +331,10 @@ function accueil($tab, $q, $de, $moi, $type = 'creator') { /* $type : reels des 
 }
 /* page d'accueil : stories du moment de chaque créateur (sinon sa dernière photo ou vidéo), publications des deux côtés, derniers reels */
 function fil_pub($type, $de, $moi, $par) {
-  $non = coupes($moi); $su = mes_suivis($moi); $o = []; $i = 0;
+  $non = coupes($moi); $su = mes_suivis($moi); $o = []; $i = 0; $vu = []; /* une seule carte par personne : sa dernière publication */
   $l = sql("SELECT c.id cid,g.* FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k IN ('p','v','t') AND c.cache=0 AND g.type=? AND g.etat='ok' AND g.parti=0 ORDER BY c.le DESC,c.rowid DESC LIMIT 3000", $type);
   while ($g = $l->fetch()) {
-    if (isset($non[$g['uid']]) || !reg($g)['cherche'] || ferme($g, $moi)) continue; if ($i++ < $de) continue; if (count($o) >= $par) return ['l' => $o, 'suite' => $de + $par];
+    if (isset($non[$g['uid']]) || isset($vu[$g['uid']]) || !reg($g)['cherche'] || ferme($g, $moi)) continue; $vu[$g['uid']] = 1; if ($i++ < $de) continue; if (count($o) >= $par) return ['l' => $o, 'suite' => $de + $par];
     $o[] = ['qui' => mini($g) + ['prive' => reg($g)['prive'] ? 1 : 0] + ($type === 'creator' ? ['live' => live_bref($g)] : []), 'suivi' => isset($su[$g['uid']]) ? ($su[$g['uid']] ? 1 : 2) : 0, 'c' => tuile(une('SELECT c.*,' . PLUS . ' FROM contenus c WHERE c.id=?', $moi, $moi, $g['cid']), false, !ouvert($g))];
   }
   return ['l' => $o, 'suite' => 0];

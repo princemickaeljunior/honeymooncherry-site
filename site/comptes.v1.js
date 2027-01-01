@@ -113,6 +113,8 @@
     u.updateProfile({ displayName: a.name }).catch(function () {});
     var x = await enter(k, u);
     await prove(k, a.preuve).catch(function (e) { console.error('e-mail', e); });
+    /* venu avec le lien d'une personne : on le dit une fois au serveur */
+    try { var par = localStorage.getItem('hc_par'); if (par) { localStorage.removeItem('hc_par'); await api('par', { qui: par }).catch(function () {}); } } catch (e) {}
     if (k === 'member') api('bienvenue').catch(function (e) { console.warn('e-mail', e); });
     return x;
   }

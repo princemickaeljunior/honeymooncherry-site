@@ -133,7 +133,7 @@
   function ident() {
     step = 6;
     box.innerHTML = '<div class="wz"><div class="k">' + t(['Creator sign-up · Your identity', 'Inscription créateur · Votre identité']) + '</div><div class="pr" aria-hidden="true">' + bar() + '</div><div class="sl"></div></div>';
-    redraw = HC.identite(box.querySelector('.sl'), function () { HC.go('espace.html'); }); box.scrollTop = 0;
+    redraw = HC.identite(box.querySelector('.sl'), function () { HC.go('espace.html'); }); box.scrollTop = 0; HC.contenu.choix18();
   }
   function bar() { return (kind === 'creator' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5]).map(function (i) { return '<i' + (i <= step ? ' class="d"' : '') + '></i>'; }).join(''); }
   function say(p) { var z = box.querySelector('.er'); if (z && p) setTimeout(function () { z.scrollIntoView({ block: 'nearest' }); }, 0); if (z) z.textContent = p ? t(p) : ''; }

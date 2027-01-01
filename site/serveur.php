@@ -92,7 +92,7 @@ function action($d) {
   }
   if ($a === 'liste') {
     if (!cle()) return ['cle' => false];
-    menage(); $f = tous('hc_comptes'); $mem = tous('members'); $o = []; $p = '';
+    menage(); $ag = ages(); $f = tous('hc_comptes'); $mem = tous('members'); $o = []; $p = '';
     do {
       $j = google(U_AUTH . ':batchGet?maxResults=500' . ($p ? '&nextPageToken=' . urlencode($p) : ''));
       foreach ($j['users'] ?? [] as $x) {
@@ -100,7 +100,7 @@ function action($d) {
         $i = $x['localId']; $y = $f[$i] ?? null; $m = $mem[$i] ?? null;
         $o[] = ['uid' => $i, 'email' => $x['email'], 'mailOk' => !empty($x['emailVerified']), 'le' => (int)(((int)($x['createdAt'] ?? 0)) / 1000), 'vu' => (int)(((int)($x['lastLoginAt'] ?? 0)) / 1000),
           'name' => $y['name'] ?? $m['username'] ?? $x['displayName'] ?? '', 'type' => $y['type'] ?? ($m ? 'member' : 'ancien'), 'status' => $y['status'] ?? 'ok', 'fiche' => $y !== null,
-          'birth' => $y['birth'] ?? null, 'land' => $y['land'] ?? '', 'tel' => $y['tel'] ?? '', 'lang' => $y['lang'] ?? 'en', 'answers' => (object)($y['answers'] ?? []), 'until' => $y['until'] ?? null, 'why' => $y['why'] ?? null, 'bye' => $y['bye'] ?? null, 'verif' => $y['verif'] ?? null, 'photos' => photos($i)];
+          'birth' => $y['birth'] ?? null, 'land' => $y['land'] ?? '', 'tel' => $y['tel'] ?? '', 'lang' => $y['lang'] ?? 'en', 'answers' => (object)($y['answers'] ?? []), 'until' => $y['until'] ?? null, 'why' => $y['why'] ?? null, 'bye' => $y['bye'] ?? null, 'verif' => $y['verif'] ?? null, 'photos' => photos($i), 'x' => $ag[$i] ?? null];
       }
       $p = $j['nextPageToken'] ?? '';
     } while ($p && !empty($j['users']));
@@ -134,6 +134,12 @@ function action($d) {
     efface($id, $f ?: ['name' => $v['nom']], $to); journal('supprime', ['uid' => $id, 'motif' => $v['motif']]);
     return mail_info(poste($to, 'supprime', $l, $v));
   }
+  if ($a === 'age_decision') { /* membre : ses photos sont effacées dans tous les cas */
+    $ok = ($d['q'] ?? '') === 'accepte'; if (!$ok && $v['motif'] === '') stop('motif'); if (!une('SELECT 1 x FROM gens WHERE uid=?', $id)) stop('compte', 404);
+    if ($ok) { $p = photos($id); if (!$p['piece'] || !$p['selfie']) stop('photos'); }
+    photos_efface($id); age_decide($id, $ok); journal('age ' . ($ok ? 'accepte' : 'refuse'), ['uid' => $id, 'motif' => $v['motif']]); return mail_info(poste($to, $ok ? 'age_ok' : 'age_non', $l, $v + ['type' => 'member']));
+  }
+  if ($a === 'adulte18') { sql('UPDATE gens SET adulte=? WHERE uid=?', empty($d['v']) ? 0 : 1, $id); journal('page 18+ ' . (empty($d['v']) ? 'non' : 'oui'), ['uid' => $id]); return []; }
   if (!$f) stop('fiche', 409);
   if ($a === 'decision') {
     if (($f['type'] ?? '') !== 'creator') stop('demande');

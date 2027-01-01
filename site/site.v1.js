@@ -26,7 +26,8 @@ var HC = (function () {
     noacc: ['No account yet?', 'Pas encore de compte\u00a0?'],
     posts: ['Posts', 'Publications'],
     reels: ['Reels', 'Reels'],
-    slogan: ['Your favourite creators announce their lives here. Come and join them for the next one!', 'Vos créateurs préférés vous annoncent leurs lives. Venez les rejoindre pour le prochain\u00a0!'],
+    slg: ['Be more than a follower', 'Soyez plus qu’un follower'],
+    slogan: ['Bring your followers. Meet them live.', 'Amenez vos followers. Retrouvez-les en live.'],
     v_createurs: ['The first creators are coming soon.', 'Les premiers créateurs arrivent bientôt.'],
     v_membres: ['The first members are coming soon.', 'Les premiers membres arrivent bientôt.'],
     v_reels: ['The first reels are coming soon.', 'Les premiers reels arrivent bientôt.']
@@ -97,6 +98,8 @@ var HC = (function () {
     ['index', 'inscription', 'connexion', 'espace', 'profil', 'chat'].forEach(function (n) { load(n + '.html').then(function (x) { (x.match(/[a-z]+\.v1\.js\?v=\d+/g) || []).forEach(function (s) { load(s).catch(function () {}); }); }).catch(function () {}); });
   }, 150); });
   /* compte connecté : le menu et la bulle en haut ouvrent directement l'espace */
+  /* lien d'invitation (?i=NOM) : ouvre la page de la personne et retient qui a invité */
+  try { var par = new URLSearchParams(location.search).get('i'); if (par && /^[a-zA-Z0-9._-]{3,20}$/.test(par)) { localStorage.setItem('hc_par', par); location.replace('profil.html?u=' + encodeURIComponent(par)); } } catch (e) {}
   var me = null;
   try { me = JSON.parse(sessionStorage.getItem('hc_me')); } catch (e) {}
   function acc() {

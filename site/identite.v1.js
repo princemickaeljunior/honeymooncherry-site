@@ -23,14 +23,14 @@
     });
   }
   /* box : où dessiner ; done : après l'envoi */
-  HC.identite = function (box, done, seen) {
+  HC.identite = function (box, done, seen, age) { /* age : membre qui veut ouvrir les pages 18+ */
     var P = seen || {}, pic = {}, busy = '', msg = null;
     function row(q, ic, n, h, add, on) {
       return '<label class="up' + (P[q] ? ' d' : '') + '"><input type="file" accept="image/*" data-q="' + q + '"' + (busy ? ' disabled' : '') + '>' + (pic[q] ? '<img class="th" alt="" src="' + pic[q] + '">' : '<i class="a">' + IC(P[q] ? OK : ic) + '</i>') + '<div><b>' + t(n) + '</b><span>' + (busy === q ? t(['Sending...', 'Envoi en cours...']) : P[q] ? t(on) : t(h)) + '</span></div><em>' + (P[q] ? t(['Change', 'Changer']) : t(add)) + '</em></label>';
     }
     function draw() {
       if (!box.isConnected) return;
-      box.innerHTML = '<div class="vf"><h1 tabindex="-1">' + t(['Verify your identity', 'Vérifiez votre identité']) + '</h1><p>' + t(['HoneymoonCherry is for adults only. We check every creator before the profile is visible.', 'HoneymoonCherry est réservé aux adultes. Nous vérifions chaque créateur avant de rendre son profil visible.']) + '</p>' +
+      box.innerHTML = '<div class="vf"><h1 tabindex="-1">' + t(age ? ['Verify your age', 'Vérifiez votre âge'] : ['Verify your identity', 'Vérifiez votre identité']) + '</h1><p>' + t(age ? ['One time only. Our team checks it, then every 18+ page opens.', 'Une seule fois. Notre équipe vérifie, puis toutes les pages 18+ s’ouvrent.'] : ['HoneymoonCherry is for adults only. We check every creator before the profile is visible.', 'HoneymoonCherry est réservé aux adultes. Nous vérifions chaque créateur avant de rendre son profil visible.']) + '</p>' +
         row('piece', CARD, ['Identity document', 'Pièce d’identité'], ['Identity card or passport, photo side', 'Carte d’identité ou passeport, côté photo'], ['Add', 'Ajouter'], ['Photo received', 'Photo bien reçue']) +
         row('selfie', CAM, ['Selfie with the document', 'Selfie avec la pièce'], ['Your face and the document clearly visible', 'Votre visage et la pièce bien visibles'], ['Add', 'Ajouter'], ['Photo received', 'Photo bien reçue']) +
         '<div class="er" role="alert">' + (msg ? t(msg) : '') + '</div><button type="button" class="go"' + (busy ? ' disabled' : '') + '>' + (busy === 'go' ? t(['Sending...', 'Envoi en cours...']) : t(['Send', 'Envoyer'])) + '</button>' +
@@ -50,7 +50,7 @@
     }
     function finish() {
       if (busy) return; if (!P.piece || !P.selfie) { msg = ERR.photos; draw(); return; }
-      busy = 'go'; msg = null; draw(); HC.compte.api('envoi').then(done, bad);
+      busy = 'go'; msg = null; draw(); HC.compte.api(age ? 'age_envoi' : 'envoi').then(done, bad);
     }
     draw(); return draw;
   };

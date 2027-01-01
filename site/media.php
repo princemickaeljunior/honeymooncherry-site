@@ -5,7 +5,7 @@ require __DIR__ . '/socle.php'; require __DIR__ . '/contenus.php';
 header('X-Content-Type-Options: nosniff'); header('X-Robots-Tag: noindex'); header('Cross-Origin-Resource-Policy: same-origin');
 try {
   $id = $_GET['i'] ?? ''; $v = !empty($_GET['v']); if (!id_ok($id)) stop('x', 404);
-  $c = une('SELECT c.*,g.etat,g.parti,g.cache gc,g.reg,g.type FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.id=?', $id); if (!$c) stop('x', 404);
+  $c = une('SELECT c.*,g.etat,g.parti,g.cache gc,g.reg,g.type,g.adulte FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.id=?', $id); if (!$c) stop('x', 404);
   $s = $_GET['s'] ?? ''; $s = is_string($s) && $s !== '' && (hash_equals(signe($id), $s) || hash_equals(signe($id, 1), $s));
   if (!$s && ($c['cache'] || $c['etat'] !== 'ok' || $c['parti'] || ($c['fin'] && $c['fin'] < time()) || ($c['gc'] && in_array($c['k'], ['a', 'c'], true)) || (!in_array($c['k'], ['a', 'c'], true) && !ouvert($c)))) stop('x', 404);
   $f = media_f($id, $v); if (!is_file($f)) stop('x', 404);

@@ -471,3 +471,7 @@ main.in:has(.co8){overflow:hidden;padding:0}.in .lgn:has(.co8){display:flex;flex
 @media(hover:hover) and (pointer:fine){:is(.co8,.in .sl)::-webkit-scrollbar{width:10px}:is(.co8,.in .sl)::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid #080814;background:#5b2fc0}:is(.co8,.in .sl)::-webkit-scrollbar-track{border-radius:9px;background:#ffffff0a}}
 @media(max-width:700px){.in .wz>:is(.k,.pr,.nx){width:calc(100% - 24px)}.in .wz .k{padding-top:14px}.in .wz .nx{padding:10px 0 14px}.in .sl{padding:0 12px 14px}.in .sl>h1,.in .sl>.vf>h1{padding:16px 6px 9px;font-size:24px}.tg8{gap:10px;padding:18px 12px 12px}.cz8{gap:14px;padding:4px 12px 20px}}
 .fx .hr>svg{width:42px;height:42px}.co>svg{width:54px;height:54px}@media(max-width:700px){.fx .hr>svg{width:31px;height:31px}}
+
+/* slogan sous le logo */
+.sl0{display:block;white-space:nowrap;font-weight:500;letter-spacing:0;color:#d8b8ff;-webkit-text-fill-color:#d8b8ff;font-size:12.5px;line-height:16px;margin-top:3px}
+@media(max-width:700px){.tp .lm{position:relative;transform:translateY(-6px)}.tp .lm .sl0{position:absolute;left:1px;top:calc(100% - 1px);margin:0;font-size:10.5px;line-height:12px}}

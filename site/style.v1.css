@@ -586,3 +586,9 @@ body:has(.zqma) .tp{height:54px}body:has(.zqma) .sr{height:38px}}
 main .zqma>.ac-fi{container-type:size}
 .zqma .ac-c{height:max(220px,min(270px,calc(100cqh - 12px)))}
 @media(min-width:701px){.zqma .ac-c{height:max(240px,min(330px,calc(100cqh - 12px)))}}
+/* barre Creators | Members : lumière LED blanche */
+.zqma .ac-sw.ac-sw .on{background:radial-gradient(60% 90% at 50% 100%,#ffffff26,transparent 70%);color:#fff;text-shadow:0 0 8px #fff,0 0 20px #ffffffaa}
+.zqma .ac-sw.ac-sw .on:after{background:#fff;box-shadow:0 0 8px #fff,0 0 18px #ffffffcc,0 -4px 22px #ffffff88}
+.zqma .ac-sw.ac-sw .on svg{filter:drop-shadow(0 0 6px #fff)}
+/* barre Creators | Communauté : sans trait sous l'onglet choisi */
+.zqma .ac-sw.ac-sw button:after,.zqma .ac-sw.ac-sw .on:after{display:none}

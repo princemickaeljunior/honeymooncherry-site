@@ -592,3 +592,5 @@ main .zqma>.ac-fi{container-type:size}
 .zqma .ac-sw.ac-sw .on svg{filter:drop-shadow(0 0 6px #fff)}
 /* barre Creators | Communauté : sans trait sous l'onglet choisi */
 .zqma .ac-sw.ac-sw button:after,.zqma .ac-sw.ac-sw .on:after{display:none}
+/* hero : plus de bouton Discover */
+.zqma .ac-he>.ac-bt.oui{display:none!important}

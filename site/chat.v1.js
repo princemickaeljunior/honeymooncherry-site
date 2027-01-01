@@ -20,7 +20,7 @@
     i = f.querySelector('input'); i.value = val; if (foc) i.focus(); f.querySelector('form').onsubmit = send;
   }
   function frame() {
-    box.innerHTML = '<div class="fx zch9"><button type="button" class="zbk9" data-back aria-label="' + t(['Back', 'Retour']) + '">' + S(P.bk, 22) + '</button><div><h1>' + t(['Live chat', 'Chat live']) + '</h1><p>' + t(['Creators announce their next lives here.', 'Les créateurs annoncent leurs prochains lives ici.']) + '</p></div></div><div class="co7" role="log" tabindex="-1"><p class="vd">' + t(['Loading...', 'Chargement...']) + '</p></div><div class="zft9"></div>';
+    box.innerHTML = '<div class="fx zch9"><button type="button" class="zbk9" data-back aria-label="' + t(['Back', 'Retour']) + '">' + S(P.bk, 22) + '</button><div><h1>' + t(['Live chat', 'Chat live']) + '</h1><p>' + t(['Creators announce their lives here. Chat with your community.', 'Les créateurs annoncent leurs lives ici. Discutez avec votre communauté.']) + '</p></div></div><div class="co7" role="log" tabindex="-1"><p class="vd">' + t(['Loading...', 'Chargement...']) + '</p></div><div class="zft9"></div>';
     foot(); if (ms) list(1);
   }
   function take(r, low) { if (r.pareil) return; var old = mut, f = !ms; ms = r.ms; v = r.v; mut = r.muet; M.chat = { ms: ms, v: v, mut: mut, qui: me() && me().uid }; if (!box.isConnected || !box.querySelector('.co7')) return; list(low || f); if (old !== mut) foot(); }

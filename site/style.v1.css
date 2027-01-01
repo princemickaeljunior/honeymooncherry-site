@@ -629,3 +629,9 @@ main .zqma>.ac-fi{container-type:size}
 #cht .zm9 .zbu9>p{display:inline;margin:0;color:#fff}
 #cht .zm9 .zgo9{display:inline-block;margin:4px 0 0 6px;padding:0 10px;height:auto;border:1px solid #ff4f86;border-radius:99px;background:none;color:#ff8fae;font-size:12px;line-height:20px}
 #cht .hcp9{display:inline-flex;align-items:center;gap:5px;margin:0 0 0 4px;padding:0;border:0;background:none;color:#9fe8a8;font-size:13px;cursor:pointer}#cht .hcp9 svg{fill:none;stroke:currentColor}
+/* chat live (m192) : lives annoncés + photos, reels et vidéos sur une seule ligne, qui défile */
+#cht .hcrow{flex:none;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 16px;border-bottom:1px solid #28204e}#cht .hcrow::-webkit-scrollbar{display:none}#cht .hcrow[hidden]{display:none}
+#cht .hcrow .hcl8,#cht .hcrow .hcg8{flex:none;display:flex;gap:8px;padding:0;border:0;overflow:visible}#cht .hcrow .hcl8[hidden],#cht .hcrow .hcg8[hidden]{display:none}
+#cht .hcrow .hcgl{display:flex;gap:8px;overflow:visible;padding:0}
+#cht .hcrow .hcg9{width:64px;height:86px;border-radius:10px}#cht .hcrow .hcg9 b{font-size:9.5px;padding:10px 4px 3px}#cht .hcrow .hcg9 .du9{font-size:9px;padding:0 4px;right:4px;top:4px}#cht .hcrow .hcg9 .pl9 svg{width:20px;height:20px}
+@media(max-width:700px){#cht .hcrow{padding:6px 12px}#cht .hcrow .hcg9{width:54px;height:72px}#cht .hcrow .hcl9{padding:4px 10px 4px 4px}#cht .hcrow .hcl9 .av{width:26px;height:26px}}

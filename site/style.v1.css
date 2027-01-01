@@ -451,7 +451,7 @@ nav :is(a,button){border-radius:14px!important}
 @media(max-width:700px){.st,.st.h{margin-left:0;margin-right:0;padding-left:10px;padding-right:10px}.tb{margin-left:10px;margin-right:10px}.gd,.gp,.pn,.lv{padding-left:10px;padding-right:10px}}
 /* le haut de chaque page reste immobile, seul le contenu défile */
 main:has(>.co7),main:has(.co7),main:has(.mi7){display:flex;flex-direction:column;overflow:hidden;scrollbar-gutter:auto}
-main:has(.co7)>:is(#esp,#pro),main:has(.mi7)>:is(#esp,#pro){flex:1;min-height:0;display:flex;flex-direction:column}
+main:has(.co7)>:is(#esp,#pro,#cht),main:has(.mi7)>:is(#esp,#pro,#cht){flex:1;min-height:0;display:flex;flex-direction:column}
 .fx{flex:none;position:relative;padding:0 18px 12px}.fx .tb{margin:0}
 .co7{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0}
 @media(hover:hover) and (pointer:fine){.co7{scrollbar-gutter:stable;margin-right:3px}.co7::-webkit-scrollbar{width:10px}.co7::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid #080814;background:#5b2fc0}.co7::-webkit-scrollbar-track{border-radius:9px;background:#ffffff0a}.co7 :is(.gd,.gp,.pn,.g6){padding-right:5px!important}}
@@ -470,3 +470,4 @@ main.in:has(.wz){overflow:hidden;padding:0}.in .wz{height:100%;min-height:0;max-
 main.in:has(.co8){overflow:hidden;padding:0}.in .lgn:has(.co8){display:flex;flex-direction:column;gap:0;height:100%;max-width:none;padding:0}.tg8{flex:none;display:grid;gap:14px;padding:28px 12px 16px}.lgn .tg8 .hi{margin-top:-6px}.co8{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.cz8{display:grid;gap:18px;max-width:464px;margin:0 auto;padding:4px 12px 24px}
 @media(hover:hover) and (pointer:fine){:is(.co8,.in .sl)::-webkit-scrollbar{width:10px}:is(.co8,.in .sl)::-webkit-scrollbar-thumb{border-radius:9px;border:2px solid #080814;background:#5b2fc0}:is(.co8,.in .sl)::-webkit-scrollbar-track{border-radius:9px;background:#ffffff0a}}
 @media(max-width:700px){.in .wz>:is(.k,.pr,.nx){width:calc(100% - 24px)}.in .wz .k{padding-top:14px}.in .wz .nx{padding:10px 0 14px}.in .sl{padding:0 12px 14px}.in .sl>h1,.in .sl>.vf>h1{padding:16px 6px 9px;font-size:24px}.tg8{gap:10px;padding:18px 12px 12px}.cz8{gap:14px;padding:4px 12px 20px}}
+.fx .hr>svg{width:42px;height:42px}.co>svg{width:54px;height:54px}@media(max-width:700px){.fx .hr>svg{width:31px;height:31px}}

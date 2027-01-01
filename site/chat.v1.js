@@ -1,0 +1,67 @@
+/* HoneymoonCherry — chat live : un seul chat ; les créateurs annoncent leurs lives et partagent leurs photos et vidéos.
+   RÈGLE D'OR : changer uniquement ce que Michael demande, exactement comme il le demande, sans toucher au reste.
+   RÈGLE OBLIGATOIRE : forcer la mise à jour à chaque livraison (?v= de tous les fichiers modifiés). */
+(function () {
+  var t = HC.t, C = HC.contenu, D = document, box = D.getElementById('cht'), M = C.memo, S = C.S, P = C.P, esc = C.esc, ms = null, v = '', mut = 0, busy = false, turn = 0, tm = null;
+  var IC = '<path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/>';
+  var me = function () { return HC.me(); }, cr = function () { return me() && me().type === 'creator'; }, back = function () { var n = new URLSearchParams(location.search).get('de'); HC.go(n && !(me() && me().name === n) ? C.link(n) : cr() ? 'espace.html' : 'index.html'); };
+  function time(m) { return esc(C.when(m.le)); }
+  function one(m) {
+    if (m.muet) { var d = m.muet >= 60 ? m.muet / 60 + ' h' : m.muet + ' min'; return '<p class="zsy9">' + t(['{n} can’t write for ' + d, '{n} ne peut plus écrire pendant ' + d]).replace('{n}', esc(m.nom)) + '</p>'; }
+    var l = /^#live:(\w+)$/.exec(m.txt), s = l ? t(['I am live now on ' + l[1] + '!', 'Je suis en live sur ' + l[1] + '\u00a0!']) : esc(m.txt), a = C.link(m.nom), x = m.m;
+    return '<article class="zm9 ' + (m.type === 'creator' ? 'zcr' : '') + '"><a class="av" href="' + a + '" aria-label="' + esc(m.nom) + '">' + C.av(m) + '</a><div class="zbu9"><div class="ztp9"><b>' + esc(m.nom) + '</b><em>' + C.role(m) + '</em><small>' + time(m) + '</small>' + C.dots('data-d9="' + m.n + '"') + '</div>' + (s ? '<p>' + s + '</p>' : '') + (l ? '<a class="zgo9" href="' + a + '&t=l">' + t(['Open the live', 'Ouvrir le live']) + '</a>' : '') +
+      (x ? '<button type="button" class="zph9' + (x.src ? '' : ' flou') + '" data-see="' + m.n + '">' + (x.src ? '<img alt="' + (x.film ? t(['Video', 'Vidéo']) : 'Photo') + '" src="' + esc(x.vig) + '" loading="lazy">' : '<span class="lk9">' + S(P.lo, 24) + t(['Log in to see', 'Connectez-vous pour voir']) + '</span>') + (x.film && x.src ? '<span class="pl9">' + S(P.tv, 34) + '</span><span class="du9">' + C.min(x.sec) + '</span>' : '') + '</button>' : '') + '</div></article>';
+  }
+  function list(low) { var z = box.querySelector('.co7'); if (!z) return; var b = low || z.scrollHeight - z.scrollTop - z.clientHeight < 120, y = z.scrollTop; z.innerHTML = '<div class="zms9">' + (ms.length ? ms.map(one).join('') : '<p class="zsy9">' + t(['No message yet. Say hello!', 'Pas encore de message. Dites bonjour\u00a0!']) + '</p>') + '</div>'; z.scrollTop = b ? z.scrollHeight : y; }
+  function foot() {
+    var f = box.querySelector('.zft9'), i = f.querySelector('input'), val = i ? i.value : '', foc = i && D.activeElement === i; if (!me()) { f.innerHTML = '<button type="button" class="go" data-in>' + t(['Log in to write', 'Connectez-vous pour écrire']) + '</button>'; return; }
+    if (mut) { f.innerHTML = '<p class="zsy9">' + t(['You can write again at ', 'Vous pourrez écrire à nouveau à ']) + new Date(mut * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '.</p>'; return; }
+    f.innerHTML = '<div class="er" role="alert"></div><form class="zcb9">' + (cr() ? '<button type="button" data-share aria-label="' + t(['Share a photo or a video', 'Partager une photo ou une vidéo']) + '">' + S(P.plus, 22) + '</button>' : '') + '<input type="text" maxlength="500" autocomplete="off" enterkeyhint="send" aria-label="Message" placeholder="' + t(['Write a message...', 'Écrire un message...']) + '"><button type="submit" aria-label="' + t(['Send', 'Envoyer']) + '">' + S(P.se, 20) + '</button></form>';
+    i = f.querySelector('input'); i.value = val; if (foc) i.focus(); f.querySelector('form').onsubmit = send;
+  }
+  function frame() {
+    box.innerHTML = '<div class="fx zch9"><button type="button" class="zbk9" data-back aria-label="' + t(['Back', 'Retour']) + '">' + S(P.bk, 22) + '</button><div><h1>' + t(['Live chat', 'Chat live']) + '</h1><p>' + t(['Creators announce their next lives here.', 'Les créateurs annoncent leurs prochains lives ici.']) + '</p></div></div><div class="co7" role="log" tabindex="-1"><p class="vd">' + t(['Loading...', 'Chargement...']) + '</p></div><div class="zft9"></div>';
+    foot(); if (ms) list(1);
+  }
+  function take(r, low) { if (r.pareil) return; var old = mut, f = !ms; ms = r.ms; v = r.v; mut = r.muet; M.chat = { ms: ms, v: v, mut: mut, qui: me() && me().uid }; if (!box.isConnected || !box.querySelector('.co7')) return; list(low || f); if (old !== mut) foot(); }
+  function load(w) { var k = ++turn; return C.read('chat', { v: v }).then(function (r) { if (k === turn && !busy) take(r); }, function (e) { if (w && !ms && box.isConnected) box.querySelector('.vd').textContent = C.err(e); }); }
+  function next() { clearTimeout(tm); tm = setTimeout(function () { if (!box.isConnected) return; if (D.hidden || busy) { next(); return; } load().then(next); }, 4000); }
+  function call(a, d, low) { busy = true; turn++; return HC.compte.api(a, d).then(function (r) { busy = false; take(r, low); }, function (e) { busy = false; if (e && e.err === 'muet') load(); throw e; }); }
+  function send(e) { e.preventDefault(); var i = this.querySelector('input'), s = i.value.trim(), z = box.querySelector('.zft9 .er'), b = this.querySelector('[type=submit]'); if (!s || busy) return; b.disabled = true; z.textContent = ''; call('chat_ecris', { txt: s }, 1).then(function () { b.disabled = false; i.value = ''; }, function (x) { b.disabled = false; z.textContent = C.err(x); }); }
+  /* partager une photo, une vidéo ou un reel de son profil */
+  function share() {
+    var K = 'p', id = '', L = M.moi && M.moi.liste || null, g = C.dlg('<h2>' + t(['Share in the live chat', 'Partager dans le chat live']) + '</h2><p>' + t(['Choose a photo, a video or a reel from your profile.', 'Choisissez une photo, une vidéo ou un reel de votre profil.']) + '</p>' + C.picks([['p', t(['Photos', 'Photos'])], ['v', t(['Videos', 'Vidéos'])], ['r', 'Reels']], K) + '<div class="zpk9"></div><form novalidate><input type="text" maxlength="500" autocomplete="off" placeholder="' + t(['Say something (optional)', 'Ajouter un mot (facultatif)']) + '" aria-label="' + t(['Say something (optional)', 'Ajouter un mot (facultatif)']) + '"><div class="zru9"><p>' + S(P.ok, 15) + '<span><b>' + t(['Allowed:', 'Accepté\u00a0:']) + '</b> ' + t(['lingerie, dance, twerk', 'lingerie, danse, twerk']) + '</span></p><p>' + S(P.no, 15) + '<span><b>' + t(['Not allowed:', 'Interdit\u00a0:']) + '</b> ' + t(['nudity, sexual acts, anyone under 18', 'nudité, actes sexuels, moins de 18 ans']) + '</span></p></div><div class="er" role="alert"></div><button type="submit" class="go">' + t(['Share', 'Partager']) + '</button></form>' + C.QT()), p = g.querySelector('.zpk9'), z = g.querySelector('.er');
+    g.classList.add('zsh9'); function show() { if (!L) { p.innerHTML = '<p class="zsy9">' + t(['Loading...', 'Chargement...']) + '</p>'; return; } var l = L.filter(function (c) { return c.k === K && !c.cache; }); p.innerHTML = l.length ? l.map(function (c) { return '<button type="button" data-id="' + c.id + '" class="' + (c.id === id ? 'on' : '') + '" aria-pressed="' + (c.id === id) + '" aria-label="' + esc(c.txt || 'Photo') + '"><img alt="" src="' + esc(c.vig) + '" loading="lazy">' + (c.film ? '<span class="pl9">' + S(P.tv, 24) + '</span>' : '') + '<i>' + S(P.ok, 15) + '</i></button>'; }).join('') : '<p class="zsy9">' + t(K === 'p' ? ['No photo on your profile yet.', 'Pas encore de photo sur votre profil.'] : K === 'v' ? ['No video on your profile yet.', 'Pas encore de vidéo sur votre profil.'] : ['No reel on your profile yet.', 'Pas encore de reel sur votre profil.']) + '</p>'; }
+    show(); HC.compte.api('moi').then(function (r) { M.moi = r; var a = JSON.stringify(L), n = JSON.stringify(r.liste); L = r.liste; if (g.isConnected && a !== n) show(); }, function (e) { if (!L) { L = []; p.textContent = C.err(e); } });
+    g.addEventListener('click', function (e) { var k = C.pick(g, e), b = e.target.closest('[data-id]'); if (k) { K = k; id = ''; show(); p.scrollTop = 0; } if (b) { id = b.dataset.id; z.textContent = ''; p.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); } });
+    g.querySelector('form').onsubmit = function (e) { e.preventDefault(); if (g.busy) return; if (!id) { z.textContent = t(['Choose a photo or a video first.', 'Choisissez d’abord une photo ou une vidéo.']); return; } var b = g.querySelector('.go'); g.busy = true; b.disabled = true; call('chat_ecris', { cid: id, txt: g.querySelector('input').value.trim() }, 1).then(function () { g.busy = false; g.close(); }, function (x) { g.busy = false; b.disabled = false; z.textContent = C.err(x); }); };
+  }
+  function mute(m) {
+    var n = '10', g = C.dlg('<h2>' + t(['Mute {n}', 'Couper la parole à {n}']).replace('{n}', esc(m.nom)) + '</h2><p>' + t(['This person can read the chat but can’t write.', 'Cette personne peut lire le chat mais ne peut plus écrire.']) + '</p>' + C.picks([['10', '10 min'], ['60', '1 h'], ['1440', '24 h']], n) + '<div class="er" role="alert"></div><button type="button" class="go">' + t(['Mute', 'Couper la parole']) + '</button>' + C.QT());
+    g.addEventListener('click', function (e) { n = C.pick(g, e) || n; }); g.querySelector('.go').onclick = function () { var b = this; b.disabled = true; call('chat_muet', { uid: m.uid, min: +n }, 1).then(function () { g.close(); }, function (x) { b.disabled = false; g.querySelector('.er').textContent = C.err(x); }); };
+  }
+  /* les 3 points */
+  function options(m) {
+    var own = me() && m.uid === me().uid, mem = m.type === 'member', L = [], g, o = function (k, i, p, r) { L.push('<button type="button" class="zmo9' + (r ? ' rg' : '') + '" data-k="' + k + '">' + (i === 'mu' ? S(IC, 21) : S(P[i], 21)) + '<span>' + t(p).replace('{n}', esc(m.nom)) + '</span></button>'); };
+    if (own || (cr() && mem)) o('del', 'rm', ['Delete message', 'Supprimer le message'], 1); if (!own && cr() && mem) { if (m.coupe) o('un', 'mu', ['Let {n} write again', 'Redonner la parole à {n}']); else o('mute', 'mu', ['Mute {n}', 'Couper la parole à {n}']); }
+    if (!own) { o('rep', 'fl', ['Report', 'Signaler']); if (!cr()) o('blk', 'bl', ['Block {n}', 'Bloquer {n}']); }
+    g = C.dlg('<h2>' + (own ? t(['My message', 'Mon message']) : esc(m.nom)) + '</h2>' + L.join('') + C.QT());
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-k]'), k = b && b.dataset.k, bad = function (x) { C.toast(C.err(x)); }; if (!k) return; g.close();
+      if (k === 'del') call('chat_retire', { n: m.n }).then(function () { C.toast(['Message deleted.', 'Message supprimé.']); }, bad); else if (k === 'un') call('chat_muet', { uid: m.uid, min: 0 }).catch(bad); else if (k === 'mute') mute(m);
+      else if (k === 'blk') C.block(m, function () { v = ''; load(); }); else C.report('live', m.n, m.nom, ['Report this message', 'Signaler ce message'], m.txt.indexOf('#live:') ? m.txt : '', function () { v = ''; load(); });
+    });
+  }
+  function see(m) {
+    if (!m.m.src) { C.needs(0, ['You need an account to see the photos and videos of the chat.', 'Il faut un compte pour voir les photos et vidéos du chat.']); return; }
+    var g = D.createElement('dialog'); g.className = 'zvu9'; g.innerHTML = (m.m.film ? '<video controls autoplay playsinline src="' + esc(m.m.src) + '" poster="' + esc(m.m.vig) + '"></video>' : '<img alt="" src="' + esc(m.m.src) + '">') + '<button type="button" aria-label="' + t(['Close', 'Fermer']) + '">' + S(P.no, 22) + '</button>'; D.body.appendChild(g); g.showModal();
+    g.addEventListener('click', function (e) { if (e.target === g || e.target.closest('button')) g.close(); }); g.addEventListener('close', function () { g.remove(); });
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var d = b.dataset, m = ms && ms.filter(function (x) { return x.n === +(d.d9 || d.see); })[0];
+    if ('back' in d) back(); else if ('in' in d) HC.go('connexion.html#membre'); else if ('share' in d) share(); else if (m && d.d9) options(m); else if (m) see(m);
+  });
+  function show() { if (!box.isConnected) return; var k = M.chat, u = me() && me().uid; if (k && k.qui === u) { ms = k.ms; v = k.v; mut = k.mut; } else { ms = null; v = ''; mut = 0; } frame(); load(1); next(); }
+  HC.keep(show); HC.onLang(function () { if (box.isConnected) frame(); });
+  if (!me() || HC.compte.prete) show(); else HC.compte.check().then(function () { HC.compte.prete = 1; show(); }, show);
+})();

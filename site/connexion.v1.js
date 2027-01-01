@@ -6,9 +6,10 @@
   var kind = function () { return location.hash === '#membre' ? 'member' : 'creator'; };
   function say(p, ok) { msg = p ? [p, ok] : null; $('ler').textContent = p ? t(p) : ''; $('ler').className = 'er' + (ok ? ' ok' : ''); }
   function show() {
-    var mo = kind() === 'creator';
+    var m = HC.me(), mo; if (m && m.type === kind()) { HC.redir('espace.html'); return; } /* déjà dans cet espace */
+    mo = kind() === 'creator';
     $('lgt').textContent = lost ? t(['Forgot password', 'Mot de passe oublié']) : mo ? t(['Model space', 'Espace modèle']) : t(['Member space', 'Espace membre']);
-    $('lhi').textContent = lost ? t(['Get a link by email to choose a new one.', 'Recevez un lien par e-mail pour en choisir un nouveau.']) : t(['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.']);
+    $('lhi').textContent = lost ? t(['Get a link by email to choose a new one.', 'Recevez un lien par e-mail pour en choisir un nouveau.']) : m ? t(['You are logged in as {n}. Logging in here closes that session.', 'Vous êtes connecté avec {n}. Se connecter ici ferme cette session.']).replace('{n}', m.name) : t(['Log in to open your space.', 'Connectez-vous pour ouvrir votre espace.']);
     $('lgu').textContent = lost ? t(['Email', 'E-mail']) : t(['Email or username', 'E-mail ou pseudo']);
     $('lpf').hidden = lost; $('lgo').textContent = lost ? t(['Send the link', 'Envoyer le lien']) : t(['Log in', 'Se connecter']);
     $('lfg').textContent = lost ? t(['Back to login', 'Retour à la connexion']) : t(['Forgot password?', 'Mot de passe oublié\u00a0?']);
@@ -30,5 +31,4 @@
   };
   HC.keep(function () { if (busy) return; lost = false; say(); show(); });
   HC.onLang(show); show();
-  if (HC.me()) HC.redir('espace.html');
 })();

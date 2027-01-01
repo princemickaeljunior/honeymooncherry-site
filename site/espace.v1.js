@@ -22,9 +22,10 @@
     if (c) { if (vue && box.dataset.v === c) vue(); else vue = C.view(box, c, function () { HC.go('espace.html'); }); return; }
     vue = null; delete box.dataset.v; box.onclick = box.onchange = null;
     box.innerHTML = HC.tete(X ? Object.assign({ vide: 1 }, X.qui) : { nom: m.name, type: m.type, jour: m.birth && m.birth.d, mois: m.birth && m.birth.m, photo: m.photo }, X ? X.liste.length : 0,
-      on ? '<button type="button" class="s1 s2" id="edi">' + C.S(C.P.ed, 18) + '<span>' + t(['Edit my profile', 'Modifier mon profil']) + '</span></button>' : '<button type="button" class="s1 s2" id="out">' + C.S('<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', 19) + '<span>' + t(['Log off', 'Déconnexion']) + '</span></button>', X ? X.suivis : []) + (on ? '<div id="mid" class="mi7"></div>' : '<div class="mi7"><div id="mid"></div>') +
+      on ? '<button type="button" class="s1 s2" id="edi">' + C.S(C.P.ed, 18) + '<span>' + t(['Edit my profile', 'Modifier mon profil']) + '</span></button>' + (cr ? '<button type="button" class="s1" id="cl9">' + C.S(C.P.ch, 19) + '<span>' + t(['Live chat', 'Chat live']) + '</span></button>' : '') : '<button type="button" class="s1 s2" id="out">' + C.S('<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>', 19) + '<span>' + t(['Log off', 'Déconnexion']) + '</span></button>', X ? X.suivis : []) + (on ? '<div id="mid" class="mi7"></div>' : '<div class="mi7"><div id="mid"></div>') +
       (m.bye || on ? '' : '<button type="button" class="qc" id="bye">' + t(['Delete my account', 'Supprimer mon compte']) + '</button>') + (on ? '' : '</div>');
     var s7 = box.querySelector('[data-su7]'); if (s7) s7.onclick = function () { C.faces(X ? X.suivis : []); };
+    if (on && cr) document.getElementById('cl9').onclick = function () { C.memo.y = C.sc().scrollTop; HC.go('chat.html'); };
     if (on) { document.getElementById('edi').onclick = edit; var v9 = box.querySelector('[data-bio]'); if (v9) v9.onclick = edit; }
     if (!on) document.getElementById('out').onclick = function () { this.disabled = true; HC.compte.logout().then(function () { HC.go('index.html'); }); };
     if (!m.bye && !on) document.getElementById('bye').onclick = leave;
@@ -44,13 +45,13 @@
   /* mes contenus */
   function G() {
     var keep = function (h) { C.memo.y = C.sc().scrollTop; HC.go(h); };
-    return { on: function (k) { tab = C.memo.tab = k; }, boite: X.boite, lu: function (b) { X.boite = b; }, fil: function (id) { keep('espace.html?m=' + id); }, qui: X.qui, liste: X.liste, mine: true, tab: tab, page: function (id) { keep('espace.html?c=' + id); }, add: function (c) { X.liste.unshift(c); tab = C.memo.tab = c.k; C.memo.y = C.sc().scrollTop; draw(); } };
+    return { live: X.live, setLive: function (l) { X.live = l; X.qui.live = !!l.on; C.memo.y = C.sc().scrollTop; draw(); }, on: function (k) { tab = C.memo.tab = k; }, boite: X.boite, lu: function (b) { X.boite = b; }, fil: function (id) { keep('espace.html?m=' + id); }, qui: X.qui, liste: X.liste, mine: true, tab: tab, page: function (id) { keep('espace.html?c=' + id); }, add: function (c) { X.liste.unshift(c); tab = C.memo.tab = c.k; C.memo.y = C.sc().scrollTop; draw(); } };
   }
   /* affiché tout de suite avec ce qui est déjà connu, puis mis à jour seulement si quelque chose a changé */
   function mine() {
     var m = HC.me(); if (!m || m.status !== 'ok' || m.bye || m.mail === false) return;
     return HC.compte.api('moi').then(function (r) {
-      var same = X && JSON.stringify([X.qui, X.liste, X.suivis, X.boite]) === JSON.stringify([r.qui, r.liste, r.suivis, r.boite]); bad = ''; m = HC.me(); if (m && m.photo !== r.qui.photo) { m.photo = r.qui.photo; HC.setMe(m); } if (same) return;
+      var same = X && JSON.stringify([X.qui, X.liste, X.suivis, X.boite, X.live]) === JSON.stringify([r.qui, r.liste, r.suivis, r.boite, r.live]); bad = ''; m = HC.me(); if (m && m.photo !== r.qui.photo) { m.photo = r.qui.photo; HC.setMe(m); } if (same) return;
       X = C.memo.moi = r; if (box.isConnected && !vue) { C.memo.y = C.memo.y || C.sc().scrollTop; draw(); }
     }, function (e) { if (X) return; bad = C.esc(C.err(e)); draw(); });
   }

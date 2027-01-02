@@ -211,7 +211,7 @@ function carte($p, $moi = false, $qui = '') {
   $r = reg($p); $j = $moi || pour($r['jour'], $qui); $s = $moi || (pour($r['suivis'], $qui) && !($r['prive'] && !accepte($p, $qui)));
   $c = $p['cache'] && !$moi;
   return ['uid' => $p['uid'], 'nom' => $p['nom'], 'type' => $p['type'], 'photo' => $p['avatar'] && !$c ? lien_media($p['avatar'], false, $moi && $p['cache']) : '', 'cover' => $p['cover'] && !$c ? lien_media($p['cover'], false, $moi && $p['cache']) : '',
-    'bio' => $c ? '' : $p['bio'], 'cat' => $c ? '' : (string)($p['cat'] ?? ''), 'ct' => $c ? (object)[] : (object)(json_decode((string)($p['ct'] ?? ''), true) ?: []), 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
+    'bio' => $c ? '' : $p['bio'], 'cat' => $c ? '' : (string)($p['cat'] ?? ''), 'ct' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? (object)[] : (object)(json_decode((string)($p['ct'] ?? ''), true) ?: []), /* v50 : créatrice 18+ : contacts seulement pour les 18+ confirmés */ 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e'], 'inv' => reg($p)['inv']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
 }
 /* publication sans photo : une image est fabriquée avec le texte, pour s'afficher partout comme les autres */
 function img_txt($x) {
@@ -241,6 +241,8 @@ function lit_commentaires($c, $moi) {
 }
 
 /* ---------- lives : annoncés ici, regardés sur Instagram, TikTok... ---------- */
+/* v50 : bio courte, 150 caractères et 4 lignes au maximum */
+function bio150($x) { $x = txt(str_replace("\r", '', (string)$x), 150); $l = explode("\n", $x); if (count($l) > 4) $x = implode("\n", array_slice($l, 0, 3)) . ' ' . implode(' ', array_slice($l, 3)); return trim($x); }
 function en_live($p) { return $p['type'] === 'creator' && $p['live_le'] > time() - DUREE_LIVE; }
 /* le prochain passage, dans le fuseau horaire de la créatrice ou du créateur ; chacun le voit ensuite à son heure */
 function prochain($l) {
@@ -391,21 +393,34 @@ function flux($d, $moi) {
   $non = coupes($moi); $su = mes_suivis($moi); $par = 24; $de = max(0, (int)($d['de'] ?? 0)); $i = 0; $G = [];
   $tous = !empty($d['tous']); if ($tous) $par = 60; $un = []; /* m213 : dans la grille, une seule vignette par compte ; « tous » = toutes les publications, pour le plein écran */
   $abo = ($d['f'] ?? '') === 'abo'; $qui = in_array($d['qui'] ?? '', ['creator', 'member'], true) ? $d['qui'] : ''; $quoi = in_array($d['quoi'] ?? '', ['live', 'p', 'v', 'r'], true) ? $d['quoi'] : '';
+  /* v50 (m221) : filtre Plateforme — TikTok, Instagram, Twitch, YouTube, ou 18+ (puis le contact : WhatsApp, Telegram, Snapchat) */
+  $pf = in_array($d['pf'] ?? '', ['TikTok', 'Instagram', 'Twitch', 'YouTube', 'x18'], true) ? $d['pf'] : ''; $ctk = $pf === 'x18' && in_array($d['ct'] ?? '', ['wa', 'tg', 'sc'], true) ? $d['ct'] : ''; $PF = [];
+  $pfok = function ($g) use ($pf, $ctk, $moi, &$PF) {
+    if ($pf === '') return true; if (!$g || $g['type'] !== 'creator') return false; if (isset($PF[$g['uid']])) return $PF[$g['uid']];
+    if ($pf === 'x18') $v = $g['adulte'] && voit18($moi) && ($ctk === '' || trim((string)((json_decode((string)($g['ct'] ?? ''), true) ?: [])[$ctk] ?? '')) !== '');
+    else $v = strcasecmp((string)$g['live_p'], $pf) === 0 || une('SELECT 1 x FROM lives WHERE uid=? AND p=?', $g['uid'], $pf) !== null;
+    return $PF[$g['uid']] = (bool)$v;
+  };
   $gens = function ($u) use (&$G) { return array_key_exists($u, $G) ? $G[$u] : ($G[$u] = une('SELECT * FROM gens WHERE uid=?', $u)); };
   $vu = fn($g) => $g && $g['etat'] === 'ok' && !$g['parti'] && !isset($non[$g['uid']]) && reg($g)['cherche'];
   $qi = fn($g) => mini($g) + ($g['type'] === 'creator' ? ['live' => live_bref($g)] : []) + ($g['adulte'] ? ['x18' => 1] : []);
   $o = ['l' => [], 'suite' => 0];
-  if ($de === 0) { /* les cercles */
-    $r = [];
-    foreach (sql("SELECT * FROM gens WHERE type='creator' AND etat='ok' AND parti=0 AND live_le>? ORDER BY live_le DESC LIMIT 60", time() - DUREE_LIVE)->fetchAll() as $g) { if (!$vu($g) || !in_array(ferme($g, $moi), ['', 'age'], true)) continue; $G[$g['uid']] = $g; $r[$g['uid']] = ['qui' => $qi($g), 'on' => 1, 's' => []]; }
-    foreach (sql("SELECT c.id,c.uid FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k='s' AND c.cache=0 AND c.fin>? AND g.etat='ok' AND g.parti=0 ORDER BY c.le DESC LIMIT 2000", time())->fetchAll() as $c) {
-      if (!isset($r[$c['uid']])) { if (count($r) >= 40) continue; $g = $gens($c['uid']); if (!$vu($g) || ferme($g, $moi) !== '') continue; $r[$c['uid']] = ['qui' => $qi($g), 'on' => 0, 's' => []]; }
-      if (!$r[$c['uid']]['on'] || ferme($gens($c['uid']), $moi) === '') array_unshift($r[$c['uid']]['s'], $c['id']); /* dans l'ordre où on les regarde */
+  if ($de === 0) { /* v50 (m221) : les cercles = les lives — d'abord les créatrices en live, puis toutes les autres (Live off) */
+    $r = []; $st = []; $o['x18'] = voit18($moi) ? 1 : 0;
+    foreach (sql("SELECT * FROM gens WHERE type='creator' AND etat='ok' AND parti=0 AND live_le>? ORDER BY live_le DESC LIMIT 60", time() - DUREE_LIVE)->fetchAll() as $g) { if (!$vu($g) || !in_array(ferme($g, $moi), ['', 'age'], true) || !$pfok($g)) continue; $G[$g['uid']] = $g; $r[$g['uid']] = ['qui' => $qi($g) + ['lp' => (string)$g['live_p']], 'on' => 1]; }
+    foreach (sql("SELECT g.*,(SELECT MAX(le) FROM contenus c WHERE c.uid=g.uid AND c.cache=0) der FROM gens g WHERE g.type='creator' AND g.etat='ok' AND g.parti=0 ORDER BY der IS NULL,der DESC,g.rowid DESC LIMIT 500")->fetchAll() as $g) {
+      if (count($r) >= 60) break; if (isset($r[$g['uid']]) || !$vu($g) || !in_array(ferme($g, $moi), ['', 'age'], true) || !$pfok($g)) continue; $G[$g['uid']] = $g; $r[$g['uid']] = ['qui' => $qi($g), 'on' => 0];
     }
     $o['ronds'] = array_values($r);
+    /* les stories (pour l'icône story du plein écran) */
+    foreach (sql("SELECT c.id,c.uid FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k='s' AND c.cache=0 AND c.fin>? AND g.etat='ok' AND g.parti=0 ORDER BY c.le DESC LIMIT 2000", time())->fetchAll() as $c) {
+      if (!isset($st[$c['uid']])) { if (count($st) >= 40) continue; $g = $gens($c['uid']); if (!$vu($g) || ferme($g, $moi) !== '') continue; $st[$c['uid']] = ['qui' => $qi($g), 's' => []]; }
+      array_unshift($st[$c['uid']]['s'], $c['id']); /* dans l'ordre où on les regarde */
+    }
+    $o['st'] = array_values($st);
   }
   if ($abo && $moi === '') return $o;
-  $ok = fn($g) => $vu($g) && ferme($g, $moi) === '' && (!$abo || (($su[$g['uid']] ?? 0) == 1)) && ($qui === '' || $g['type'] === $qui);
+  $ok = fn($g) => $vu($g) && ferme($g, $moi) === '' && (!$abo || (($su[$g['uid']] ?? 0) == 1)) && ($qui === '' || $g['type'] === $qui) && $pfok($g);
   if ($quoi === 'live') { /* les créatrices en live, avec leur dernière publication */
     if ($qui === 'member') return $o;
     foreach (sql("SELECT * FROM gens WHERE type='creator' AND etat='ok' AND parti=0 AND live_le>? ORDER BY live_le DESC LIMIT 300", time() - DUREE_LIVE)->fetchAll() as $g) {
@@ -568,7 +583,8 @@ function contenus_action($a, $d) {
     $l = txt($d['lien'] ?? '', 200); if ($p['type'] !== 'creator') $l = '';
     if ($l !== '') { if (!preg_match('~^https?://~i', $l)) $l = 'https://' . $l; if (!filter_var($l, FILTER_VALIDATE_URL) || !preg_match('~^https?://[a-z0-9.-]+\.[a-z]{2,}([/?#]|$)~i', $l) || preg_match('/["<>\s]/', $l)) stop('lien'); if (!$p['adulte'] && site18($l)) stop('site18'); }
     $ct = array_key_exists('ct', $d) ? contacts_de((array)$d['ct']) : (string)$p['ct']; $cat = array_key_exists('cat', $d) ? txt($d['cat'], 40) : (string)$p['cat'];
-    sql('UPDATE gens SET bio=?,lien=?,cat=?,ct=? WHERE uid=?', txt($d['bio'] ?? '', 200), $l, $cat, $ct, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
+    $bio = array_key_exists('bio', $d) ? bio150($d['bio']) : (string)$p['bio']; if (!array_key_exists('lien', $d)) $l = (string)$p['lien']; /* v50 : on peut n'envoyer que les contacts */
+    sql('UPDATE gens SET bio=?,lien=?,cat=?,ct=? WHERE uid=?', $bio, $l, $cat, $ct, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
   }
   if ($a === 'texte') { /* publication sans photo */
     limite("dp-$uid", 40); $x = txt($d['txt'] ?? '', 500); if ($x === '') stop('vide'); if ((int)une("SELECT COUNT(*) n FROM contenus WHERE uid=? AND k NOT IN ('hp','hv','hr')", $uid)['n'] >= 600) stop('plein');

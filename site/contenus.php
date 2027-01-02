@@ -385,9 +385,46 @@ function une_page($moi) {
   foreach (['creator', 'member'] as $t) { $r['reels'][$t] = array_slice(accueil('reels', '', 0, $moi, $t)['l'], 0, 60); $r['fil'][$t] = accueil($t === 'creator' ? 'createurs' : 'membres', '', 0, $moi); } /* sous Creators / Members : les profils (même sans publication) */
   $p = $moi !== '' ? une('SELECT * FROM gens WHERE uid=?', $moi) : null; $r['moi'] = $p ? array_map(fn($c) => tuile($c, true), $st($moi)) : []; return $r;
 }
+/* m207 / m211 : le fil de l'accueil — créateurs et Communauté Cherry mélangés ; Pour toi ou Abonnements ; filtre Qui (créateurs, communauté) et Quoi (lives, reels, photos, vidéos).
+   Les cercles du haut : d'abord les créatrices en live, puis les stories du moment. */
+function flux($d, $moi) {
+  $non = coupes($moi); $su = mes_suivis($moi); $par = 24; $de = max(0, (int)($d['de'] ?? 0)); $i = 0; $G = [];
+  $abo = ($d['f'] ?? '') === 'abo'; $qui = in_array($d['qui'] ?? '', ['creator', 'member'], true) ? $d['qui'] : ''; $quoi = in_array($d['quoi'] ?? '', ['live', 'p', 'v', 'r'], true) ? $d['quoi'] : '';
+  $gens = function ($u) use (&$G) { return array_key_exists($u, $G) ? $G[$u] : ($G[$u] = une('SELECT * FROM gens WHERE uid=?', $u)); };
+  $vu = fn($g) => $g && $g['etat'] === 'ok' && !$g['parti'] && !isset($non[$g['uid']]) && reg($g)['cherche'];
+  $qi = fn($g) => mini($g) + ($g['type'] === 'creator' ? ['live' => live_bref($g)] : []) + ($g['adulte'] ? ['x18' => 1] : []);
+  $o = ['l' => [], 'suite' => 0];
+  if ($de === 0) { /* les cercles */
+    $r = [];
+    foreach (sql("SELECT * FROM gens WHERE type='creator' AND etat='ok' AND parti=0 AND live_le>? ORDER BY live_le DESC LIMIT 60", time() - DUREE_LIVE)->fetchAll() as $g) { if (!$vu($g) || !in_array(ferme($g, $moi), ['', 'age'], true)) continue; $G[$g['uid']] = $g; $r[$g['uid']] = ['qui' => $qi($g), 'on' => 1, 's' => []]; }
+    foreach (sql("SELECT c.id,c.uid FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k='s' AND c.cache=0 AND c.fin>? AND g.etat='ok' AND g.parti=0 ORDER BY c.le DESC LIMIT 2000", time())->fetchAll() as $c) {
+      if (!isset($r[$c['uid']])) { if (count($r) >= 40) continue; $g = $gens($c['uid']); if (!$vu($g) || ferme($g, $moi) !== '') continue; $r[$c['uid']] = ['qui' => $qi($g), 'on' => 0, 's' => []]; }
+      if (!$r[$c['uid']]['on'] || ferme($gens($c['uid']), $moi) === '') array_unshift($r[$c['uid']]['s'], $c['id']); /* dans l'ordre où on les regarde */
+    }
+    $o['ronds'] = array_values($r);
+  }
+  if ($abo && $moi === '') return $o;
+  $ok = fn($g) => $vu($g) && ferme($g, $moi) === '' && (!$abo || (($su[$g['uid']] ?? 0) == 1)) && ($qui === '' || $g['type'] === $qui);
+  if ($quoi === 'live') { /* les créatrices en live, avec leur dernière publication */
+    if ($qui === 'member') return $o;
+    foreach (sql("SELECT * FROM gens WHERE type='creator' AND etat='ok' AND parti=0 AND live_le>? ORDER BY live_le DESC LIMIT 300", time() - DUREE_LIVE)->fetchAll() as $g) {
+      if (!$ok($g)) continue; if ($i++ < $de) continue; if (count($o['l']) >= $par) { $o['suite'] = $de + $par; break; }
+      $c = une('SELECT c.*,' . PLUS . " FROM contenus c WHERE c.uid=? AND c.cache=0 AND c.k IN ('p','v','r') ORDER BY c.le DESC LIMIT 1", $moi, $moi, $g['uid']);
+      $o['l'][] = ['qui' => $qi($g), 'suivi' => isset($su[$g['uid']]) ? ($su[$g['uid']] ? 1 : 2) : 0, 'c' => $c ? tuile($c, false, !ouvert($g)) : null];
+    }
+    return $o;
+  }
+  $l = sql("SELECT c.id,c.uid FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k IN (" . ($quoi === '' ? "'p','v','r'" : "'" . $quoi . "'") . ") AND c.cache=0 AND (c.fin=0 OR c.fin>?) AND g.etat='ok' AND g.parti=0" . ($qui === '' ? '' : ' AND g.type=' . ($qui === 'creator' ? "'creator'" : "'member'")) . ' ORDER BY c.le DESC,c.rowid DESC LIMIT 5000', time());
+  while ($c = $l->fetch()) {
+    $g = $gens($c['uid']); if (!$ok($g)) continue; if ($i++ < $de) continue; if (count($o['l']) >= $par) { $o['suite'] = $de + $par; break; }
+    $o['l'][] = ['qui' => $qi($g), 'suivi' => isset($su[$g['uid']]) ? ($su[$g['uid']] ? 1 : 2) : 0, 'c' => tuile(une('SELECT c.*,' . PLUS . ' FROM contenus c WHERE c.id=?', $moi, $moi, $c['id']), false, !ouvert($g))];
+  }
+  return $o;
+}
 function contenus_action($a, $d) {
   if ($a === 'accueil') {
     $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
+    if (($d['tab'] ?? '') === 'flux') return flux($d, $moi);
     if (($d['tab'] ?? '') === 'une') return une_page($moi); if (($d['tab'] ?? '') === 'fil') return accueil(($d['r'] ?? '') === 'member' ? 'membres' : 'createurs', '', max(0, (int)($d['de'] ?? 0)), $moi);
     $tab = in_array($d['tab'] ?? '', ['createurs', 'membres', 'reels'], true) ? $d['tab'] : 'createurs'; $q = txt($d['q'] ?? '', 20); $r = accueil($tab, $q, max(0, (int)($d['de'] ?? 0)), $moi, ($d['r'] ?? '') === 'member' ? 'member' : 'creator');
     if ($q !== '' && !$r['l']) foreach (['createurs', 'membres'] as $x) if ($x !== $tab && ($y = accueil($x, $q, 0, $moi)) && $y['l']) return $y + ['tab' => $x];

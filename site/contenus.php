@@ -62,6 +62,9 @@ function base() {
   if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 8) { /* m203-m206 : catégorie et contacts du profil, titre et #hashtags des publications, vues */
     $b->exec('BEGIN IMMEDIATE'); if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 8) $b->exec("ALTER TABLE gens ADD COLUMN cat TEXT DEFAULT ''; ALTER TABLE gens ADD COLUMN ct TEXT DEFAULT ''; ALTER TABLE contenus ADD COLUMN titre TEXT DEFAULT ''; ALTER TABLE contenus ADD COLUMN tags TEXT DEFAULT ''; CREATE TABLE IF NOT EXISTS vues(cid TEXT, qui TEXT, jour INT, PRIMARY KEY(cid,qui,jour)); PRAGMA user_version=8"); $b->exec('COMMIT');
   }
+  if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 9) { /* v51 (m223) : nom affiché sous la photo */
+    $b->exec('BEGIN IMMEDIATE'); if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 9) $b->exec("ALTER TABLE gens ADD COLUMN aff TEXT DEFAULT ''; PRAGMA user_version=9"); $b->exec('COMMIT');
+  }
   return $b;
 }
 function sql($q, ...$v) { $s = base()->prepare($q); $s->execute($v); return $s; }
@@ -211,7 +214,7 @@ function carte($p, $moi = false, $qui = '') {
   $r = reg($p); $j = $moi || pour($r['jour'], $qui); $s = $moi || (pour($r['suivis'], $qui) && !($r['prive'] && !accepte($p, $qui)));
   $c = $p['cache'] && !$moi;
   return ['uid' => $p['uid'], 'nom' => $p['nom'], 'type' => $p['type'], 'photo' => $p['avatar'] && !$c ? lien_media($p['avatar'], false, $moi && $p['cache']) : '', 'cover' => $p['cover'] && !$c ? lien_media($p['cover'], false, $moi && $p['cache']) : '',
-    'bio' => $c ? '' : $p['bio'], 'cat' => $c ? '' : (string)($p['cat'] ?? ''), 'ct' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? (object)[] : (object)(json_decode((string)($p['ct'] ?? ''), true) ?: []), /* v50 : créatrice 18+ : contacts seulement pour les 18+ confirmés */ 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e'], 'inv' => reg($p)['inv']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
+    'aff' => (string)($p['aff'] ?? ''), 'bio' => $c ? '' : $p['bio'], 'cat' => $c ? '' : (string)($p['cat'] ?? ''), 'ct' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? (object)[] : (object)(json_decode((string)($p['ct'] ?? ''), true) ?: []), /* v50 : créatrice 18+ : contacts seulement pour les 18+ confirmés */ 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e'], 'inv' => reg($p)['inv']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
 }
 /* publication sans photo : une image est fabriquée avec le texte, pour s'afficher partout comme les autres */
 function img_txt($x) {
@@ -242,7 +245,7 @@ function lit_commentaires($c, $moi) {
 
 /* ---------- lives : annoncés ici, regardés sur Instagram, TikTok... ---------- */
 /* v50 : bio courte, 150 caractères et 4 lignes au maximum */
-function bio150($x) { $x = txt(str_replace("\r", '', (string)$x), 150); $l = explode("\n", $x); if (count($l) > 4) $x = implode("\n", array_slice($l, 0, 3)) . ' ' . implode(' ', array_slice($l, 3)); return trim($x); }
+function bio150($x) { return trim(preg_replace("/\n{3,}/", "\n\n", txt(str_replace("\r", '', (string)$x), 1000))); } /* v51 (m222) : bio longue, 1 000 caractères ; les 2 premières lignes sur le profil, le reste dans À propos */
 function en_live($p) { return $p['type'] === 'creator' && $p['live_le'] > time() - DUREE_LIVE; }
 /* le prochain passage, dans le fuseau horaire de la créatrice ou du créateur ; chacun le voit ensuite à son heure */
 function prochain($l) {
@@ -342,6 +345,11 @@ function contacts_de($d) {
   if ($w !== '') { if (!preg_match('/^\+?[0-9]{6,16}$/', $w)) stop('ct_wa'); $o['wa'] = $w; }
   if ($g !== '') { if (!preg_match('/^[A-Za-z0-9_]{5,32}$/', $g)) stop('ct_tg'); $o['tg'] = $g; }
   if ($n !== '') { if (!preg_match('/^[A-Za-z0-9._-]{3,30}$/', $n)) stop('ct_sc'); $o['sc'] = $n; }
+  /* v51 (m222-m224) : YouTube, TikTok, Instagram (un nom ou un lien de la plateforme) et Mon business (un site) */
+  foreach (['yt' => 'youtube\.com|youtu\.be', 'tk' => 'tiktok\.com', 'ig' => 'instagram\.com'] as $k => $h) { $v = txt($d[$k] ?? '', 120); if ($v === '') continue;
+    if (preg_match('~^(https?://)?([a-z0-9-]+\.)*(' . $h . ')(/|$)~i', $v)) { $v = preg_replace('~^(https?://)?~i', 'https://', $v); if (preg_match('/["<>\s\\\\]/', $v)) stop('ct_' . $k); $o[$k] = $v; }
+    else { $v = ltrim($v, '@'); if (!preg_match('/^[A-Za-z0-9._-]{2,40}$/', $v)) stop('ct_' . $k); $o[$k] = $v; } }
+  $b = txt($d['biz'] ?? '', 200); if ($b !== '') { if (!preg_match('~^https?://~i', $b)) $b = 'https://' . $b; if (!filter_var($b, FILTER_VALIDATE_URL) || !preg_match('~^https://[a-z0-9.-]+\.[a-z]{2,}([/?#]|$)~i', $b) || preg_match('/["<>\s]/', $b) || site18($b)) stop('ct_biz'); $o['biz'] = $b; }
   return $o ? json_encode($o) : '';
 }
 /* m203 : followers — on montre seulement ceux qui acceptent que l'on voie qui ils suivent */
@@ -583,8 +591,8 @@ function contenus_action($a, $d) {
     $l = txt($d['lien'] ?? '', 200); if ($p['type'] !== 'creator') $l = '';
     if ($l !== '') { if (!preg_match('~^https?://~i', $l)) $l = 'https://' . $l; if (!filter_var($l, FILTER_VALIDATE_URL) || !preg_match('~^https?://[a-z0-9.-]+\.[a-z]{2,}([/?#]|$)~i', $l) || preg_match('/["<>\s]/', $l)) stop('lien'); if (!$p['adulte'] && site18($l)) stop('site18'); }
     $ct = array_key_exists('ct', $d) ? contacts_de((array)$d['ct']) : (string)$p['ct']; $cat = array_key_exists('cat', $d) ? txt($d['cat'], 40) : (string)$p['cat'];
-    $bio = array_key_exists('bio', $d) ? bio150($d['bio']) : (string)$p['bio']; if (!array_key_exists('lien', $d)) $l = (string)$p['lien']; /* v50 : on peut n'envoyer que les contacts */
-    sql('UPDATE gens SET bio=?,lien=?,cat=?,ct=? WHERE uid=?', $bio, $l, $cat, $ct, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
+    $bio = array_key_exists('bio', $d) ? bio150($d['bio']) : (string)$p['bio']; $aff = array_key_exists('aff', $d) ? preg_replace('/\s+/u', ' ', txt($d['aff'], 30)) : (string)($p['aff'] ?? ''); if (preg_match('/admin|moderat|honeymoon|support|officiel|official/i', $aff)) stop('pris'); if (!array_key_exists('lien', $d)) $l = (string)$p['lien']; /* v50 : on peut n'envoyer que les contacts */
+    sql('UPDATE gens SET bio=?,lien=?,cat=?,ct=?,aff=? WHERE uid=?', $bio, $l, $cat, $ct, $aff, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
   }
   if ($a === 'texte') { /* publication sans photo */
     limite("dp-$uid", 40); $x = txt($d['txt'] ?? '', 500); if ($x === '') stop('vide'); if ((int)une("SELECT COUNT(*) n FROM contenus WHERE uid=? AND k NOT IN ('hp','hv','hr')", $uid)['n'] >= 600) stop('plein');

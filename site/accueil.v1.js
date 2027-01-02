@@ -24,6 +24,8 @@
   /* la cloche : le même nombre et la même liste que la cloche du site */
   function cloche9(Z) { var b = D.querySelector('.bl .bdg'), n = b && !b.hidden ? b.textContent : ''; Z.querySelectorAll('[data-nc=bell] b').forEach(function (x) { x.hidden = !n; x.textContent = n; }); }
   function veille9(main, Z) { var bl = D.querySelector('.bl'); if (bl) new MutationObserver(function () { if (main.isConnected) cloche9(Z); }).observe(bl, { childList: true, subtree: true, attributes: true, characterData: true }); }
+  /* m217 : la page Rechercher s'ouvre d'un coup — ses listes sont chargées en avance depuis l'accueil */
+  function pre9() { var M = C.memo, k = (moi().uid || '') + '|'; if (!M.ncs) M.ncs = {}; if (M.ncs[k]) return; Promise.all([C.read('accueil', { tab: 'createurs' }), C.read('accueil', { tab: 'membres' })]).then(function (a) { if (!M.ncs[k]) M.ncs[k] = { tags: [], pubs: [], createurs: a[0].tab === 'createurs' ? a[0].l : [], membres: a[1].tab === 'membres' ? a[1].l : [] }; }, function () {}); }
   /* les 5 choix du menu (sauf Accueil, propre à chaque page) */
   function va9(k, b) {
     if (k === 'reels') { b.disabled = true; C.read('accueil', { tab: 'flux', quoi: 'r', tous: 1 }).then(function (r) { b.disabled = false; var l = r.l.filter(function (x) { return x.c; }); if (!l.length) { C.toast(['No reels yet.', 'Pas encore de reel.']); return; } C.suite(l, l[0].c.id); HC.go(C.link(l[0].qui.nom) + '&c=' + l[0].c.id); }, function (e) { b.disabled = false; C.toast(C.err(e)); }); return 1; }
@@ -128,7 +130,7 @@
     });
     HC.publie = function () { if (main.isConnected) load(); };
     HC.onLang(function () { delete Z.dataset.la; draw(); });
-    draw(); load(); if (!ready) HC.compte.check().then(function () { HC.compte.prete = 1; }, function () {}).then(function () { ready = 1; draw(); load(); });
+    draw(); load(); setTimeout(function () { if (main.isConnected && ready) pre9(); }, 900); if (!ready) HC.compte.check().then(function () { HC.compte.prete = 1; }, function () {}).then(function () { ready = 1; draw(); load(); });
   }
   /* ---------- m213 : la loupe = la page Rechercher (créateurs, Communauté Cherry, #hashtags, publications) ---------- */
   function cherche(main) {
@@ -155,7 +157,7 @@
       if (!main.isConnected) return; if (!Z.querySelector('.nc-in') || Z.dataset.me !== (moi().uid || '') || Z.dataset.la !== HC.lang()) { Z.dataset.me = moi().uid || ''; Z.dataset.la = HC.lang(); squel(); }
       Z.querySelectorAll('[data-w]').forEach(function (b) { var o = b.dataset.w === W.w; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
       var R = M.ncs[key()], o = Z.querySelector('.nc-rs'), cr = W.w !== 'member', me = W.w !== 'creator';
-      if (!R) { o.innerHTML = M.ncsb ? '<div class="nc-vd"><p>' + esc(M.ncsb) + '</p></div>' : '<div class="nc-vd"><p>' + t(['Loading...', 'Chargement...']) + '</p></div>'; return; }
+      if (!R) { o.innerHTML = M.ncsb ? '<div class="nc-vd"><p>' + esc(M.ncsb) + '</p></div>' : ''; return; }
       var h = word ? (W.w ? '' : R.tags.length ? '<h3>#Hashtags</h3>' + R.tags.map(function (x) { return '<button type="button" class="nc-r nc-tg" data-tag="' + esc(x.t) + '"><span class="nc-c nc-ch9"><span>#</span></span><span class="nc-rt"><b>#' + esc(x.t) + '</b><small>' + x.n + ' ' + (x.n > 1 ? t(['posts', 'publications']) : t(['post', 'publication'])) + '</small></span></button>'; }).join('') : '') +
           (cr ? bloc('createurs', ['Creators', 'Créateurs'], R.createurs) : '') + (me ? bloc('membres', ['Cherry Community', 'Communauté Cherry'], R.membres) : '') +
           (!W.w && R.pubs.length ? '<h3>' + t(['Posts', 'Publications']) + '</h3><div class="nc-gr">' + R.pubs.map(function (x, i) { var c = x.c, k = c.k === 'r' ? IC.reel : c.film ? IC.vid : IC.pho; return '<a class="nc-t" data-p="' + i + '" href="' + C.link(x.qui.nom) + '&c=' + c.id + '"><img alt="" loading="lazy" decoding="async" src="' + esc(c.vig) + '"><span class="nc-k">' + S(k, 18) + '</span><span class="nc-w"><span class="nc-a">' + C.av(x.qui) + '</span><b>' + esc(x.qui.nom) + '</b></span><span class="nc-v">' + S(IC.eye, 14) + C.num(c.vues || 0) + '</span></a>'; }).join('') + '</div>' : '')
@@ -165,7 +167,7 @@
     function load() {
       if (!ready) return; var me = ++turn, k = key(), w = word;
       var p = w ? C.read('cherche', { q: w }) : Promise.all([C.read('accueil', { tab: 'createurs' }), C.read('accueil', { tab: 'membres' })]).then(function (a) { return { tags: [], pubs: [], createurs: a[0].tab === 'createurs' ? a[0].l : [], membres: a[1].tab === 'membres' ? a[1].l : [] }; });
-      p.then(function (r) { if (me !== turn || !main.isConnected) return; M.ncsb = ''; M.ncs[k] = { tags: r.tags || [], pubs: r.pubs || [], createurs: r.createurs || [], membres: r.membres || [] }; var y = Z.scrollTop; draw(); Z.scrollTop = y; }, function (e) { if (me !== turn || !main.isConnected || M.ncs[k]) return; M.ncsb = C.err(e); draw(); });
+      p.then(function (r) { if (me !== turn || !main.isConnected) return; M.ncsb = ''; var nv = { tags: r.tags || [], pubs: r.pubs || [], createurs: r.createurs || [], membres: r.membres || [] }; if (M.ncs[k] && JSON.stringify(M.ncs[k]) === JSON.stringify(nv)) return; M.ncs[k] = nv; var y = Z.scrollTop; draw(); Z.scrollTop = y; }, function (e) { if (me !== turn || !main.isConnected || M.ncs[k]) return; M.ncsb = C.err(e); draw(); });
     }
     Z.addEventListener('click', function (e) {
       var b = e.target.closest('[data-nc],[data-w],[data-tag],[data-fo],a.nc-t'); if (!b) return; var k = b.dataset.nc, R = M.ncs[key()];

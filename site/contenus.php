@@ -389,6 +389,7 @@ function une_page($moi) {
    Les cercles du haut : d'abord les créatrices en live, puis les stories du moment. */
 function flux($d, $moi) {
   $non = coupes($moi); $su = mes_suivis($moi); $par = 24; $de = max(0, (int)($d['de'] ?? 0)); $i = 0; $G = [];
+  $tous = !empty($d['tous']); if ($tous) $par = 60; $un = []; /* m213 : dans la grille, une seule vignette par compte ; « tous » = toutes les publications, pour le plein écran */
   $abo = ($d['f'] ?? '') === 'abo'; $qui = in_array($d['qui'] ?? '', ['creator', 'member'], true) ? $d['qui'] : ''; $quoi = in_array($d['quoi'] ?? '', ['live', 'p', 'v', 'r'], true) ? $d['quoi'] : '';
   $gens = function ($u) use (&$G) { return array_key_exists($u, $G) ? $G[$u] : ($G[$u] = une('SELECT * FROM gens WHERE uid=?', $u)); };
   $vu = fn($g) => $g && $g['etat'] === 'ok' && !$g['parti'] && !isset($non[$g['uid']]) && reg($g)['cherche'];
@@ -416,7 +417,7 @@ function flux($d, $moi) {
   }
   $l = sql("SELECT c.id,c.uid FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.k IN (" . ($quoi === '' ? "'p','v','r'" : "'" . $quoi . "'") . ") AND c.cache=0 AND (c.fin=0 OR c.fin>?) AND g.etat='ok' AND g.parti=0" . ($qui === '' ? '' : ' AND g.type=' . ($qui === 'creator' ? "'creator'" : "'member'")) . ' ORDER BY c.le DESC,c.rowid DESC LIMIT 5000', time());
   while ($c = $l->fetch()) {
-    $g = $gens($c['uid']); if (!$ok($g)) continue; if ($i++ < $de) continue; if (count($o['l']) >= $par) { $o['suite'] = $de + $par; break; }
+    $g = $gens($c['uid']); if (!$ok($g)) continue; if (!$tous) { if (isset($un[$c['uid']])) continue; $un[$c['uid']] = 1; } if ($i++ < $de) continue; if (count($o['l']) >= $par) { $o['suite'] = $de + $par; break; }
     $o['l'][] = ['qui' => $qi($g), 'suivi' => isset($su[$g['uid']]) ? ($su[$g['uid']] ? 1 : 2) : 0, 'c' => tuile(une('SELECT c.*,' . PLUS . ' FROM contenus c WHERE c.id=?', $moi, $moi, $c['id']), false, !ouvert($g))];
   }
   return $o;

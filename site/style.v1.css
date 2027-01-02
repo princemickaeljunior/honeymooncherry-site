@@ -658,3 +658,8 @@ main .zqma>.ac-fi{container-type:size}
 .ru9.k{border-color:#ff8fae88;background:#ff4f8610;padding:12px 14px}.ru9.k>b{color:#ff9fd0;font-size:15px}.ru9.k.m{border-color:#9fe8a888;background:#9fe8a810}.ru9.k.m>b{color:#9fe8a8}
 .ru9.k .bn9,.ru9l{display:inline-flex;align-items:center;margin-top:8px;padding:0 16px;height:34px;border:1px solid #fff;border-radius:99px;background:transparent;color:#fff;font-size:13.5px;text-decoration:none}
 .ru9l{margin:6px 0 20px}
+
+/* m213 : la recherche est seulement dans la loupe (page Rechercher) — plus de barre de recherche en haut des pages ni dans le menu */
+header.tp label.sr,.igms{display:none!important}
+/* m213 : inscription et connexion — il reste le logo (retour à l'accueil) et EN / FR */
+html:has(main.in) header.tp :is(.bg,.bl,.me){display:none!important}

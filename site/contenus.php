@@ -59,6 +59,9 @@ function base() {
   if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 7) { /* page 18+, âge vérifié, invitation */
     $b->exec('BEGIN IMMEDIATE'); if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 7) $b->exec("ALTER TABLE gens ADD COLUMN adulte INT DEFAULT 0; ALTER TABLE gens ADD COLUMN age INT DEFAULT 0; ALTER TABLE gens ADD COLUMN age_e TEXT DEFAULT ''; ALTER TABLE gens ADD COLUMN age_le INT DEFAULT 0; ALTER TABLE gens ADD COLUMN par TEXT DEFAULT ''; CREATE INDEX g2 ON gens(par); PRAGMA user_version=7"); $b->exec('COMMIT');
   }
+  if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 8) { /* m203-m206 : catégorie et contacts du profil, titre et #hashtags des publications, vues */
+    $b->exec('BEGIN IMMEDIATE'); if ((int)$b->query('PRAGMA user_version')->fetchColumn() < 8) $b->exec("ALTER TABLE gens ADD COLUMN cat TEXT DEFAULT ''; ALTER TABLE gens ADD COLUMN ct TEXT DEFAULT ''; ALTER TABLE contenus ADD COLUMN titre TEXT DEFAULT ''; ALTER TABLE contenus ADD COLUMN tags TEXT DEFAULT ''; CREATE TABLE IF NOT EXISTS vues(cid TEXT, qui TEXT, jour INT, PRIMARY KEY(cid,qui,jour)); PRAGMA user_version=8"); $b->exec('COMMIT');
+  }
   return $b;
 }
 function sql($q, ...$v) { $s = base()->prepare($q); $s->execute($v); return $s; }
@@ -208,7 +211,7 @@ function carte($p, $moi = false, $qui = '') {
   $r = reg($p); $j = $moi || pour($r['jour'], $qui); $s = $moi || (pour($r['suivis'], $qui) && !($r['prive'] && !accepte($p, $qui)));
   $c = $p['cache'] && !$moi;
   return ['uid' => $p['uid'], 'nom' => $p['nom'], 'type' => $p['type'], 'photo' => $p['avatar'] && !$c ? lien_media($p['avatar'], false, $moi && $p['cache']) : '', 'cover' => $p['cover'] && !$c ? lien_media($p['cover'], false, $moi && $p['cache']) : '',
-    'bio' => $c ? '' : $p['bio'], 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
+    'bio' => $c ? '' : $p['bio'], 'cat' => $c ? '' : (string)($p['cat'] ?? ''), 'ct' => $c ? (object)[] : (object)(json_decode((string)($p['ct'] ?? ''), true) ?: []), 'lien' => $c || (!$moi && $p['adulte'] && !voit18($qui)) ? '' : $p['lien'], 'x18' => (int)$p['adulte'], 'jour' => $j ? $p['jour'] : null, 'mois' => $j ? $p['mois'] : null, 'prive' => (int)$r['prive'], 'la' => la($p), 'suit' => !$s ? null : (int)une('SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.qui WHERE s.uid=? AND s.etat=1 AND g.etat=\'ok\' AND g.parti=0', $p['uid'])['n']] + ($moi ? ['cache' => (int)$p['cache'], 'maj' => majeur($p) ? 1 : 0, 'age_e' => $p['age_e']] : []) + ($p['type'] === 'creator' ? ['abos' => (int)une("SELECT COUNT(*) n FROM abos a JOIN gens g ON g.uid=a.uid WHERE a.qui=? AND g.etat='ok' AND g.parti=0", $p['uid'])['n'], 'live' => en_live($p)] : []);
 }
 /* publication sans photo : une image est fabriquée avec le texte, pour s'afficher partout comme les autres */
 function img_txt($x) {
@@ -218,8 +221,8 @@ function img_txt($x) {
 }
 function lien_c($c, $v = false, $s = false) { return $c['k'] === 't' ? img_txt($c['txt']) : lien_media($c['id'], $v, $s); }
 const TRI = "AND k IN ('p','v','r','s','t') AND (fin=0 OR fin>%d)";
-function tuile($c, $moi = false, $s = false) { $s = $s || ($moi && $c['cache']); return ['aime' => (int)($c['aime'] ?? 0), 'moi' => !empty($c['moi']), 'fav' => !empty($c['fav']), 'fvn' => (int)($c['fvn'] ?? 0), 'id' => $c['id'], 'k' => $c['k'], 'film' => (int)$c['film'], 'txt' => $c['txt'], 'sec' => (int)$c['sec'], 'le' => (int)$c['le'], 'fin' => (int)$c['fin'], 'com' => (int)$c['com'], 'nb' => (int)($c['nb'] ?? 0), 'vig' => lien_c($c, true, $s), 'src' => lien_c($c, false, $s)] + ($moi ? ['cache' => (int)$c['cache']] : []); }
-const PLUS = "(SELECT COUNT(*) FROM commentaires m WHERE m.cid=c.id AND m.cache=0) nb,(SELECT COUNT(*) FROM jaime j WHERE j.ou='c' AND j.ref=c.id) aime,(SELECT 1 FROM jaime j WHERE j.ou='c' AND j.ref=c.id AND j.uid=?) moi,(SELECT 1 FROM favoris f WHERE f.cid=c.id AND f.uid=?) fav,(SELECT COUNT(*) FROM favoris f2 WHERE f2.cid=c.id) fvn";
+function tuile($c, $moi = false, $s = false) { $s = $s || ($moi && $c['cache']); return ['aime' => (int)($c['aime'] ?? 0), 'moi' => !empty($c['moi']), 'fav' => !empty($c['fav']), 'fvn' => (int)($c['fvn'] ?? 0), 'id' => $c['id'], 'k' => $c['k'], 'film' => (int)$c['film'], 'txt' => $c['txt'], 'titre' => (string)($c['titre'] ?? ''), 'tags' => ($c['tags'] ?? '') === '' ? [] : explode(' ', $c['tags']), 'vues' => (int)($c['vues'] ?? 0), 'sec' => (int)$c['sec'], 'le' => (int)$c['le'], 'fin' => (int)$c['fin'], 'com' => (int)$c['com'], 'nb' => (int)($c['nb'] ?? 0), 'vig' => lien_c($c, true, $s), 'src' => lien_c($c, false, $s)] + ($moi ? ['cache' => (int)$c['cache']] : []); }
+const PLUS = "(SELECT COUNT(*) FROM commentaires m WHERE m.cid=c.id AND m.cache=0) nb,(SELECT COUNT(*) FROM jaime j WHERE j.ou='c' AND j.ref=c.id) aime,(SELECT 1 FROM jaime j WHERE j.ou='c' AND j.ref=c.id AND j.uid=?) moi,(SELECT 1 FROM favoris f WHERE f.cid=c.id AND f.uid=?) fav,(SELECT COUNT(*) FROM favoris f2 WHERE f2.cid=c.id) fvn,(SELECT COUNT(*) FROM vues v WHERE v.cid=c.id) vues";
 function tuiles($p, $moi, $qui) { $s = !ouvert($p); return array_map(fn($c) => tuile($c, $moi, $s), sql('SELECT c.*,' . PLUS . ' FROM contenus c WHERE uid=? ' . sprintf(TRI, time()) . ($moi ? '' : ' AND cache=0') . ' ORDER BY le DESC, id LIMIT 600', $qui, $qui, $p['uid'])->fetchAll()); }
 function bloque($a, $b) { return $a !== '' && $b !== '' && une('SELECT 1 x FROM bloques WHERE uid=? AND qui=?', $a, $b) !== null; }
 function un_contenu($id, $moi) {
@@ -329,11 +332,29 @@ function accueil($tab, $q, $de, $moi, $type = 'creator') { /* $type : reels des 
   }
   return ['l' => $o, 'suite' => 0];
 }
+/* m206 : titre et #hashtags d'une publication ; m204 : contacts du profil */
+function tags_de($d) { $o = []; foreach ((array)($d['tags'] ?? []) as $x) { $x = mb_strtolower(ltrim(trim((string)$x), '#')); if (preg_match('/^[\p{L}\p{N}_]{1,30}$/u', $x) && !in_array($x, $o, true)) $o[] = $x; if (count($o) >= 5) break; } return implode(' ', $o); }
+function contacts_de($d) {
+  $o = []; $m = txt($d['mail'] ?? '', 120); $w = preg_replace('/[\s.()-]/', '', txt($d['wa'] ?? '', 30)); $g = ltrim(txt($d['tg'] ?? '', 40), '@'); $n = ltrim(txt($d['sc'] ?? '', 40), '@');
+  if ($m !== '') { if (!filter_var($m, FILTER_VALIDATE_EMAIL)) stop('ct_mail'); $o['mail'] = $m; }
+  if ($w !== '') { if (!preg_match('/^\+?[0-9]{6,16}$/', $w)) stop('ct_wa'); $o['wa'] = $w; }
+  if ($g !== '') { if (!preg_match('/^[A-Za-z0-9_]{5,32}$/', $g)) stop('ct_tg'); $o['tg'] = $g; }
+  if ($n !== '') { if (!preg_match('/^[A-Za-z0-9._-]{3,30}$/', $n)) stop('ct_sc'); $o['sc'] = $n; }
+  return $o ? json_encode($o) : '';
+}
+/* m203 : followers — on montre seulement ceux qui acceptent que l'on voie qui ils suivent */
+function fans($p, $moi, $tout = false) {
+  $non = coupes($moi); $n = (int)une("SELECT COUNT(*) n FROM suivis s JOIN gens g ON g.uid=s.uid WHERE s.qui=? AND s.etat=1 AND g.etat='ok' AND g.parti=0", $p['uid'])['n']; $l = [];
+  foreach (sql("SELECT g.* FROM suivis s JOIN gens g ON g.uid=s.uid WHERE s.qui=? AND s.etat=1 AND g.etat='ok' AND g.parti=0 ORDER BY g.type='creator' DESC,s.le DESC LIMIT 2000", $p['uid'])->fetchAll() as $g) {
+    if (isset($non[$g['uid']]) || ($g['uid'] !== $moi && !pour(reg($g)['suivis'], $moi))) continue; $l[] = mini($g); if (!$tout && count($l) >= 3) break; if (count($l) >= 500) break;
+  }
+  return ['n' => $n, 'l' => $l];
+}
 /* m202 : la recherche trouve les #hashtags, les titres des publications, les créateurs et les membres */
 function cherche($q, $moi) {
   $tag = $q !== '' && $q[0] === '#'; $w = mb_strtolower(trim(ltrim($q, '#'))); $o = ['tags' => [], 'createurs' => [], 'membres' => [], 'pubs' => []]; if ($w === '') return $o;
   $non = coupes($moi); $su = mes_suivis($moi); $G = []; $tags = [];
-  $l = sql("SELECT c.id,c.uid,c.txt FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.cache=0 AND c.k IN ('p','v','r','t') AND g.etat='ok' AND g.parti=0 AND lower(c.txt) LIKE ? ESCAPE '\\' ORDER BY c.le DESC LIMIT 1000", ($tag ? '%#' : '%') . addcslashes($w, '%_\\') . '%');
+  $l = sql("SELECT c.id,c.uid,c.txt || ' ' || c.titre || ' #' || replace(c.tags, ' ', ' #') txt FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.cache=0 AND c.k IN ('p','v','r','t') AND g.etat='ok' AND g.parti=0 AND lower(c.txt || ' ' || c.titre || ' #' || replace(c.tags, ' ', ' #')) LIKE ? ESCAPE '\\' ORDER BY c.le DESC LIMIT 1000", ($tag ? '%#' : '%') . addcslashes($w, '%_\\') . '%');
   while ($c = $l->fetch()) {
     if (!isset($G[$c['uid']])) $G[$c['uid']] = une('SELECT * FROM gens WHERE uid=?', $c['uid']); $g = $G[$c['uid']];
     if (!$g || isset($non[$c['uid']]) || !reg($g)['cherche'] || ferme($g, $moi)) continue;
@@ -373,13 +394,20 @@ function contenus_action($a, $d) {
     if (empty($d['de'])) $r['ronds'] = $tab === 'createurs' && $q === '' ? array_column($r['l'], 'qui') : array_column(accueil('createurs', '', 0, $moi)['l'], 'qui'); return $r + ['tab' => $tab];
   }
   if ($a === 'chat') { $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } } if ($moi !== '') sql('UPDATE gens SET vu=? WHERE uid=? AND vu<?', time(), $moi, time() - 40); return chat_rep($moi, (string)($d['v'] ?? '')); }
+  if ($a === 'vue' || $a === 'fans') { /* m203 : une vue par personne et par jour ; liste des followers */
+    $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
+    if ($a === 'fans') { $p = une('SELECT * FROM gens WHERE cle=? AND etat=\'ok\' AND parti=0', strtolower(txt($d['u'] ?? '', 20))); if (!$p || in_array(ferme($p, $moi), ['moi', 'prive'], true)) stop('parti', 404); return fans($p, $moi, true); }
+    [$c, $p] = un_contenu($d['id'] ?? '', $moi); if ($c['uid'] === $moi) return ['vues' => (int)$c['vues']];
+    $w = $moi !== '' ? $moi : 'v' . substr(hash('sha256', ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '') . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . date('Ymd')), 0, 16);
+    sql('INSERT OR IGNORE INTO vues(cid,qui,jour) VALUES(?,?,?)', $c['id'], $w, (int)date('Ymd')); return ['vues' => (int)une('SELECT COUNT(*) n FROM vues WHERE cid=?', $c['id'])['n']];
+  }
   if ($a === 'cherche') { $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } } return cherche(txt($d['q'] ?? '', 40), $moi); }
   if ($a === 'profil' || $a === 'contenu') { /* visiteur ou compte connecté */
     $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
     if ($a === 'contenu') { [$c, $p] = un_contenu($d['id'] ?? '', $moi); $m = $c['uid'] === $moi; return ['c' => tuile($c, $m, !ouvert($p)), 'qui' => carte($p, $m, $moi), 'coms' => $c['com'] || $m ? lit_commentaires($c, $moi) : [], 'suivi' => mes_suivis($moi)[$c['uid']] ?? null, 'par' => liker($c['id'], $moi), 'peut' => $c['com'] && !$c['cache'] && !bloque($c['uid'], $moi)]; }
     $p = une('SELECT * FROM gens WHERE cle=? AND etat=\'ok\' AND parti=0', strtolower(txt($d['u'] ?? '', 20))); if (!$p) stop('parti', 404);
     $z = ferme($p, $moi); $s = $moi !== '' ? une('SELECT etat FROM suivis WHERE uid=? AND qui=?', $moi, $p['uid']) : null; $k = carte($p, false, $moi);
-    return ($z === 'age' ? ['age' => $moi !== '' ? (string)(une('SELECT age_e FROM gens WHERE uid=?', $moi)['age_e'] ?? '') : ''] : []) + ['qui' => $k, 'ferme' => $z, 'live' => $z ? null : lives($p, $moi), 'nb' => $z ? (int)une('SELECT COUNT(*) n FROM contenus WHERE uid=? AND cache=0 ' . sprintf(TRI, time()), $p['uid'])['n'] : 0, 'liste' => $z ? [] : tuiles($p, false, $moi), 'suivis' => $k['suit'] !== null && !$z ? suivis($p['uid']) : [], 'bloque' => bloque($moi, $p['uid']), 'suivi' => $s ? ($s['etat'] ? 1 : 2) : 0, 'fil' => ($f = $moi !== '' ? fil_entre($moi, $p['uid']) : null) ? ['id' => (int)$f['id'], 'etat' => $f['etat'] === 'ok' ? 'ok' : ($f['a'] === $moi ? 'attente' : ($f['etat'] === 'attente' ? 'recue' : ''))] : null];
+    return ($z === 'age' ? ['age' => $moi !== '' ? (string)(une('SELECT age_e FROM gens WHERE uid=?', $moi)['age_e'] ?? '') : ''] : []) + ['qui' => $k, 'ferme' => $z, 'live' => $z ? null : lives($p, $moi), 'nb' => $z ? (int)une('SELECT COUNT(*) n FROM contenus WHERE uid=? AND cache=0 ' . sprintf(TRI, time()), $p['uid'])['n'] : 0, 'liste' => $z ? [] : tuiles($p, false, $moi), 'suivis' => $k['suit'] !== null && !$z ? suivis($p['uid']) : [], 'bloque' => bloque($moi, $p['uid']), 'fans' => in_array($z, ['moi', 'prive'], true) ? ['n' => 0, 'l' => []] : fans($p, $moi), 'suivi' => $s ? ($s['etat'] ? 1 : 2) : 0, 'fil' => ($f = $moi !== '' ? fil_entre($moi, $p['uid']) : null) ? ['id' => (int)$f['id'], 'etat' => $f['etat'] === 'ok' ? 'ok' : ($f['a'] === $moi ? 'attente' : ($f['etat'] === 'attente' ? 'recue' : ''))] : null];
   }
   if (!in_array($a, ['moi', 'texte', 'depot', 'fini', 'presente', 'decrit', 'retire', 'com_on', 'commente', 'com_retire', 'bloque', 'debloque', 'signale', 'suivre', 'boite', 'inviter', 'repondre', 'fil', 'ecris', 'aime', 'favori', 'favoris', 'notifs', 'neuves', 'vues', 'reglages', 'regle', 'demande', 'pseudo', 'mail_change', 'mdp_change', 'annule', 'repond_story', 'live_on', 'live_off', 'horaire', 'horaire_retire', 'abo', 'chat_ecris', 'chat_retire', 'chat_muet', 'age_envoi', 'adulte', 'par', 'invites'], true)) return null;
   $u = qui($d['t'] ?? ''); $uid = $u['uid']; sql('UPDATE gens SET vu=? WHERE uid=? AND vu<?', time(), $uid, time() - 40);
@@ -391,7 +419,7 @@ function contenus_action($a, $d) {
   }
   if ($a === 'boite') return ['boite' => boite($uid)];
   if ($a === 'fil') { $f = mon_fil($d['id'] ?? 0, $uid); $g = une('SELECT * FROM gens WHERE uid=?', $f['autre']); if ($f['etat'] !== 'ok' || !visible($g)) stop('parti', 404); return ['qui' => mini($g), 'ms' => lit_prives($f, $uid, (int)($d['apres'] ?? 0)), 'peut' => !bloque($f['autre'], $uid) && !bloque($uid, $f['autre'])]; }
-  if ($a === 'moi') { inscrit($u); sql('UPDATE gens SET vu=? WHERE uid=?', time(), $uid); $p = une('SELECT * FROM gens WHERE uid=?', $uid); return ['suivis' => suivis($uid), 'boite' => boite($uid), 'live' => lives($p, $uid), 'qui' => carte($p, true), 'liste' => tuiles($p, true, $uid), 'bloques' => sql('SELECT g.uid,g.nom,g.type FROM bloques b JOIN gens g ON g.uid=b.qui WHERE b.uid=? ORDER BY b.le DESC', $uid)->fetchAll()]; }
+  if ($a === 'moi') { inscrit($u); sql('UPDATE gens SET vu=? WHERE uid=?', time(), $uid); $p = une('SELECT * FROM gens WHERE uid=?', $uid); return ['fans' => fans($p, $uid), 'suivis' => suivis($uid), 'boite' => boite($uid), 'live' => lives($p, $uid), 'qui' => carte($p, true), 'liste' => tuiles($p, true, $uid), 'bloques' => sql('SELECT g.uid,g.nom,g.type FROM bloques b JOIN gens g ON g.uid=b.qui WHERE b.uid=? ORDER BY b.le DESC', $uid)->fetchAll()]; }
   if ($a === 'annule') { $i = $d['id'] ?? ''; if (id_ok($i) && (lire_json("depots/$i.json")['uid'] ?? '') === $uid) { @unlink(prive("depots/$i.part")); @unlink(prive("depots/$i.json")); } return []; }
   if ($a === 'debloque') { sql('DELETE FROM bloques WHERE uid=? AND qui=?', $uid, (string)($d['uid'] ?? '')); return []; }
   if ($a === 'retire') { $c = id_ok($d['id'] ?? '') ? une('SELECT * FROM contenus WHERE id=? AND uid=?', $d['id'], $uid) : null; if ($c) { media_retire($c['id']); sql('UPDATE gens SET avatar=NULL WHERE uid=? AND avatar=?', $uid, $c['id']); sql('UPDATE gens SET cover=NULL WHERE uid=? AND cover=?', $uid, $c['id']); } return []; }
@@ -501,7 +529,8 @@ function contenus_action($a, $d) {
   if ($a === 'presente') {
     $l = txt($d['lien'] ?? '', 200); if ($p['type'] !== 'creator') $l = '';
     if ($l !== '') { if (!preg_match('~^https?://~i', $l)) $l = 'https://' . $l; if (!filter_var($l, FILTER_VALIDATE_URL) || !preg_match('~^https?://[a-z0-9.-]+\.[a-z]{2,}([/?#]|$)~i', $l) || preg_match('/["<>\s]/', $l)) stop('lien'); if (!$p['adulte'] && site18($l)) stop('site18'); }
-    sql('UPDATE gens SET bio=?,lien=? WHERE uid=?', txt($d['bio'] ?? '', 200), $l, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
+    $ct = array_key_exists('ct', $d) ? contacts_de((array)$d['ct']) : (string)$p['ct']; $cat = array_key_exists('cat', $d) ? txt($d['cat'], 40) : (string)$p['cat'];
+    sql('UPDATE gens SET bio=?,lien=?,cat=?,ct=? WHERE uid=?', txt($d['bio'] ?? '', 200), $l, $cat, $ct, $uid); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)];
   }
   if ($a === 'texte') { /* publication sans photo */
     limite("dp-$uid", 40); $x = txt($d['txt'] ?? '', 500); if ($x === '') stop('vide'); if ((int)une("SELECT COUNT(*) n FROM contenus WHERE uid=? AND k NOT IN ('hp','hv','hr')", $uid)['n'] >= 600) stop('plein');
@@ -514,7 +543,7 @@ function contenus_action($a, $d) {
     if (!in_array($k, ['p', 'v', 'r', 's', 'a', 'c', ...CHAT_K], true) || ($film && !in_array($k, ['v', 'r', 's', 'hv', 'hr'], true)) || (!$film && in_array($k, ['v', 'r', 'hv', 'hr'], true))) stop('demande'); $ch = in_array($k, CHAT_K, true); if ($ch && $p['type'] !== 'creator') stop('interdit', 403);
     if ($n < 100 || $n > ($film ? MAX_FILM : MAX_IMG)) stop('gros');
     if ((int)une("SELECT COUNT(*) n FROM contenus WHERE uid=? AND k " . ($ch ? '' : 'NOT ') . "IN ('hp','hv','hr')", $uid)['n'] >= ($ch ? 300 : 600)) stop($ch ? 'plein_chat' : 'plein');
-    $id = bin2hex(random_bytes(12)); ecrire("depots/$id.json", json_encode(['uid' => $uid, 'k' => $k, 'film' => $film, 'taille' => $n, 'txt' => txt($d['txt'] ?? '', 500)])); return ['id' => $id, 'pas' => 2 * 1048576];
+    $id = bin2hex(random_bytes(12)); ecrire("depots/$id.json", json_encode(['uid' => $uid, 'k' => $k, 'film' => $film, 'taille' => $n, 'txt' => txt($d['txt'] ?? '', 500), 'titre' => txt($d['titre'] ?? '', 80), 'tags' => tags_de($d)])); return ['id' => $id, 'pas' => 2 * 1048576];
   }
   if ($a === 'fini') {
     $id = $d['id'] ?? ''; if (!id_ok($id)) stop('demande'); $j = lire_json("depots/$id.json"); if (($j['uid'] ?? '') !== $uid) stop('demande', 404);
@@ -523,7 +552,7 @@ function contenus_action($a, $d) {
     $dir = dirname(media_f($id)); if (!is_dir($dir)) @mkdir($dir, 0700, true);
     if ($v && @file_put_contents(media_f($id, true), $v) === false) stop('dossier', 500);
     if (!rename($f, media_f($id))) stop('dossier', 500); @chmod(media_f($id), 0600); @unlink(prive("depots/$id.json"));
-    sql('INSERT INTO contenus(id,uid,k,film,txt,sec,le,fin) VALUES(?,?,?,?,?,?,?,?)', $id, $uid, $j['k'], $j['film'] ? 1 : 0, isset($d['txt']) ? txt($d['txt'], 500) : $j['txt'], $sec, time(), $j['k'] === 's' ? time() + 86400 : (in_array($j['k'], CHAT_K, true) ? time() + 30 * 86400 : 0));
+    sql('INSERT INTO contenus(id,uid,k,film,txt,titre,tags,sec,le,fin) VALUES(?,?,?,?,?,?,?,?,?,?)', $id, $uid, $j['k'], $j['film'] ? 1 : 0, isset($d['txt']) ? txt($d['txt'], 500) : $j['txt'], isset($d['titre']) ? txt($d['titre'], 80) : ($j['titre'] ?? ''), isset($d['tags']) ? tags_de($d) : ($j['tags'] ?? ''), $sec, time(), $j['k'] === 's' ? time() + 86400 : (in_array($j['k'], CHAT_K, true) ? time() + 30 * 86400 : 0));
     if (in_array($j['k'], CHAT_K, true)) { $x = txt($d['txt'] ?? '', 500); if (str_starts_with($x, '#live:')) $x = ' ' . $x; sql('INSERT INTO chat(uid,txt,cid,le) VALUES(?,?,?,?)', $uid, $x, $id, time()); return chat_rep($uid); }
     if ($j['k'] === 'a' || $j['k'] === 'c') { $q = $j['k'] === 'a' ? 'avatar' : 'cover'; $old = $p[$q]; sql("UPDATE gens SET $q=?,valide=0 WHERE uid=?", $id, $uid); if ($old) media_retire($old); return ['qui' => carte(une('SELECT * FROM gens WHERE uid=?', $uid), true)]; }
     $r = reg($p); if ($r['prive'] || $r['photos'] !== 'moi') foreach (sql('SELECT uid FROM suivis WHERE qui=? AND etat=1 LIMIT 5000', $uid)->fetchAll() as $s) notif($s['uid'], $uid, 'pub', $id);
@@ -532,7 +561,7 @@ function contenus_action($a, $d) {
   if ($a === 'decrit' || $a === 'com_on') {
     $c = id_ok($d['id'] ?? '') ? une('SELECT * FROM contenus WHERE id=? AND uid=?', $d['id'], $uid) : null; if (!$c) stop('parti', 404);
     if ($a === 'decrit' && $c['k'] === 't' && txt($d['txt'] ?? '', 500) === '') stop('vide');
-    if ($a === 'decrit') sql('UPDATE contenus SET txt=? WHERE id=?', txt($d['txt'] ?? '', 500), $c['id']); else sql('UPDATE contenus SET com=? WHERE id=?', empty($d['on']) ? 0 : 1, $c['id']); return [];
+    if ($a === 'decrit') sql('UPDATE contenus SET txt=?,titre=?,tags=? WHERE id=?', txt($d['txt'] ?? '', 500), isset($d['titre']) ? txt($d['titre'], 80) : (string)$c['titre'], isset($d['tags']) ? tags_de($d) : (string)$c['tags'], $c['id']); else sql('UPDATE contenus SET com=? WHERE id=?', empty($d['on']) ? 0 : 1, $c['id']); return [];
   }
   if ($a === 'commente') {
     limite("co-$uid", 60); [$c] = un_contenu($d['id'] ?? '', $uid); $x = txt($d['txt'] ?? '', 500); if ($x === '') stop('vide');

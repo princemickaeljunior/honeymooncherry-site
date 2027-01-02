@@ -329,6 +329,24 @@ function accueil($tab, $q, $de, $moi, $type = 'creator') { /* $type : reels des 
   }
   return ['l' => $o, 'suite' => 0];
 }
+/* m202 : la recherche trouve les #hashtags, les titres des publications, les créateurs et les membres */
+function cherche($q, $moi) {
+  $tag = $q !== '' && $q[0] === '#'; $w = mb_strtolower(trim(ltrim($q, '#'))); $o = ['tags' => [], 'createurs' => [], 'membres' => [], 'pubs' => []]; if ($w === '') return $o;
+  $non = coupes($moi); $su = mes_suivis($moi); $G = []; $tags = [];
+  $l = sql("SELECT c.id,c.uid,c.txt FROM contenus c JOIN gens g ON g.uid=c.uid WHERE c.cache=0 AND c.k IN ('p','v','r','t') AND g.etat='ok' AND g.parti=0 AND lower(c.txt) LIKE ? ESCAPE '\\' ORDER BY c.le DESC LIMIT 1000", ($tag ? '%#' : '%') . addcslashes($w, '%_\\') . '%');
+  while ($c = $l->fetch()) {
+    if (!isset($G[$c['uid']])) $G[$c['uid']] = une('SELECT * FROM gens WHERE uid=?', $c['uid']); $g = $G[$c['uid']];
+    if (!$g || isset($non[$c['uid']]) || !reg($g)['cherche'] || ferme($g, $moi)) continue;
+    preg_match_all('/(?:^|\s)#([\p{L}\p{N}_]{1,40})/u', (string)$c['txt'], $m); $ok = !$tag;
+    foreach (array_unique(array_map('mb_strtolower', $m[1])) as $x) if (mb_strpos($x, $w) === 0) { $tags[$x] = ($tags[$x] ?? 0) + 1; $ok = true; }
+    if (!$ok || count($o['pubs']) >= 30) continue;
+    $t = une('SELECT c.*,' . PLUS . ' FROM contenus c WHERE c.id=?', $moi, $moi, $c['id']);
+    $o['pubs'][] = ['c' => tuile($t, false, !ouvert($g)), 'qui' => mini($g) + ($g['type'] === 'creator' ? ['live' => live_bref($g)] : []), 'suivi' => isset($su[$g['uid']]) ? ($su[$g['uid']] ? 1 : 2) : 0];
+  }
+  arsort($tags); foreach (array_slice($tags, 0, 8, true) as $k => $n) $o['tags'][] = ['t' => (string)$k, 'n' => $n];
+  if (!$tag) { $o['createurs'] = array_slice(accueil('createurs', mb_substr($w, 0, 20), 0, $moi)['l'], 0, 8); $o['membres'] = array_slice(accueil('membres', mb_substr($w, 0, 20), 0, $moi)['l'], 0, 8); }
+  return $o;
+}
 /* page d'accueil : stories du moment de chaque créateur (sinon sa dernière photo ou vidéo), publications des deux côtés, derniers reels */
 function fil_pub($type, $de, $moi, $par) {
   $non = coupes($moi); $su = mes_suivis($moi); $o = []; $i = 0; $vu = []; /* une seule carte par personne : sa dernière publication */
@@ -355,6 +373,7 @@ function contenus_action($a, $d) {
     if (empty($d['de'])) $r['ronds'] = $tab === 'createurs' && $q === '' ? array_column($r['l'], 'qui') : array_column(accueil('createurs', '', 0, $moi)['l'], 'qui'); return $r + ['tab' => $tab];
   }
   if ($a === 'chat') { $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } } if ($moi !== '') sql('UPDATE gens SET vu=? WHERE uid=? AND vu<?', time(), $moi, time() - 40); return chat_rep($moi, (string)($d['v'] ?? '')); }
+  if ($a === 'cherche') { $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } } return cherche(txt($d['q'] ?? '', 40), $moi); }
   if ($a === 'profil' || $a === 'contenu') { /* visiteur ou compte connecté */
     $moi = ''; if (!empty($d['t'])) { try { $moi = qui($d['t'])['uid']; } catch (Stop $e) { if ($e->http !== 401) throw $e; } }
     if ($a === 'contenu') { [$c, $p] = un_contenu($d['id'] ?? '', $moi); $m = $c['uid'] === $moi; return ['c' => tuile($c, $m, !ouvert($p)), 'qui' => carte($p, $m, $moi), 'coms' => $c['com'] || $m ? lit_commentaires($c, $moi) : [], 'suivi' => mes_suivis($moi)[$c['uid']] ?? null, 'par' => liker($c['id'], $moi), 'peut' => $c['com'] && !$c['cache'] && !bloque($c['uid'], $moi)]; }

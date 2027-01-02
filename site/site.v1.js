@@ -52,7 +52,7 @@ var HC = (function () {
     document.documentElement.lang = L;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(W[e.dataset.t]); });
     document.querySelectorAll('[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === L); });
-    document.getElementById('q').placeholder = t(['Search for a creator, a Cherry member...', 'Rechercher un créateur, un membre Cherry...']);
+    document.getElementById('q').placeholder = t(['Search a name, #hashtag, title...', 'Chercher un nom, #hashtag, titre...']);
     cb.forEach(function (f) { f(); });
     document.documentElement.className = '';
   }

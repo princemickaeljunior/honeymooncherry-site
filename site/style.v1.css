@@ -663,3 +663,8 @@ main .zqma>.ac-fi{container-type:size}
 header.tp label.sr,.igms{display:none!important}
 /* m213 : inscription et connexion — il reste le logo (retour à l'accueil) et EN / FR */
 html:has(main.in) header.tp :is(.bg,.bl,.me){display:none!important}
+/* m215 : connexion et inscription — la maison (retour à l'accueil) en haut à gauche, devant le logo */
+html:has(main.in) header.tp .lm{display:flex!important;align-items:center}
+html:has(main.in) header.tp .lm::before{content:"";flex:none;width:40px;height:40px;margin-right:12px;border-radius:50%;border:1px solid #ffffffd0;box-shadow:0 0 12px #a855f766;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7v9h-5v-6H9v6H4z'/%3E%3C/svg%3E") center/22px no-repeat;transform:translateY(6px)}
+@media (min-width:1024px){html:has(main.in) header.tp .lm>*{display:none!important}html:has(main.in) header.tp .lm{text-decoration:none!important}}
+html:has(main.in) header.tp .lm{transform:none!important}html:has(main.in) header.tp .lm .sl0{display:none!important}html:has(main.in) header.tp .lm::before{transform:none!important}
